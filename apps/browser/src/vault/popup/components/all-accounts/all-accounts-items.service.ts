@@ -99,7 +99,7 @@ export class AllAccountsItemsService {
             ),
           ),
     ),
-    startWith(null),
+    startWith<AccountItem[] | null>(null),
   );
 
   private itemsOf$(account: ListedAccount): Observable<AccountItem[] | null> {

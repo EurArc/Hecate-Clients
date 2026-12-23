@@ -84,14 +84,11 @@ export class ScimComponent implements OnInit {
       true,
       new ScimConfigRequest(enabled, this.provider(), inviteUsers),
     );
+    const connectionId = this.connectionId();
     const saved =
-      this.connectionId() == null
+      connectionId == null
         ? await this.apiService.createOrganizationConnection(request, ScimConfigApi)
-        : await this.apiService.updateOrganizationConnection(
-            request,
-            ScimConfigApi,
-            this.connectionId(),
-          );
+        : await this.apiService.updateOrganizationConnection(request, ScimConfigApi, connectionId);
     this.show(saved);
     this.toastService.showToast({
       variant: "success",
