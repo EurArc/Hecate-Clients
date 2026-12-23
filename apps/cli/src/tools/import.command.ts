@@ -39,7 +39,7 @@ export class ImportCommand {
     filepath: string | undefined,
     options: OptionValues,
   ): Promise<Response> {
-    if (options.organizationid && process.env.BW_QUIET !== "true") {
+    if (options.organizationid && process.env.HECATE_QUIET !== "true") {
       CliUtils.writeLn(
         "--organizationid is deprecated and will be removed in a future CLI release. Use --vaultid instead",
         false,
@@ -275,7 +275,7 @@ export class ImportCommand {
       "Import file password:",
     );
     if (password instanceof Response) {
-      // BW_NOINTERACTION with no password source. Throwing surfaces as a badRequest via the
+      // HECATE_NOINTERACTION with no password source. Throwing surfaces as a badRequest via the
       // import() catch block (and aborts the importer's credentials callback).
       throw new Error(
         "Import file password is required. Provide --passwordfile or --passwordenv, or run interactively.",

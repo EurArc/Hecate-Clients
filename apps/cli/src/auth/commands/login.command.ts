@@ -85,7 +85,7 @@ export class LoginCommand {
     this.options = options;
     this.email = email;
 
-    this.canInteract = process.env.BW_NOINTERACTION !== "true";
+    this.canInteract = process.env.HECATE_NOINTERACTION !== "true";
 
     let ssoCodeVerifier: string = null;
     let ssoCode: string = null;
@@ -446,7 +446,7 @@ export class LoginCommand {
   private async validatedParams() {
     await SdkLoadService.Ready;
     const key = SymmetricCryptoKey.fromSdk(PureCrypto.make_aes256_cbc_hmac_key());
-    process.env.BW_SESSION = key.toBase64();
+    process.env.HECATE_SESSION = key.toBase64();
   }
 
   private async handleSuccessResponse(response: AuthResult): Promise<Response> {
@@ -459,7 +459,7 @@ export class LoginCommand {
     ) {
       const res = new MessageResponse(
         "You are logged in!",
-        "\n" + "To unlock your vault, use the `unlock` command. ex:\n" + "$ bw unlock",
+        "\n" + "To unlock your vault, use the `unlock` command. ex:\n" + "$ hecate unlock",
       );
       return Response.success(res);
     }
@@ -467,25 +467,25 @@ export class LoginCommand {
     const res = new MessageResponse(
       "You are logged in!",
       "\n" +
-        "To unlock your vault, set your session key to the `BW_SESSION` environment variable. ex:\n" +
-        '$ export BW_SESSION="' +
-        process.env.BW_SESSION +
+        "To unlock your vault, set your session key to the `HECATE_SESSION` environment variable. ex:\n" +
+        '$ export HECATE_SESSION="' +
+        process.env.HECATE_SESSION +
         '"\n' +
-        '> $env:BW_SESSION="' +
-        process.env.BW_SESSION +
+        '> $env:HECATE_SESSION="' +
+        process.env.HECATE_SESSION +
         '"\n\n' +
         "You can also pass the session key to any command with the `--session` option. ex:\n" +
-        "$ bw list items --session " +
-        process.env.BW_SESSION,
+        "$ hecate list items --session " +
+        process.env.HECATE_SESSION,
     );
-    res.raw = process.env.BW_SESSION;
+    res.raw = process.env.HECATE_SESSION;
     return Response.success(res);
   }
 
   private async apiClientId(): Promise<string> {
     let clientId: string = null;
 
-    const storedClientId: string = process.env.BW_CLIENTID;
+    const storedClientId: string = process.env.HECATE_CLIENTID;
     if (storedClientId == null) {
       if (this.canInteract) {
         const answer: inquirer.Answers = await inquirer.createPromptModule({
@@ -510,7 +510,7 @@ export class LoginCommand {
     const additionalAuthenticationMessage = "Additional authentication required.\nAPI key ";
     let clientSecret: string = null;
 
-    const storedClientSecret: string = this.clientSecret || process.env.BW_CLIENTSECRET;
+    const storedClientSecret: string = this.clientSecret || process.env.HECATE_CLIENTSECRET;
     if (storedClientSecret == null) {
       if (this.canInteract) {
         const answer: inquirer.Answers = await inquirer.createPromptModule({
@@ -578,8 +578,8 @@ export class LoginCommand {
         if (code != null && receivedState != null && this.checkState(receivedState, state)) {
           res.writeHead(200);
           res.end(
-            "<html><head><title>Success | Bitwarden CLI</title></head><body>" +
-              "<h1>Successfully authenticated with the Bitwarden CLI</h1>" +
+            "<html><head><title>Success | Hecate CLI</title></head><body>" +
+              "<h1>Successfully authenticated with the Hecate CLI</h1>" +
               "<p>You may now close this tab and return to the terminal.</p>" +
               "</body></html>",
           );
@@ -592,8 +592,8 @@ export class LoginCommand {
         } else {
           res.writeHead(400);
           res.end(
-            "<html><head><title>Failed | Bitwarden CLI</title></head><body>" +
-              "<h1>Something went wrong logging into the Bitwarden CLI</h1>" +
+            "<html><head><title>Failed | Hecate CLI</title></head><body>" +
+              "<h1>Something went wrong logging into the Hecate CLI</h1>" +
               "<p>You may now close this tab and return to the terminal.</p>" +
               "</body></html>",
           );

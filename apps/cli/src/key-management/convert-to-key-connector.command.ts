@@ -26,7 +26,7 @@ export class ConvertToKeyConnectorCommand {
 
   async run(): Promise<Response> {
     // If no interaction available, alert user to use web vault
-    const canInteract = process.env.BW_NOINTERACTION !== "true";
+    const canInteract = process.env.HECATE_NOINTERACTION !== "true";
     if (!canInteract) {
       await this.logoutService.logout(this.userId, "keyConnectorRequiresInteraction");
       return Response.error(

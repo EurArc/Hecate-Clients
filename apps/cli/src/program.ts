@@ -13,7 +13,6 @@ import { BaseProgram } from "./base-program";
 import { CompletionCommand } from "./commands/completion.command";
 import { EncodeCommand } from "./commands/encode.command";
 import { StatusCommand } from "./commands/status.command";
-import { UpdateCommand } from "./commands/update.command";
 import { UnlockCommand } from "./key-management/commands/unlock.command";
 import { Response } from "./models/response";
 import { MessageResponse } from "./models/response/message.response";
@@ -40,31 +39,31 @@ export class Program extends BaseProgram {
       );
 
     program.on("option:pretty", () => {
-      process.env.BW_PRETTY = "true";
+      process.env.HECATE_PRETTY = "true";
     });
 
     program.on("option:raw", () => {
-      process.env.BW_RAW = "true";
+      process.env.HECATE_RAW = "true";
     });
 
     program.on("option:quiet", () => {
-      process.env.BW_QUIET = "true";
+      process.env.HECATE_QUIET = "true";
     });
 
     program.on("option:response", () => {
-      process.env.BW_RESPONSE = "true";
+      process.env.HECATE_RESPONSE = "true";
     });
 
     program.on("option:cleanexit", () => {
-      process.env.BW_CLEANEXIT = "true";
+      process.env.HECATE_CLEANEXIT = "true";
     });
 
     program.on("option:nointeraction", () => {
-      process.env.BW_NOINTERACTION = "true";
+      process.env.HECATE_NOINTERACTION = "true";
     });
 
     program.on("option:session", (key) => {
-      process.env.BW_SESSION = key;
+      process.env.HECATE_SESSION = key;
     });
 
     program.on("command:*", () => {
@@ -74,34 +73,29 @@ export class Program extends BaseProgram {
     });
 
     program.on("--help", () => {
-      writeLn(
-        chalk.yellowBright(
-          "\n  Tip: Managing and retrieving secrets for dev environments is easier with Bitwarden Secrets Manager. Learn more under https://bitwarden.com/products/secrets-manager/",
-        ),
-      );
       writeLn("\n  Examples:");
       writeLn("");
-      writeLn("    bw login");
-      writeLn("    bw lock");
-      writeLn("    bw unlock myPassword321");
-      writeLn("    bw list --help");
-      writeLn("    bw list items --search google");
-      writeLn("    bw get item 99ee88d2-6046-4ea7-92c2-acac464b1412");
-      writeLn("    bw get password google.com");
-      writeLn('    echo \'{"name":"My Folder"}\' | bw encode');
-      writeLn("    bw create folder eyJuYW1lIjoiTXkgRm9sZGVyIn0K");
+      writeLn("    hecate login");
+      writeLn("    hecate lock");
+      writeLn("    hecate unlock myPassword321");
+      writeLn("    hecate list --help");
+      writeLn("    hecate list items --search google");
+      writeLn("    hecate get item 99ee88d2-6046-4ea7-92c2-acac464b1412");
+      writeLn("    hecate get password google.com");
+      writeLn('    echo \'{"name":"My Folder"}\' | hecate encode');
+      writeLn("    hecate create folder eyJuYW1lIjoiTXkgRm9sZGVyIn0K");
       writeLn(
-        "    bw edit folder c7c7b60b-9c61-40f2-8ccd-36c49595ed72 eyJuYW1lIjoiTXkgRm9sZGVyMiJ9Cg==",
+        "    hecate edit folder c7c7b60b-9c61-40f2-8ccd-36c49595ed72 eyJuYW1lIjoiTXkgRm9sZGVyMiJ9Cg==",
       );
-      writeLn("    bw delete item 99ee88d2-6046-4ea7-92c2-acac464b1412");
-      writeLn("    bw archive item 99ee88d2-6046-4ea7-92c2-acac464b1412");
-      writeLn("    bw generate -lusn --length 18");
-      writeLn("    bw config server https://bitwarden.example.com");
-      writeLn("    bw send -f ./file.ext");
-      writeLn('    bw send "text to send"');
-      writeLn('    echo "text to send" | bw send');
+      writeLn("    hecate delete item 99ee88d2-6046-4ea7-92c2-acac464b1412");
+      writeLn("    hecate archive item 99ee88d2-6046-4ea7-92c2-acac464b1412");
+      writeLn("    hecate generate -lusn --length 18");
+      writeLn("    hecate config server https://hecate.example.com");
+      writeLn("    hecate send -f ./file.ext");
+      writeLn('    hecate send "text to send"');
+      writeLn('    echo "text to send" | hecate send');
       writeLn(
-        "    bw receive https://vault.bitwarden.com/#/send/rg3iuoS_Akm2gqy6ADRHmg/Ht7dYjsqjmgqUM3rjzZDSQ",
+        "    hecate receive https://hecate.example.com/#/send/rg3iuoS_Akm2gqy6ADRHmg/Ht7dYjsqjmgqUM3rjzZDSQ",
       );
       writeLn("", true);
     });
@@ -156,10 +150,10 @@ export class Program extends BaseProgram {
         writeLn("");
         writeLn("  Examples:");
         writeLn("");
-        writeLn("    bw login");
-        writeLn("    bw login john@example.com myPassword321 --raw");
-        writeLn("    bw login john@example.com myPassword321 --method 1 --code 249213");
-        writeLn("    bw login --sso");
+        writeLn("    hecate login");
+        writeLn("    hecate login john@example.com myPassword321 --raw");
+        writeLn("    hecate login john@example.com myPassword321 --method 1 --code 249213");
+        writeLn("    hecate login --sso");
         writeLn("", true);
       })
       .action(async (email: string, password: string, options: OptionValues) => {
@@ -196,7 +190,7 @@ export class Program extends BaseProgram {
       .on("--help", () => {
         writeLn("\n  Examples:");
         writeLn("");
-        writeLn("    bw logout");
+        writeLn("    hecate logout");
         writeLn("", true);
       })
       .action(async (cmd) => {
@@ -215,7 +209,7 @@ export class Program extends BaseProgram {
       .on("--help", () => {
         writeLn("\n  Examples:");
         writeLn("");
-        writeLn("    bw lock");
+        writeLn("    hecate lock");
         writeLn("", true);
       })
       .action(async (cmd) => {
@@ -257,9 +251,9 @@ export class Program extends BaseProgram {
         writeLn("");
         writeLn("  Examples:");
         writeLn("");
-        writeLn("    bw unlock");
-        writeLn("    bw unlock myPassword321");
-        writeLn("    bw unlock myPassword321 --raw");
+        writeLn("    hecate unlock");
+        writeLn("    hecate unlock myPassword321");
+        writeLn("    hecate unlock myPassword321 --raw");
         writeLn("", true);
       })
       .option("--check", "Check lock status.", async () => {
@@ -317,9 +311,9 @@ export class Program extends BaseProgram {
       .on("--help", () => {
         writeLn("\n  Examples:");
         writeLn("");
-        writeLn("    bw sync");
-        writeLn("    bw sync -f");
-        writeLn("    bw sync --last");
+        writeLn("    hecate sync");
+        writeLn("    hecate sync -f");
+        writeLn("    hecate sync --last");
         writeLn("", true);
       })
       .action(async (cmd) => {
@@ -356,13 +350,13 @@ export class Program extends BaseProgram {
         writeLn("");
         writeLn("  Examples:");
         writeLn("");
-        writeLn("    bw generate");
-        writeLn("    bw generate -u -l --length 18");
-        writeLn("    bw generate -ulns --length 25");
-        writeLn("    bw generate -ul");
-        writeLn("    bw generate -p --separator _");
-        writeLn("    bw generate -p --words 5 --separator space");
-        writeLn("    bw generate -p --words 5 --separator empty");
+        writeLn("    hecate generate");
+        writeLn("    hecate generate -u -l --length 18");
+        writeLn("    hecate generate -ulns --length 25");
+        writeLn("    hecate generate -ul");
+        writeLn("    hecate generate -p --separator _");
+        writeLn("    hecate generate -p --words 5 --separator space");
+        writeLn("    hecate generate -p --words 5 --separator empty");
         writeLn("", true);
       })
       .action(async (options) => {
@@ -385,7 +379,7 @@ export class Program extends BaseProgram {
         writeLn("");
         writeLn("  Examples:");
         writeLn("");
-        writeLn('    echo \'{"name":"My Folder"}\' | bw encode');
+        writeLn('    echo \'{"name":"My Folder"}\' | hecate encode');
         writeLn("", true);
       })
       .action(async () => {
@@ -420,11 +414,11 @@ export class Program extends BaseProgram {
         writeLn("");
         writeLn("  Examples:");
         writeLn("");
-        writeLn("    bw config server");
-        writeLn("    bw config server https://bw.company.com");
-        writeLn("    bw config server bitwarden.com");
+        writeLn("    hecate config server");
+        writeLn("    hecate config server https://bw.company.com");
+        writeLn("    hecate config server https://hecate.example.com");
         writeLn(
-          "    bw config server --api http://localhost:4000 --identity http://localhost:33656",
+          "    hecate config server --api http://localhost:4000 --identity http://localhost:33656",
         );
         writeLn("", true);
       })
@@ -434,32 +428,6 @@ export class Program extends BaseProgram {
           this.serviceContainer.accountService,
         );
         const response = await command.run(setting, value, options);
-        this.processResponse(response);
-      });
-
-    program
-      .command("update")
-      .description("Check for updates.")
-      .on("--help", () => {
-        writeLn("\n  Notes:");
-        writeLn("");
-        writeLn("    Returns the URL to download the newest version of this CLI tool.");
-        writeLn("");
-        writeLn("    Use the `--raw` option to return only the download URL for the update.");
-        writeLn("");
-        writeLn("  Examples:");
-        writeLn("");
-        writeLn("    bw update");
-        writeLn("    bw update --raw");
-        writeLn("", true);
-      })
-      .action(async () => {
-        const command = new UpdateCommand(
-          this.serviceContainer.platformUtilsService,
-          this.serviceContainer.apiService,
-          this.serviceContainer.licenseType,
-        );
-        const response = await command.run();
         this.processResponse(response);
       });
 
@@ -474,7 +442,7 @@ export class Program extends BaseProgram {
         writeLn("");
         writeLn("  Examples:");
         writeLn("");
-        writeLn("    bw completion --shell zsh");
+        writeLn("    hecate completion --shell zsh");
         writeLn("", true);
       })
       .action(async (options: OptionValues, cmd: Command) => {
@@ -492,7 +460,7 @@ export class Program extends BaseProgram {
         writeLn("  Example return value:");
         writeLn("");
         writeLn("    {");
-        writeLn('      "serverUrl": "https://bitwarden.example.com",');
+        writeLn('      "serverUrl": "https://hecate.example.com",');
         writeLn('      "lastSync": "2020-06-16T06:33:51.419Z",');
         writeLn('      "userEmail": "user@example.com,');
         writeLn('      "userId": "00000000-0000-0000-0000-000000000000",');

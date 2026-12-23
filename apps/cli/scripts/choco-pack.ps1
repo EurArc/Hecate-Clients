@@ -16,7 +16,7 @@ if(Test-Path -Path $distChocoDir) {
   Remove-Item -Recurse -Force $distChocoDir
 }
 
-$exe = $distDir + "\windows\bw.exe";
+$exe = $distDir + "\windows\hecate.exe";
 $license = $rootDir + "\LICENSE.txt";
 Copy-Item -Path $chocoDir -Destination $distChocoDir –Recurse
 Copy-Item $exe -Destination $distChocoToolsDir;
@@ -24,7 +24,7 @@ Copy-Item $license -Destination $distChocoToolsDir;
 
 $srcPackage = $rootDir + "\package.json";
 $srcPackageVersion = (Get-Content -Raw -Path $srcPackage | ConvertFrom-Json).version;
-$nuspec = $distChocoDir + "\bitwarden-cli.nuspec";
+$nuspec = $distChocoDir + "\hecate-cli.nuspec";
 choco pack $nuspec --version $srcPackageVersion --out $distChocoDir
 
 if ($push) {

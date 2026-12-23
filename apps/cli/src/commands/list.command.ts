@@ -84,7 +84,7 @@ export class ListCommand {
     if (options.url != null && options.url.trim() !== "") {
       ciphers = await this.cipherService.getAllDecryptedForUrl(options.url, activeUserId);
     } else {
-      // The cached stream, so repeated requests (`bw serve`) do not decrypt the vault each time.
+      // The cached stream, so repeated requests (`hecate serve`) do not decrypt the vault each time.
       // Null once a write failed after clearing it: nothing re-emits, so decrypt directly.
       ciphers =
         (await firstValueFrom(this.cipherService.cipherViews$(activeUserId))) ??

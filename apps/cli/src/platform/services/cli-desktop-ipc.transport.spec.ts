@@ -65,7 +65,7 @@ describe("CliDesktopIpcTransport", () => {
 
     expect(written).toHaveLength(1);
     expect(JSON.parse(written[0].subarray(4).toString("utf8"))).toEqual({
-      type: "bitwarden-ipc-message",
+      type: "hecate-ipc-message",
       message: {
         destination: "DesktopRenderer",
         payload: [1, 2, 3],
@@ -91,7 +91,7 @@ describe("CliDesktopIpcTransport", () => {
     } as OutgoingMessage);
     proxy.process.emit("exit", 1, null);
 
-    await expect(send).rejects.toThrow("Bitwarden Desktop proxy exited with code 1");
+    await expect(send).rejects.toThrow("Hecate Desktop proxy exited with code 1");
   });
 
   it("terminates the proxy and reports an explicit disconnect", async () => {
@@ -124,11 +124,11 @@ describe("CliDesktopIpcTransport", () => {
       transport as unknown as { processIncomingData(data: Buffer): void }
     ).processIncomingData.bind(transport);
     const first = encodeNativeMessagingFrame({
-      type: "bitwarden-ipc-message",
+      type: "hecate-ipc-message",
       message: { destination: "DesktopRenderer", payload: [1], topic: "first" },
     });
     const second = encodeNativeMessagingFrame({
-      type: "bitwarden-ipc-message",
+      type: "hecate-ipc-message",
       message: { destination: "DesktopRenderer", payload: [2], topic: "second" },
     });
 

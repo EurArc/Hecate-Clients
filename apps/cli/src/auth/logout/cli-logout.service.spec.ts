@@ -119,12 +119,12 @@ describe("CliLogoutService", () => {
       expect(accountService.switchAccount).toHaveBeenCalledWith(null);
     });
 
-    it("removes the BW_SESSION environment variable", async () => {
-      process.env.BW_SESSION = "session-key";
+    it("removes the HECATE_SESSION environment variable", async () => {
+      process.env.HECATE_SESSION = "session-key";
 
       await sut.logout(userId, "userInitiated");
 
-      expect("BW_SESSION" in process.env).toBe(false);
+      expect("HECATE_SESSION" in process.env).toBe(false);
     });
 
     it("returns undefined because the CLI has no next active user", async () => {

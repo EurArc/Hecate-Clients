@@ -29,17 +29,17 @@ const DEBUG_PROXY = path.resolve(CLI_DIR, "../desktop/desktop_native/target/debu
 
 const environment = {
   ...process.env,
-  BITWARDENCLI_APPDATA_DIR: path.join(DEBUG_DIR, "cli-profile"),
-  BITWARDEN_IPC_SOCKET_DIR: DEBUG_DIR,
+  HECATECLI_APPDATA_DIR: path.join(DEBUG_DIR, "cli-profile"),
+  HECATE_IPC_SOCKET_DIR: DEBUG_DIR,
 };
 
 // Prefer the checkout's proxy so the CLI matches the desktop build under test. Without it the CLI
 // falls back to the installed app, which listens on a different socket dir.
 if (fs.existsSync(DEBUG_PROXY)) {
-  environment.BITWARDEN_DESKTOP_PROXY_PATH = DEBUG_PROXY;
+  environment.HECATE_DESKTOP_PROXY_PATH = DEBUG_PROXY;
 }
 
-fs.mkdirSync(environment.BITWARDENCLI_APPDATA_DIR, { recursive: true });
+fs.mkdirSync(environment.HECATECLI_APPDATA_DIR, { recursive: true });
 
 function run(command, commandArgs) {
   const result = spawnSync(command, commandArgs, {

@@ -15,9 +15,9 @@ cd $("$(brew --repository)" + "/Library/Taps/homebrew/homebrew-core/Formula")
 git checkout master
 git reset --hard origin/master
 git push $env:HOMEBREW_GITHUB_USER master
-git branch -D $("bitwarden-cli-" + $version)
-git push $env:HOMEBREW_GITHUB_USER --delete $("bitwarden-cli-" + $version)
+git branch -D $("hecate-cli-" + $version)
+git push $env:HOMEBREW_GITHUB_USER --delete $("hecate-cli-" + $version)
 
 # Bump
 $url = 'https://registry.npmjs.org/@bitwarden/cli/-/cli-' + $version + '.tgz';
-brew bump-formula-pr --url="$url" bitwarden-cli
+brew bump-formula-pr --url="$url" hecate-cli

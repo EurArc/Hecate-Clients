@@ -8,6 +8,7 @@ import {
   EnvironmentService,
   Region,
 } from "@bitwarden/common/platform/abstractions/environment.service";
+import { isServerConfigured } from "@bitwarden/common/platform/services/default-environment.service";
 
 import { Response } from "../../models/response";
 import { MessageResponse } from "../../models/response/message.response";
@@ -41,7 +42,9 @@ export class ConfigCommand {
     ) {
       const env = await firstValueFrom(this.environmentService.environment$);
       const stringRes = new StringResponse(
-        env.hasBaseUrl() ? env.getUrls().base : "https://bitwarden.com",
+        isServerConfigured(env)
+          ? env.getWebVaultUrl()
+          : "No server set. Use `hecate config server <url>`.",
       );
       return Response.success(stringRes);
     }
@@ -52,7 +55,7 @@ export class ConfigCommand {
       return Response.error("Logout required before server config update.");
     }
 
-    url = url === "null" || url === "bitwarden.com" || url === "https://bitwarden.com" ? null : url;
+    url = url === "null" ? null : url;
     await this.environmentService.setEnvironment(Region.SelfHosted, {
       base: url,
       webVault: options.webVault || null,

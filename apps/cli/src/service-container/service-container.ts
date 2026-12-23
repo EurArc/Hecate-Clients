@@ -262,7 +262,6 @@ import { CliBiometricsService } from "../key-management/cli-biometrics-service";
 import { CliProcessReloadService } from "../key-management/cli-process-reload.service";
 import { CliUserKeyRotationService } from "../key-management/cli-user-key-rotation-service";
 import { CliSessionTimeoutTypeService } from "../key-management/session-timeout/services/cli-session-timeout-type.service";
-import { CliLicenseType } from "../platform/cli-license-type";
 import { devFlagEnabled, devFlagValue, flagEnabled } from "../platform/flags";
 import { CliIpcService } from "../platform/services/cli-ipc.service";
 import { CliPlatformUtilsService } from "../platform/services/cli-platform-utils.service";
@@ -284,9 +283,6 @@ const packageJson = require("../../package.json");
  */
 export class ServiceContainer {
   private inited = false;
-
-  /** The license this build was produced under. The Bitwarden-licensed container overrides it. */
-  readonly licenseType: CliLicenseType = CliLicenseType.Oss;
 
   messagingService: MessageSender;
   storageService: LowdbStorageService;
@@ -415,16 +411,16 @@ export class ServiceContainer {
     const relativeDataDir = path.join(path.dirname(process.execPath), "bw-data");
     if (fs.existsSync(relativeDataDir)) {
       p = relativeDataDir;
-    } else if (process.env.BITWARDENCLI_APPDATA_DIR) {
-      p = path.resolve(process.env.BITWARDENCLI_APPDATA_DIR);
+    } else if (process.env.HECATECLI_APPDATA_DIR) {
+      p = path.resolve(process.env.HECATECLI_APPDATA_DIR);
     } else if (process.platform === "darwin") {
-      p = path.join(process.env.HOME ?? "", "Library/Application Support/Bitwarden CLI");
+      p = path.join(process.env.HOME ?? "", "Library/Application Support/Hecate CLI");
     } else if (process.platform === "win32") {
-      p = path.join(process.env.APPDATA ?? "", "Bitwarden CLI");
+      p = path.join(process.env.APPDATA ?? "", "Hecate CLI");
     } else if (process.env.XDG_CONFIG_HOME) {
-      p = path.join(process.env.XDG_CONFIG_HOME, "Bitwarden CLI");
+      p = path.join(process.env.XDG_CONFIG_HOME, "Hecate CLI");
     } else {
-      p = path.join(process.env.HOME ?? "", ".config/Bitwarden CLI");
+      p = path.join(process.env.HOME ?? "", ".config/Hecate CLI");
     }
 
     // CliLogoutService depends on services that themselves need a LogoutService, so those
@@ -434,7 +430,7 @@ export class ServiceContainer {
     this.platformUtilsService = new CliPlatformUtilsService(ClientType.Cli, packageJson);
     this.logService = new ConsoleLogService(
       this.platformUtilsService.isDev(),
-      (level) => process.env.BITWARDENCLI_DEBUG !== "true" && level <= LogLevelType.Info,
+      (level) => process.env.HECATECLI_DEBUG !== "true" && level <= LogLevelType.Info,
       new FlightRecorderLogRecorder(SdkLoadService.Ready.then(() => new FlightRecorderClient())),
     );
     this.cryptoFunctionService = new NodeCryptoFunctionService();
@@ -449,8 +445,8 @@ export class ServiceContainer {
       this.logService,
       // MAC failures for secure storage are being logged for customers today and
       // they occur when users unlock / login and refresh a session key but don't
-      // export it into their environment (e.g. BW_SESSION_KEY). This leaves a stale
-      // BW_SESSION key in the env which is attempted to be used to decrypt the auto
+      // export it into their environment (e.g. HECATE_SESSION_KEY). This leaves a stale
+      // HECATE_SESSION key in the env which is attempted to be used to decrypt the auto
       // unlock user key which obviously fails. So, to resolve this, we will not log
       // MAC failures for secure storage.
       new EncryptServiceImplementation(this.cryptoFunctionService, this.logService, false),
@@ -1271,7 +1267,7 @@ export class ServiceContainer {
     const accounts = await firstValueFrom(this.accountService.accounts$);
     await this.tokenService.cleanupTokenStorage(Object.keys(accounts) as UserId[]);
 
-    // If a user has a BW_SESSION key stored in their env (not process.env.BW_SESSION),
+    // If a user has a HECATE_SESSION key stored in their env (not process.env.HECATE_SESSION),
     // this should set the user key to unlock the vault on init.
     // TODO: ideally, we wouldn't want to do this here but instead only for commands that require the vault to be unlocked
     // as this runs on every command and could be a performance hit
@@ -1297,9 +1293,9 @@ export class ServiceContainer {
   private async connectToDesktop(): Promise<void> {
     try {
       const desktopVersion = await this.ipcService.verifyDesktopConnection();
-      this.logService.info(`[IPC] Connected to Bitwarden Desktop ${desktopVersion}`);
+      this.logService.info(`[IPC] Connected to Hecate Desktop ${desktopVersion}`);
     } catch (error) {
-      this.logService.info("[IPC] Could not connect to Bitwarden Desktop", error);
+      this.logService.info("[IPC] Could not connect to Hecate Desktop", error);
     }
   }
 

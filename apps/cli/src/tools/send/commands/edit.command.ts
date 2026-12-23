@@ -28,7 +28,7 @@ export class SendEditCommand {
   ) {}
 
   async run(requestJson: string, cmdOptions: Record<string, any>): Promise<Response> {
-    if (process.env.BW_SERVE !== "true" && (requestJson == null || requestJson === "")) {
+    if (process.env.HECATE_SERVE !== "true" && (requestJson == null || requestJson === "")) {
       requestJson = await CliUtils.readStdin();
     }
 
@@ -78,7 +78,7 @@ export class SendEditCommand {
       req.authType = AuthType.Password;
       // If the request has an explicit `authType` already we don't want to override it,
       // because doing so could unintentionally strip the auth from a Send whose JSON has
-      // been piped into this command from an earlier `bw send get` (VULN-1171)
+      // been piped into this command from an earlier `hecate send get` (VULN-1171)
     } else if (req.authType == null) {
       req.authType = AuthType.None;
     }

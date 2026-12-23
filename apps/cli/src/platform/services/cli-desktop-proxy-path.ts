@@ -2,7 +2,7 @@ import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
 
-export const DESKTOP_PROXY_PATH_ENV = "BITWARDEN_DESKTOP_PROXY_PATH";
+export const DESKTOP_PROXY_PATH_ENV = "HECATE_DESKTOP_PROXY_PATH";
 
 /** Returns well-known locations for the desktop native-messaging proxy. */
 export function getDesktopProxyPaths(
@@ -13,27 +13,27 @@ export function getDesktopProxyPaths(
   if (platform === "win32") {
     return [
       environment.LOCALAPPDATA &&
-        path.win32.join(environment.LOCALAPPDATA, "Programs", "Bitwarden", "desktop_proxy.exe"),
+        path.win32.join(environment.LOCALAPPDATA, "Programs", "Hecate", "desktop_proxy.exe"),
       environment.ProgramFiles &&
-        path.win32.join(environment.ProgramFiles, "Bitwarden", "desktop_proxy.exe"),
+        path.win32.join(environment.ProgramFiles, "Hecate", "desktop_proxy.exe"),
       environment["ProgramFiles(x86)"] &&
-        path.win32.join(environment["ProgramFiles(x86)"], "Bitwarden", "desktop_proxy.exe"),
+        path.win32.join(environment["ProgramFiles(x86)"], "Hecate", "desktop_proxy.exe"),
     ].filter((candidate): candidate is string => candidate != null);
   }
 
   if (platform === "darwin") {
     return [
-      "/Applications/Bitwarden.app/Contents/MacOS/desktop_proxy",
-      path.posix.join(homeDir, "Applications/Bitwarden.app/Contents/MacOS/desktop_proxy"),
+      "/Applications/Hecate.app/Contents/MacOS/desktop_proxy",
+      path.posix.join(homeDir, "Applications/Hecate.app/Contents/MacOS/desktop_proxy"),
     ];
   }
 
   return [
-    "/opt/Bitwarden/desktop_proxy",
-    "/app/Bitwarden/desktop_proxy",
-    "/usr/lib/bitwarden/desktop_proxy",
-    "/usr/lib/bitwarden-desktop/desktop_proxy",
-    "/snap/bitwarden/current/desktop_proxy",
+    "/opt/Hecate/desktop_proxy",
+    "/app/Hecate/desktop_proxy",
+    "/usr/lib/hecate/desktop_proxy",
+    "/usr/lib/hecate-desktop/desktop_proxy",
+    "/snap/hecate/current/desktop_proxy",
   ];
 }
 
@@ -55,7 +55,7 @@ export function resolveDesktopProxyPath(
   const proxyPath = proxyPaths.find(exists);
   if (proxyPath == null) {
     throw new Error(
-      `Could not find the Bitwarden Desktop proxy. Set ${DESKTOP_PROXY_PATH_ENV} to its path.`,
+      `Could not find the Hecate Desktop proxy. Set ${DESKTOP_PROXY_PATH_ENV} to its path.`,
     );
   }
   return proxyPath;

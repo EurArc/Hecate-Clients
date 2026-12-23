@@ -67,7 +67,7 @@ describe("ExportCommand", () => {
 
   afterEach(() => {
     jest.restoreAllMocks();
-    delete process.env.BW_QUIET;
+    delete process.env.HECATE_QUIET;
   });
 
   describe("personal export", () => {
@@ -306,8 +306,8 @@ describe("ExportCommand", () => {
       expect(CliUtils.writeLn).not.toHaveBeenCalled();
     });
 
-    it("suppresses the deprecation warning when BW_QUIET is true", async () => {
-      process.env.BW_QUIET = "true";
+    it("suppresses the deprecation warning when HECATE_QUIET is true", async () => {
+      process.env.HECATE_QUIET = "true";
 
       await command.run({ organizationid: orgId });
 

@@ -30,7 +30,7 @@ export class ExportCommand {
   ) {}
 
   async run(options: OptionValues): Promise<Response> {
-    if (options.organizationid && process.env.BW_QUIET !== "true") {
+    if (options.organizationid && process.env.HECATE_QUIET !== "true") {
       CliUtils.writeLn(
         "--organizationid is deprecated and will be removed in a future CLI release. Use --vaultid instead",
         false,

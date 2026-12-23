@@ -17,10 +17,8 @@ import {
 } from "@bitwarden/common/platform/abstractions/environment.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import { SdkLoadService } from "@bitwarden/common/platform/abstractions/sdk/sdk-load.service";
-import {
-  CloudEnvironment,
-  PRODUCTION_REGIONS,
-} from "@bitwarden/common/platform/services/default-environment.service";
+import { CloudEnvironment } from "@bitwarden/common/platform/services/default-environment.service";
+import { FAKE_REGIONS } from "@bitwarden/common/spec";
 import { SendAccessResponse } from "@bitwarden/common/tools/send/models/response/send-access.response";
 import { SendAccessView } from "@bitwarden/common/tools/send/models/view/send-access.view";
 import { SendApiService } from "@bitwarden/common/tools/send/services/send-api.service.abstraction";
@@ -56,7 +54,7 @@ describe("SendReceiveCommand", () => {
   const sendDecryptionService = mock<SendDecryptionService>();
   const appIdService = mock<AppIdService>();
 
-  const testUrl = "https://send.bitwarden.com/#/send/abc123/key456";
+  const testUrl = "https://send.us.example.com/#/send/abc123/key456";
   const testSendId = "abc123";
   const testAppId = "test-app-id";
   const testUserAgent = "Bitwarden_CLI/2026.10.0 (MACOS)";
@@ -65,10 +63,10 @@ describe("SendReceiveCommand", () => {
     jest.clearAllMocks();
 
     environmentService.environment$ = of(
-      new CloudEnvironment(PRODUCTION_REGIONS.find((r) => r.key === Region.US)),
+      new CloudEnvironment(FAKE_REGIONS.find((r) => r.key === Region.US)),
     );
 
-    environmentService.availableRegions.mockReturnValue(PRODUCTION_REGIONS);
+    environmentService.availableRegions.mockReturnValue(FAKE_REGIONS);
 
     platformUtilsService.isDev.mockReturnValue(false);
 
@@ -99,7 +97,7 @@ describe("SendReceiveCommand", () => {
     });
 
     it("should refuse a mismatched domain in non-interactive mode", async () => {
-      process.env.BW_NOINTERACTION = "true";
+      process.env.HECATE_NOINTERACTION = "true";
 
       const response = await command.run("https://send.example.com/#/send/abc123/key456", {});
 
@@ -107,7 +105,7 @@ describe("SendReceiveCommand", () => {
       expect(response.message).toContain("does not match the configured domain");
       expect(sendTokenService.tryGetSendAccessToken$).not.toHaveBeenCalled();
 
-      delete process.env.BW_NOINTERACTION;
+      delete process.env.HECATE_NOINTERACTION;
     });
 
     it("should return error when URL is missing send ID or key", async () => {
@@ -115,7 +113,7 @@ describe("SendReceiveCommand", () => {
       sendTokenService.tryGetSendAccessToken$.mockReturnValue(of(mockToken));
       jest.spyOn(command as any, "accessSendWithToken").mockResolvedValue(Response.success());
 
-      const response = await command.run("https://send.bitwarden.com/#/send/", {});
+      const response = await command.run("https://send.us.example.com/#/send/", {});
 
       expect(response.success).toBe(false);
       expect(response.message).toContain("not a valid Send url");
@@ -188,7 +186,7 @@ describe("SendReceiveCommand", () => {
       });
 
       it("should return error for invalid password", async () => {
-        process.env.BW_NOINTERACTION = "true";
+        process.env.HECATE_NOINTERACTION = "true";
 
         sendTokenService.tryGetSendAccessToken$.mockReturnValue(
           of({
@@ -215,12 +213,12 @@ describe("SendReceiveCommand", () => {
         expect(response.success).toBe(false);
         expect(response.message).toContain("Invalid password");
 
-        delete process.env.BW_NOINTERACTION;
+        delete process.env.HECATE_NOINTERACTION;
       });
 
       it("should work with --passwordenv option", async () => {
         process.env.TEST_SEND_PASSWORD = "env-password";
-        process.env.BW_NOINTERACTION = "true";
+        process.env.HECATE_NOINTERACTION = "true";
 
         sendTokenService.tryGetSendAccessToken$.mockReturnValue(
           of({
@@ -241,13 +239,13 @@ describe("SendReceiveCommand", () => {
         expect(response.success).toBe(true);
 
         delete process.env.TEST_SEND_PASSWORD;
-        delete process.env.BW_NOINTERACTION;
+        delete process.env.HECATE_NOINTERACTION;
       });
     });
 
     describe("Email OTP Authentication (V2)", () => {
       it("should return error in non-interactive mode for email OTP", async () => {
-        process.env.BW_NOINTERACTION = "true";
+        process.env.HECATE_NOINTERACTION = "true";
 
         sendTokenService.tryGetSendAccessToken$.mockReturnValue(
           of({
@@ -265,7 +263,7 @@ describe("SendReceiveCommand", () => {
         expect(response.message).toContain("Email verification required");
         expect(response.message).toContain("interactive mode");
 
-        delete process.env.BW_NOINTERACTION;
+        delete process.env.HECATE_NOINTERACTION;
       });
 
       it("should handle email submission and OTP prompt flow", async () => {
@@ -372,7 +370,7 @@ describe("SendReceiveCommand", () => {
         expect(sendApiService.getSendFileDownloadData).toHaveBeenCalledWith(
           expect.any(Object),
           mockToken,
-          "https://api.bitwarden.com",
+          "https://api.us.example.com",
         );
       });
 
@@ -603,20 +601,20 @@ describe("SendReceiveCommand", () => {
       sendTokenService.tryGetSendAccessToken$.mockReturnValue(of(mockToken));
       jest.spyOn(command as any, "accessSendWithToken").mockResolvedValue(Response.success());
 
-      const sendUrl = "https://send.bitwarden.com/#/send/abc123/key456";
+      const sendUrl = "https://send.us.example.com/#/send/abc123/key456";
       await command.run(sendUrl, {});
 
       const { apiUrl, identityUrl } = await (command as any).resolveSendServer(new URL(sendUrl));
-      expect(apiUrl).toBe("https://api.bitwarden.com");
-      expect(identityUrl).toBe("https://identity.bitwarden.com");
+      expect(apiUrl).toBe("https://api.us.example.com");
+      expect(identityUrl).toBe("https://identity.us.example.com");
     });
 
     it("should resolve send.bitwarden.eu to api.bitwarden.eu", async () => {
-      const sendUrl = "https://vault.bitwarden.eu/#/send/abc123/key456";
+      const sendUrl = "https://vault.eu.example.com/#/send/abc123/key456";
 
       const { apiUrl, identityUrl } = await (command as any).resolveSendServer(new URL(sendUrl));
-      expect(apiUrl).toBe("https://api.bitwarden.eu");
-      expect(identityUrl).toBe("https://identity.bitwarden.eu");
+      expect(apiUrl).toBe("https://api.eu.example.com");
+      expect(identityUrl).toBe("https://identity.eu.example.com");
     });
 
     it("should handle custom domain URLs", async () => {
@@ -633,7 +631,7 @@ describe("SendReceiveCommand", () => {
     });
 
     it("treats the configured region as its own minting authority", async () => {
-      const sendUrl = "https://send.bitwarden.com/#/send/abc123/key456";
+      const sendUrl = "https://send.us.example.com/#/send/abc123/key456";
 
       const { trusted, isConfiguredServer } = await (command as any).resolveSendServer(
         new URL(sendUrl),
@@ -647,50 +645,50 @@ describe("SendReceiveCommand", () => {
     // browser is the web vault origin, which is not any region's urls.send.
     it("trusts a cloud web vault origin from a differently-configured CLI", async () => {
       environmentService.environment$ = of(
-        new CloudEnvironment(PRODUCTION_REGIONS.find((r) => r.key === Region.EU)),
+        new CloudEnvironment(FAKE_REGIONS.find((r) => r.key === Region.EU)),
       );
 
       const { apiUrl, identityUrl, trusted, isConfiguredServer } = await (
         command as any
-      ).resolveSendServer(new URL("https://vault.bitwarden.com/#/send/abc123/key456"));
+      ).resolveSendServer(new URL("https://vault.us.example.com/#/send/abc123/key456"));
 
       expect(trusted).toBe(true);
-      expect(apiUrl).toBe("https://api.bitwarden.com");
-      expect(identityUrl).toBe("https://identity.bitwarden.com");
+      expect(apiUrl).toBe("https://api.us.example.com");
+      expect(identityUrl).toBe("https://identity.us.example.com");
       expect(isConfiguredServer).toBe(false);
     });
 
     it("trusts a Gov web vault origin from a differently-configured CLI", async () => {
       const { apiUrl, identityUrl, trusted } = await (command as any).resolveSendServer(
-        new URL("https://vault.bitwarden-gov.com/#/send/abc123/key456"),
+        new URL("https://vault.gov.example.com/#/send/abc123/key456"),
       );
 
       expect(trusted).toBe(true);
-      expect(apiUrl).toBe("https://api.bitwarden-gov.com");
-      expect(identityUrl).toBe("https://identity.bitwarden-gov.com");
+      expect(apiUrl).toBe("https://api.gov.example.com");
+      expect(identityUrl).toBe("https://identity.gov.example.com");
     });
 
     it("still resolves the configured region's own web vault origin", async () => {
       const { apiUrl, identityUrl, trusted, isConfiguredServer } = await (
         command as any
-      ).resolveSendServer(new URL("https://vault.bitwarden.com/#/send/abc123/key456"));
+      ).resolveSendServer(new URL("https://vault.us.example.com/#/send/abc123/key456"));
 
       expect(trusted).toBe(true);
-      expect(apiUrl).toBe("https://api.bitwarden.com");
-      expect(identityUrl).toBe("https://identity.bitwarden.com");
+      expect(apiUrl).toBe("https://api.us.example.com");
+      expect(identityUrl).toBe("https://identity.us.example.com");
       expect(isConfiguredServer).toBe(true);
     });
 
-    it("trusts another Bitwarden region but does not treat it as the configured server", async () => {
+    it("trusts another Hecate region but does not treat it as the configured server", async () => {
       // Configured for US cloud; this link is EU. No trust prompt is warranted, but the token must
       // still be minted at EU's identity server rather than at api.bitwarden.eu with a US token.
-      const sendUrl = "https://vault.bitwarden.eu/#/send/abc123/key456";
+      const sendUrl = "https://vault.eu.example.com/#/send/abc123/key456";
 
       const { identityUrl, trusted, isConfiguredServer } = await (command as any).resolveSendServer(
         new URL(sendUrl),
       );
 
-      expect(identityUrl).toBe("https://identity.bitwarden.eu");
+      expect(identityUrl).toBe("https://identity.eu.example.com");
       expect(trusted).toBe(true);
       expect(isConfiguredServer).toBe(false);
     });
@@ -738,8 +736,8 @@ describe("SendReceiveCommand", () => {
 
       const result = await (command as any).requestToken(
         {
-          apiUrl: "https://api.bitwarden.com",
-          identityUrl: "https://identity.bitwarden.com",
+          apiUrl: "https://api.us.example.com",
+          identityUrl: "https://identity.us.example.com",
           trusted: true,
           isConfiguredServer: true,
         },
@@ -907,7 +905,7 @@ describe("SendReceiveCommand", () => {
     const keyB64 = "AQEBAQEBAQEBAQEBAQEBAQ";
     const accessToken = new SendAccessToken("foreign-token", Date.now() + 3600000);
     /** beforeEach configures US cloud; this link is EU, so it is trusted but cross-instance. */
-    const euSendUrl = `https://vault.bitwarden.eu/#/send/${testSendId}/${keyB64}`;
+    const euSendUrl = `https://vault.eu.example.com/#/send/${testSendId}/${keyB64}`;
 
     const foreignServer = {
       apiUrl: "https://custom.example.com/api",
@@ -980,7 +978,7 @@ describe("SendReceiveCommand", () => {
 
     afterEach(() => {
       stdoutSpy.mockRestore();
-      delete process.env.BW_NOINTERACTION;
+      delete process.env.HECATE_NOINTERACTION;
     });
 
     describe("end to end", () => {
@@ -989,8 +987,8 @@ describe("SendReceiveCommand", () => {
 
         expect(SendReceiveClient).toHaveBeenCalledTimes(1);
         expect(SendReceiveClient).toHaveBeenCalledWith({
-          apiUrl: "https://api.bitwarden.eu",
-          identityUrl: "https://identity.bitwarden.eu",
+          apiUrl: "https://api.eu.example.com",
+          identityUrl: "https://identity.eu.example.com",
           userAgent: testUserAgent,
           deviceType: "MacOsCLI",
           deviceIdentifier: testAppId,
@@ -1032,7 +1030,7 @@ describe("SendReceiveCommand", () => {
       });
 
       it("reports a rejected password", async () => {
-        process.env.BW_NOINTERACTION = "true";
+        process.env.HECATE_NOINTERACTION = "true";
         receiveClient.request_send_access_token
           .mockRejectedValueOnce(
             expectedTokenError("invalid_request", "password_hash_b64_required"),
@@ -1047,7 +1045,7 @@ describe("SendReceiveCommand", () => {
       });
 
       it("requires a password when none is given non-interactively", async () => {
-        process.env.BW_NOINTERACTION = "true";
+        process.env.HECATE_NOINTERACTION = "true";
         receiveClient.request_send_access_token.mockRejectedValueOnce(
           expectedTokenError("invalid_request", "password_hash_b64_required"),
         );
@@ -1096,7 +1094,7 @@ describe("SendReceiveCommand", () => {
       });
 
       it("refuses the email flow non-interactively", async () => {
-        process.env.BW_NOINTERACTION = "true";
+        process.env.HECATE_NOINTERACTION = "true";
         receiveClient.request_send_access_token.mockRejectedValueOnce(
           expectedTokenError("invalid_request", "email_required"),
         );
@@ -1174,7 +1172,7 @@ describe("SendReceiveCommand", () => {
         expect(sendTokenService.tryGetSendAccessToken$).toHaveBeenCalledWith(testSendId);
         expect(sendApiService.postSendAccess).toHaveBeenCalledWith(
           accessToken,
-          "https://api.bitwarden.com",
+          "https://api.us.example.com",
         );
       });
     });

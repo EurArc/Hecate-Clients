@@ -52,7 +52,7 @@ export class CliLogoutService implements LogoutService {
     await this.tokenService.clearTokens(userId);
     await this.accountService.clean(userId);
     await this.accountService.switchAccount(null);
-    delete process.env.BW_SESSION;
+    delete process.env.HECATE_SESSION;
 
     return undefined;
   }

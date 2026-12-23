@@ -102,8 +102,7 @@ export class SendResponse implements BaseResponse {
     }
     this.id = o.id;
     this.accessId = o.accessId;
-    this.accessUrl =
-      (sendUrl ?? "https://send.bitwarden.com/#") + this.accessId + "/" + o.urlB64Key;
+    this.accessUrl = (sendUrl ?? "") + this.accessId + "/" + o.urlB64Key;
     this.name = o.name;
     this.notes = o.notes;
     this.key = Utils.fromBufferToB64(o.key);

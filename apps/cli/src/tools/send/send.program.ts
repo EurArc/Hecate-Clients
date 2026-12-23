@@ -33,7 +33,7 @@ const writeLn = CliUtils.writeLn;
 export class SendProgram extends BaseProgram {
   async register() {
     program.addCommand(this.sendCommand());
-    // receive is accessible both at `bw receive` and `bw send receive`
+    // receive is accessible both at `hecate receive` and `hecate send receive`
     program.addCommand(this.receiveCommand());
   }
 
@@ -41,7 +41,7 @@ export class SendProgram extends BaseProgram {
     return new Command("send")
       .argument("<data>", "The data to Send. Specify as a filepath with the --file option")
       .description(
-        "Work with Bitwarden sends. A Send can be quickly created using this command or subcommands can be used to fine-tune the Send",
+        "Work with Hecate sends. A Send can be quickly created using this command or subcommands can be used to fine-tune the Send",
       )
       .option("-f, --file", "Specifies that <data> is a filepath")
       .option(
@@ -97,7 +97,7 @@ export class SendProgram extends BaseProgram {
   private receiveCommand(): Command {
     return new Command("receive")
       .arguments("<url>")
-      .description("Access a Bitwarden Send from a url")
+      .description("Access a Hecate Send from a url")
       .option("--password <password>", "Password needed to access the Send.")
       .option("--passwordenv <passwordenv>", "Environment variable storing the Send's password")
       .option(
@@ -126,10 +126,10 @@ export class SendProgram extends BaseProgram {
           this.serviceContainer.appIdService,
           this.serviceContainer.customUserAgent,
         );
-        // When invoked as `bw send receive`, the parent `send` command also declares
+        // When invoked as `hecate send receive`, the parent `send` command also declares
         // `--password`, so commander binds the flag to the parent and this subcommand's
         // `options.password` is undefined. `optsWithGlobals()` merges ancestor options so the
-        // password is resolved for both `bw send receive` and top-level `bw receive`. (PM-24945)
+        // password is resolved for both `hecate send receive` and top-level `hecate receive`. (PM-24945)
         const response = await cmd.run(url, command.optsWithGlobals());
         this.processResponse(response);
       });
@@ -181,12 +181,12 @@ export class SendProgram extends BaseProgram {
         writeLn("");
         writeLn("  Examples:");
         writeLn("");
-        writeLn("    bw send get searchText");
-        writeLn("    bw send get id");
-        writeLn("    bw send get searchText --text");
-        writeLn("    bw send get searchText --file");
-        writeLn("    bw send get searchText --file --output ../Photos/photo.jpg");
-        writeLn("    bw send get searchText --file --raw");
+        writeLn("    hecate send get searchText");
+        writeLn("    hecate send get id");
+        writeLn("    hecate send get searchText --text");
+        writeLn("    hecate send get searchText --file");
+        writeLn("    hecate send get searchText --file --output ../Photos/photo.jpg");
+        writeLn("    hecate send get searchText --file --raw");
         writeLn("", true);
       })
       .action(async (id: string, options: OptionValues) => {

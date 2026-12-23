@@ -152,7 +152,7 @@ export class GetCommand extends DownloadCommand {
   /**
    * Searches the list views and decrypts only the matches, so a lookup does not decrypt the vault.
    * Falls back to decrypting directly when the views were cleared by a write that failed: nothing
-   * re-emits them, so waiting would hang `bw serve`.
+   * re-emits them, so waiting would hang `hecate serve`.
    */
   private async searchCiphers(query: string, userId: UserId): Promise<CipherView[]> {
     const listViews = await firstValueFrom(this.cipherService.cipherListViews$(userId));
@@ -668,7 +668,7 @@ export class GetCommand extends DownloadCommand {
       case "send.file":
       case "send.text":
         template = Response.badRequest(
-          `Invalid template object. Use \`bw send template ${id}\` instead.`,
+          `Invalid template object. Use \`hecate send template ${id}\` instead.`,
         );
         break;
       default:

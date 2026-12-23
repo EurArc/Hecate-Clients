@@ -111,7 +111,7 @@ export class SendReceiveCommand extends DownloadCommand {
   }
 
   async run(url: string, options: OptionValues): Promise<Response> {
-    this.canInteract = process.env.BW_NOINTERACTION !== "true";
+    this.canInteract = process.env.HECATE_NOINTERACTION !== "true";
 
     let urlObject: URL;
     try {
@@ -174,10 +174,8 @@ export class SendReceiveCommand extends DownloadCommand {
     const env = await firstValueFrom(this.environmentService.environment$);
     const urls = env.getUrls();
 
-    // Match the web vault origin as well as the send domain: send.bitwarden.com is a vanity host
-    // that lands on https://vault.bitwarden.com/#/send/..., so the web vault origin is what a
-    // recipient actually copies. Origins are compared exactly — a suffix match would let
-    // send.bitwarden.com.example.test pass as Bitwarden cloud.
+    // Match the web vault origin as well as the send domain. Origins are compared exactly: a suffix
+    // match would let send.example.com.attacker.test pass.
     const matchingRegion = this.environmentService
       .availableRegions()
       .find(

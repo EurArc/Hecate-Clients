@@ -2,6 +2,7 @@
 // @ts-strict-ignore
 import * as FormData from "form-data";
 import * as fe from "node-fetch";
+import { getProxyForUrl } from "proxy-from-env";
 
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { TokenService } from "@bitwarden/common/auth/abstractions/token.service";
@@ -48,7 +49,8 @@ export class NodeApiService extends ApiService {
   }
 
   async nativeFetch(request: Request): Promise<Response> {
-    const proxy = process.env.http_proxy || process.env.https_proxy;
+    // Also honours NO_PROXY, so that a server in the local network is reached directly.
+    const proxy = getProxyForUrl(request.url);
     if (proxy) {
       const { HttpsProxyAgent } = await import("https-proxy-agent");
       (request as any).agent = new HttpsProxyAgent(proxy);

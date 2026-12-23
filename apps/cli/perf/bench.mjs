@@ -1,6 +1,6 @@
 // End-to-end CLI performance harness: times the prod build of `bw` as a user runs it.
 //
-//   variant worktree ──► apps/cli/build/bw.js (npm run build:oss:prod)
+//   variant worktree ──► apps/cli/build/hecate.js (npm run build:oss:prod)
 //          │
 //          ├─ setup (untimed): own data dir, config server, login, session key
 //          │
@@ -37,7 +37,7 @@ const VARIANTS = required("PERF_VARIANTS")
   .split(",")
   .map((pair) => {
     const [label, dir] = pair.split("=");
-    return { label, bw: join(dir, "apps/cli/build/bw.js") };
+    return { label, bw: join(dir, "apps/cli/build/hecate.js") };
   });
 const COMMAND_NAMES = (process.env.PERF_COMMANDS ?? "get-item").split(",");
 const ROUNDS = Number(process.env.PERF_ROUNDS ?? 3);
@@ -118,7 +118,7 @@ function run(variant, args, env = {}) {
 async function setup(variant) {
   const dir = join(DATA, variant.label);
   mkdirSync(dir, { recursive: true });
-  variant.env = { BITWARDENCLI_APPDATA_DIR: dir, BW_NOINTERACTION: "true" };
+  variant.env = { HECATECLI_APPDATA_DIR: dir, HECATE_NOINTERACTION: "true" };
 
   // A data dir left over from an earlier run may still be logged in; start clean.
   await run(variant, ["logout"]);
@@ -128,7 +128,7 @@ async function setup(variant) {
   if (login.code !== 0 || login.stdout.length === 0) {
     throw new Error(`${variant.label}: login failed`);
   }
-  variant.env.BW_SESSION = login.stdout.trim();
+  variant.env.HECATE_SESSION = login.stdout.trim();
 }
 
 const median = (values) => {

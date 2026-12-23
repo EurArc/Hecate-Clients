@@ -431,7 +431,7 @@ describe("CreateCommand", () => {
       fingerprint: "imported_fingerprint",
     } as sdkInternal.SshKeyView;
 
-    // `bw create item` takes base64-encoded JSON.
+    // `hecate create item` takes base64-encoded JSON.
     const encode = (item: object) => Buffer.from(JSON.stringify(item)).toString("base64");
 
     const sshKeyItem = () =>

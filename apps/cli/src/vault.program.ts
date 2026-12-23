@@ -102,23 +102,25 @@ export class VaultProgram extends BaseProgram {
         writeLn("");
         writeLn("  Examples:");
         writeLn("");
-        writeLn("    bw list items");
-        writeLn("    bw list items --folderid 60556c31-e649-4b5d-8daf-fc1c391a1bf2");
+        writeLn("    hecate list items");
+        writeLn("    hecate list items --folderid 60556c31-e649-4b5d-8daf-fc1c391a1bf2");
         writeLn(
-          "    bw list items --search google --folderid 60556c31-e649-4b5d-8daf-fc1c391a1bf2",
+          "    hecate list items --search google --folderid 60556c31-e649-4b5d-8daf-fc1c391a1bf2",
         );
-        writeLn("    bw list items --url https://google.com");
-        writeLn("    bw list items --folderid null");
-        writeLn("    bw list items --organizationid notnull");
+        writeLn("    hecate list items --url https://google.com");
+        writeLn("    hecate list items --folderid null");
+        writeLn("    hecate list items --organizationid notnull");
         writeLn(
-          "    bw list items --folderid 60556c31-e649-4b5d-8daf-fc1c391a1bf2 --organizationid notnull",
+          "    hecate list items --folderid 60556c31-e649-4b5d-8daf-fc1c391a1bf2 --organizationid notnull",
         );
-        writeLn("    bw list items --sharedfolderid 6f1c2a3e-8d4b-4c57-9a10-2b7e5d9c4f38");
-        writeLn("    bw list items --trash");
-        writeLn("    bw list items --archived");
-        writeLn("    bw list my-folders --search email");
-        writeLn("    bw list shared-folders --search engineering");
-        writeLn("    bw list org-members --organizationid 60556c31-e649-4b5d-8daf-fc1c391a1bf2");
+        writeLn("    hecate list items --sharedfolderid 6f1c2a3e-8d4b-4c57-9a10-2b7e5d9c4f38");
+        writeLn("    hecate list items --trash");
+        writeLn("    hecate list items --archived");
+        writeLn("    hecate list my-folders --search email");
+        writeLn("    hecate list shared-folders --search engineering");
+        writeLn(
+          "    hecate list org-members --organizationid 60556c31-e649-4b5d-8daf-fc1c391a1bf2",
+        );
         writeLn("", true);
       })
       .action(async (object, cmd) => {
@@ -186,22 +188,22 @@ export class VaultProgram extends BaseProgram {
         writeLn("");
         writeLn("  Examples:");
         writeLn("");
-        writeLn("    bw get item 99ee88d2-6046-4ea7-92c2-acac464b1412");
-        writeLn("    bw get password https://google.com");
-        writeLn("    bw get totp google.com");
-        writeLn("    bw get notes google.com");
-        writeLn("    bw get exposed yahoo.com");
+        writeLn("    hecate get item 99ee88d2-6046-4ea7-92c2-acac464b1412");
+        writeLn("    hecate get password https://google.com");
+        writeLn("    hecate get totp google.com");
+        writeLn("    hecate get notes google.com");
+        writeLn("    hecate get exposed yahoo.com");
         writeLn(
-          "    bw get attachment b857igwl1dzrs2 --itemid 99ee88d2-6046-4ea7-92c2-acac464b1412 " +
+          "    hecate get attachment b857igwl1dzrs2 --itemid 99ee88d2-6046-4ea7-92c2-acac464b1412 " +
             "--output ./photo.jpg",
         );
         writeLn(
-          "    bw get attachment photo.jpg --itemid 99ee88d2-6046-4ea7-92c2-acac464b1412 --raw",
+          "    hecate get attachment photo.jpg --itemid 99ee88d2-6046-4ea7-92c2-acac464b1412 --raw",
         );
-        writeLn("    bw get my-folder email");
-        writeLn("    bw get template my-folder");
-        writeLn("    bw get shared-folder 6f1c2a3e-8d4b-4c57-9a10-2b7e5d9c4f38");
-        writeLn("    bw get template shared-folder");
+        writeLn("    hecate get my-folder email");
+        writeLn("    hecate get template my-folder");
+        writeLn("    hecate get shared-folder 6f1c2a3e-8d4b-4c57-9a10-2b7e5d9c4f38");
+        writeLn("    hecate get template shared-folder");
         writeLn("", true);
       })
       .action(async (object, id, cmd) => {
@@ -256,14 +258,14 @@ export class VaultProgram extends BaseProgram {
       .on("--help", () => {
         writeLn("\n  Examples:");
         writeLn("");
-        writeLn("    bw create my-folder eyJuYW1lIjoiTXkgRm9sZGVyIn0K");
-        writeLn("    echo 'eyJuYW1lIjoiTXkgRm9sZGVyIn0K' | bw create my-folder");
+        writeLn("    hecate create my-folder eyJuYW1lIjoiTXkgRm9sZGVyIn0K");
+        writeLn("    echo 'eyJuYW1lIjoiTXkgRm9sZGVyIn0K' | hecate create my-folder");
         writeLn(
-          "    bw create org-shared-folder eyJuYW1lIjoiTXkgRm9sZGVyIn0K " +
+          "    hecate create org-shared-folder eyJuYW1lIjoiTXkgRm9sZGVyIn0K " +
             "--organizationid 60556c31-e649-4b5d-8daf-fc1c391a1bf2",
         );
         writeLn(
-          "    bw create attachment --file ./myfile.csv " +
+          "    hecate create attachment --file ./myfile.csv " +
             "--itemid 16b15b89-65b3-4639-ad2a-95052a6d8f66",
         );
         writeLn("", true);
@@ -317,14 +319,14 @@ export class VaultProgram extends BaseProgram {
         writeLn("\n  Examples:");
         writeLn("");
         writeLn(
-          "    bw edit my-folder 5cdfbd80-d99f-409b-915b-f4c5d0241b02 eyJuYW1lIjoiTXkgRm9sZGVyMiJ9Cg==",
+          "    hecate edit my-folder 5cdfbd80-d99f-409b-915b-f4c5d0241b02 eyJuYW1lIjoiTXkgRm9sZGVyMiJ9Cg==",
         );
         writeLn(
           "    echo 'eyJuYW1lIjoiTXkgRm9sZGVyMiJ9Cg==' | " +
-            "bw edit my-folder 5cdfbd80-d99f-409b-915b-f4c5d0241b02",
+            "hecate edit my-folder 5cdfbd80-d99f-409b-915b-f4c5d0241b02",
         );
         writeLn(
-          "    bw edit item-shared-folders " +
+          "    hecate edit item-shared-folders " +
             "78307355-fd25-416b-88b8-b33fd0e88c82 " +
             "WyI5NzQwNTNkMC0zYjMzLTRiOTgtODg2ZS1mZWNmNWM4ZGJhOTYiXQ==",
         );
@@ -378,16 +380,16 @@ export class VaultProgram extends BaseProgram {
       .on("--help", () => {
         writeLn("\n  Examples:");
         writeLn("");
-        writeLn("    bw delete item 7063feab-4b10-472e-b64c-785e2b870b92");
-        writeLn("    bw delete item 89c21cd2-fab0-4f69-8c6e-ab8a0168f69a --permanent");
-        writeLn("    bw delete my-folder 5cdfbd80-d99f-409b-915b-f4c5d0241b02");
+        writeLn("    hecate delete item 7063feab-4b10-472e-b64c-785e2b870b92");
+        writeLn("    hecate delete item 89c21cd2-fab0-4f69-8c6e-ab8a0168f69a --permanent");
+        writeLn("    hecate delete my-folder 5cdfbd80-d99f-409b-915b-f4c5d0241b02");
         writeLn(
-          "    bw delete org-shared-folder " +
+          "    hecate delete org-shared-folder " +
             "5cdfbd80-d99f-409b-915b-f4c5d0241b02 " +
             "--organizationid 60556c31-e649-4b5d-8daf-fc1c391a1bf2",
         );
         writeLn(
-          "    bw delete attachment b857igwl1dzrs2 --itemid 310d5ffd-e9a2-4451-af87-ea054dce0f78",
+          "    hecate delete attachment b857igwl1dzrs2 --itemid 310d5ffd-e9a2-4451-af87-ea054dce0f78",
         );
         writeLn("", true);
       })
@@ -421,7 +423,7 @@ export class VaultProgram extends BaseProgram {
       .on("--help", () => {
         writeLn("\n  Examples:");
         writeLn("");
-        writeLn("    bw archive item 7063feab-4b10-472e-b64c-785e2b870b92");
+        writeLn("    hecate archive item 7063feab-4b10-472e-b64c-785e2b870b92");
         writeLn("", true);
       })
       .action(async (object, id) => {
@@ -450,7 +452,7 @@ export class VaultProgram extends BaseProgram {
       .on("--help", () => {
         writeLn("\n  Examples:");
         writeLn("");
-        writeLn("    bw restore item 7063feab-4b10-472e-b64c-785e2b870b92");
+        writeLn("    hecate restore item 7063feab-4b10-472e-b64c-785e2b870b92");
         writeLn("", true);
       })
       .action(async (object, id, cmd) => {
@@ -489,14 +491,14 @@ export class VaultProgram extends BaseProgram {
             "6d82949b-b44d-468a-adae-3f3bacb0ea32 WyI5NzQwNTNkMC0zYjMzLTRiOTgtODg2ZS1mZWNmNWM4ZGJhOTYiXQ==",
         );
         writeLn(
-          "    echo '[\"974053d0-3b33-4b98-886e-fecf5c8dba96\"]' | bw encode | " +
+          "    echo '[\"974053d0-3b33-4b98-886e-fecf5c8dba96\"]' | hecate encode | " +
             "bw " +
             commandName +
             " 4af958ce-96a7-45d9-beed-1e70fabaa27a 6d82949b-b44d-468a-adae-3f3bacb0ea32",
         );
         if (deprecated) {
           writeLn("");
-          writeLn('--DEPRECATED See "bw move" for the current implementation--');
+          writeLn('--DEPRECATED See "hecate move" for the current implementation--');
         }
         writeLn("", true);
       })
@@ -524,7 +526,7 @@ export class VaultProgram extends BaseProgram {
         writeLn("\n  Examples:");
         writeLn("");
         writeLn(
-          "    bw confirm org-member 7063feab-4b10-472e-b64c-785e2b870b92 " +
+          "    hecate confirm org-member 7063feab-4b10-472e-b64c-785e2b870b92 " +
             "--organizationid 310d5ffd-e9a2-4451-af87-ea054dce0f78",
         );
         writeLn("", true);
@@ -571,11 +573,11 @@ export class VaultProgram extends BaseProgram {
       .on("--help", () => {
         writeLn("\n Examples:");
         writeLn("");
-        writeLn("    bw import --formats");
-        writeLn("    bw import bitwardencsv ./from/source.csv");
-        writeLn("    bw import keepass2xml keepass_backup.xml");
+        writeLn("    hecate import --formats");
+        writeLn("    hecate import bitwardencsv ./from/source.csv");
+        writeLn("    hecate import keepass2xml keepass_backup.xml");
         writeLn(
-          `    bw import --vaultid cf14adc3-aca5-4573-890a-f6fa231436d9 keepass2xml keepass_backup.xml`,
+          `    hecate import --vaultid cf14adc3-aca5-4573-890a-f6fa231436d9 keepass2xml keepass_backup.xml`,
         );
       })
       .action(async (format, filepath, options) => {
@@ -600,7 +602,7 @@ export class VaultProgram extends BaseProgram {
       .option("--format <format>", "Export file format.")
       .option(
         "--password [password]",
-        "Use password to encrypt instead of your Bitwarden account encryption key. Only applies to the encrypted_json format.",
+        "Use password to encrypt instead of your Hecate account encryption key. Only applies to the encrypted_json format.",
       )
       .option("--vaultid <vaultid>", "ID of the vault to export.")
       .option(
@@ -621,13 +623,13 @@ export class VaultProgram extends BaseProgram {
         writeLn("");
         writeLn("  Examples:");
         writeLn("");
-        writeLn("    bw export");
-        writeLn("    bw --raw export");
-        writeLn("    bw export myPassword321");
-        writeLn("    bw export myPassword321 --format json");
-        writeLn("    bw export --output ./exp/bw.csv");
-        writeLn("    bw export myPassword321 --output bw.json --format json");
-        writeLn(`    bw export myPassword321 --vaultid 7063feab-4b10-472e-b64c-785e2b870b92`);
+        writeLn("    hecate export");
+        writeLn("    hecate --raw export");
+        writeLn("    hecate export myPassword321");
+        writeLn("    hecate export myPassword321 --format json");
+        writeLn("    hecate export --output ./exp/bw.csv");
+        writeLn("    hecate export myPassword321 --output bw.json --format json");
+        writeLn(`    hecate export myPassword321 --vaultid 7063feab-4b10-472e-b64c-785e2b870b92`);
         writeLn("", true);
       })
       .action(async (options) => {

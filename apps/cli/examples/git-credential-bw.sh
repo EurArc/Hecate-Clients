@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# bw git-credential helper
+# hecate git-credential helper
 # Based on:
 # * https://github.com/lastpass/lastpass-cli/blob/master/contrib/examples/git-credential-lastpass
 # * https://gist.github.com/mikeboiko/58ab730afd65bca0a125bc12b6f4670d
@@ -30,24 +30,24 @@ if [[ "$1" == "get" ]]; then
         exit
     fi
 
-    if ! bw list items --search "asdf" > /dev/null 2>&1; then
-        echo "Please login to Bitwarden to use git credential helper" > /dev/stderr
+    if ! hecate list items --search "asdf" > /dev/null 2>&1; then
+        echo "Please login to Hecate to use git credential helper" > /dev/stderr
         exit
     fi
 
-    id=$(bw list items --search "${params["host"]}"|jq ".[] | select(.name == \"${params["host"]}\").id" -r)
+    id=$(hecate list items --search "${params["host"]}"|jq ".[] | select(.name == \"${params["host"]}\").id" -r)
 
     if [[ -z "$id" ]]; then
-        echo "Couldn't find item id in Bitwarden DB." > /dev/stderr
+        echo "Couldn't find item id in Hecate DB." > /dev/stderr
         echo "${params}"
         exit
     fi
 
-    user=$(bw get username "${id}")
-    pass=$(bw get password "${id}")
+    user=$(hecate get username "${id}")
+    pass=$(hecate get password "${id}")
 
     if [[ -z "$user" ]] || [[ -z "$pass" ]]; then
-        echo "Couldn't find host in Bitwarden DB." > /dev/stderr
+        echo "Couldn't find host in Hecate DB." > /dev/stderr
         exit
     fi
 
