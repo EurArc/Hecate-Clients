@@ -226,4 +226,14 @@ export enum EventType {
   Provider_PaymentFailed = 2704,
   Provider_InvoiceDownloaded = 2705,
   Provider_EventsExported = 2706,
+
+  // Additions of Hecate. Keep in sync with the server.
+  Hecate_Approval_Requested = 9000,
+  Hecate_Approval_Given = 9001,
+  Hecate_Approval_Rejected = 9002,
+  Hecate_TwoPersonRule_Enabled = 9003,
+  Hecate_TwoPersonRule_Disabled = 9004,
+  Hecate_Backup_Changed = 9010,
+  Hecate_Backup_KeyCreated = 9011,
+  Hecate_Backup_Restored = 9012,
 }

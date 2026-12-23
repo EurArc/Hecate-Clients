@@ -105,6 +105,27 @@ export const organizationSettingsRoutes: Routes = [
         },
       },
       {
+        path: "backup",
+        loadComponent: () =>
+          import("../../../hecate/organization-backup/backup.component").then(
+            (m) => m.OrganizationBackupComponent,
+          ),
+        canActivate: [organizationPermissionsGuard((org) => org.isOwner)],
+        data: {
+          titleId: "hecateBackup",
+        },
+      },
+      {
+        path: "approvals",
+        loadComponent: () =>
+          import("../../../hecate/two-person-rule/two-person-rule.component").then(
+            (m) => m.TwoPersonRuleComponent,
+          ),
+        data: {
+          titleId: "hecateApprovals",
+        },
+      },
+      {
         path: "tools",
         children: [
           {

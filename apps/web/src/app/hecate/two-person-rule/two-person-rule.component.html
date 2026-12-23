@@ -1,0 +1,122 @@
+<app-header></app-header>
+
+<bit-container>
+  @if (loading()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else if (failed(); as reason) {
+    <bit-callout type="danger">{{ reason | i18n }}</bit-callout>
+  } @else {
+    @let state = rule()!;
+    <section class="tw-mb-10 tw-max-w-3xl" aria-labelledby="two-person-rule">
+      <div class="tw-mb-2 tw-flex tw-items-center tw-gap-3">
+        <h2 id="two-person-rule" bitTypography="h3" class="tw-m-0">
+          {{ "hecateTwoPersonRule" | i18n }}
+        </h2>
+        <span bitBadge [variant]="state.active ? 'success' : 'secondary'">
+          {{ (state.enabled ? "on" : "off") | i18n }}
+        </span>
+      </div>
+      <p bitTypography="body1">{{ "hecateTwoPersonRuleDesc" | i18n }}</p>
+      @if (state.enabled && !state.active) {
+        <bit-callout type="warning">{{ "hecateTwoPersonNeedsOwner" | i18n }}</bit-callout>
+      }
+      @if (isOwner()) {
+        <button
+          type="button"
+          bitButton
+          [buttonType]="state.enabled ? 'secondary' : 'primary'"
+          [bitAction]="toggle"
+        >
+          {{ (state.enabled ? "hecateTwoPersonTurnOff" : "hecateTwoPersonTurnOn") | i18n }}
+        </button>
+      }
+    </section>
+
+    <section aria-labelledby="open-approvals">
+      <div class="tw-mb-2 tw-flex tw-items-center tw-justify-between">
+        <h2 id="open-approvals" bitTypography="h3" class="tw-m-0">
+          {{ "hecateOpenApprovals" | i18n }}
+        </h2>
+        <button
+          type="button"
+          bitIconButton="bwi-refresh"
+          [label]="'refresh' | i18n"
+          [bitAction]="load"
+        ></button>
+      </div>
+      <bit-table>
+        <ng-container header>
+          <tr>
+            <th bitCell>{{ "hecateApprovalStep" | i18n }}</th>
+            <th bitCell>{{ "hecateApprovalFrom" | i18n }}</th>
+            <th bitCell>{{ "status" | i18n }}</th>
+            <th bitCell>
+              <span class="tw-sr-only">{{ "options" | i18n }}</span>
+            </th>
+          </tr>
+        </ng-container>
+        <ng-template body>
+          @for (approval of approvals(); track approval.id) {
+            <tr bitRow>
+              <td bitCell class="tw-max-w-md tw-break-words">
+                {{ approval.description || approval.action }}
+                @if (approval.subject) {
+                  <span class="tw-block tw-text-sm tw-text-muted">{{ approval.subject }}</span>
+                }
+              </td>
+              <td bitCell>
+                {{ approval.requestedByName || approval.requestedByEmail }}
+                @if (approval.requestedByName) {
+                  <span class="tw-block tw-text-sm tw-text-muted">
+                    {{ approval.requestedByEmail }}
+                  </span>
+                }
+              </td>
+              <td bitCell>
+                <span bitBadge [variant]="approval.approved ? 'success' : 'warning'">
+                  {{ (approval.approved ? "pamStatusApproved" : "hecateWaiting") | i18n }}
+                </span>
+                <span class="tw-block tw-text-sm tw-text-muted">
+                  {{ "hecateUntil" | i18n: (approval.expirationDate | date: "short") ?? "" }}
+                </span>
+                @if (approval.approved && approval.mine) {
+                  <span class="tw-block tw-text-sm">{{ "hecateRepeatStep" | i18n }}</span>
+                }
+              </td>
+              <td bitCell>
+                <div class="tw-flex tw-justify-end tw-gap-2">
+                  @if (approval.canApprove && !approval.approved) {
+                    <button
+                      type="button"
+                      bitButton
+                      size="small"
+                      buttonType="primary"
+                      [bitAction]="approve.bind(null, approval)"
+                    >
+                      {{ "approve" | i18n }}
+                    </button>
+                  }
+                  @if (approval.mine || isOwner()) {
+                    <button
+                      type="button"
+                      bitButton
+                      size="small"
+                      buttonType="secondary"
+                      [bitAction]="remove.bind(null, approval)"
+                    >
+                      {{ (approval.mine ? "hecateWithdrawRequest" : "reject") | i18n }}
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr bitRow>
+              <td bitCell colspan="4" class="tw-text-muted">{{ "hecateNoApprovals" | i18n }}</td>
+            </tr>
+          }
+        </ng-template>
+      </bit-table>
+    </section>
+  }
+</bit-container>

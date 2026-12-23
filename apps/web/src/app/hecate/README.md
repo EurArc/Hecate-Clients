@@ -10,6 +10,8 @@ nothing from there may be added. Licence: GPL-3.0, like the rest of this reposit
 | `sso`                 | Single sign-on (OIDC, SAML 2.0)             | `settings/sso`                           |
 | `device-approvals`    | Approve devices (trusted device encryption) | `settings/device-approvals`              |
 | `scim`                | User provisioning                           | `settings/scim`                          |
+| `organization-backup` | Encrypted backups and restoring             | `settings/backup`                        |
+| `two-person-rule`     | Consent of a second owner for risky steps   | `settings/approvals`                     |
 | `policies`            | Enterprise policies                         | `settings/policies`                      |
 | `member-access`       | Member access report                        | `reporting/reports/member-access-report` |
 | `access-intelligence` | At-risk applications and members            | `access-intelligence`                    |

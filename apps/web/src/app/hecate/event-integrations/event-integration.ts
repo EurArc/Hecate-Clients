@@ -35,6 +35,7 @@ export const EVENT_GROUPS: { id: string; label: string; from: number; to: number
   { id: "phishing", label: "hecateEventsPhishing", from: 2400, to: 2499 },
   { id: "sends", label: "send", from: 2500, to: 2599 },
   { id: "controls", label: "hecatePrivilegedControls", from: 2600, to: 2699 },
+  { id: "safety", label: "hecateEventsSafety", from: 9000, to: 9099 },
 ];
 
 const ALL_EVENTS = Object.values(EventType).filter((v): v is EventType => typeof v === "number");

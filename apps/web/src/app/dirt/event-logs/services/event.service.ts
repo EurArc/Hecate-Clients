@@ -1492,6 +1492,30 @@ export class EventService {
           this.getShortId(ev.cipherId),
         );
         break;
+      case EventType.Hecate_Approval_Requested:
+        msg = humanReadableMsg = this.i18nService.t("hecateEventApprovalRequested");
+        break;
+      case EventType.Hecate_Approval_Given:
+        msg = humanReadableMsg = this.i18nService.t("hecateEventApprovalGiven");
+        break;
+      case EventType.Hecate_Approval_Rejected:
+        msg = humanReadableMsg = this.i18nService.t("hecateEventApprovalRejected");
+        break;
+      case EventType.Hecate_TwoPersonRule_Enabled:
+        msg = humanReadableMsg = this.i18nService.t("hecateTwoPersonOn");
+        break;
+      case EventType.Hecate_TwoPersonRule_Disabled:
+        msg = humanReadableMsg = this.i18nService.t("hecateTwoPersonOff");
+        break;
+      case EventType.Hecate_Backup_Changed:
+        msg = humanReadableMsg = this.i18nService.t("hecateEventBackupChanged");
+        break;
+      case EventType.Hecate_Backup_KeyCreated:
+        msg = humanReadableMsg = this.i18nService.t("hecateEventBackupKey");
+        break;
+      case EventType.Hecate_Backup_Restored:
+        msg = humanReadableMsg = this.i18nService.t("hecateEventBackupRestored");
+        break;
 
       default:
         break;

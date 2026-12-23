@@ -23228,5 +23228,311 @@
   },
   "hecateHour": {
     "message": "1 Stunde"
+  },
+  "hecateBackup": {
+    "message": "Backup"
+  },
+  "hecateApprovals": {
+    "message": "Anfragen"
+  },
+  "hecateServerTooOld": {
+    "message": "Dieser Server bietet diese Funktion noch nicht. Aktualisiere den Hecate-Server, um sie zu nutzen."
+  },
+  "hecateTwoPersonRule": {
+    "message": "Vier-Augen-Prinzip"
+  },
+  "hecateTwoPersonRuleDesc": {
+    "message": "Riskante Schritte brauchen dann die Zustimmung eines zweiten Besitzers. Das sind: die Organisation löschen, alle Einträge exportieren oder löschen, Besitzer hinzufügen, entfernen oder wiederherstellen und Änderungen an Backups."
+  },
+  "hecateTwoPersonNeedsOwner": {
+    "message": "Das Prinzip ist eingeschaltet, gilt aber erst, wenn die Organisation einen zweiten Besitzer hat."
+  },
+  "hecateTwoPersonTurnOn": {
+    "message": "Vier-Augen-Prinzip einschalten"
+  },
+  "hecateTwoPersonTurnOff": {
+    "message": "Vier-Augen-Prinzip ausschalten"
+  },
+  "hecateTwoPersonOn": {
+    "message": "Vier-Augen-Prinzip eingeschaltet"
+  },
+  "hecateTwoPersonOff": {
+    "message": "Vier-Augen-Prinzip ausgeschaltet"
+  },
+  "hecateOpenApprovals": {
+    "message": "Offene Anfragen"
+  },
+  "hecateNoApprovals": {
+    "message": "Es gibt keine offenen Anfragen."
+  },
+  "hecateApprovalStep": {
+    "message": "Schritt"
+  },
+  "hecateApprovalFrom": {
+    "message": "Angefragt von"
+  },
+  "hecateApprovalGiven": {
+    "message": "Anfrage genehmigt"
+  },
+  "hecateApprovalRejected": {
+    "message": "Anfrage abgelehnt"
+  },
+  "hecateApprovalWithdrawn": {
+    "message": "Anfrage zurückgezogen"
+  },
+  "hecateRepeatStep": {
+    "message": "Genehmigt. Wiederhole den Schritt innerhalb eines Tages, um ihn auszuführen."
+  },
+  "hecateWaitsForOwner": {
+    "message": "Ein zweiter Besitzer muss diesem Schritt zustimmen."
+  },
+  "hecateUntil": {
+    "message": "bis $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "date"
+      }
+    }
+  },
+  "hecateExample": {
+    "message": "Beispiel: $EXAMPLE$",
+    "placeholders": {
+      "example": {
+        "content": "$1",
+        "example": "example"
+      }
+    }
+  },
+  "hecateBackupIntro": {
+    "message": "Der Server sichert regelmäßig alle Einträge, Dateien, geteilten Ordner und Gruppen dieser Organisation an einem Ort deiner Wahl. Die Backups sind verschlüsselt."
+  },
+  "hecateBackupKey": {
+    "message": "Backup-Schlüssel"
+  },
+  "hecateBackupKeyDesc": {
+    "message": "Nur mit diesem Schlüssel lassen sich die Backups öffnen. Der Server zeigt ihn einmal an und behält ihn nicht."
+  },
+  "hecateBackupKeyExists": {
+    "message": "Erstellt"
+  },
+  "hecateBackupKeyCreate": {
+    "message": "Schlüssel erstellen"
+  },
+  "hecateBackupKeyReplace": {
+    "message": "Neuen Schlüssel erstellen"
+  },
+  "hecateBackupKeyReplaceDesc": {
+    "message": "Neue Backups nutzen dann den neuen Schlüssel. Bewahre auch den alten auf: Ältere Backups lassen sich nur mit ihm öffnen."
+  },
+  "hecateBackupKeyOnce": {
+    "message": "Bewahre diesen Schlüssel jetzt außerhalb dieses Tresors auf. Er wird nicht noch einmal angezeigt, und ohne ihn sind die Backups wertlos."
+  },
+  "hecateBackupKeyDownload": {
+    "message": "Als Datei speichern"
+  },
+  "hecateBackupKeyStored": {
+    "message": "Ich habe den Schlüssel sicher aufbewahrt"
+  },
+  "hecateBackupTarget": {
+    "message": "Ziel"
+  },
+  "hecateBackupTargetKind": {
+    "message": "Wohin"
+  },
+  "hecateBackupS3": {
+    "message": "S3-Speicher"
+  },
+  "hecateBackupFolder": {
+    "message": "Ordner auf dem Server"
+  },
+  "hecateBackupAddress": {
+    "message": "Adresse"
+  },
+  "hecateBackupSshKey": {
+    "message": "Schlüssel des Hecate-Servers"
+  },
+  "hecateBackupSshKeyHint": {
+    "message": "Trage ihn auf dem SFTP-Server in authorized_keys ein. Dann ist kein Passwort nötig."
+  },
+  "hecateBackupHostKey": {
+    "message": "Öffentlicher Schlüssel des SFTP-Servers"
+  },
+  "hecateBackupHostKeyHint": {
+    "message": "Wenn du das Feld leer lässt, schlägt das erste Backup fehl, und der Status zeigt den Schlüssel. Vergleiche ihn und trage ihn hier ein."
+  },
+  "hecateBackupAccessKey": {
+    "message": "Zugriffsschlüssel"
+  },
+  "hecateBackupSecretKey": {
+    "message": "Geheimer Schlüssel"
+  },
+  "hecateBackupSftpPassword": {
+    "message": "Passwort (optional)"
+  },
+  "hecateBackupSecretStays": {
+    "message": "Leer lassen, um den gespeicherten Wert zu behalten."
+  },
+  "hecateBackupSecretAgain": {
+    "message": "Das Ziel hat sich geändert. Gib den Wert noch einmal ein, falls er nötig ist."
+  },
+  "hecateBackupEveryHours": {
+    "message": "Abstand in Stunden"
+  },
+  "hecateBackupKeep": {
+    "message": "Anzahl aufbewahrter Backups"
+  },
+  "hecateBackupEnabled": {
+    "message": "Regelmäßig sichern"
+  },
+  "hecateBackupSftpInvalid": {
+    "message": "Gib die Adresse in der Form sftp://benutzer@server/ordner ein."
+  },
+  "hecateBackupS3Invalid": {
+    "message": "Gib die Adresse in der Form s3://server/bucket/ordner ein."
+  },
+  "hecateBackupS3KeyMissing": {
+    "message": "Gib den Zugriffsschlüssel und den geheimen Schlüssel ein."
+  },
+  "hecateBackupSaved": {
+    "message": "Gespeichert. Innerhalb einer Minute startet ein Backup."
+  },
+  "hecateBackupStarts": {
+    "message": "Das Backup startet innerhalb einer Minute."
+  },
+  "hecateBackupFailed": {
+    "message": "Der letzte Durchlauf ist fehlgeschlagen"
+  },
+  "hecateBackupNow": {
+    "message": "Gerade"
+  },
+  "hecateBackupRunning": {
+    "message": "Ein Backup läuft"
+  },
+  "hecateRestoreRunning": {
+    "message": "Ein Backup wird wiederhergestellt"
+  },
+  "hecateBackupIdle": {
+    "message": "Es läuft nichts"
+  },
+  "hecateBackupLast": {
+    "message": "Letztes Backup"
+  },
+  "hecateBackupNext": {
+    "message": "Nächstes Backup"
+  },
+  "hecateBackupNotPlanned": {
+    "message": "Nicht geplant"
+  },
+  "hecateBackupRun": {
+    "message": "Jetzt sichern"
+  },
+  "hecateBackupCreated": {
+    "message": "Erstellt am"
+  },
+  "hecateBackupFile": {
+    "message": "Datei"
+  },
+  "hecateBackupSize": {
+    "message": "Größe"
+  },
+  "hecateNoBackups": {
+    "message": "Es gibt noch keine Backups."
+  },
+  "hecateRestoreBackup": {
+    "message": "Backup wiederherstellen"
+  },
+  "hecateRestoreDesc": {
+    "message": "Fehlende Einträge, Dateien, geteilte Ordner und Gruppen kommen zurück. Es wird nichts gelöscht, und ehemalige Mitglieder kehren nicht zurück."
+  },
+  "hecateRestoreKeyHint": {
+    "message": "Der Schlüssel, der galt, als dieses Backup entstand."
+  },
+  "hecateRestoreOverwrite": {
+    "message": "Auch geänderte Einträge zurücksetzen"
+  },
+  "hecateRestoreOverwriteHint": {
+    "message": "Einträge, die sich seitdem geändert haben, bekommen den Inhalt aus dem Backup."
+  },
+  "hecateRestoreStarts": {
+    "message": "Das Backup wird wiederhergestellt. Der Status zeigt, wie weit es ist."
+  },
+  "hecateRestoreDone": {
+    "message": "Letzte Wiederherstellung"
+  },
+  "hecateRestoredEntries": {
+    "message": "Zurückgeholte Einträge: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "count"
+      }
+    }
+  },
+  "hecateRestoredOverwritten": {
+    "message": "Zurückgesetzte Einträge: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "count"
+      }
+    }
+  },
+  "hecateRestoredFiles": {
+    "message": "Dateien: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "count"
+      }
+    }
+  },
+  "hecateRestoredFolders": {
+    "message": "Geteilte Ordner: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "count"
+      }
+    }
+  },
+  "hecateRestoredGroups": {
+    "message": "Gruppen: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "count"
+      }
+    }
+  },
+  "hecateRestoredSkipped": {
+    "message": "Übersprungen: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "count"
+      }
+    }
+  },
+  "hecateEventsSafety": {
+    "message": "Vier-Augen-Prinzip und Backups"
+  },
+  "hecateEventApprovalRequested": {
+    "message": "Zustimmung eines zweiten Besitzers angefragt"
+  },
+  "hecateEventApprovalGiven": {
+    "message": "Ein zweiter Besitzer hat eine Anfrage genehmigt"
+  },
+  "hecateEventApprovalRejected": {
+    "message": "Eine Anfrage an einen zweiten Besitzer wurde abgelehnt"
+  },
+  "hecateEventBackupChanged": {
+    "message": "Backup-Einstellungen geändert"
+  },
+  "hecateEventBackupKey": {
+    "message": "Neuen Backup-Schlüssel erstellt"
+  },
+  "hecateEventBackupRestored": {
+    "message": "Backup wiederhergestellt"
   }
 }

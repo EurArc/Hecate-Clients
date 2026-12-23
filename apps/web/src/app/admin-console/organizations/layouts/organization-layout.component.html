@@ -151,6 +151,12 @@
         route="settings/scim"
         *ngIf="organization.canManageScim"
       ></bit-nav-item>
+      <bit-nav-item
+        [text]="'hecateBackup' | i18n"
+        route="settings/backup"
+        *ngIf="organization.isOwner"
+      ></bit-nav-item>
+      <bit-nav-item [text]="'hecateApprovals' | i18n" route="settings/approvals"></bit-nav-item>
     </bit-nav-group>
   </app-side-nav>
 

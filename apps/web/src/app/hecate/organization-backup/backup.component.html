@@ -1,0 +1,274 @@
+<app-header></app-header>
+
+<bit-container>
+  <p bitTypography="body1" class="tw-max-w-3xl">{{ "hecateBackupIntro" | i18n }}</p>
+
+  @if (loading()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else if (failed(); as reason) {
+    <bit-callout type="danger">{{ reason | i18n }}</bit-callout>
+  } @else {
+    @let state = backup()!;
+
+    @for (approval of approvals(); track approval.id) {
+      <bit-callout [type]="approval.approved ? 'success' : 'info'" class="tw-block tw-max-w-3xl">
+        <strong>{{ approval.description || approval.action }}</strong
+        ><br />
+        {{ (approval.approved ? "hecateRepeatStep" : "hecateWaitsForOwner") | i18n }}
+        <a bitLink routerLink="../approvals">{{ "hecateApprovals" | i18n }}</a>
+      </bit-callout>
+    }
+
+    <section class="tw-mb-10 tw-max-w-3xl" aria-labelledby="backup-key">
+      <div class="tw-mb-2 tw-flex tw-items-center tw-gap-3">
+        <h2 id="backup-key" bitTypography="h3" class="tw-m-0">{{ "hecateBackupKey" | i18n }}</h2>
+        @if (state.hasKey) {
+          <span bitBadge variant="success">{{ "hecateBackupKeyExists" | i18n }}</span>
+        }
+      </div>
+      <p bitTypography="body1">{{ "hecateBackupKeyDesc" | i18n }}</p>
+      <button
+        type="button"
+        bitButton
+        [buttonType]="state.hasKey ? 'secondary' : 'primary'"
+        [bitAction]="createKey"
+      >
+        {{ (state.hasKey ? "hecateBackupKeyReplace" : "hecateBackupKeyCreate") | i18n }}
+      </button>
+    </section>
+
+    @if (state.hasKey) {
+      <section class="tw-mb-10 tw-max-w-3xl" aria-labelledby="backup-target">
+        <h2 id="backup-target" bitTypography="h3">{{ "hecateBackupTarget" | i18n }}</h2>
+        <form [formGroup]="form" [bitSubmit]="save">
+          <bit-form-field>
+            <bit-label>{{ "hecateBackupTargetKind" | i18n }}</bit-label>
+            <bit-select formControlName="kind">
+              <bit-option [value]="Kind.Sftp" label="SFTP"></bit-option>
+              <bit-option [value]="Kind.S3" [label]="'hecateBackupS3' | i18n"></bit-option>
+              @if (state.folderAvailable || kind() === Kind.Folder) {
+                <bit-option
+                  [value]="Kind.Folder"
+                  [label]="'hecateBackupFolder' | i18n"
+                ></bit-option>
+              }
+            </bit-select>
+          </bit-form-field>
+
+          @if (kind() !== Kind.Folder) {
+            <bit-form-field>
+              <bit-label>{{ "hecateBackupAddress" | i18n }}</bit-label>
+              <input bitInput autocomplete="off" spellcheck="false" formControlName="address" />
+              <bit-hint>
+                {{
+                  "hecateExample"
+                    | i18n
+                      : (kind() === Kind.S3
+                          ? "s3://s3.example.com/bucket/folder?region=eu-central-1"
+                          : "sftp://backup@server.example.com/folder")
+                }}
+              </bit-hint>
+            </bit-form-field>
+          }
+
+          @if (kind() === Kind.Sftp) {
+            @if (state.sshPublicKey) {
+              <bit-form-field>
+                <bit-label>{{ "hecateBackupSshKey" | i18n }}</bit-label>
+                <input bitInput readonly class="tw-font-mono" [value]="state.sshPublicKey" />
+                <button
+                  type="button"
+                  bitSuffix
+                  bitIconButton="bwi-clone"
+                  [appCopyClick]="state.sshPublicKey"
+                  [label]="'copyValue' | i18n"
+                ></button>
+                <bit-hint>{{ "hecateBackupSshKeyHint" | i18n }}</bit-hint>
+              </bit-form-field>
+            }
+            <bit-form-field>
+              <bit-label>{{ "hecateBackupHostKey" | i18n }}</bit-label>
+              <input
+                bitInput
+                class="tw-font-mono"
+                autocomplete="off"
+                spellcheck="false"
+                formControlName="hostKey"
+              />
+              <bit-hint>{{ "hecateBackupHostKeyHint" | i18n }}</bit-hint>
+            </bit-form-field>
+          }
+
+          @if (kind() === Kind.S3) {
+            <bit-form-field>
+              <bit-label>{{ "hecateBackupAccessKey" | i18n }}</bit-label>
+              <input bitInput autocomplete="off" spellcheck="false" formControlName="accessKey" />
+            </bit-form-field>
+          }
+
+          @if (kind() !== Kind.Folder) {
+            <bit-form-field>
+              <bit-label>
+                {{
+                  (kind() === Kind.S3 ? "hecateBackupSecretKey" : "hecateBackupSftpPassword") | i18n
+                }}
+              </bit-label>
+              <input
+                bitInput
+                type="password"
+                autocomplete="new-password"
+                formControlName="secretKey"
+              />
+              <button type="button" bitSuffix bitIconButton bitPasswordInputToggle></button>
+              @if (secretStays()) {
+                <bit-hint>{{ "hecateBackupSecretStays" | i18n }}</bit-hint>
+              } @else if (state.hasSecret) {
+                <bit-hint>{{ "hecateBackupSecretAgain" | i18n }}</bit-hint>
+              }
+            </bit-form-field>
+          }
+
+          <div class="tw-grid tw-gap-x-4 sm:tw-grid-cols-2">
+            <bit-form-field>
+              <bit-label>{{ "hecateBackupEveryHours" | i18n }}</bit-label>
+              <input bitInput type="number" min="1" max="8760" formControlName="everyHours" />
+            </bit-form-field>
+            <bit-form-field>
+              <bit-label>{{ "hecateBackupKeep" | i18n }}</bit-label>
+              <input bitInput type="number" min="1" max="1000" formControlName="keep" />
+            </bit-form-field>
+          </div>
+
+          <bit-form-control>
+            <input type="checkbox" bitCheckbox formControlName="enabled" />
+            <bit-label>{{ "hecateBackupEnabled" | i18n }}</bit-label>
+          </bit-form-control>
+
+          <div role="alert">
+            @if (mistake(); as text) {
+              <bit-callout type="danger">{{ text | i18n }}</bit-callout>
+            }
+          </div>
+          <button type="submit" bitButton bitFormButton buttonType="primary">
+            {{ "save" | i18n }}
+          </button>
+        </form>
+      </section>
+    }
+
+    @if (state.hasKey && state.target) {
+      <section class="tw-mb-10 tw-max-w-3xl" aria-labelledby="backup-state">
+        <h2 id="backup-state" bitTypography="h3">{{ "status" | i18n }}</h2>
+        @if (state.error) {
+          <bit-callout type="danger" [title]="'hecateBackupFailed' | i18n">
+            <span class="tw-break-words">{{ state.error }}</span>
+          </bit-callout>
+        }
+        <dl class="tw-mb-4 tw-grid tw-grid-cols-[auto_1fr] tw-gap-x-6 tw-gap-y-1">
+          <dt class="tw-font-normal tw-text-muted">{{ "hecateBackupNow" | i18n }}</dt>
+          <dd class="tw-m-0" aria-live="polite">
+            {{
+              (state.running === "backup"
+                ? "hecateBackupRunning"
+                : state.running === "restore"
+                  ? "hecateRestoreRunning"
+                  : "hecateBackupIdle"
+              ) | i18n
+            }}
+          </dd>
+          <dt class="tw-font-normal tw-text-muted">{{ "hecateBackupLast" | i18n }}</dt>
+          <dd class="tw-m-0">
+            {{ state.lastBackupDate ? (state.lastBackupDate | date: "medium") : ("never" | i18n) }}
+          </dd>
+          <dt class="tw-font-normal tw-text-muted">{{ "hecateBackupNext" | i18n }}</dt>
+          <dd class="tw-m-0">
+            {{
+              state.enabled && state.nextDate
+                ? (state.nextDate | date: "medium")
+                : ("hecateBackupNotPlanned" | i18n)
+            }}
+          </dd>
+        </dl>
+        <button
+          type="button"
+          bitButton
+          buttonType="secondary"
+          [disabled]="state.running !== null"
+          [bitAction]="run"
+        >
+          {{ "hecateBackupRun" | i18n }}
+        </button>
+      </section>
+
+      <section aria-labelledby="backup-files">
+        <div class="tw-mb-2 tw-flex tw-items-center tw-justify-between">
+          <h2 id="backup-files" bitTypography="h3" class="tw-m-0">
+            {{ "hecateRestoreBackup" | i18n }}
+          </h2>
+          <button
+            type="button"
+            bitIconButton="bwi-refresh"
+            [label]="'refresh' | i18n"
+            [bitAction]="loadFiles"
+          ></button>
+        </div>
+        @if (state.restored; as result) {
+          <bit-callout type="success" [title]="'hecateRestoreDone' | i18n">
+            <p class="tw-mb-1 tw-break-all">{{ result.file }}</p>
+            <ul class="tw-m-0 tw-list-none tw-p-0">
+              <li>{{ "hecateRestoredEntries" | i18n: result.entries }}</li>
+              <li>{{ "hecateRestoredOverwritten" | i18n: result.overwritten }}</li>
+              <li>{{ "hecateRestoredFiles" | i18n: result.files }}</li>
+              <li>{{ "hecateRestoredFolders" | i18n: result.folders }}</li>
+              <li>{{ "hecateRestoredGroups" | i18n: result.groups }}</li>
+              <li>{{ "hecateRestoredSkipped" | i18n: result.skipped }}</li>
+            </ul>
+          </bit-callout>
+        }
+        @if (filesError(); as text) {
+          <bit-callout type="danger">{{ text }}</bit-callout>
+        } @else {
+          <bit-table>
+            <ng-container header>
+              <tr>
+                <th bitCell>{{ "hecateBackupCreated" | i18n }}</th>
+                <th bitCell>{{ "hecateBackupFile" | i18n }}</th>
+                <th bitCell>{{ "hecateBackupSize" | i18n }}</th>
+                <th bitCell>
+                  <span class="tw-sr-only">{{ "options" | i18n }}</span>
+                </th>
+              </tr>
+            </ng-container>
+            <ng-template body>
+              @for (file of files(); track file.name) {
+                <tr bitRow>
+                  <td bitCell>{{ file.creationDate | date: "medium" }}</td>
+                  <td bitCell class="tw-break-all">{{ file.name }}</td>
+                  <td bitCell>{{ size(file) }}</td>
+                  <td bitCell class="tw-text-right">
+                    <button
+                      type="button"
+                      bitButton
+                      size="small"
+                      buttonType="secondary"
+                      [disabled]="state.running !== null"
+                      (click)="restore(file)"
+                    >
+                      {{ "restore" | i18n }}
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr bitRow>
+                  <td bitCell colspan="4" class="tw-text-muted">
+                    {{ (filesLoading() ? "loading" : "hecateNoBackups") | i18n }}
+                  </td>
+                </tr>
+              }
+            </ng-template>
+          </bit-table>
+        }
+      </section>
+    }
+  }
+</bit-container>
