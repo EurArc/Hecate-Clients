@@ -26,6 +26,7 @@ import {
   FeatureFlagValueType,
   getFeatureFlagValue,
 } from "../../../enums/feature-flag.enum";
+import { NoServerError } from "../../../services/api-errors";
 import { UserId } from "../../../types/guid";
 import { ConfigApiServiceAbstraction } from "../../abstractions/config/config-api.service.abstraction";
 import { ConfigService } from "../../abstractions/config/config.service";
@@ -313,7 +314,9 @@ export class DefaultConfigService implements ConfigService {
       }
     } catch (e) {
       // mutate error to be handled by catchError
-      this.logService.error(`Unable to fetch ServerConfig from ${environment.getApiUrl()}`, e);
+      if (!(e instanceof NoServerError)) {
+        this.logService.error(`Unable to fetch ServerConfig from ${environment.getApiUrl()}`, e);
+      }
       // Emit the existing config
       this.failedFetchFallbackSubject.next(fallbackConfig);
     }

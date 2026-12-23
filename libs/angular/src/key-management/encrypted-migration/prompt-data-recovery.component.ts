@@ -20,7 +20,8 @@ import {
 
 import { JslibModule } from "../../jslib.module";
 
-const DATA_RECOVERY_HELP_URL = "https://bitwarden.com/help/attachments/#fixing-old-attachments";
+const DATA_RECOVERY_HELP_URL =
+  "https://eurarc.invalid/hecate/help/attachments/#fixing-old-attachments";
 const DATA_RECOVERY_ROUTE = "/settings/data-recovery";
 
 /**

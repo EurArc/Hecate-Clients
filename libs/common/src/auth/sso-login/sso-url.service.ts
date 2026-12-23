@@ -1,6 +1,6 @@
 import { ClientType } from "../../enums";
 
-export const DESKTOP_SSO_CALLBACK: string = "bitwarden://sso-callback";
+export const DESKTOP_SSO_CALLBACK: string = "hecate://sso-callback";
 
 export class SsoUrlService {
   /**

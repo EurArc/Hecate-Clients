@@ -37,7 +37,7 @@ export function buildFlightRecorderCsvExport(
   });
 
   const datePart = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-  const fileName = `Bitwarden-diagnostic-report-${datePart}.csv`;
+  const fileName = `Hecate-diagnostic-report-${datePart}.csv`;
 
   return { fileName, blobData };
 }

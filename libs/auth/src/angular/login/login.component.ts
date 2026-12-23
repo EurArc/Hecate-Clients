@@ -13,6 +13,7 @@ import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from "@angu
 import { ActivatedRoute, Params, Router, RouterModule } from "@angular/router";
 import { firstValueFrom, Subject, take, takeUntil, skip, combineLatest, startWith } from "rxjs";
 
+import { ensureServerChosen } from "@bitwarden/angular/auth/environment-selector/ensure-server-chosen";
 import { JslibModule } from "@bitwarden/angular/jslib.module";
 import { LockIcon, VaultIcon, WaveIcon } from "@bitwarden/assets/svg";
 import {
@@ -48,6 +49,7 @@ import {
   AsyncActionsModule,
   ButtonModule,
   CheckboxModule,
+  DialogService,
   FormFieldModule,
   IconButtonModule,
   IconModule,
@@ -149,6 +151,7 @@ export class LoginComponent implements OnInit, OnDestroy {
     private environmentService: EnvironmentService,
     private passwordPreloginService: PasswordPreloginService,
     private organizationInviteService: OrganizationInviteService,
+    private dialogService: DialogService,
   ) {
     this.clientType = this.platformUtilsService.getClientType();
   }
@@ -631,6 +634,10 @@ export class LoginComponent implements OnInit, OnDestroy {
       return;
     }
 
+    if (!(await ensureServerChosen(this.environmentService, this.dialogService))) {
+      return;
+    }
+
     const email = this.emailFormControl.value;
     if (email && !(await this.openOrgInviteDomainAllowed(email))) {
       return;
@@ -740,6 +747,10 @@ export class LoginComponent implements OnInit, OnDestroy {
     }
 
     // Make sure the email is not empty, for type safety
+    if (!(await ensureServerChosen(this.environmentService, this.dialogService))) {
+      return;
+    }
+
     const email = this.formGroup.value.email;
     if (!email) {
       this.logService.error("Email is required for SSO");

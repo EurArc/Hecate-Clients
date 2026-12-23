@@ -46,7 +46,7 @@ export class AdvancedUriOptionDialogComponent {
 
   openLink(event: Event) {
     event.preventDefault();
-    this.platformUtilsService.launchUri("https://bitwarden.com/help/uri-match-detection/");
+    this.platformUtilsService.launchUri("https://eurarc.invalid/hecate/help/uri-match-detection/");
   }
 
   static open(

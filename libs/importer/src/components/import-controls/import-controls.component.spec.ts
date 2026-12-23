@@ -132,6 +132,8 @@ describe("ImportControlsComponent", () => {
   };
 
   beforeEach(() => {
+    // The lists in messages follow the page language, not the language of the computer.
+    document.documentElement.lang = "en";
     logService = mock<LogService>();
     liveAnnouncer = mock<LiveAnnouncer>();
     importMetadataService = mock<ImportUpgradeMetadataServiceAbstraction>();

@@ -46,7 +46,7 @@ import {
 
 import { ImportDestinationComponent } from "./import-destination.component";
 
-const POLICY_URL = "https://bitwarden.com/help/policies/#manage-item-types";
+const POLICY_URL = "https://eurarc.invalid/hecate/help/policies/#manage-item-types";
 
 function folder(id: string, orgId: string, name: string, type: CollectionType = 0): CollectionView {
   const view = new CollectionView({
@@ -179,6 +179,8 @@ describe("ImportDestinationComponent", () => {
   };
 
   beforeEach(() => {
+    // The lists in messages follow the page language, not the language of the computer.
+    document.documentElement.lang = "en";
     activeAccount$ = new BehaviorSubject<Account | null>({ id: userId } as unknown as Account);
     destinations$ = new BehaviorSubject<ImportDestinations>({
       options: [myVault, organization("a", "Acme Co")],

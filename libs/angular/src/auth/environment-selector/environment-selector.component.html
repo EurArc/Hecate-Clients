@@ -1,48 +1,44 @@
-<ng-container
-  *ngIf="{
-    selectedRegion: selectedRegion$ | async,
-  } as data"
->
-  <div class="tw-mb-1">
-    <bit-menu #environmentOptions>
-      <button
-        *ngFor="let region of availableRegions$ | async; let i = index"
-        bitMenuItem
-        type="button"
-        [attr.aria-pressed]="data.selectedRegion === region ? 'true' : 'false'"
-        (click)="toggle(region.key)"
-      >
-        <bit-icon
-          name="bwi-check"
-          class="bwi-fw bwi-sm"
-          style="padding-bottom: 1px"
-          [style.visibility]="data.selectedRegion === region ? 'visible' : 'hidden'"
-        ></bit-icon>
-        <span>{{ region.domain }}</span>
-      </button>
-      <button
-        bitMenuItem
-        type="button"
-        [attr.aria-pressed]="data.selectedRegion ? 'false' : 'true'"
-        (click)="toggle(ServerEnvironmentType.SelfHosted)"
-      >
-        <bit-icon
-          name="bwi-check"
-          class="bwi-fw bwi-sm"
-          style="padding-bottom: 1px"
-          [style.visibility]="data.selectedRegion ? 'hidden' : 'visible'"
-        ></bit-icon>
-        <span>{{ "selfHostedServer" | i18n }}</span>
-      </button>
-    </bit-menu>
-    <div bitTypography="body2">
-      {{ "accessing" | i18n }}:
+@if (vm$ | async; as vm) {
+  <div class="tw-mb-1" bitTypography="body2">
+    @if (vm.regions.length > 0) {
+      <bit-menu #environmentOptions>
+        @for (region of vm.regions; track region.key) {
+          <button
+            bitMenuItem
+            type="button"
+            [attr.aria-pressed]="vm.selected?.key === region.key"
+            (click)="toggle(region.key)"
+          >
+            {{ region.domain }}
+          </button>
+        }
+        <button
+          bitMenuItem
+          type="button"
+          [attr.aria-pressed]="!vm.selected"
+          (click)="toggle(ServerEnvironmentType.SelfHosted)"
+        >
+          {{ "selfHostedServer" | i18n }}
+        </button>
+      </bit-menu>
+      {{ "serverLabel" | i18n }}:
       <button [bitMenuTriggerFor]="environmentOptions" bitLink type="button">
-        <b class="tw-text-primary-600 tw-font-medium">{{
-          data.selectedRegion?.domain || ("selfHostedServer" | i18n)
-        }}</b>
+        {{ vm.host ?? ("chooseServer" | i18n) }}
         <bit-icon name="bwi-angle-down" class="bwi-fw bwi-sm"></bit-icon>
       </button>
-    </div>
+    } @else {
+      @if (vm.host) {
+        {{ "serverLabel" | i18n }}:
+      }
+      <button
+        bitLink
+        type="button"
+        data-testid="choose-server"
+        (click)="toggle(ServerEnvironmentType.SelfHosted)"
+      >
+        {{ vm.host ?? ("chooseServer" | i18n) }}
+        <bit-icon name="bwi-pencil" class="bwi-fw bwi-sm"></bit-icon>
+      </button>
+    }
   </div>
-</ng-container>
+}

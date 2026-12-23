@@ -12,7 +12,7 @@ import { ConfigService } from "../../platform/abstractions/config/config.service
 import { Environment, EnvironmentService } from "../../platform/abstractions/environment.service";
 import { Utils } from "../../platform/misc/utils";
 import { UserId } from "../../types/guid";
-import { FormPurposeCategories } from "../constants";
+import { DEFAULT_FILL_ASSIST_RULES_URL, FormPurposeCategories } from "../constants";
 import { TargetingRulesByDomain, FormContent } from "../types";
 
 import { DefaultDomainSettingsService, DomainSettingsService } from "./domain-settings.service";
@@ -953,7 +953,7 @@ describe("DefaultDomainSettingsService", () => {
       // URL with a slash must not shadow server config.
       fillAssistPolicyMock$.next([
         makeFillAssistPolicy({
-          rulesUrl: "https://fillassist.bitwarden.com/",
+          rulesUrl: `${DEFAULT_FILL_ASSIST_RULES_URL}/`,
         }),
       ]);
       serverConfigMock$.next({

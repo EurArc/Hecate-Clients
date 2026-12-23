@@ -2,7 +2,7 @@ import { IpcMessage, isIpcMessage, reconstructIpcMessage } from "./ipc-message";
 
 describe("isIpcMessage", () => {
   it("returns true for an object tagged with the IPC message type", () => {
-    expect(isIpcMessage({ type: "bitwarden-ipc-message" })).toBe(true);
+    expect(isIpcMessage({ type: "hecate-ipc-message" })).toBe(true);
   });
 
   it("returns false for other objects and nullish values", () => {
@@ -19,19 +19,19 @@ describe("reconstructIpcMessage", () => {
 
   it("copies the destination, payload, and topic of the inner message", () => {
     const result = reconstructIpcMessage({
-      type: "bitwarden-ipc-message",
+      type: "hecate-ipc-message",
       message: { destination, payload: [1, 2, 3], topic: "topic" },
     });
 
     expect(result).toEqual({
-      type: "bitwarden-ipc-message",
+      type: "hecate-ipc-message",
       message: { destination, payload: [1, 2, 3], topic: "topic" },
     });
   });
 
   it("drops extra top-level properties a page may have attached", () => {
     const result = reconstructIpcMessage({
-      type: "bitwarden-ipc-message",
+      type: "hecate-ipc-message",
       message: { destination, payload: [1], topic: undefined },
       // Properties a hostile page could smuggle onto the shared runtime bus.
       command: "unlockCompleted",
@@ -45,7 +45,7 @@ describe("reconstructIpcMessage", () => {
 
   it("does not carry extra properties nested inside the inner message", () => {
     const result = reconstructIpcMessage({
-      type: "bitwarden-ipc-message",
+      type: "hecate-ipc-message",
       message: { destination, payload: [1], topic: undefined, command: "evil" },
     } as IpcMessage);
 
@@ -53,10 +53,10 @@ describe("reconstructIpcMessage", () => {
   });
 
   it("produces a well-formed envelope when the inner message is missing", () => {
-    const result = reconstructIpcMessage({ type: "bitwarden-ipc-message" } as IpcMessage);
+    const result = reconstructIpcMessage({ type: "hecate-ipc-message" } as IpcMessage);
 
     expect(result).toEqual({
-      type: "bitwarden-ipc-message",
+      type: "hecate-ipc-message",
       message: { destination: undefined, payload: undefined, topic: undefined },
     });
   });

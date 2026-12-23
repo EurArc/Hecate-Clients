@@ -713,7 +713,7 @@ export default {
         },
         {
           provide: AvatarService,
-          useValue: { getUserAvatarColor$: () => of("#175ddc") },
+          useValue: { getUserAvatarColor$: () => of("#0b3b40") },
         },
         // The real search service, so the search box behaves here exactly as it does in a client —
         // including `>`-prefixed lunr queries. It's built directly rather than injected so it can

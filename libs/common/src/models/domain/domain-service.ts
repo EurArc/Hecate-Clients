@@ -2,7 +2,7 @@ import { UriMatchType } from "@bitwarden/sdk-internal";
 
 /*
   See full documentation at:
-    https://bitwarden.com/help/uri-match-detection/#match-detection-options
+    https://eurarc.invalid/hecate/help/uri-match-detection/#match-detection-options
 
   Domain: "the top-level domain and second-level domain of the URI match the detected resource",
   Host: "the hostname and (if specified) port of the URI matches the detected resource",

@@ -104,7 +104,7 @@ describe("ItemDetailsSectionComponent", () => {
     mockPlatformUtilsService = mock<PlatformUtilsService>();
     mockCipherArchiveService = mock<CipherArchiveService>();
     mockAvatarService = mock<AvatarService>();
-    mockAvatarService.getUserAvatarColor$.mockReturnValue(of("#175ddc"));
+    mockAvatarService.getUserAvatarColor$.mockReturnValue(of("#0b3b40"));
 
     await TestBed.configureTestingModule({
       imports: [ItemDetailsSectionComponent, CommonModule, ReactiveFormsModule],
@@ -966,7 +966,7 @@ describe("ItemDetailsSectionComponent", () => {
       const select = fixture.debugElement.query(By.directive(SelectComponent));
       const firstItem = select.componentInstance.items()[0];
 
-      expect(firstItem.iconTile).toEqual({ icon: "bwi-user", color: "#175ddc" });
+      expect(firstItem.iconTile).toEqual({ icon: "bwi-user", color: "#0b3b40" });
     });
 
     // `bit-select` maps its options inside an `afterRenderEffect` that reads `iconTile` and writes

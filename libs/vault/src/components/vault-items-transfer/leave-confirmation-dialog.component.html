@@ -25,7 +25,13 @@
       {{ "goBack" | i18n }}
     </button>
 
-    <a bitLink href="#" (click)="openLearnMore($event)" class="tw-self-center tw-text-sm">
+    <a
+      data-public-link
+      bitLink
+      href="#"
+      (click)="openLearnMore($event)"
+      class="tw-self-center tw-text-sm"
+    >
       {{ "howToManageMyVault" | i18n }}
       <bit-icon name="bwi-external-link" class="tw-ml-1"></bit-icon>
     </a>

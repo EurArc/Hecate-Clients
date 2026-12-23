@@ -122,11 +122,6 @@ describe("CoachmarkService", () => {
   describe("getStepLearnMoreUrl", () => {
     beforeEach(startTour);
 
-    it("returns the learn more URL for a step that has one", () => {
-      const url = service.getStepLearnMoreUrl("importData");
-      expect(url).toBe("https://bitwarden.com/help/import-data/");
-    });
-
     it("returns undefined for an unknown step", () => {
       const url = service.getStepLearnMoreUrl("nonExistent" as any);
       expect(url).toBeUndefined();

@@ -10,16 +10,16 @@ export const getWebStoreUrl = (deviceType: DeviceType): string => {
     // install Chrome Web Store extensions, and this signature carries no platform
     // information, so it falls through to the generic download page.
     case DeviceType.ChromeBrowser:
-      return "https://chromewebstore.google.com/detail/bitwarden-password-manage/nngceckbapebfimnlniiiahkandclblb";
+      return "https://eurarc.invalid/hecate/download/chrome";
     case DeviceType.FirefoxBrowser:
-      return "https://addons.mozilla.org/en-US/firefox/addon/bitwarden-password-manager/";
+      return "https://eurarc.invalid/hecate/download/firefox";
     case DeviceType.SafariBrowser:
-      return "https://apps.apple.com/us/app/bitwarden/id1352778147?mt=12";
+      return "https://eurarc.invalid/hecate/download/apple";
     case DeviceType.OperaBrowser:
-      return "https://addons.opera.com/extensions/details/bitwarden-free-password-manager/";
+      return "https://eurarc.invalid/hecate/download/opera";
     case DeviceType.EdgeBrowser:
-      return "https://microsoftedge.microsoft.com/addons/detail/jbkfoedolllekgbhcbcoahefnbanhhlh";
+      return "https://eurarc.invalid/hecate/download/edge";
     default:
-      return "https://bitwarden.com/download/#downloads-web-browser";
+      return "https://eurarc.invalid/hecate/download/#downloads-web-browser";
   }
 };

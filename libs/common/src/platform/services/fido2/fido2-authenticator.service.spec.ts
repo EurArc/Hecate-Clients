@@ -890,7 +890,7 @@ describe("FidoAuthenticatorService", () => {
       return {
         hash: params.hash ?? (await createClientDataHash()),
         rpEntity: params.rpEntity ?? {
-          name: "Bitwarden",
+          name: "Hecate",
           id: RpId,
         },
         userEntity: params.userEntity ?? {

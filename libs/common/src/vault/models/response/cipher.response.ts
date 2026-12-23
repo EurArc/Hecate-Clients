@@ -147,6 +147,15 @@ export class CipherResponse extends BaseResponse {
     if (partialData != null) {
       this.partialData =
         typeof partialData === "string" ? partialData : JSON.stringify(partialData);
+    } else {
+      // Hecate servers describe protected items with `access`. Only state 3 (running) opens them.
+      const access = this.getResponseProperty("Access");
+      if (access != null && (access.state ?? access.State) !== 3) {
+        this.partialData = JSON.stringify({
+          name: this.name,
+          uris: this.getResponseProperty("Uris", this.getResponseProperty("Login")) ?? null,
+        });
+      }
     }
   }
 }

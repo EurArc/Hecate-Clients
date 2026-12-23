@@ -1,14 +1,14 @@
 import { CommonModule } from "@angular/common";
-import { Component, OnDestroy } from "@angular/core";
-import { Observable, Subject, map } from "rxjs";
+import { Component } from "@angular/core";
+import { combineLatest, map } from "rxjs";
 
 import { AvailableRegionsService } from "@bitwarden/common/platform/abstractions/available-regions.service";
 import {
   EnvironmentService,
   Region,
-  RegionConfig,
 } from "@bitwarden/common/platform/abstractions/environment.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
+import { isServerConfigured } from "@bitwarden/common/platform/services/default-environment.service";
 import {
   DialogService,
   IconModule,
@@ -29,18 +29,19 @@ import { SelfHostedEnvConfigDialogComponent } from "../self-hosted-env-config-di
   standalone: true,
   imports: [CommonModule, I18nPipe, IconModule, LinkModule, MenuModule, TypographyModule],
 })
-export class EnvironmentSelectorComponent implements OnDestroy {
+export class EnvironmentSelectorComponent {
   protected ServerEnvironmentType = Region;
-  protected availableRegions$: Observable<RegionConfig[]> =
-    this.availableRegionsService.availableRegions$;
-  protected selectedRegion$: Observable<RegionConfig | undefined> =
-    this.environmentService.globalEnvironment$.pipe(
-      map((env) =>
-        this.environmentService.availableRegions().find((ar) => ar.key === env.getRegion()),
-      ),
-    );
-
-  private destroy$ = new Subject<void>();
+  /** `host` is undefined until a server has been chosen. */
+  protected vm$ = combineLatest([
+    this.environmentService.globalEnvironment$,
+    this.availableRegionsService.availableRegions$,
+  ]).pipe(
+    map(([env, regions]) => ({
+      regions,
+      selected: regions.find((r) => r.key === env.getRegion()),
+      host: isServerConfigured(env) ? env.getHostname() : undefined,
+    })),
+  );
 
   constructor(
     public environmentService: EnvironmentService,
@@ -49,11 +50,6 @@ export class EnvironmentSelectorComponent implements OnDestroy {
     private toastService: ToastService,
     private i18nService: I18nService,
   ) {}
-
-  ngOnDestroy() {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
 
   async toggle(option: Region) {
     if (option === null) {

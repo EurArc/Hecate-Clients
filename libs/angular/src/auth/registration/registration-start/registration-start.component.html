@@ -32,7 +32,7 @@
         <a
           bitLink
           linkType="primary"
-          href="https://bitwarden.com/email-preferences"
+          href="https://eurarc.invalid/hecate/email-preferences"
           target="_blank"
           rel="noreferrer"
         >
@@ -52,27 +52,6 @@
     >
       {{ "continue" | i18n }}
     </button>
-
-    <p bitTypography="helper" class="tw-text-main tw-text-xs tw-mb-0">
-      {{ "byContinuingYouAgreeToThe" | i18n }}
-      <a
-        bitLink
-        linkType="primary"
-        href="https://bitwarden.com/terms/"
-        target="_blank"
-        rel="noreferrer"
-        >{{ "termsOfService" | i18n }}</a
-      >
-      {{ "and" | i18n }}
-      <a
-        bitLink
-        linkType="primary"
-        href="https://bitwarden.com/privacy/"
-        target="_blank"
-        rel="noreferrer"
-        >{{ "privacyPolicy" | i18n }}</a
-      >.
-    </p>
 
     <bit-error-summary *ngIf="showErrorSummary" [formGroup]="formGroup"></bit-error-summary></form
 ></ng-container>

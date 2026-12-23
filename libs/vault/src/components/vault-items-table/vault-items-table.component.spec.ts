@@ -283,7 +283,7 @@ describe("VaultItemsTableComponent", () => {
     accountService.activeAccount$ = of({ id: "user-1" } as Account);
 
     const avatarService = mock<AvatarService>();
-    avatarService.getUserAvatarColor$.mockReturnValue(of("#175ddc"));
+    avatarService.getUserAvatarColor$.mockReturnValue(of("#0b3b40"));
 
     const environmentService = mock<EnvironmentService>();
     environmentService.environment$ = of({
@@ -1231,7 +1231,7 @@ describe("VaultItemsTableComponent", () => {
       it("tints the My vault option with the user's avatar color", () => {
         expect(component["myVaultFilterTile"]()).toEqual({
           icon: "bwi-user",
-          color: "#175ddc",
+          color: "#0b3b40",
         });
       });
 

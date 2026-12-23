@@ -339,7 +339,7 @@ describe("DesktopAutotypePairingUri", () => {
       DESKTOP_APP_URI_PREFIX,
       // No query
       "desktopapp://autotype",
-      "https://bitwarden.com",
+      "https://eurarc.invalid/hecate",
     ])("returns null for the string '%s'", (uri) => {
       expect(DesktopAutotypePairingUri.fromString(uri)).toBeNull();
     });
@@ -433,7 +433,7 @@ describe("DesktopAutotypePairingUri", () => {
 
     it.each([
       "",
-      "https://bitwarden.com",
+      "https://eurarc.invalid/hecate",
       DESKTOP_APP_URI_PREFIX,
       "desktopapp://other?version=2.0.0",
       "desktopapp://autotype?version=2.0.0#fragment",

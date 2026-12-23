@@ -119,6 +119,7 @@ export type AllowedFeatureFlagTypes = boolean | number | string;
 
 // Helper to ensure the value is treated as a boolean.
 const FALSE = false as boolean;
+const TRUE = true as boolean;
 
 /**
  * Default value for feature flags.
@@ -163,7 +164,7 @@ export const DefaultFeatureFlagValue = {
   [FeatureFlag.EventManagementForGenericHec]: FALSE,
   [FeatureFlag.EventManagementForHuntress]: FALSE,
   [FeatureFlag.EventManagementForSplunk]: FALSE,
-  [FeatureFlag.PhishingDetection]: FALSE,
+  [FeatureFlag.PhishingDetection]: TRUE,
   [FeatureFlag.Milestone11AppPageImprovements]: FALSE,
   [FeatureFlag.AccessIntelligenceNewArchitecture]: FALSE,
   [FeatureFlag.PasskeyLoginReport]: FALSE,
@@ -222,9 +223,9 @@ export const DefaultFeatureFlagValue = {
   [FeatureFlag.SmTableV2]: FALSE,
 
   /* PAM */
-  [FeatureFlag.Pam]: FALSE,
+  [FeatureFlag.Pam]: TRUE,
   [FeatureFlag.PamBillingSupport]: FALSE,
-  [FeatureFlag.PamAccessConnector]: FALSE,
+  [FeatureFlag.PamAccessConnector]: TRUE,
 
   /* VFO */
   [FeatureFlag.VFO1Foundation]: FALSE,

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/bitwarden/clients/refs/heads/main/libs/common/src/desktop-native/schemas/autotype-pairing-data-schema.1.0.0.json",
   "title": "Autotype Pairing Data Schema",
-  "description": "The app pairing data saved for Bitwarden's Autotype implementation must adhere to this schema.",
+  "description": "The app pairing data saved for Hecate's Autotype implementation must adhere to this schema.",
   "$comment": "Every 1.x.y version must stay compatible with 1.0.0. A minor version may only add optional properties or new packagingType values, and a patch version may only change descriptions. Removing, renaming, or retyping a property, making a property required, or narrowing its allowed values requires a new major version. Readers must ignore properties they don't recognize.",
   "type": "object",
   "properties": {
@@ -58,7 +58,7 @@
       "type": "object",
       "properties": {
         "packagingType": {
-          "description": "The type of packaging of the Bitwarden client this pairing was made on. Informs the operating system and potential sandboxing requirements. Later 1.x versions may add values, so readers must handle values they don't recognize.",
+          "description": "The type of packaging of the Hecate client this pairing was made on. Informs the operating system and potential sandboxing requirements. Later 1.x versions may add values, so readers must handle values they don't recognize.",
           "anyOf": [
             { "enum": ["windows-msix", "windows-exe"] },
             { "type": "string", "minLength": 1 }

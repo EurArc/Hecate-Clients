@@ -76,6 +76,7 @@ import { PlatformUtilsService } from "../platform/abstractions/platform-utils.se
 import { buildFetchPipeline, FetchMiddleware } from "../platform/misc/fetch-middleware";
 import { flagEnabled } from "../platform/misc/flags";
 import { Utils } from "../platform/misc/utils";
+import { NO_SERVER_URL } from "../platform/services/default-environment.service";
 import { SyncResponse } from "../platform/sync";
 import { ProviderAddOrganizationRequest } from "../provider/models/request/provider-add-organization.request";
 import { ProviderOrganizationCreateRequest } from "../provider/models/request/provider-organization-create.request";
@@ -99,7 +100,7 @@ import { UserId } from "../types/guid";
 import { AttachmentResponse } from "../vault/models/response/attachment.response";
 import { CipherResponse } from "../vault/models/response/cipher.response";
 
-import { InsecureUrlNotAllowedError } from "./api-errors";
+import { InsecureUrlNotAllowedError, NoServerError } from "./api-errors";
 
 export type HttpOperations = {
   createRequest: (url: string, request: RequestInit) => Request;
@@ -1120,6 +1121,9 @@ export class ApiService implements ApiServiceAbstraction {
   }
 
   async fetch(request: Request): Promise<Response> {
+    if (request.url.startsWith(NO_SERVER_URL)) {
+      throw new NoServerError();
+    }
     if (!request.url.startsWith("https://") && !this.platformUtilsService.isDev()) {
       throw new InsecureUrlNotAllowedError();
     }
@@ -1176,14 +1180,14 @@ export class ApiService implements ApiServiceAbstraction {
   }
 
   private async applyPlatformHeaders(headers: Headers): Promise<void> {
-    headers.set("Bitwarden-Client-Name", this.platformUtilsService.getClientType());
+    headers.set("Hecate-Client-Name", this.platformUtilsService.getClientType());
     headers.set(
-      "Bitwarden-Client-Version",
+      "Hecate-Client-Version",
       await this.platformUtilsService.getApplicationVersionNumber(),
     );
     const packageType = await this.platformUtilsService.packageType();
     if (packageType != null) {
-      headers.set("Bitwarden-Package-Type", packageType);
+      headers.set("Hecate-Package-Type", packageType);
     }
   }
 

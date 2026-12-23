@@ -100,7 +100,7 @@ const RESTRICTED_TYPE_KEYS: Record<CipherType, string> = {
   [CipherType.Passport]: "importRestrictedTypePassport",
 };
 
-const POLICY_HELP_URL = "https://bitwarden.com/help/policies/#manage-item-types";
+const POLICY_HELP_URL = "https://eurarc.invalid/hecate/help/policies/#manage-item-types";
 
 /**
  * Lets the user choose where the staged items land (My vault, My items, or an organization,

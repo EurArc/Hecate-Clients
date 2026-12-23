@@ -603,7 +603,7 @@ describe("CipherViewLikeUtils", () => {
         const cipherView = createCipherView(CipherType.Login);
         cipherView.login = new LoginView();
         const uri = new LoginUriView();
-        uri.uri = "https://www.bitwarden.com";
+        uri.uri = "https://eurarc.invalid/hecate";
         cipherView.login.uris = [uri];
 
         expect(
@@ -625,7 +625,7 @@ describe("CipherViewLikeUtils", () => {
 
       it("returns false when the URI does not match", () => {
         const cipherListView = {
-          type: { login: { uris: [{ uri: "https://bitwarden.com" }] } },
+          type: { login: { uris: [{ uri: "https://eurarc.invalid/hecate" }] } },
         } as CipherListView;
 
         expect(

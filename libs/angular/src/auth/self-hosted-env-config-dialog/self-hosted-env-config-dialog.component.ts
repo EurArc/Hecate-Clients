@@ -17,6 +17,7 @@ import {
 } from "@bitwarden/common/platform/abstractions/environment.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
+import { isServerConfigured } from "@bitwarden/common/platform/services/default-environment.service";
 import {
   DialogRef,
   AsyncActionsModule,
@@ -178,7 +179,7 @@ export class SelfHostedEnvConfigDialogComponent implements OnInit, OnDestroy {
         take(1),
         filter((env) => {
           const region = env.getRegion();
-          return region === Region.SelfHosted;
+          return region === Region.SelfHosted && isServerConfigured(env);
         }),
         takeUntil(this.destroy$),
       )

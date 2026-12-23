@@ -403,7 +403,16 @@ export class LoginDetailsSectionComponent implements OnInit {
       return;
     }
 
-    const matches = await this.auditService.passwordLeaked(password);
+    let matches: number;
+    try {
+      matches = await this.auditService.passwordLeaked(password);
+    } catch {
+      this.toastService.showToast({
+        variant: "warning",
+        message: this.i18nService.t("leakCheckUnavailable"),
+      });
+      return;
+    }
 
     if (matches > 0) {
       this.toastService.showToast({

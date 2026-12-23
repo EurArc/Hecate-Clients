@@ -14,7 +14,12 @@ import { AccountApiService } from "@bitwarden/common/auth/abstractions/account-a
 import { RegisterSendVerificationEmailRequest } from "@bitwarden/common/auth/models/request/registration/register-send-verification-email.request";
 import { RegisterStartOpenOrgInviteRequest } from "@bitwarden/common/auth/models/request/registration/register-start-open-org-invite.request";
 import { OrganizationInviteService } from "@bitwarden/common/auth/organization-invite";
-import { RegionConfig, Region } from "@bitwarden/common/platform/abstractions/environment.service";
+import { ClientType } from "@bitwarden/common/enums";
+import {
+  EnvironmentService,
+  RegionConfig,
+  Region,
+} from "@bitwarden/common/platform/abstractions/environment.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import { ValidationService } from "@bitwarden/common/platform/abstractions/validation.service";
@@ -24,12 +29,14 @@ import {
   AsyncActionsModule,
   ButtonModule,
   CheckboxModule,
+  DialogService,
   FormFieldModule,
   SvgModule,
   LinkModule,
 } from "@bitwarden/components";
 
 import { JslibModule } from "../../../jslib.module";
+import { ensureServerChosen } from "../../environment-selector/ensure-server-chosen";
 import { RegistrationEnvSelectorComponent } from "../registration-env-selector/registration-env-selector.component";
 
 // FIXME: update to use a const object instead of a typescript enum
@@ -40,7 +47,7 @@ export enum RegistrationStartState {
 }
 
 const DEFAULT_MARKETING_EMAILS_PREF_BY_REGION: Record<Region, boolean> = {
-  [Region.US]: true,
+  [Region.US]: false,
   [Region.EU]: false,
   [Region.Gov]: false,
   [Region.SelfHosted]: false,
@@ -109,6 +116,8 @@ export class RegistrationStartComponent implements OnInit, OnDestroy {
     private organizationInviteService: OrganizationInviteService,
     private i18nService: I18nService,
     private validationService: ValidationService,
+    private environmentService: EnvironmentService,
+    private dialogService: DialogService,
   ) {
     this.isSelfHost = platformUtilsService.isSelfHost();
   }
@@ -172,6 +181,13 @@ export class RegistrationStartComponent implements OnInit, OnDestroy {
     const valid = this.validateForm();
 
     if (!valid) {
+      return;
+    }
+
+    if (
+      this.platformUtilsService.getClientType() !== ClientType.Web &&
+      !(await ensureServerChosen(this.environmentService, this.dialogService))
+    ) {
       return;
     }
 

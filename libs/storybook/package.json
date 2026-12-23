@@ -1,7 +1,7 @@
 {
   "name": "@bitwarden/storybook",
   "version": "0.0.1",
-  "description": "Storybook addons and utilities for Bitwarden",
+  "description": "Storybook addons and utilities for Hecate",
   "private": true,
   "type": "commonjs",
   "main": "index.js",

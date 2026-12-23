@@ -466,6 +466,22 @@ export class InputPasswordComponent implements OnInit {
   }
 
   /**
+   * Asks the public leak database. A server without internet access must still be usable, so an
+   * unreachable database is reported and does not stop the person.
+   */
+  private async isPasswordLeaked(password: string): Promise<boolean> {
+    try {
+      return (await this.auditService.passwordLeaked(password)) > 0;
+    } catch {
+      this.toastService.showToast({
+        variant: "warning",
+        message: this.i18nService.t("leakCheckUnavailable"),
+      });
+      return false;
+    }
+  }
+
+  /**
    * Returns `true` if the new password is not weak or breached and it passes
    * any enforced org policy options, `false` otherwise
    */
@@ -475,8 +491,7 @@ export class InputPasswordComponent implements OnInit {
     checkForBreaches: boolean,
   ): Promise<boolean> {
     // Check if the password is breached, weak, or both
-    const passwordIsBreached =
-      checkForBreaches && (await this.auditService.passwordLeaked(newPassword)) > 0;
+    const passwordIsBreached = checkForBreaches && (await this.isPasswordLeaked(newPassword));
 
     const passwordIsWeak = passwordStrengthScore != null && passwordStrengthScore < 3;
 
@@ -567,7 +582,7 @@ export class InputPasswordComponent implements OnInit {
 
         if (learnMore) {
           this.platformUtilsService.launchUri(
-            "https://bitwarden.com/help/attachments/#add-storage-space",
+            "https://eurarc.invalid/hecate/help/attachments/#add-storage-space",
           );
         }
 

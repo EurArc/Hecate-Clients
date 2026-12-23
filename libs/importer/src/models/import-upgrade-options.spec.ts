@@ -34,7 +34,7 @@ describe("importUpgradeOptions", () => {
   it("points the KeePass formats at the Help Center article instead of the legacy instruction text", () => {
     for (const id of ["keepass2xml", "keepassxcsv"] as const) {
       expect(importUpgradeOptionsById[id].instructionLink).toBe(
-        "https://bitwarden.com/help/import-from-keepass/",
+        "https://eurarc.invalid/hecate/help/import-from-keepass/",
       );
       expect("instructionKey" in importUpgradeOptionsById[id]).toBe(false);
     }

@@ -22,7 +22,7 @@ const NEW_USER_TOUR_STEPS: CoachmarkStep[] = [
     titleKey: "coachmarkImportTitle",
     descriptionKey: "coachmarkImportDescription",
     position: "right-center",
-    learnMoreUrl: "https://bitwarden.com/help/import-data/",
+    learnMoreUrl: "https://eurarc.invalid/hecate/help/import-data/",
     // Import is a dialog opened from the vault toolbar, so the step anchors that button rather
     // than an import page.
     route: "/vault",
@@ -32,7 +32,6 @@ const NEW_USER_TOUR_STEPS: CoachmarkStep[] = [
     titleKey: "coachmarkAddItemTitle",
     descriptionKey: "coachmarkAddItemDescription",
     position: "below-center",
-    learnMoreUrl: "https://bitwarden.com/help/managing-items/",
     route: "/vault",
   },
   {
@@ -40,7 +39,6 @@ const NEW_USER_TOUR_STEPS: CoachmarkStep[] = [
     titleKey: "coachmarkShareWithCollectionsTitle",
     descriptionKey: "coachmarkShareWithSharedFoldersDescription",
     position: "right-center",
-    learnMoreUrl: "https://bitwarden.com/help/about-collections/",
     requiresOrganization: true,
     requiresCollections: true,
     route: "/vault",
@@ -51,7 +49,6 @@ const NEW_USER_TOUR_STEPS: CoachmarkStep[] = [
     titleKey: "coachmarkMonitorSecurityTitle",
     descriptionKey: "coachmarkMonitorSecurityDescription",
     position: "right-center",
-    learnMoreUrl: "https://bitwarden.com/help/reports/",
     route: "/reports",
     opensSideNav: true,
   },

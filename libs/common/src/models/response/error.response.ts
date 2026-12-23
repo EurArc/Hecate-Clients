@@ -19,11 +19,13 @@ export class ErrorResponse extends BaseResponse {
       }
     }
 
-    if (status === 429) {
-      this.message = "Rate limit exceeded. Try again later.";
-    } else if (errorModel) {
+    if (errorModel) {
       this.message = this.getResponseProperty("Message", errorModel);
       this.validationErrors = this.getResponseProperty("ValidationErrors", errorModel);
+    }
+    if (status === 429) {
+      // Hecate explains it in the person's language, a proxy in front of it may not.
+      this.message ||= "Rate limit exceeded. Try again later.";
     }
     this.statusCode = status;
   }

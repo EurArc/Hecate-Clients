@@ -709,12 +709,15 @@ export class Utils {
   }
 
   /**
-   * Normalizes a path for defense against attacks like traversals
+   * Normalizes a URL path for defense against attacks like traversals. Always uses forward slashes,
+   * also in Node on Windows.
    * @param denormalizedPath
    * @returns
    */
   static normalizePath(denormalizedPath: string): string {
-    return path.normalize(decodeURIComponent(denormalizedPath)).replace(/^(\.\.(\/|\\|$))+/, "");
+    return path.posix
+      .normalize(decodeURIComponent(denormalizedPath))
+      .replace(/^(\.\.(\/|\\|$))+/, "");
   }
 
   /**

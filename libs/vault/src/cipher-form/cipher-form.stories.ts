@@ -160,7 +160,7 @@ export default {
         },
         {
           provide: AvatarService,
-          useValue: { getUserAvatarColor$: () => of("#175ddc") },
+          useValue: { getUserAvatarColor$: () => of("#0b3b40") },
         },
         {
           provide: BillingAccountProfileStateService,
@@ -250,7 +250,7 @@ export default {
         },
         {
           provide: AvatarService,
-          useValue: { getUserAvatarColor$: () => of("#175ddc") },
+          useValue: { getUserAvatarColor$: () => of("#0b3b40") },
         },
         {
           provide: CipherFormCacheService,

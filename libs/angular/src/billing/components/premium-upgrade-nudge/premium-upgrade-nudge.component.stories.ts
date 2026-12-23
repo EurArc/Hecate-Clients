@@ -250,7 +250,7 @@ const autotype: ContentSet = {
   messages: {
     autotypeUpgradeTitle: "Log in to desktop apps instantly",
     autotypeUpgradeDescription: "With Premium, you can log in to desktop apps using autofill.",
-    autotypeUnlockConnectApps: "Connect your desktop apps to Bitwarden",
+    autotypeUnlockConnectApps: "Connect your desktop apps to Hecate",
     autotypeUnlockFillInstantly: "Fill usernames and passwords instantly from your encrypted vault",
     autotypeUnlockSaveTime: "Save time on every login, across every app",
   },

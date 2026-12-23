@@ -1,12 +1,12 @@
 {
   "name": "@bitwarden/send-ui",
   "version": "0.0.0",
-  "description": "Angular components for Bitwarden Send",
+  "description": "Angular components for Hecate Send",
   "keywords": [
     "bitwarden"
   ],
-  "author": "Bitwarden Inc.",
-  "homepage": "https://bitwarden.com",
+  "author": "EurArc",
+  "homepage": "https://eurarc.invalid/hecate",
   "repository": {
     "type": "git",
     "url": "https://github.com/bitwarden/clients"

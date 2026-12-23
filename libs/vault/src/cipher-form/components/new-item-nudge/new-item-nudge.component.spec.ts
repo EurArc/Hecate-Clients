@@ -84,13 +84,13 @@ describe("NewItemNudgeComponent", () => {
     expect(component.dismissalNudgeType).toBe(NudgeType.NewIdentityItemStatus);
   });
 
-  it("should set nudge title, body, and link for CipherType.SshKey type", () => {
+  it("should set nudge title and body, without a help link, for CipherType.SshKey type", () => {
     componentRef.setInput("configType", CipherType.SshKey);
     fixture.detectChanges();
     expect(component.nudgeTitle).toBe("newSshNudgeTitle");
     expect(component.nudgeBody).toBe("newSshNudgeBodyOne");
-    expect(component.nudgeBodyLinkText).toBe("newSshNudgeBodyTwo");
-    expect(component.nudgeBodyLinkUrl).toBe("https://bitwarden.com/help/ssh-agent");
+    expect(component.nudgeBodyLinkText).toBe("");
+    expect(component.nudgeBodyLinkUrl).toBe("");
     expect(component.nudgeBodyBold).toBe("");
     expect(component.nudgeBodySuffix).toBe("");
     expect(component.dismissalNudgeType).toBe(NudgeType.NewSshItemStatus);

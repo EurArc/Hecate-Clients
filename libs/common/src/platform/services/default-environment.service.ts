@@ -79,67 +79,22 @@ export const USER_CLOUD_REGION_KEY = new UserKeyDefinition<CloudRegion>(
 );
 
 /**
- * The production regions available for selection.
- *
- * In the future we desire to load these urls from the config endpoint.
+ * Regions offered without any configuration. Hecate has no hosted service, so the list is empty and
+ * every installation talks only to the server the user enters. Never add a third-party host here:
+ * the clients send credentials to it.
  */
-export const PRODUCTION_REGIONS: RegionConfig[] = [
-  {
-    key: Region.US,
-    domain: "bitwarden.com",
-    urls: {
-      base: null,
-      api: "https://api.bitwarden.com",
-      identity: "https://identity.bitwarden.com",
-      icons: "https://icons.bitwarden.net",
-      webVault: "https://vault.bitwarden.com",
-      notifications: "https://notifications.bitwarden.com",
-      events: "https://events.bitwarden.com",
-      scim: "https://scim.bitwarden.com",
-      send: "https://send.bitwarden.com",
-    },
-  },
-  {
-    key: Region.EU,
-    domain: "bitwarden.eu",
-    urls: {
-      base: null,
-      api: "https://api.bitwarden.eu",
-      identity: "https://identity.bitwarden.eu",
-      icons: "https://icons.bitwarden.eu",
-      webVault: "https://vault.bitwarden.eu",
-      notifications: "https://notifications.bitwarden.eu",
-      events: "https://events.bitwarden.eu",
-      scim: "https://scim.bitwarden.eu",
-      send: "https://vault.bitwarden.eu",
-    },
-  },
-  {
-    key: Region.Gov,
-    domain: "bitwarden-gov.com",
-    urls: {
-      base: null,
-      api: "https://api.bitwarden-gov.com",
-      identity: "https://identity.bitwarden-gov.com",
-      icons: "https://icons.bitwarden-gov.com",
-      webVault: "https://vault.bitwarden-gov.com",
-      notifications: "https://notifications.bitwarden-gov.com",
-      events: "https://events.bitwarden-gov.com",
-      scim: "https://scim.bitwarden-gov.com",
-      send: "https://vault.bitwarden-gov.com",
-    },
-  },
-];
+export const PRODUCTION_REGIONS: RegionConfig[] = [];
 
 /**
- * The default region when starting the app.
+ * Stands in for the server address until one is set. `.invalid` is reserved (RFC 2606) and never
+ * resolves, so nothing leaves the device before the user has chosen a server.
  */
-const DEFAULT_REGION = Region.US;
+export const NO_SERVER_URL = "https://eurarc.invalid";
 
-/**
- * The default region configuration.
- */
-const DEFAULT_REGION_CONFIG = PRODUCTION_REGIONS.find((r) => r.key === DEFAULT_REGION);
+/** Whether the user (or an administrator) has set a server address. */
+export function isServerConfigured(environment: Environment): boolean {
+  return environment.getWebVaultUrl() !== NO_SERVER_URL;
+}
 
 export class DefaultEnvironmentService implements EnvironmentService {
   private globalState: GlobalState<EnvironmentState | null>;
@@ -195,7 +150,7 @@ export class DefaultEnvironmentService implements EnvironmentService {
       }),
     );
     const globalCloudRegionState$ = this.stateProvider.getGlobal(GLOBAL_CLOUD_REGION_KEY).state$;
-    this.cloudWebVaultUrl$ = account$.pipe(
+    const cloudRegion$ = account$.pipe(
       switchMap((userId) => {
         if (!userId) {
           return globalCloudRegionState$;
@@ -206,15 +161,14 @@ export class DefaultEnvironmentService implements EnvironmentService {
             switchMap((userState) => (userState != null ? of(userState) : globalCloudRegionState$)),
           );
       }),
-      map((region) => {
-        if (region != null) {
-          const config = this.getRegionConfig(region);
-
-          if (config != null) {
-            return config.urls.webVault;
-          }
-        }
-        return DEFAULT_REGION_CONFIG.urls.webVault;
+    );
+    // Without a hosted service, account pages live on the server the user is connected to
+    this.cloudWebVaultUrl$ = cloudRegion$.pipe(
+      switchMap((region) => {
+        const config = region != null ? this.getRegionConfig(region) : undefined;
+        return config != null
+          ? of(config.urls.webVault)
+          : this.environment$.pipe(map((env) => env.getWebVaultUrl()));
       }),
     );
   }
@@ -236,9 +190,10 @@ export class DefaultEnvironmentService implements EnvironmentService {
       region = Region.SelfHosted;
     }
 
-    // If self-hosted ensure urls are valid else fallback to default region
     if (region == Region.SelfHosted && isEmpty(urls)) {
-      region = DEFAULT_REGION;
+      // Back to "no server chosen"
+      await this.globalState.update(() => null);
+      return null;
     }
 
     if (region != Region.SelfHosted) {
@@ -289,11 +244,6 @@ export class DefaultEnvironmentService implements EnvironmentService {
       region = Region.SelfHosted;
     }
 
-    // If self-hosted ensure urls are valid else fallback to default region
-    if (region == Region.SelfHosted && isEmpty(urls)) {
-      region = DEFAULT_REGION;
-    }
-
     // Load urls from region config
     if (region != Region.SelfHosted) {
       const regionConfig = this.getRegionConfig(region);
@@ -302,7 +252,7 @@ export class DefaultEnvironmentService implements EnvironmentService {
       }
     }
 
-    return new SelfHostedEnvironment(urls);
+    return new SelfHostedEnvironment(isEmpty(urls) ? { base: NO_SERVER_URL } : urls);
   }
 
   async setCloudRegion(userId: UserId | null, region: CloudRegion) {
@@ -440,12 +390,6 @@ abstract class UrlEnvironment implements Environment {
 
   getSendUrl() {
     if (this.urls.send != null) {
-      // Bitwarden production US cloud environment uses a web page on a vanity url
-      // to redirect to the correct full send path
-      if (this.urls.send === "https://send.bitwarden.com") {
-        return this.urls.send + "/#";
-      }
-
       // If using a custom send url with full send path, don't modify anything and return it
       if (this.urls.send.endsWith("/#/send/")) {
         return this.urls.send;
@@ -454,8 +398,7 @@ abstract class UrlEnvironment implements Environment {
       // If using a custom send url with just the domain, complete the send url path
       return this.urls.send + "/#/send/";
     }
-    // This line is only reached by self-hosted environments (or lower Bitwarden environments)
-    // that don't use a custom domain
+    // This line is only reached by self-hosted environments that don't use a custom domain
     return this.getWebVaultUrl() + "/#/send/";
   }
 
@@ -482,12 +425,13 @@ abstract class UrlEnvironment implements Environment {
       return this.urls.base + baseSuffix;
     }
 
-    // For self-hosted environments, try to use webVault URL as base before falling back to production
+    // For self-hosted environments, try to use webVault URL as base
     if (this.region === Region.SelfHosted && this.urls.webVault) {
       return this.urls.webVault + baseSuffix;
     }
 
-    return DEFAULT_REGION_CONFIG.urls[key];
+    // Only some of the addresses were set. Fail visibly instead of guessing a host.
+    return NO_SERVER_URL + baseSuffix;
   }
 }
 
@@ -500,7 +444,7 @@ export class CloudEnvironment extends UrlEnvironment {
   }
 
   /**
-   * Cloud always returns nice urls, i.e. bitwarden.com instead of vault.bitwarden.com.
+   * Cloud always returns nice urls, i.e. example.com instead of vault.example.com.
    */
   getHostname() {
     return this.config.domain;

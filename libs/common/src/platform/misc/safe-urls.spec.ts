@@ -2,7 +2,7 @@ import { SafeUrls, UrlType } from "./safe-urls";
 
 describe("SafeUrls service", () => {
   it("should allow valid URLs", () => {
-    expect(SafeUrls.canLaunch("https://bitwarden.com", UrlType.CipherUri)).toBe(true);
+    expect(SafeUrls.canLaunch("https://eurarc.invalid/hecate", UrlType.CipherUri)).toBe(true);
     expect(SafeUrls.canLaunch("http://bitwarden.com", UrlType.CipherUri)).toBe(true);
     expect(SafeUrls.canLaunch("ssh://my-server", UrlType.CipherUri)).toBe(true);
   });
@@ -30,7 +30,7 @@ describe("SafeUrls service", () => {
   });
 
   it("should only allow https for WebUrl", () => {
-    expect(SafeUrls.canLaunch("https://bitwarden.com", UrlType.WebUrl)).toBe(true);
+    expect(SafeUrls.canLaunch("https://eurarc.invalid/hecate", UrlType.WebUrl)).toBe(true);
     expect(SafeUrls.canLaunch("HTTPS://bitwarden.com", UrlType.WebUrl)).toBe(true);
     expect(SafeUrls.canLaunch("http://bitwarden.com", UrlType.WebUrl)).toBe(false);
     expect(SafeUrls.canLaunch("HTTP://bitwarden.com", UrlType.WebUrl)).toBe(false);

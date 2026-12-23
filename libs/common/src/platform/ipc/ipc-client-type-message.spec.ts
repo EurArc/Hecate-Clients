@@ -27,10 +27,7 @@ describe("isIpcClientTypeMessage", () => {
     },
   );
 
-  it.each([null, undefined, {}, { type: "bitwarden-ipc-message" }, "cli"])(
-    "rejects %p",
-    (message) => {
-      expect(isIpcClientTypeMessage(message)).toBe(false);
-    },
-  );
+  it.each([null, undefined, {}, { type: "hecate-ipc-message" }, "cli"])("rejects %p", (message) => {
+    expect(isIpcClientTypeMessage(message)).toBe(false);
+  });
 });

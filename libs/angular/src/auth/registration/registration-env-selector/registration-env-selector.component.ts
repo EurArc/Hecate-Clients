@@ -28,6 +28,7 @@ import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/pl
 import { DialogService, FormFieldModule, SelectModule, ToastService } from "@bitwarden/components";
 
 import { JslibModule } from "../../../jslib.module";
+import { EnvironmentSelectorComponent } from "../../environment-selector/environment-selector.component";
 import { SelfHostedEnvConfigDialogComponent } from "../../self-hosted-env-config-dialog";
 
 /**
@@ -39,7 +40,14 @@ import { SelfHostedEnvConfigDialogComponent } from "../../self-hosted-env-config
 @Component({
   selector: "auth-registration-env-selector",
   templateUrl: "registration-env-selector.component.html",
-  imports: [CommonModule, JslibModule, ReactiveFormsModule, FormFieldModule, SelectModule],
+  imports: [
+    CommonModule,
+    EnvironmentSelectorComponent,
+    JslibModule,
+    ReactiveFormsModule,
+    FormFieldModule,
+    SelectModule,
+  ],
 })
 export class RegistrationEnvSelectorComponent implements OnInit, OnDestroy {
   // FIXME(https://bitwarden.atlassian.net/browse/CL-903): Migrate to Signals

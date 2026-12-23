@@ -1,4 +1,4 @@
-<form [formGroup]="formGroup" *ngIf="!hideEnvSelector">
+<form [formGroup]="formGroup" *ngIf="!hideEnvSelector && (availableRegionConfigs$ | async)?.length">
   <bit-form-field>
     <bit-label>{{ "creatingAccountOn" | i18n }}</bit-label>
     <bit-select formControlName="selectedRegion" (closed)="onSelectClosed()">
@@ -15,3 +15,6 @@
     </bit-select>
   </bit-form-field>
 </form>
+@if (isDesktopOrBrowserExtension && !(availableRegionConfigs$ | async)?.length) {
+  <environment-selector></environment-selector>
+}

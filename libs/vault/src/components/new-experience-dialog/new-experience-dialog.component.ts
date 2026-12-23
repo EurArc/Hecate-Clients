@@ -46,7 +46,8 @@ export type NewExperienceDialogParams = {
   darkImgSrc: string;
 };
 
-export const NEW_EXPERIENCE_LEARN_MORE_URL = "https://bitwarden.com/blog/2026-design-update";
+export const NEW_EXPERIENCE_LEARN_MORE_URL =
+  "https://eurarc.invalid/hecate/blog/2026-design-update";
 
 /**
  * Announces the redesigned vault to users who created their account before the redesign shipped.
