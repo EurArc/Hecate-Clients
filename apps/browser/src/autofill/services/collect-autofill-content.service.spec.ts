@@ -96,6 +96,10 @@ describe("CollectAutofillContentService", () => {
     jest.clearAllMocks();
     jest.restoreAllMocks();
     jest.clearAllTimers();
+    // The tests share one DOM query service. An instance that keeps observing the document would
+    // scan for shadow roots during later tests and distort their results.
+    collectAutofillContentService.stopMonitoring();
+    jest.useRealTimers();
     document.body.innerHTML = "";
   });
 
@@ -3602,7 +3606,8 @@ describe("CollectAutofillContentService", () => {
         // Cover the next backoff retry regardless of rounds consumed so far.
         await jest.advanceTimersByTimeAsync(2000);
 
-        expect(checkSpy).toHaveLastReturnedWith(expect.objectContaining({ foundNewRoot: true }));
+        // Not "last": a collection still in flight from an earlier test can add a scan of its own.
+        expect(checkSpy).toHaveReturnedWith(expect.objectContaining({ foundNewRoot: true }));
         expect(collectAutofillContentService["shadowTracker"]["hostsAwaitingShadowRoot"].size).toBe(
           0,
         );
