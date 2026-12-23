@@ -38,7 +38,7 @@ function buildIconFont(): void {
     // eslint-disable-next-line no-console
     console.log("\nGenerating icon font...");
     execSync(
-      'fantasticon libs/assets/src/material-icons -o libs/angular/src/scss/bwicons/fonts -t woff2 woff ttf svg -n bwi-font --selector ".bwi-%s" --normalize -h 1024 --descent 128',
+      'fantasticon libs/assets/src/material-icons -o libs/angular/src/scss/bwicons/fonts -t woff2 woff ttf -n bwi-font --selector ".bwi-%s" --normalize -h 1024 --descent 128',
       { stdio: "inherit" },
     );
 

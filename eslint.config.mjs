@@ -182,7 +182,7 @@ export default tseslint.config(
             {
               target: ["libs/**/*"],
               from: ["bitwarden_license/**/*"],
-              message: "Libs should not import licensed code from bitwarden_license/.",
+              message: "Code under the Bitwarden License is not part of Hecate.",
             },
             {
               // avoid specific frameworks or large dependencies in common
@@ -415,55 +415,10 @@ export default tseslint.config(
     },
   },
   {
-    files: ["bitwarden_license/bit-common/src/**/*.ts"],
-    rules: {
-      "no-restricted-imports": buildNoRestrictedImports(["@bitwarden/bit-common/*"]),
-    },
-  },
-  // bit-pam stays free of Angular so background scripts can use it; UI code goes in bit-pam-components.
-  {
-    files: ["bitwarden_license/bit-pam/src/**/*.ts"],
-    rules: {
-      "no-restricted-imports": buildNoRestrictedImports([
-        "@bitwarden/bit-pam",
-        "@bitwarden/bit-pam-components",
-        "@angular",
-        "@bitwarden/angular",
-        "@bitwarden/components",
-        "@bitwarden/ui-common",
-        "@bitwarden/vault",
-      ]),
-    },
-  },
-  {
-    files: ["bitwarden_license/bit-pam-components/src/**/*.ts"],
-    rules: {
-      "no-restricted-imports": buildNoRestrictedImports(["@bitwarden/bit-pam-components"]),
-    },
-  },
-  {
-    files: ["bitwarden_license/bit-sm/src/**/*.ts"],
-    rules: {
-      "no-restricted-imports": buildNoRestrictedImports([
-        "@bitwarden/bit-sm",
-        "@bitwarden/bit-web/*",
-        "@bitwarden/bit-cli/*",
-      ]),
-    },
-  },
-  {
     files: ["apps/**/*.ts"],
     rules: {
       // Catches static imports
-      "no-restricted-imports": buildNoRestrictedImports([
-        "bitwarden_license/**",
-        "@bitwarden/bit-common/*",
-        "@bitwarden/bit-sm",
-        "@bitwarden/bit-pam",
-        "@bitwarden/bit-pam-components",
-        "@bitwarden/bit-web/*",
-        "@bitwarden/bit-cli/*",
-      ]),
+      "no-restricted-imports": buildNoRestrictedImports(["bitwarden_license/**"]),
     },
   },
   {
@@ -471,11 +426,6 @@ export default tseslint.config(
     rules: {
       "no-restricted-imports": buildNoRestrictedImports([
         "bitwarden_license/**",
-        "@bitwarden/bit-common/*",
-        "@bitwarden/bit-sm",
-        "@bitwarden/bit-pam",
-        "@bitwarden/bit-pam-components",
-        "@bitwarden/bit-web/*",
 
         "**/app/core/*",
         "**/reports/*",
@@ -492,11 +442,6 @@ export default tseslint.config(
       "no-restricted-imports": buildNoRestrictedImports([
         "@angular",
         "bitwarden_license/**",
-        "@bitwarden/bit-common/*",
-        "@bitwarden/bit-sm",
-        "@bitwarden/bit-pam",
-        "@bitwarden/bit-pam-components",
-        "@bitwarden/bit-web/*",
 
         "**/popup/*",
       ]),
@@ -506,15 +451,7 @@ export default tseslint.config(
   {
     files: ["apps/browser/src/**/popup/**/*.ts"],
     rules: {
-      "no-restricted-imports": buildNoRestrictedImports([
-        "bitwarden_license/**",
-        "@bitwarden/bit-common/*",
-        "@bitwarden/bit-sm",
-        "@bitwarden/bit-pam",
-        "@bitwarden/bit-pam-components",
-        "@bitwarden/bit-web/*",
-        "@bitwarden/bit-cli/*",
-      ]),
+      "no-restricted-imports": buildNoRestrictedImports(["bitwarden_license/**"]),
     },
   },
   // The browser popup's entry runs before Chrome shows the popup (see apps/browser/src/popup/main.ts),
@@ -523,7 +460,6 @@ export default tseslint.config(
   {
     files: [
       "apps/browser/src/popup/main.ts",
-      "bitwarden_license/bit-browser/src/popup/main.ts",
       "apps/browser/src/platform/popup/shell/popup-shell.ts",
       "apps/browser/src/platform/browser/popup-view.ts",
     ],
@@ -551,13 +487,7 @@ export default tseslint.config(
   },
   // Tailwind migrated clients & libs
   {
-    files: [
-      "apps/web/**/*.html",
-      "apps/browser/**/*.html",
-      "bitwarden_license/bit-web/**/*.html",
-      "bitwarden_license/bit-pam-components/**/*.html",
-      "libs/**/*.html",
-    ],
+    files: ["apps/web/**/*.html", "apps/browser/**/*.html", "libs/**/*.html"],
     rules: {
       "tailwindcss/no-custom-classname": [
         "error",
@@ -816,13 +746,7 @@ export default tseslint.config(
   // `@bitwarden/*` alias. Scoped to libs here; the rule self-limits to the file's owning package.
   // https://contributing.bitwarden.com/contributing/code-style/web/typescript#imports-within-the-same-package
   {
-    files: [
-      "libs/**/*.ts",
-      "bitwarden_license/bit-common/src/**/*.ts",
-      "bitwarden_license/bit-sm/src/**/*.ts",
-      "bitwarden_license/bit-pam/src/**/*.ts",
-      "bitwarden_license/bit-pam-components/src/**/*.ts",
-    ],
+    files: ["libs/**/*.ts"],
     rules: {
       "@bitwarden/platform/no-self-package-import": "error",
     },
@@ -833,9 +757,6 @@ export default tseslint.config(
     files: [
       "apps/cli/src/admin-console/**/*.ts",
       "apps/web/src/app/admin-console/**/*.ts",
-      "bitwarden_license/bit-cli/src/admin-console/**/*.ts",
-      "bitwarden_license/bit-web/src/app/admin-console/**/*.ts",
-      "bitwarden_license/bit-web/src/app/providers/**/*.ts",
       "libs/admin-console/src/**/*.ts",
     ],
     rules: {
@@ -928,9 +849,6 @@ export default tseslint.config(
 
       "scripts/*.js",
       "jest.preset.js",
-
-      // Agent configuration and its tooling, not shipped code.
-      ".claude/",
     ],
   },
 );
@@ -953,7 +871,7 @@ function buildNoRestrictedImports(
       paths: [
         {
           name: "@bitwarden/commercial-sdk-internal",
-          message: "Use @bitwarden/sdk-internal instead.",
+          message: "Not open source. Use @bitwarden/sdk-internal instead.",
         },
       ],
       // Object form rather than plain strings so the legacy-crypto group can carry its own message.
