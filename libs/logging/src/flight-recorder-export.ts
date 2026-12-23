@@ -29,12 +29,16 @@ export function buildFlightRecorderCsvExport(
     process: e.process,
   }));
 
-  const blobData = papa.unparse(rows, {
-    columns: [...CSV_COLUMNS],
-    header: true,
-    quotes: true,
-    escapeFormulae: ESCAPED_PREFIX,
-  });
+  // Without this, papaparse 5.7.2 and newer return a lone header row for an empty list.
+  const blobData =
+    rows.length === 0
+      ? ""
+      : papa.unparse(rows, {
+          columns: [...CSV_COLUMNS],
+          header: true,
+          quotes: true,
+          escapeFormulae: ESCAPED_PREFIX,
+        });
 
   const datePart = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
   const fileName = `Hecate-diagnostic-report-${datePart}.csv`;
