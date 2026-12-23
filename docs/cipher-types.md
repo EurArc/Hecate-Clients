@@ -1,6 +1,6 @@
 # Cipher Types Reference
 
-> A guide for engineers adding or modifying a cipher type in the Bitwarden clients monorepo.
+> A guide for engineers adding or modifying a cipher type in the Hecate clients monorepo.
 
 ---
 
@@ -216,7 +216,7 @@ Key autofill files that reference `CipherType`:
 
 ## 10. Cross-Repository Dependencies
 
-Adding a new cipher type is a **cross-repo effort** spanning three repositories.
+Adding a new cipher type is a **cross-repo effort** that spans the SDK, the server and this repository.
 
 ### SDK (`bitwarden/sdk`)
 
@@ -229,59 +229,15 @@ High-level changes needed:
 - Add WASM bindings so the TypeScript types are generated
 - Bump the SDK version
 
-### Server (`bitwarden/server`)
+### Server
 
 High-level changes needed:
 
-- Add a C# enum value to `src/Core/Vault/Enums/CipherType.cs`
-- Database migration (if schema changes are needed)
-- Domain model and DTOs (see file list below)
-- Validation rules for the new type
-- Event logging for audit trail
-- Feature flag and sync controller version gating (see below)
+- The enum value, the data model and the validation of the new type
+- Event logging for the audit trail
+- A minimum client version for the type, so that sync leaves it out for clients that do not know it
 
-#### Server files to create
-
-| File                                                   | Purpose                                       |
-| ------------------------------------------------------ | --------------------------------------------- |
-| `src/Core/Vault/Models/Data/Cipher<Type>Data.cs`       | Core data model (extends `CipherData`)        |
-| `src/Api/Vault/Models/Cipher<Type>Model.cs`            | API model with `[EncryptedString]` validation |
-| `test/Api.Test/Vault/Models/Cipher<Type>ModelTests.cs` | Unit tests for the API model                  |
-| `util/Seeder/Factories/<Type>CipherSeeder.cs`          | Dev/test seeder factory for the new type      |
-
-#### Server files to modify
-
-| File                                                       | Change                                                         |
-| ---------------------------------------------------------- | -------------------------------------------------------------- |
-| `src/Core/Vault/Enums/CipherType.cs`                       | Add enum value                                                 |
-| `src/Core/Constants.cs`                                    | Add `<Type>CipherMinimumVersion` constant and feature flag key |
-| `src/Api/Vault/Models/Request/CipherRequestModel.cs`       | Add property + `ToCipher<Type>Data()` method + switch case     |
-| `src/Api/Vault/Models/Response/CipherResponseModel.cs`     | Add property + deserialization case                            |
-| `src/Core/Vault/Services/Implementations/CipherService.cs` | Add serialize/deserialize cases                                |
-| `src/Api/Vault/Controllers/SyncController.cs`              | Add version gate to `FilterUnsupportedCipherTypes()`           |
-| `util/Seeder/Models/CipherViewDto.cs`                      | Add view DTO + type constant                                   |
-| `util/Seeder/Models/EncryptedCipherDto.cs`                 | Add encrypted DTO                                              |
-| `util/Seeder/Models/EncryptedCipherDtoExtensions.cs`       | Add `To<Type>Data()` mapping                                   |
-| `test/Api.Test/Vault/Controllers/SyncControllerTests.cs`   | Add tests for version/flag gating                              |
-
-#### Sync controller version gating
-
-The `SyncController` filters out cipher types that the requesting client doesn't support. This prevents older clients from receiving types they can't handle. The filter lives in the private method `FilterUnsupportedCipherTypes()`.
-
-Each new cipher type needs **two gates** in `Constants.cs`:
-
-1. **Minimum version constant** (e.g., `BankAccountCipherMinimumVersion = "2026.2.0"`) — clients older than this version won't receive the cipher type.
-2. **Feature flag key** (e.g., `FeatureFlagKeys.VaultBankAccount`) — allows disabling the type entirely during rollout.
-
-The gating logic is: a cipher type is **filtered out** if `clientVersion < minimumVersion` OR `featureFlag is disabled`. Both conditions must pass for the type to be returned.
-
-> **Note:** SshKey uses a single gate (version only), while BankAccount uses a dual gate (version + feature flag). Prefer the dual-gate pattern for new types so rollout can be controlled server-side.
-
-#### `[Obsolete("Use Data instead.")]` pattern
-
-The server is migrating toward a single `Data` JSON string property on request/response models. Per-type properties (e.g., `SSHKey`, `BankAccount`) are still present for backwards compatibility but are marked `[Obsolete("Use Data instead.")]`. New types should follow this pattern: add the typed property for older clients, mark it obsolete, and ensure the `Data` JSON path also works.
-
-> The clients repo consumes server API contracts via `CipherResponse` and SDK types via `@bitwarden/sdk-internal`. Coordinate version bumps across all three repos.
+> The clients repo consumes server API contracts via `CipherResponse` and SDK types via `@bitwarden/sdk-internal`. Coordinate version bumps across them.
 
 ---
 

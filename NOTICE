@@ -1,0 +1,40 @@
+EurArc Hecate
+Copyright (C) 2026 EurArc
+
+This program is a modified version of the Bitwarden client applications:
+https://github.com/bitwarden/clients (commit f929ca1418 of 2026-12-23)
+Copyright (C) 2015-2026 Bitwarden Inc.
+
+Changed by EurArc since December 2026: name, logo, design and texts, identifiers, server
+selection, removal of services and advertising that belong to Bitwarden Inc., own pages for
+organizations (apps/web/src/app/hecate and libs/pam) and features for several accounts. The git
+history lists every change.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License, version 3, as published by the Free Software Foundation. It comes
+WITHOUT ANY WARRANTY. The full text is in LICENSE_GPL.txt.
+
+EurArc is not affiliated with, endorsed by or sponsored by Bitwarden Inc. "Bitwarden" is a
+trademark of Bitwarden Inc. and appears here only where the origin of the code, file formats or
+protocol names have to be named.
+
+Code under the Bitwarden License (the bitwarden_license directories) and the package
+@bitwarden/commercial-sdk-internal are not part of this program and must not be added. The
+directories were removed; they remain only in the older upstream commits of the git history, where
+the Bitwarden License still applies to them.
+
+
+Third-party parts included in this repository
+---------------------------------------------
+
+Icons (libs/angular/src/scss/bwicons, libs/assets/src/material-icons): Lucide 1.96.0,
+https://lucide.dev, Copyright (c) Lucide Icons and Contributors, ISC License. Some of them come from
+Feather, Copyright (c) 2013-present Cole Bemis, MIT License.
+
+Fonts (libs/components/src/webfonts and apps/browser/src/autofill/shared/styles): Inter, Copyright
+(c) The Inter Project Authors, and IBM Plex Mono, Copyright (c) 2017 IBM Corp. with Reserved Font Name
+"Plex", both under the SIL Open Font License 1.1.
+The license texts are next to the files.
+
+The licenses of the npm and Rust packages are in the packages themselves; the builds collect them in
+their license files.
