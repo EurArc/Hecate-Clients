@@ -237,8 +237,8 @@ mod tests {
     #[test]
     fn image_path_ignores_case() {
         assert_eq!(
-            image(r"C:\Program Files\Bitwarden\Bitwarden.exe"),
-            image(r"c:\program files\bitwarden\BITWARDEN.EXE")
+            image(r"C:\Program Files\Hecate\Hecate.exe"),
+            image(r"c:\program files\hecate\HECATE.EXE")
         );
     }
 

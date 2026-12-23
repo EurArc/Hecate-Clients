@@ -54,7 +54,7 @@ fn internal_ipc_codec<T: AsyncRead + AsyncWrite>(inner: T) -> Framed<T, LengthDe
 }
 
 #[cfg(debug_assertions)]
-const ENV_BITWARDEN_IPC_SOCKET_DIR: &str = "BITWARDEN_IPC_SOCKET_DIR";
+const ENV_BITWARDEN_IPC_SOCKET_DIR: &str = "HECATE_IPC_SOCKET_DIR";
 
 /// The debug-only socket directory override, used to isolate a debug instance from an installed
 /// client.
@@ -116,7 +116,7 @@ fn cache_dir_name() -> String {
         }
     }
 
-    "com.bitwarden.desktop".to_owned()
+    "eu.eurarc.hecate.desktop".to_owned()
 }
 
 /// The main path to the IPC socket.

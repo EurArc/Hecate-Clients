@@ -28,7 +28,7 @@ fn test_socket_path() -> PathBuf {
 fn set_socket_path() {
     // SAFETY: tests are serialized with #[serial]
     unsafe {
-        std::env::set_var("BITWARDEN_SSH_AUTH_SOCK", test_socket_path());
+        std::env::set_var("HECATE_SSH_AUTH_SOCK", test_socket_path());
     }
 }
 

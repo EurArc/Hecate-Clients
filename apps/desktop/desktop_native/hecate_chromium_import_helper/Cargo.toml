@@ -1,5 +1,5 @@
 [package]
-name = "bitwarden_chromium_import_helper"
+name = "hecate_chromium_import_helper"
 version.workspace = true
 license.workspace = true
 edition.workspace = true

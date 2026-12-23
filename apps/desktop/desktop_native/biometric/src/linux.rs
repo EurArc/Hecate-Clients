@@ -35,7 +35,7 @@ use zbus::Connection;
 use zbus_polkit::policykit1::{AuthorityProxy, CheckAuthorizationFlags, Subject};
 
 /// Secret Service collection entry name holding the persistently enrolled user keys.
-const KEYRING_SERVICE_NAME: &str = "BitwardenBiometricsV2";
+const KEYRING_SERVICE_NAME: &str = "HecateBiometricsV2";
 
 /// Biometric lock system using Polkit for authentication and secure memory to hold the key on
 /// Linux.
@@ -188,7 +188,7 @@ async fn has_keyring_entry(user_id: &str) -> Result<bool> {
         })
 }
 
-/// Perform a polkit authorization against the bitwarden unlock policy. Note: This relies on no
+/// Perform a polkit authorization against the hecate unlock policy. Note: This relies on no
 /// custom rules in the system skipping the authorization check, in which case this counts as UV /
 /// authentication.
 async fn polkit_authenticate_bitwarden_policy() -> Result<bool> {
@@ -226,7 +226,7 @@ async fn polkit_authenticate_bitwarden_policy() -> Result<bool> {
     let authorization_result = proxy
         .check_authorization(
             &subject,
-            "com.bitwarden.Bitwarden.unlock",
+            "eu.eurarc.Hecate.unlock",
             &details,
             CheckAuthorizationFlags::ALLOW_USER_INTERACTION,
             "",
@@ -247,7 +247,7 @@ async fn polkit_is_bitwarden_policy_available() -> Result<bool> {
     let proxy = AuthorityProxy::new(&connection).await?;
     let actions = proxy.enumerate_actions("en").await?;
     for action in actions {
-        if action.action_id == "com.bitwarden.Bitwarden.unlock" {
+        if action.action_id == "eu.eurarc.Hecate.unlock" {
             return Ok(true);
         }
     }

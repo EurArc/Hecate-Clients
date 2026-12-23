@@ -1,15 +1,15 @@
 #!/bin/bash
 
-# This script tests the memory isolation status of bitwarden-desktop processes. The script will print "isolated"
+# This script tests the memory isolation status of hecate-desktop processes. The script will print "isolated"
 # if the memory is not accessible by other processes.
 
 CURRENT_USER=$(whoami)
 
-# Find processes with "bitwarden" in the command
+# Find processes with "hecate" in the command
 pids=$(pgrep -f bitwarden)
 
 if [[ -z "$pids" ]]; then
-    echo "No bitwarden processes found."
+    echo "No hecate processes found."
     exit 0
 fi
 
@@ -17,8 +17,8 @@ for pid in $pids; do
     # Get process info: command, PPID, RSS memory
     read cmd ppid rss <<<$(ps -o comm=,ppid=,rss= -p "$pid")
 
-    # Explicitly skip if the command line does not contain "bitwarden"
-    if ! grep -q "bitwarden" <<<"$cmd"; then
+    # Explicitly skip if the command line does not contain "hecate"
+    if ! grep -q "hecate" <<<"$cmd"; then
         continue
     fi
 

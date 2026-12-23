@@ -74,19 +74,19 @@ async fn main() {
 
     let log_path = {
         let mut path = sock_path.clone();
-        path.set_extension("bitwarden.log");
+        path.set_extension("hecate.log");
         path
     };
 
     init_logging(&log_path, LevelFilter::INFO, LevelFilter::INFO);
 
-    info!("Starting Bitwarden IPC Proxy.");
+    info!("Starting Hecate IPC Proxy.");
 
     // Different browsers send different arguments when the app starts:
     //
     // Firefox:
     // - The complete path to the app manifest. (in the form
-    //   `/Users/<user>/Library/.../Mozilla/NativeMessagingHosts/com.8bit.bitwarden.json`)
+    //   `/Users/<user>/Library/.../Mozilla/NativeMessagingHosts/eu.eurarc.hecate.json`)
     // - (in Firefox 55+) the ID (as given in the manifest.json) of the add-on that started it (in
     //   the form `{[UUID]}`).
     //

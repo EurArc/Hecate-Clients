@@ -32,7 +32,7 @@ use super::{
 };
 
 #[derive(Parser)]
-#[command(name = "bitwarden_chromium_import_helper")]
+#[command(name = "hecate_chromium_import_helper")]
 #[command(about = "Admin tool for ABE service management")]
 struct Args {
     #[arg(long, help = "Base64 encoded encrypted data string")]
@@ -173,7 +173,7 @@ async fn open_and_validate_pipe_server(
 }
 
 fn run(user_process: &OwnedProcessHandle) -> Result<String> {
-    debug!("Starting bitwarden_chromium_import_helper.exe");
+    debug!("Starting hecate_chromium_import_helper.exe");
 
     let args = Args::try_parse()?;
 

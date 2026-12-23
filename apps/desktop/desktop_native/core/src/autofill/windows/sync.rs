@@ -357,7 +357,7 @@ mod tests {
                 "credentialId":"Y3JlZGVudGlhbElk-v_D",
                 "rpId":"example.com",
                 "userHandle":"dXNlckhhbmRsZQD6_8M-",
-                "userName":"bitwarden-windows-demo1"
+                "userName":"hecate-windows-demo1"
             }]}
         }"#;
         let request: RunCommandRequest = serde_json::from_str(json).unwrap();
@@ -386,7 +386,7 @@ mod tests {
             b"userHandle\x00\xfa\xff\xc3>",
             user_handle.as_ref().unwrap().as_slice()
         );
-        assert_eq!("bitwarden-windows-demo1", user_name.as_ref().unwrap());
+        assert_eq!("hecate-windows-demo1", user_name.as_ref().unwrap());
     }
 
     #[test]

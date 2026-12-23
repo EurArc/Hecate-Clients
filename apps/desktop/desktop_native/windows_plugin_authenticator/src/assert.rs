@@ -234,8 +234,8 @@ mod tests {
             user_handle,
         )
         .unwrap();
-        // CTAP2_OK, Map(5 elements)
-        assert_eq!([0x00, 0xa5], cbor[..2]);
+        // Map(5 elements), without a leading CTAP2 status byte
+        assert_eq!(0xa5, cbor[0]);
     }
 
     #[test]

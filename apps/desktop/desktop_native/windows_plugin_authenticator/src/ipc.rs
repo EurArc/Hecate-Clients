@@ -138,7 +138,7 @@ impl IpcConnector for RealIpcConnector {
 
     fn launch_desktop_app(&self) {
         use windows::{core::HSTRING, Foundation::Uri, System::Launcher};
-        let uri = Uri::CreateUri(&HSTRING::from("bitwarden://webauthn")).expect("valid URI");
+        let uri = Uri::CreateUri(&HSTRING::from("hecate://webauthn")).expect("valid URI");
         _ = Launcher::LaunchUriAsync(&uri);
     }
 }

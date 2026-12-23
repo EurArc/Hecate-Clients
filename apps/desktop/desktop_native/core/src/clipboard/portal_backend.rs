@@ -280,7 +280,7 @@ fn clear_session_token() -> Result<()> {
 fn token_path() -> Result<std::path::PathBuf> {
     let mut path =
         dirs::config_dir().ok_or_else(|| anyhow!("could not resolve config directory"))?;
-    path.push("Bitwarden");
+    path.push("Hecate");
     Ok(path)
 }
 

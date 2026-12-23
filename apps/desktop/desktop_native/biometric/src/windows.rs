@@ -68,8 +68,8 @@ use self::encryption::{
 use super::windows_focus::{focus_security_prompt, restore_focus};
 
 const AUTHENTICATE_AVAILABLE_CACHE_TTL: Duration = Duration::from_secs(30);
-const KEYCHAIN_SERVICE_NAME: &str = "BitwardenBiometricsV2";
-const CREDENTIAL_NAME: &HSTRING = h!("BitwardenBiometricsV2");
+const KEYCHAIN_SERVICE_NAME: &str = "HecateBiometricsV2";
+const CREDENTIAL_NAME: &HSTRING = h!("HecateBiometricsV2");
 
 /// The Windows OS implementation of the biometric trait.
 pub struct BiometricLockSystem {

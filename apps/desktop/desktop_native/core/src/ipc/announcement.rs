@@ -5,9 +5,9 @@
 //! ```text
 //! CLI       --client=cli
 //!           -> {"clientType":"cli"}
-//! Chrome    chrome-extension://nngceckbapebfimnlniiiahkandclblb/ [--parent-window=1234]
-//!           -> {"clientType":"chrome","extensionId":"nngceckbapebfimnlniiiahkandclblb"}
-//! Firefox   /path/to/com.8bit.bitwarden.json {446900e4-71c2-419f-a6a7-df9c091e268b}
+//! Chrome    chrome-extension://heinjbeglgmamgjlhcflmnfafdfeeome/ [--parent-window=1234]
+//!           -> {"clientType":"chrome","extensionId":"heinjbeglgmamgjlhcflmnfafdfeeome"}
+//! Firefox   /path/to/eu.eurarc.hecate.json {bcac1d66-8d46-4160-9ac7-bdac12882209}
 //!           -> {"clientType":"firefox","extensionId":"{446900e4-...}"}
 //! other     -> {"clientType":"unknown"}
 //!
@@ -156,8 +156,8 @@ mod tests {
 
     #[test]
     fn announces_firefox() {
-        let manifest = r"C:\Users\me\AppData\Roaming\Bitwarden\browsers\firefox.json";
-        let extension = "{446900e4-71c2-419f-a6a7-df9c091e268b}";
+        let manifest = r"C:\Users\me\AppData\Roaming\Hecate\browsers\firefox.json";
+        let extension = "{bcac1d66-8d46-4160-9ac7-bdac12882209}";
 
         assert_eq!(
             announced(&[manifest, extension]),
@@ -191,7 +191,7 @@ mod tests {
         let cases = [
             args(&["--client=cli"]),
             args(&["chrome-extension://abc/"]),
-            args(&["/path/com.8bit.bitwarden.json", "{id}"]),
+            args(&["/path/eu.eurarc.hecate.json", "{id}"]),
             args(&[]),
         ];
 
@@ -209,10 +209,10 @@ mod tests {
     #[test]
     fn rejects_other_messages() {
         assert!(ClientAnnouncement::from_string(r#"{"command":"connected"}"#).is_err());
-        assert!(ClientAnnouncement::from_string(
-            r#"{"type":"bitwarden-ipc-message","message":{}}"#
-        )
-        .is_err());
+        assert!(
+            ClientAnnouncement::from_string(r#"{"type":"hecate-ipc-message","message":{}}"#)
+                .is_err()
+        );
         assert!(ClientAnnouncement::from_string(r#"{"clientType":"web"}"#).is_err());
     }
 }
