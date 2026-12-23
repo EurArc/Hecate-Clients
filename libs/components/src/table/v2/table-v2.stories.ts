@@ -971,7 +971,7 @@ class DemoFormTableComponent {
 type LongLabelRow = { id: number; name: string; collectionIds: string[]; folderId: string };
 type LongLabelFilters = { search?: string; collection?: string[]; folder?: string[] };
 
-const LONG_LABEL_ORG = "Bitwarden Design System and Component Library";
+const LONG_LABEL_ORG = "Hecate Design System and Component Library";
 
 const LONG_LABEL_COLLECTIONS = [
   { id: "onboarding", name: "Onboarding materials for new design system contributors" },

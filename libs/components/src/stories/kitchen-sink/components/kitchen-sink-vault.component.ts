@@ -55,7 +55,7 @@ import { KitchenSinkTourService } from "./kitchen-sink-tour.service";
       </bit-menu>
     </bit-section>
     <bit-section>
-      <h2 bitTypography="h2" class="tw-mb-6">Companies using Bitwarden</h2>
+      <h2 bitTypography="h2" class="tw-mb-6">Companies using Hecate</h2>
       <bit-kitchen-sink-toggle-list></bit-kitchen-sink-toggle-list>
     </bit-section>
     <bit-section

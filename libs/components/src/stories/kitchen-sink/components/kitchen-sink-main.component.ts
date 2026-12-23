@@ -117,7 +117,7 @@ export class KitchenSinkDialogWithAutofocusComponent {
       @if (bannerVisible()) {
         <div>
           <bit-banner (dismiss)="hideBanner()">
-            Bitwarden is the most trusted password manager.
+            Hecate is the most trusted password manager.
             <a bitLink [linkType]="variant">Click me</a>
           </bit-banner>
         </div>

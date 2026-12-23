@@ -7,10 +7,9 @@
 @font-face {
   font-family: "bwi-font";
   src:
-    url("~@bitwarden/angular/src/scss/bwicons/fonts/bwi-font.svg") format("svg"),
-    url("~@bitwarden/angular/src/scss/bwicons/fonts/bwi-font.ttf") format("truetype"),
+    url("~@bitwarden/angular/src/scss/bwicons/fonts/bwi-font.woff2") format("woff2"),
     url("~@bitwarden/angular/src/scss/bwicons/fonts/bwi-font.woff") format("woff"),
-    url("~@bitwarden/angular/src/scss/bwicons/fonts/bwi-font.woff2") format("woff2");
+    url("~@bitwarden/angular/src/scss/bwicons/fonts/bwi-font.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
   font-display: block;

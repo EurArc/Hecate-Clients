@@ -24,7 +24,7 @@ export class BitFieldContainerDirective {
       "tw-rounded-xl",
       "tw-border-solid",
       "tw-border-border-strong",
-      "tw-bg-bg-secondary",
+      "tw-bg-bg-primary",
       "tw-placeholder-fg-body-subtle",
       "has-[:is(input,textarea):disabled]:tw-border-border-base",
       "tw-transition-colors",
@@ -47,7 +47,7 @@ export class BitFieldContainerDirective {
       "has-[select]:after:tw-border-r-[2px]",
       "has-[select]:after:tw-border-b-[2px]",
       "has-[select]:after:tw-rounded-[2px]",
-      ...(size === "large" ? ["tw-text-base/6", "tw-min-h-12"] : ["tw-text-sm/5", "tw-min-h-10"]),
+      ...(size === "large" ? ["tw-text-base/6", "tw-min-h-12"] : ["tw-text-sm/5", "tw-min-h-9"]),
       ...(hasError
         ? [
             "!tw-ring-border-danger",

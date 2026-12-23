@@ -139,7 +139,7 @@ export const DefaultColors: Story = {
 
         <span class="tw-font-bold">Interactive (Defaults as Hexes)</span>
         <div class="tw-flex tw-gap-2">
-          <button bit-avatar [color]="'#175ddc'" [text]="'Walt Walterson'"></button>
+          <button bit-avatar [color]="'#0b3b40'" [text]="'Walt Walterson'"></button>
           <button bit-avatar [color]="'#007c95'" [text]="'Walt Walterson'"></button>
           <button bit-avatar [color]="'#c71800'" [text]="'Walt Walterson'"></button>
           <button bit-avatar [color]="'#008236'" [text]="'Walt Walterson'"></button>

@@ -68,7 +68,7 @@ export default {
     variant: "info",
     progressWidth: 50,
     title: "",
-    message: "Hello Bitwarden!",
+    message: "Hello Hecate!",
   },
   parameters: {
     design: {
@@ -132,7 +132,7 @@ export const Service: Story = {
   }),
   args: {
     title: "",
-    message: "Hello Bitwarden!",
+    message: "Hello Hecate!",
     variant: "error",
     timeout: BitwardenToastrGlobalConfig.timeOut,
   } as ToastOptions,

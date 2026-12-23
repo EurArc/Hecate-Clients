@@ -280,7 +280,7 @@ describe("FilterMenuComponent selections", () => {
       <bit-filter-option [value]="'card'">Card</bit-filter-option>
       <bit-filter-option
         [value]="'sshKey'"
-        [iconTile]="{ icon: 'bwi-key', variant: 'purple', color: '#175ddc' }"
+        [iconTile]="{ icon: 'bwi-key', variant: 'purple', color: '#0b3b40' }"
         disabled
         >SSH key</bit-filter-option
       >

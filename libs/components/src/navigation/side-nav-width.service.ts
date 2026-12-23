@@ -12,9 +12,9 @@ export const BIT_SIDE_NAV_WIDTH_KEY_DEF = new KeyDefinition<number>(
 
 /** Bounds the saved width is always held within, in rem. Excludes container-dependent limits. */
 export const SIDE_NAV_WIDTH_BOUNDS = Object.freeze({
-  min: 15, // 240px
+  min: 12.5, // 200px
   max: 37.5, // 600px
-  default: 18.5, // 296px
+  default: 14.5, // 232px
 });
 
 /**

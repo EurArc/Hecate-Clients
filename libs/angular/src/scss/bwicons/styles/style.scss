@@ -12,10 +12,9 @@ $icomoon-font-path: "~@bitwarden/angular/src/scss/bwicons/fonts/" !default;
 @font-face {
   font-family: "#{$icomoon-font-family}";
   src:
-    url($icomoon-font-path + "bwi-font.svg") format("svg"),
-    url($icomoon-font-path + "bwi-font.ttf") format("truetype"),
+    url($icomoon-font-path + "bwi-font.woff2") format("woff2"),
     url($icomoon-font-path + "bwi-font.woff") format("woff"),
-    url($icomoon-font-path + "bwi-font.woff2") format("woff2");
+    url($icomoon-font-path + "bwi-font.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
   font-display: block;

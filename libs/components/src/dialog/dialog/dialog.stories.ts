@@ -417,7 +417,7 @@ export const ImageHeader: ImageHeaderStory = {
       <bit-dialog [dialogSize]="dialogSize" [disableAnimations]="disableAnimations">
         <img [bitDialogHeaderImage]="imageSize" src="/new-experience/new-experience.light.png" alt="" />
         <div bitDialogContent>
-          <h2 bitDialogTitleContainer bitTypography="h3">Welcome to Bitwarden</h2>
+          <h2 bitDialogTitleContainer bitTypography="h3">Welcome to Hecate</h2>
           <p bitTypography="body1" class="tw-mb-0">Dialog body text goes here.</p>
         </div>
         <ng-container bitDialogFooter>
@@ -444,7 +444,7 @@ export const ImageHeaderSvg: ImageHeaderStory = {
       <bit-dialog [dialogSize]="dialogSize" [disableAnimations]="disableAnimations">
         <bit-svg [bitDialogHeaderImage]="imageSize" [content]="illustration" />
         <div bitDialogContent>
-          <h2 bitDialogTitleContainer bitTypography="h3">Welcome to Bitwarden</h2>
+          <h2 bitDialogTitleContainer bitTypography="h3">Welcome to Hecate</h2>
           <p bitTypography="body1" class="tw-mb-0">Dialog body text goes here.</p>
         </div>
       </bit-dialog>

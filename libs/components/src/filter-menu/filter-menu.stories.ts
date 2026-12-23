@@ -293,7 +293,7 @@ class FilterMenuEmptyDemoComponent {
   template: `
     <div class="tw-flex tw-flex-wrap tw-items-start tw-gap-2 tw-p-4">
       <bit-filter-menu key="collection" placeholderText="Shared folders" multiple>
-        <bit-filter-section label="Bitwarden Design System and Component Library" collapsible>
+        <bit-filter-section label="Hecate Design System and Component Library" collapsible>
           <bit-filter-option [value]="'onboarding'" expanded>
             Onboarding materials for new design system contributors
             <bit-filter-option [value]="'tokens'">
@@ -326,7 +326,7 @@ class FilterMenuLongLabelsDemoComponent {
   template: `
     <div class="tw-flex tw-flex-wrap tw-items-start tw-gap-2 tw-p-4">
       <bit-filter-menu key="collection" placeholderText="Shared folders" multiple>
-        <bit-filter-section label="Bitwarden Design System and Component Library" collapsible>
+        <bit-filter-section label="Hecate Design System and Component Library" collapsible>
           <bit-filter-option [value]="'onboarding'" [count]="128" expanded>
             Onboarding materials for new design system contributors
             <bit-filter-option [value]="'tokens'" [count]="1024">

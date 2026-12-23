@@ -67,7 +67,7 @@ export const WithLabelEnd: Story = {
           Passkey provider
           <span slot="end" bitBadge variant="success" size="small">On</span>
         </bit-label>
-        <bit-hint>Use Bitwarden to save and sign in with passkeys</bit-hint>
+        <bit-hint>Use Hecate to save and sign in with passkeys</bit-hint>
         <button
           type="button"
           bitButton

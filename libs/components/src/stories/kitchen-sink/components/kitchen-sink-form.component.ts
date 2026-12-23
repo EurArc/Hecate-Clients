@@ -112,7 +112,7 @@ import { KitchenSinkSharedModule } from "../kitchen-sink-shared.module";
       </bit-form-control>
 
       <bit-radio-group formControlName="current">
-        <bit-label>Do you currently use Bitwarden?</bit-label>
+        <bit-label>Do you currently use Hecate?</bit-label>
         <bit-radio-button value="yes">
           <bit-label>Yes</bit-label>
         </bit-radio-button>

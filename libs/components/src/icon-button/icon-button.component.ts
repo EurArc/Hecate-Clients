@@ -140,8 +140,8 @@ export class BitIconButtonComponent implements ButtonLikeAbstraction, FocusableE
 const getIconButtonSizeStyles = (size: IconButtonSize): string[] => {
   const iconButtonSizes: Record<IconButtonSize, string[]> = {
     xsmall: ["tw-text-xl", "tw-size-6"],
-    small: ["tw-text-xl", "tw-size-8"],
-    default: ["tw-text-2xl", "tw-size-10"],
+    small: ["tw-text-lg", "tw-size-8"],
+    default: ["tw-text-xl", "tw-size-9"],
     large: ["tw-text-[2rem]", "tw-size-11"],
   };
   return iconButtonSizes[size] || iconButtonSizes.default;

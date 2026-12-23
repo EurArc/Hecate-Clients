@@ -454,7 +454,7 @@ const miscObjects = [
   },
   {
     id: "bwi-shield",
-    usage: "Indicates the Bitwarden brand or Bitwarden-branded elements.",
+    usage: "Indicates the Hecate brand or Hecate-branded elements.",
   },
   {
     id: "bwi-sliders",

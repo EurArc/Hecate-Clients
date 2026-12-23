@@ -11,7 +11,7 @@ import { SIDE_NAV_WIDTH_BOUNDS } from "./side-nav-width.service";
  */
 
 /** How far past the minimum a drag must travel before the nav snaps closed, in rem. */
-export const SNAP_TO_CLOSED_THRESHOLD_REM = 4; // 64px — 176px of tension past the 240px minimum
+export const SNAP_TO_CLOSED_THRESHOLD_REM = 4; // 64px, 136px of tension past the 200px minimum
 
 /** Share of the overshoot the nav still gives up in the tension zone, signalling the coming snap. */
 export const TENSION_FACTOR = 0.15;

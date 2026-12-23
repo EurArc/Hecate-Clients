@@ -72,23 +72,23 @@ describe("IconTileComponent", () => {
 
   describe("custom color", () => {
     it("applies the custom color as fill, overriding the variant tokens", () => {
-      fixture.componentRef.setInput("color", "#175ddc");
+      fixture.componentRef.setInput("color", "#0b3b40");
       fixture.detectChanges();
 
       const container = fixture.nativeElement.children[0] as HTMLElement;
-      expect(container.style.backgroundColor).toBe("rgb(23, 93, 220)");
+      expect(container.style.backgroundColor).toBe("rgb(11, 59, 64)");
       // border width class is still applied
       expect(container.className).toContain("tw-border");
     });
 
     it("uses white foreground and a lightened border for a dark custom color", () => {
-      fixture.componentRef.setInput("color", "#175ddc");
+      fixture.componentRef.setInput("color", "#0b3b40");
       fixture.detectChanges();
 
       const container = fixture.nativeElement.children[0] as HTMLElement;
       expect(container.style.color).toBe("white");
       // Asserted via the signal — jsdom's CSS parser does not understand the relative-color syntax.
-      expect(colorStyles(component).border).toBe("hsl(from #175ddc h s calc(l + 15))");
+      expect(colorStyles(component).border).toBe("hsl(from #0b3b40 h s calc(l + 15))");
     });
 
     it("uses dark foreground and a darkened border for a light custom color", () => {

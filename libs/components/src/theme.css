@@ -15,6 +15,13 @@
   font-weight: 100 900;
 }
 
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("~@bitwarden/components/src/webfonts/ibm-plex-mono.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+}
+
 /**
  * CSS variables
  */
@@ -23,5 +30,7 @@
     Inter, "Helvetica Neue", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
     "Segoe UI Symbol", "Noto Color Emoji";
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono: Menlo, SFMono-Regular, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-mono:
+    "IBM Plex Mono", Menlo, SFMono-Regular, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace;
 }

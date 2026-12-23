@@ -103,10 +103,10 @@ const getButtonSizeStyles = (size: ButtonSize): string[] => {
       "tw-px-3",
       "tw-text-xs/4",
     ],
-    // 625rem = spacing2.5. I could not use the value directly in the calc
+    // 36px high, see the EurArc design guidelines
     default: [
-      "tw-pt-[calc(0.625rem_-_1px)]",
-      "tw-pb-[calc(0.625rem_-_1px)]",
+      "tw-pt-[calc(theme(spacing.2)_-_1px)]",
+      "tw-pb-[calc(theme(spacing.2)_-_1px)]",
       "tw-px-4",
       "tw-text-sm/5",
     ],

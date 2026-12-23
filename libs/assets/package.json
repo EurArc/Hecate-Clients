@@ -1,7 +1,7 @@
 {
   "name": "@bitwarden/assets",
   "version": "0.0.1",
-  "description": "Assets used in Bitwarden clients",
+  "description": "Assets used in Hecate clients",
   "private": true,
   "type": "commonjs",
   "main": "index.js",

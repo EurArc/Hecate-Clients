@@ -80,7 +80,7 @@ describe("SideNavService", () => {
       });
 
       it("repairs a saved width below the minimum, once", () => {
-        createService(14.25);
+        createService(11.5);
         flushPersist();
 
         expect(currentWidth()).toBe(SIDE_NAV_WIDTH_BOUNDS.min);
@@ -241,7 +241,11 @@ describe("SideNavService", () => {
         ["dragging above the minimum", () => dragTo(24), []],
         ["releasing above the minimum", () => (dragTo(24), service.onDragEnd()), [24]],
         ["dragging into the tension zone", () => dragTo(10), []],
-        ["releasing in the tension zone", () => (dragTo(10), service.onDragEnd()), [15]],
+        [
+          "releasing in the tension zone",
+          () => (dragTo(10), service.onDragEnd()),
+          [SIDE_NAV_WIDTH_BOUNDS.min],
+        ],
         ["dragging past the snap threshold", () => dragTo(3), []],
         ["releasing after snapping closed", () => (dragTo(3), service.onDragEnd()), []],
         [
@@ -283,8 +287,8 @@ describe("SideNavService", () => {
     });
 
     it("persists the minimum when ArrowLeft steps past it", () => {
-      // 15.5 puts the requested width below the 15 floor, so the bounds clamp is what binds.
-      createService(15.5);
+      // 13 puts the requested width below the 12.5 floor, so the bounds clamp is what binds.
+      createService(13);
       service.open.set(true);
       clearPersisted();
 
@@ -368,14 +372,14 @@ describe("SideNavService", () => {
     // the two must not be able to masquerade as each other.
     describe("when the saved width is already the minimum", () => {
       beforeEach(() => {
-        createService(15);
+        createService(SIDE_NAV_WIDTH_BOUNDS.min);
         service.open.set(true);
         clearPersisted();
         expect(currentWidth()).toBe(SIDE_NAV_WIDTH_BOUNDS.min);
       });
 
       it("survives a drag that collapses the nav", () => {
-        dragTo(14);
+        dragTo(12);
         dragTo(10);
         dragTo(3);
         service.onDragEnd();
@@ -513,8 +517,8 @@ describe("SideNavService", () => {
       it("previews the tension shrink without touching the saved width", () => {
         dragTo(10);
 
-        // 15 - (15 - 10) * 0.15
-        expect(service.dragDisplayWidth()).toBeCloseTo(14.25);
+        // 12.5 - (12.5 - 10) * 0.15
+        expect(service.dragDisplayWidth()).toBeCloseTo(12.125);
         expect(currentWidth()).toBe(CUSTOM_WIDTH);
       });
 

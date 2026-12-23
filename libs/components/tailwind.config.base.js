@@ -409,6 +409,18 @@ module.exports = {
       DEFAULT: theme("colors.background"),
       ...theme("colors"),
     }),
+    // EurArc corners: 2px badges and checkboxes, 3px controls and menus, 4px panels and dialogs
+    borderRadius: {
+      none: "0",
+      sm: "2px",
+      DEFAULT: "2px",
+      md: "3px",
+      lg: "3px",
+      xl: "3px",
+      "2xl": "4px",
+      "3xl": "4px",
+      full: "9999px",
+    },
     extend: {
       width: {
         "50vw": "50vw",
@@ -429,7 +441,7 @@ module.exports = {
         md: ["1rem", "150%"],
         base: ["1rem", "150%"],
         sm: ["0.875rem", "150%"],
-        xs: [".75rem", "150%"],
+        xs: ["0.8125rem", "1.125rem"],
         xxs: [".5rem", "150%"],
       },
       container: {
