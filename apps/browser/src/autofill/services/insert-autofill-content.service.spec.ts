@@ -882,12 +882,8 @@ describe("InsertAutofillContentService", () => {
         expect(
           insertAutofillContentService["domElementVisibilityService"].isElementHiddenByCss,
         ).toHaveBeenCalledWith(testElement);
-        expect(testElement.classList.add).toHaveBeenCalledWith(
-          "com-bitwarden-browser-animated-fill",
-        );
-        expect(testElement.classList.remove).toHaveBeenCalledWith(
-          "com-bitwarden-browser-animated-fill",
-        );
+        expect(testElement.classList.add).toHaveBeenCalledWith("eurarc-hecate-animated-fill");
+        expect(testElement.classList.remove).toHaveBeenCalledWith("eurarc-hecate-animated-fill");
       });
 
       it("the element is a non-hidden email input", () => {
@@ -901,12 +897,8 @@ describe("InsertAutofillContentService", () => {
         insertAutofillContentService["triggerFillAnimationOnElement"](testElement);
         jest.advanceTimersByTime(200);
 
-        expect(testElement.classList.add).toHaveBeenCalledWith(
-          "com-bitwarden-browser-animated-fill",
-        );
-        expect(testElement.classList.remove).toHaveBeenCalledWith(
-          "com-bitwarden-browser-animated-fill",
-        );
+        expect(testElement.classList.add).toHaveBeenCalledWith("eurarc-hecate-animated-fill");
+        expect(testElement.classList.remove).toHaveBeenCalledWith("eurarc-hecate-animated-fill");
       });
 
       it("the element is a non-hidden text input", () => {
@@ -920,12 +912,8 @@ describe("InsertAutofillContentService", () => {
         insertAutofillContentService["triggerFillAnimationOnElement"](testElement);
         jest.advanceTimersByTime(200);
 
-        expect(testElement.classList.add).toHaveBeenCalledWith(
-          "com-bitwarden-browser-animated-fill",
-        );
-        expect(testElement.classList.remove).toHaveBeenCalledWith(
-          "com-bitwarden-browser-animated-fill",
-        );
+        expect(testElement.classList.add).toHaveBeenCalledWith("eurarc-hecate-animated-fill");
+        expect(testElement.classList.remove).toHaveBeenCalledWith("eurarc-hecate-animated-fill");
       });
 
       it("the element is a non-hidden number input", () => {
@@ -939,12 +927,8 @@ describe("InsertAutofillContentService", () => {
         insertAutofillContentService["triggerFillAnimationOnElement"](testElement);
         jest.advanceTimersByTime(200);
 
-        expect(testElement.classList.add).toHaveBeenCalledWith(
-          "com-bitwarden-browser-animated-fill",
-        );
-        expect(testElement.classList.remove).toHaveBeenCalledWith(
-          "com-bitwarden-browser-animated-fill",
-        );
+        expect(testElement.classList.add).toHaveBeenCalledWith("eurarc-hecate-animated-fill");
+        expect(testElement.classList.remove).toHaveBeenCalledWith("eurarc-hecate-animated-fill");
       });
 
       it("the element is a non-hidden tel input", () => {
@@ -956,12 +940,8 @@ describe("InsertAutofillContentService", () => {
         insertAutofillContentService["triggerFillAnimationOnElement"](testElement);
         jest.advanceTimersByTime(200);
 
-        expect(testElement.classList.add).toHaveBeenCalledWith(
-          "com-bitwarden-browser-animated-fill",
-        );
-        expect(testElement.classList.remove).toHaveBeenCalledWith(
-          "com-bitwarden-browser-animated-fill",
-        );
+        expect(testElement.classList.add).toHaveBeenCalledWith("eurarc-hecate-animated-fill");
+        expect(testElement.classList.remove).toHaveBeenCalledWith("eurarc-hecate-animated-fill");
       });
 
       it("the element is a non-hidden url input", () => {
@@ -973,12 +953,8 @@ describe("InsertAutofillContentService", () => {
         insertAutofillContentService["triggerFillAnimationOnElement"](testElement);
         jest.advanceTimersByTime(200);
 
-        expect(testElement.classList.add).toHaveBeenCalledWith(
-          "com-bitwarden-browser-animated-fill",
-        );
-        expect(testElement.classList.remove).toHaveBeenCalledWith(
-          "com-bitwarden-browser-animated-fill",
-        );
+        expect(testElement.classList.add).toHaveBeenCalledWith("eurarc-hecate-animated-fill");
+        expect(testElement.classList.remove).toHaveBeenCalledWith("eurarc-hecate-animated-fill");
       });
 
       it("the element is a non-hidden span", () => {
@@ -990,12 +966,8 @@ describe("InsertAutofillContentService", () => {
         insertAutofillContentService["triggerFillAnimationOnElement"](testElement);
         jest.advanceTimersByTime(200);
 
-        expect(testElement.classList.add).toHaveBeenCalledWith(
-          "com-bitwarden-browser-animated-fill",
-        );
-        expect(testElement.classList.remove).toHaveBeenCalledWith(
-          "com-bitwarden-browser-animated-fill",
-        );
+        expect(testElement.classList.add).toHaveBeenCalledWith("eurarc-hecate-animated-fill");
+        expect(testElement.classList.remove).toHaveBeenCalledWith("eurarc-hecate-animated-fill");
       });
     });
   });

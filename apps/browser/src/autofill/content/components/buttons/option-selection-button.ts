@@ -4,7 +4,7 @@ import { html, nothing } from "lit";
 import { Theme } from "@bitwarden/common/platform/enums";
 
 import { IconProps, Option } from "../common-types";
-import { border, spacing, themes, typography } from "../constants/styles";
+import { spacing, themes, typography } from "../constants/styles";
 import { AngleUp, AngleDown } from "../icons";
 
 export type OptionSelectionButtonProps = {
@@ -73,7 +73,7 @@ const selectionButtonStyles = ({
   align-items: center;
   justify-content: space-between;
   columns: ${iconSize} max-content ${iconSize};
-  border-radius: ${border.radius.full};
+  border-radius: 3px;
   padding: ${spacing["1"]} ${spacing["2"]};
   max-height: fit-content;
   overflow: hidden;

@@ -71,7 +71,7 @@ export class SessionKeyResolveService {
     const { derivedKey } = await this.keyGenerationService.createKeyWithPurpose(
       128,
       "ephemeral",
-      "bitwarden-ephemeral",
+      "hecate-ephemeral",
     );
     await this.storageService.save("session-key", derivedKey.toJSON());
     return derivedKey;

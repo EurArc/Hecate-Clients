@@ -14,7 +14,7 @@ body {
 }
 
 html {
-  font-size: 10px;
+  font-size: 62.5%;
 }
 
 body {
@@ -91,7 +91,7 @@ body * {
   padding: 0.7rem;
   margin: 0;
   cursor: pointer;
-  border-radius: 0.4rem;
+  border-radius: 3px;
 
   @include themify($themes) {
     color: themed("primaryColor");
@@ -166,7 +166,7 @@ body * {
   border: none;
   -webkit-box-shadow: none;
   box-shadow: none;
-  border-radius: 1rem;
+  border-radius: 3px;
 }
 
 .inline-menu-list-actions::-webkit-scrollbar-track-piece {
@@ -177,7 +177,7 @@ body * {
 }
 
 .inline-menu-list-actions::-webkit-scrollbar-thumb {
-  border-radius: 1rem;
+  border-radius: 3px;
 
   @include themify($themes) {
     background-color: themed("borderColor");
@@ -245,7 +245,7 @@ body * {
     align-items: center;
     justify-content: flex-start;
     padding: 0.7rem 0.3rem 0.7rem 0.7rem;
-    border-radius: 0.4rem;
+    border-radius: 3px;
 
     &:has(:focus-visible):not(.remove-outline) {
       outline-width: 0.2rem;
@@ -283,7 +283,7 @@ body * {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 0.4rem;
+    border-radius: 3px;
 
     &:focus:focus-visible {
       outline-width: 0.2rem;
@@ -490,7 +490,7 @@ body * {
   align-items: center;
   justify-content: flex-start;
   padding: 0.8rem 0.4rem 1.1rem 0.65rem;
-  border-radius: 0.4rem;
+  border-radius: 3px;
   transition: background-color 0.2s ease-in-out;
 
   &:hover {
@@ -552,7 +552,7 @@ body * {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 0.4rem;
+    border-radius: 3px;
 
     &:focus:focus-visible {
       outline-width: 0.2rem;

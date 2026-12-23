@@ -129,7 +129,7 @@ const actionsStyles = (theme: Theme) => css`
   align-items: center;
   width: 100%;
   padding: ${spacing["2"]} ${spacing["1"]} ${spacing["3"]} ${spacing["2"]};
-  border-radius: ${spacing["1"]};
+  border-radius: 3px;
   transition: background-color 0.2s ease-in-out;
 
   :hover {
@@ -198,7 +198,7 @@ const refreshButtonStyles = (theme: Theme) => css`
   margin: 0;
   padding: 0;
   border: none;
-  border-radius: ${spacing["1"]};
+  border-radius: 3px;
   background: transparent;
   cursor: pointer;
   line-height: 0;

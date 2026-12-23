@@ -73,7 +73,7 @@ describe("SessionKeyResolveService", () => {
       expect(keyGenerationService.createKeyWithPurpose).toHaveBeenCalledWith(
         128,
         "ephemeral",
-        "bitwarden-ephemeral",
+        "hecate-ephemeral",
       );
       expect(result).toEqual(mockKey);
       expect(await storageService.get("session-key")).toEqual(mockKey.toJSON());

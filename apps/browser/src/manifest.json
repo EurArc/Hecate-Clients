@@ -1,12 +1,12 @@
 {
   "manifest_version": 2,
   "name": "__MSG_extName__",
-  "short_name": "Bitwarden",
+  "short_name": "Hecate",
   "version": "2026.12.0",
   "description": "__MSG_extDescV2__",
   "default_locale": "en",
-  "author": "Bitwarden Inc.",
-  "homepage_url": "https://bitwarden.com",
+  "author": "EurArc",
+  "homepage_url": "https://eurarc.invalid/hecate",
   "icons": {
     "16": "images/icon16.png",
     "32": "images/icon32.png",
@@ -40,7 +40,7 @@
       "19": "images/icon19.png",
       "38": "images/icon38.png"
     },
-    "default_title": "Bitwarden",
+    "default_title": "Hecate",
     "default_popup": "popup/index.html"
   },
   "permissions": [
@@ -140,19 +140,19 @@
   ],
   "__firefox__browser_specific_settings": {
     "gecko": {
-      "id": "{446900e4-71c2-419f-a6a7-df9c091e268b}",
+      "id": "{bcac1d66-8d46-4160-9ac7-bdac12882209}",
       "strict_min_version": "141.0"
     }
   },
   "__firefox__sidebar_action": {
-    "default_title": "Bitwarden",
+    "default_title": "Hecate",
     "default_panel": "popup/index.html?uilocation=sidebar",
     "default_icon": "images/icon19.png",
     "open_at_install": false,
     "browser_style": false
   },
   "__opera__sidebar_action": {
-    "default_title": "Bitwarden",
+    "default_title": "Hecate",
     "default_panel": "popup/index.html?uilocation=sidebar",
     "default_icon": "images/icon19.png",
     "open_at_install": false,

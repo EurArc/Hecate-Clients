@@ -1,16 +1,16 @@
 {
   "appName": {
-    "message": "Bitwarden"
+    "message": "EurArc Hecate"
   },
   "appLogoLabel": {
-    "message": "Bitwarden-logo"
+    "message": "EurArc Hecate-logo"
   },
   "extName": {
-    "message": "Bitwarden Salasanahallinta",
+    "message": "EurArc Hecate Salasanahallinta",
     "description": "Extension name, MUST be less than 40 characters (Safari restriction)"
   },
   "extNameBeta": {
-    "message": "Bitwarden-salasananhallinta Beta",
+    "message": "Hecate-salasananhallinta Beta",
     "description": "Extension name for the beta channel, MUST be less than 40 characters (Safari restriction)"
   },
   "extDescV2": {
@@ -27,13 +27,13 @@
     "message": "Luo tili"
   },
   "welcomeToBitwarden": {
-    "message": "Welcome to Bitwarden"
+    "message": "Welcome to Hecate"
   },
   "createYourAccountOrLogIn": {
     "message": "Create your account or log in"
   },
   "newToBitwarden": {
-    "message": "Oletko uusi Bitwarden-käyttäjä?"
+    "message": "Oletko uusi Hecate-käyttäjä?"
   },
   "logInWithPasskey": {
     "message": "Kirjaudu pääsyavaimella"
@@ -330,19 +330,19 @@
     "message": "Avataanko verkkosovellus?"
   },
   "continueToWebAppDesc": {
-    "message": "Tutustu Bitwarden-tilisi muihin ominaisuuksiin verkkosovelluksessa."
+    "message": "Tutustu Hecate-tilisi muihin ominaisuuksiin verkkosovelluksessa."
   },
   "continueToHelpCenter": {
     "message": "Avataanko tukikeskus?"
   },
   "continueToHelpCenterDesc": {
-    "message": "Lue Tukikeskuksesta lisää Bitwardenin käytöstä."
+    "message": "Lue Tukikeskuksesta lisää Hecatein käytöstä."
   },
   "continueToBrowserExtensionStore": {
     "message": "Avataanko selaimen laajennuskauppa?"
   },
   "continueToBrowserExtensionStoreDesc": {
-    "message": "Auta muita selvittämään sopiiko Bitwarden heille. Arvioi se selaimesi laajennuskaupassa nyt."
+    "message": "Auta muita selvittämään sopiiko Hecate heille. Arvioi se selaimesi laajennuskaupassa nyt."
   },
   "fingerprintPhrase": {
     "message": "Tunnistelause",
@@ -359,43 +359,43 @@
     "message": "Kirjaudu ulos"
   },
   "aboutBitwarden": {
-    "message": "Tietoja Bitwardenista"
+    "message": "Tietoja Hecateista"
   },
   "about": {
     "message": "Tietoja"
   },
   "moreFromBitwarden": {
-    "message": "Lisää Bitwardenilta"
+    "message": "Lisää Hecateilta"
   },
   "continueToBitwardenDotCom": {
-    "message": "Avataanko bitwarden.com?"
+    "message": "Avataanko EurArc?"
   },
   "bitwardenForBusiness": {
-    "message": "Bitwarden for Business"
+    "message": "Hecate for Business"
   },
   "bitwardenAuthenticator": {
-    "message": "Bitwarden Authenticator"
+    "message": "Hecate Authenticator"
   },
   "continueToAuthenticatorPageDesc": {
-    "message": "Bitwarden Authenticatorin avulla voit säilyttää todennusavaimet ja luoda TOTP-koodeja kaksivaiheista kirjautumista varten. Lue lisää bitwarden.com-sivustolta."
+    "message": "Hecate Authenticatorin avulla voit säilyttää todennusavaimet ja luoda TOTP-koodeja kaksivaiheista kirjautumista varten. Lue lisää EurArc-sivustolta."
   },
   "bitwardenSecretsManager": {
-    "message": "Bitwarden Salaisuushallinta"
+    "message": "Hecate Salaisuushallinta"
   },
   "continueToSecretsManagerPageDesc": {
-    "message": "Säilytä, hallitse ja jaa kehittäjäsalaisuuksia turvallisesti Bitwardenin Salaisuushallinnalla. Lue lisää bitwarden.com-sivustolta."
+    "message": "Säilytä, hallitse ja jaa kehittäjäsalaisuuksia turvallisesti Hecatein Salaisuushallinnalla. Lue lisää EurArc-sivustolta."
   },
   "passwordlessDotDev": {
     "message": "Passwordless.dev"
   },
   "continueToPasswordlessDotDevPageDesc": {
-    "message": "Luo perinteisistä salasanoista vapaita sujuvia ja turvallisia kirjautumisratkaisuja Passwordless.dev-palvelussa. Tutustu palveluun bitwarden.com-sivustolla."
+    "message": "Luo perinteisistä salasanoista vapaita sujuvia ja turvallisia kirjautumisratkaisuja Passwordless.dev-palvelussa. Tutustu palveluun EurArc-sivustolla."
   },
   "freeBitwardenFamilies": {
-    "message": "Ilmainen Bitwarden Families"
+    "message": "Ilmainen Hecate Families"
   },
   "freeBitwardenFamiliesPageDesc": {
-    "message": "Olet oikeutettu ilmaiseen Bitwarden Families -tilaukseen. Lunasta tarjous verkkosovelluksessa tänään."
+    "message": "Olet oikeutettu ilmaiseen Hecate Families -tilaukseen. Lunasta tarjous verkkosovelluksessa tänään."
   },
   "version": {
     "message": "Versio"
@@ -475,13 +475,13 @@
     "message": "Tuki ja palaute"
   },
   "helpCenter": {
-    "message": "Bitwardenin Tukikeskus"
+    "message": "Hecatein Tukikeskus"
   },
   "communityForums": {
-    "message": "Tutustu Bitwardenin keskustelualueeseen"
+    "message": "Tutustu Hecatein keskustelualueeseen"
   },
   "contactSupport": {
-    "message": "Ota yhteyttä Bitwardenin asiakaspalveluun"
+    "message": "Ota yhteyttä Hecatein asiakaspalveluun"
   },
   "sync": {
     "message": "Synkronointi"
@@ -503,7 +503,7 @@
     "message": "Luo kirjautumistiedoillesi automaattisesti vahvoja, ainutlaatuisia salasanoja."
   },
   "bitWebVaultApp": {
-    "message": "Bitwarden Verkkosovellus"
+    "message": "Hecate Verkkosovellus"
   },
   "select": {
     "message": "Valitse"
@@ -899,7 +899,7 @@
     "message": "Lataa ja jaa diagnostiikkaraportti"
   },
   "bitwardenSupport": {
-    "message": "Bitwardenin asiakaspalvelulle",
+    "message": "Hecatein asiakaspalvelulle",
     "description": "Link text following the troubleshooting description sentence. 'Bitwarden' should not be translated."
   },
   "download": {
@@ -1116,10 +1116,10 @@
     "message": "Tee kaksivaiheisesta kirjautumisesta saumatonta"
   },
   "totpHelper": {
-    "message": "Bitwarden voi säilyttää ja täyttää kaksivaiheisen kirjautumisen koodit. Kopioi ja liitä todennusavain tähän kenttään."
+    "message": "Hecate voi säilyttää ja täyttää kaksivaiheisen kirjautumisen koodit. Kopioi ja liitä todennusavain tähän kenttään."
   },
   "totpHelperWithCapture": {
-    "message": "Bitwarden voi säilyttää ja täyttää kaksivaiheisen kirjautumisen koodit. Kamerakuvakkeella voit kaapata todennusavaimen avoimen sivun QR-koodista automaattisesti, tai voit kopioida ja liittää sen tähän kenttään manuaalisesti."
+    "message": "Hecate voi säilyttää ja täyttää kaksivaiheisen kirjautumisen koodit. Kamerakuvakkeella voit kaapata todennusavaimen avoimen sivun QR-koodista automaattisesti, tai voit kopioida ja liittää sen tähän kenttään manuaalisesti."
   },
   "learnMoreAboutAuthenticators": {
     "message": "Lue lisää todentajista"
@@ -1206,10 +1206,10 @@
     "message": "Anna nimi."
   },
   "twoStepLoginConfirmation": {
-    "message": "Kaksivaiheinen kirjautuminen parantaa tilisi suojausta vaatimalla kirjautumisen vahvistuksen salasanan lisäksi suojausavaimen, ‑sovelluksen, tekstiviestin, puhelun tai sähköpostin avulla. Voit ottaa kaksivaiheisen kirjautumisen käyttöön bitwarden.com‑verkkoholvissa. Haluatko avata sen nyt?"
+    "message": "Kaksivaiheinen kirjautuminen parantaa tilisi suojausta vaatimalla kirjautumisen vahvistuksen salasanan lisäksi suojausavaimen, ‑sovelluksen, tekstiviestin, puhelun tai sähköpostin avulla. Voit ottaa kaksivaiheisen kirjautumisen käyttöön EurArc‑verkkoholvissa. Haluatko avata sen nyt?"
   },
   "twoStepLoginConfirmationContent": {
-    "message": "Paranna tilisi suojausta määrittämällä kaksivaiheinen kirjautuminen Bitwardenin verkkosovelluksessa."
+    "message": "Paranna tilisi suojausta määrittämällä kaksivaiheinen kirjautuminen Hecatein verkkosovelluksessa."
   },
   "twoStepLoginConfirmationTitle": {
     "message": "Avataanko verkkosovellus?"
@@ -1368,7 +1368,7 @@
     "message": "Siirry asetuksiin"
   },
   "notificationAddDesc": {
-    "message": "Haluatko, että Bitwarden muistaa salasanan puolestasi?"
+    "message": "Haluatko, että Hecate muistaa salasanan puolestasi?"
   },
   "notificationAddSave": {
     "message": "Tallenna"
@@ -1404,11 +1404,11 @@
     }
   },
   "notificationLoginSaveConfirmation": {
-    "message": "tallennettu Bitwardeniin.",
+    "message": "tallennettu Hecateiin.",
     "description": "Shown to user after item is saved."
   },
   "notificationLoginUpdatedConfirmation": {
-    "message": "päivitetty Bitwardeniin.",
+    "message": "päivitetty Hecateiin.",
     "description": "Shown to user after item is updated."
   },
   "selectItemAriaLabel": {
@@ -1506,13 +1506,13 @@
     "message": "Tarjoa uusien pääsyavainten tallennusta sekä kirjautumista holvissasi olevilla pääsyavaimilla. Koskee kaikkia kirjautuneita tilejä."
   },
   "notificationChangeDesc": {
-    "message": "Haluatko päivittää salasanan Bitwardeniin?"
+    "message": "Haluatko päivittää salasanan Hecateiin?"
   },
   "notificationChangeSave": {
     "message": "Päivitä"
   },
   "notificationUnlockDesc": {
-    "message": "Viimeistele automaattitäyttö avaamalla Bitwarden-holvisi lukitus."
+    "message": "Viimeistele automaattitäyttö avaamalla Hecate-holvisi lukitus."
   },
   "notificationUnlock": {
     "message": "Avaa"
@@ -1536,7 +1536,7 @@
     "message": "Autofill now works on more sites"
   },
   "fillAssistDefaultOnDialogBody": {
-    "message": "Fill assist is now on. It uses rules built for popular sites' login pages to help Bitwarden autofill more reliably. You can turn it off anytime in Settings."
+    "message": "Fill assist is now on. It uses rules built for popular sites' login pages to help Hecate autofill more reliably. You can turn it off anytime in Settings."
   },
   "goToSettings": {
     "message": "Go to Settings"
@@ -1813,10 +1813,10 @@
     "message": "Tätä salasanaa käytetään tämän tiedoston viennissä ja tuonnissa"
   },
   "accountRestrictedOptionDescription": {
-    "message": "Salaa vienti ja rajoita tuonti vain nykyiselle Bitwarden-tilille tilisi käyttäjätunnukseen ja pääsalasanaan pohjautuvalla salausavaimella."
+    "message": "Salaa vienti ja rajoita tuonti vain nykyiselle Hecate-tilille tilisi käyttäjätunnukseen ja pääsalasanaan pohjautuvalla salausavaimella."
   },
   "passwordProtectedOptionDescription": {
-    "message": "Salaa vientitiedosto salasanalla, joka mahdollistaa sen tuonnin mille tahansa Bitwarden-tilille."
+    "message": "Salaa vientitiedosto salasanalla, joka mahdollistaa sen tuonnin mille tahansa Hecate-tilille."
   },
   "exportTypeHeading": {
     "message": "Viennin tyyppi"
@@ -1849,7 +1849,7 @@
     "message": "Tämä vienti salaa tietosi käyttäjätilisi salausavaimella. Jos joskus uudistat tilisi salausavaimen, on tiedot vietävä uudelleen, koska et voi enää purkaa nyt luodun vientitiedoston salausta."
   },
   "encExportAccountWarningDesc": {
-    "message": "Tilin salausavaimet ovat ainutlaatuisia jokaiselle Bitwarden-käyttäjätilille, joten et voi tuoda salattua vientitiedostoa toiselle tilille."
+    "message": "Tilin salausavaimet ovat ainutlaatuisia jokaiselle Hecate-käyttäjätilille, joten et voi tuoda salattua vientitiedostoa toiselle tilille."
   },
   "exportMasterPassword": {
     "message": "Syötä pääsalasana viedäksesi holvisi tiedot."
@@ -1873,7 +1873,7 @@
     "message": "Lisää jaettu kansio"
   },
   "bitwardenForBusinessPageDesc": {
-    "message": "Bitwarden for Business mahdollistaa holvisi sisällön jakamisen organisaation avulla. Lue lisää osoitteesta bitwarden.com."
+    "message": "Hecate for Business mahdollistaa holvisi sisällön jakamisen organisaation avulla. Lue lisää osoitteesta EurArc."
   },
   "movedItemToOrg": {
     "message": "$ITEMNAME$ siirrettiin organisaatioon $ORGNAME$",
@@ -2033,7 +2033,7 @@
     "message": "Hallitse jäsenyyttä"
   },
   "premiumManageAlert": {
-    "message": "Voit hallita jäsenyyttäsi bitwarden.com-verkkoholvissa. Haluatko käydä sivustolla nyt?"
+    "message": "Voit hallita jäsenyyttäsi EurArc-verkkoholvissa. Haluatko käydä sivustolla nyt?"
   },
   "premiumRefresh": {
     "message": "Päivitä jäsenyys"
@@ -2081,7 +2081,7 @@
     "message": "Osta Premium"
   },
   "premiumPurchaseAlertV2": {
-    "message": "Voit ostaa Premiumin tiliasetuksistasi Bitwardenin verkkosovelluksen kautta."
+    "message": "Voit ostaa Premiumin tiliasetuksistasi Hecatein verkkosovelluksen kautta."
   },
   "premiumFeatures": {
     "message": "Päivitä Premiumiin niin saat:"
@@ -2187,7 +2187,7 @@
     "message": "Todennussovellus"
   },
   "authenticatorAppDescV2": {
-    "message": "Syötä Bitwarden Authenticatorin kaltaisen todennusovelluksen luoma koodi.",
+    "message": "Syötä Hecate Authenticatorin kaltaisen todennusovelluksen luoma koodi.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -2220,7 +2220,7 @@
     "message": "Itse ylläpidetty palvelinympäristö"
   },
   "selfHostedBaseUrlHint": {
-    "message": "Määritä itse ylläpitämäsi Bitwarden-asennuksen perusosoite. Esimerkki: https://bitwarden.yritys.fi."
+    "message": "Määritä itse ylläpitämäsi Hecate-asennuksen perusosoite. Esimerkki: https://hecate.yritys.fi."
   },
   "selfHostedCustomEnvHeader": {
     "message": "Edistynyttä määritystä varten voit syöttää jokaisen palvelun perusosoitteen erikseen."
@@ -2273,7 +2273,7 @@
     "message": "Löydä helposti automaattisen täytön ehdotukset"
   },
   "autofillSpotlightDesc": {
-    "message": "Poista käytöstä selaimesi oletuksena asetetut automaattisen täytön asetukset, joten ne eivät aiheuta ongelmia Bitwardenin kanssa."
+    "message": "Poista käytöstä selaimesi oletuksena asetetut automaattisen täytön asetukset, joten ne eivät aiheuta ongelmia Hecatein kanssa."
   },
   "turnOffBrowserAutofill": {
     "message": "Poista automaattitäyttö käytöstä selaimessa $BROWSER$",
@@ -2333,7 +2333,7 @@
     "message": "Filter suggestions by entered field values"
   },
   "howDoesBitwardenProtectFromPhishing": {
-    "message": "Miten Bitwarden suojaa tietojasi tietojenkalastelulta?"
+    "message": "Miten Hecate suojaa tietojasi tietojenkalastelulta?"
   },
   "currentWebsite": {
     "message": "Nykyinen verkkosivusto"
@@ -3281,7 +3281,7 @@
     "message": "Heikko pääsalasana"
   },
   "weakMasterPasswordDesc": {
-    "message": "Valitsemasi pääsalasana on heikko. Sinun tulisi käyttää vahvaa pääsalasanaa (tai salalausetta) suojataksesi Bitwarden-tilisi kunnolla. Haluatko varmasti käyttää tätä pääsalasanaa?"
+    "message": "Valitsemasi pääsalasana on heikko. Sinun tulisi käyttää vahvaa pääsalasanaa (tai salalausetta) suojataksesi Hecate-tilisi kunnolla. Haluatko varmasti käyttää tätä pääsalasanaa?"
   },
   "rotateAccountEncKey": {
     "message": "Kierrätä myös tilini salausavain"
@@ -3293,7 +3293,7 @@
     "message": "Haluatko varmasti kierrättää tilisi salausavaimen?"
   },
   "updateEncryptionKeyWarning": {
-    "message": "Kun olet päivittänyt salausavaimesi, sinun on kirjauduttava ulos ja takaisin sisään kaikissa Bitwarden-sovelluksissa, joita käytät parhaillaan (kuten mobiilisovellus tai selainlaajennukset). Jos et kirjaudu ulos ja takaisin sisään (jolloin uusi salausavaimesi ladataan), tietosi voivat vioittua. Yritämme kirjata sinut ulos automaattisesti, mutta se voi viivästyä."
+    "message": "Kun olet päivittänyt salausavaimesi, sinun on kirjauduttava ulos ja takaisin sisään kaikissa Hecate-sovelluksissa, joita käytät parhaillaan (kuten mobiilisovellus tai selainlaajennukset). Jos et kirjaudu ulos ja takaisin sisään (jolloin uusi salausavaimesi ladataan), tietosi voivat vioittua. Yritämme kirjata sinut ulos automaattisesti, mutta se voi viivästyä."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "Kaikki tallentamasi tilityyppikohtaiset viennit mitätöityvät."
@@ -3321,10 +3321,10 @@
     "message": "Aseta PIN"
   },
   "setYourPinCode": {
-    "message": "Aseta PIN-koodi Bitwardenin avaukselle. PIN-asetukset tyhjentyvät, jos kirjaudut laajennuksesta kokonaan ulos."
+    "message": "Aseta PIN-koodi Hecatein avaukselle. PIN-asetukset tyhjentyvät, jos kirjaudut laajennuksesta kokonaan ulos."
   },
   "setPinCode": {
-    "message": "Voit käyttää PIN-koodia avataksesi Bitwardenin. PIN-koodisi nollataan, mikäli kirjaudut täysin ulos sovelluksesta."
+    "message": "Voit käyttää PIN-koodia avataksesi Hecatein. PIN-koodisi nollataan, mikäli kirjaudut täysin ulos sovelluksesta."
   },
   "pinRequired": {
     "message": "PIN-koodi vaaditaan."
@@ -3345,7 +3345,7 @@
     "message": "Odottaa vahvistusta työpöydältä"
   },
   "awaitDesktopDesc": {
-    "message": "Vahvista biometrian käyttö Bitwardenin työpöytäsovelluksesta käyttääksesi sitä selaimessa."
+    "message": "Vahvista biometrian käyttö Hecatein työpöytäsovelluksesta käyttääksesi sitä selaimessa."
   },
   "lockWithMasterPassOnRestart": {
     "message": "Lukitse pääsalasanalla kun selain käynnistetään uudelleen"
@@ -3460,7 +3460,7 @@
     "message": "Lomakkeen URI-osoite poikkeaa kirjautumistietoon tallennetusta osoitteesta. Salli sen automaattinen täyttö siitä huolimatta valitsemalla OK tai estä se valitsemalla Peruuta."
   },
   "autofillIframeWarningTip": {
-    "message": "Välttyäksesi varoitukselta jatkossa, tallenna URI $HOSTNAME$ sivustolle tallennettuun Bitwarden-kirjautumistietoosi.",
+    "message": "Välttyäksesi varoitukselta jatkossa, tallenna URI $HOSTNAME$ sivustolle tallennettuun Hecate-kirjautumistietoosi.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -3469,7 +3469,7 @@
     }
   },
   "topLayerHijackWarning": {
-    "message": "Tämä sivu häiritsee Bitwardenin toimintaa. Bitwardenin sisäinen valikko on poistettu väliaikaisesti käytöstä turvatoimenpiteenä."
+    "message": "Tämä sivu häiritsee Hecatein toimintaa. Hecatein sisäinen valikko on poistettu väliaikaisesti käytöstä turvatoimenpiteenä."
   },
   "setMasterPassword": {
     "message": "Aseta pääsalasana"
@@ -3526,7 +3526,7 @@
     "message": "Uusi pääsalasanasi ei täytä käytännön määrittämiä vaatimuksia."
   },
   "receiveMarketingEmails": {
-    "message": "Vastaanota Bitwardenin päivityksiä sähköpostiisi."
+    "message": "Vastaanota Hecatein päivityksiä sähköpostiisi."
   },
   "unsubscribe": {
     "message": "Lopeta tilaus"
@@ -3571,13 +3571,13 @@
     "message": "Selainintegraatio ei ole käytössä"
   },
   "desktopIntegrationDisabledDesc": {
-    "message": "Selainintegraatiota ei ole määritetty Bitwardenin työpöytäsovelluksesta. Määritä se työpöytäsovelluksen asetuksista."
+    "message": "Selainintegraatiota ei ole määritetty Hecatein työpöytäsovelluksesta. Määritä se työpöytäsovelluksen asetuksista."
   },
   "startDesktopTitle": {
-    "message": "Käynnistä Bitwardenin työpöytäsovellus"
+    "message": "Käynnistä Hecatein työpöytäsovellus"
   },
   "startDesktopDesc": {
-    "message": "Bitwardenin työpöytäsovellus on käynnistettävä ennen kuin biometristä avausta voidaan käyttää."
+    "message": "Hecatein työpöytäsovellus on käynnistettävä ennen kuin biometristä avausta voidaan käyttää."
   },
   "errorEnableBiometricTitle": {
     "message": "Biometriaa ei voitu määrittää"
@@ -3631,13 +3631,13 @@
     "message": "Biometria epäonnistui"
   },
   "biometricsFailedDesc": {
-    "message": "Biometristä todennusta ei voida suorittaa. Harkitse pääsalasanan käyttämistä tai uloskirjautumista. Jos tämä jatkuu, ole yhteydessä Bitwardenin asiakaspalveluun."
+    "message": "Biometristä todennusta ei voida suorittaa. Harkitse pääsalasanan käyttämistä tai uloskirjautumista. Jos tämä jatkuu, ole yhteydessä Hecatein asiakaspalveluun."
   },
   "nativeMessagingPermissionErrorTitle": {
     "message": "Käyttöoikeutta ei myönnetty"
   },
   "nativeMessagingPermissionErrorDesc": {
-    "message": "Ilman käyttöoikeutta viestiä Bitwarden-työpöytäsovelluksen kanssa emme voi tarjota biometriikkaa selainlaajennuksessa. Yritä uudelleen."
+    "message": "Ilman käyttöoikeutta viestiä Hecate-työpöytäsovelluksen kanssa emme voi tarjota biometriikkaa selainlaajennuksessa. Yritä uudelleen."
   },
   "nativeMessagingPermissionSidebarTitle": {
     "message": "Käyttöoikeuspyynnön virhe"
@@ -3674,7 +3674,7 @@
     "message": "Ohitettavat verkkotunnukset"
   },
   "excludedDomainsDesc": {
-    "message": "Bitwarden ei pyydä kirjautumistietojen tallennusta näille verkkotunnuksille. Päivitä sivu ottaaksesi muutokset käyttöön."
+    "message": "Hecate ei pyydä kirjautumistietojen tallennusta näille verkkotunnuksille. Päivitä sivu ottaaksesi muutokset käyttöön."
   },
   "blockedDomainsDesc": {
     "message": "Näille sivustoille ei tarjota automaattista täyttöä eikä muita siihen liittyviä ominaisuuksia. Sinun on päivitettävä sivu, jotta muutokset tulevat voimaan."
@@ -3806,24 +3806,24 @@
     "message": "Kuvitus vaarantuneiden kirjautumistietojen luettelosta."
   },
   "welcomeDialogGraphicAlt": {
-    "message": "Kuva Bitwarden-holvisivun asettelusta."
+    "message": "Kuva Hecate-holvisivun asettelusta."
   },
   "generatePasswordSlideDesc": {
-    "message": "Luo vahva ja ainutlaatuinen salasana nopeasti Bitwardenin automaattitäytön valikosta vaarantuneella sivustolla.",
+    "message": "Luo vahva ja ainutlaatuinen salasana nopeasti Hecatein automaattitäytön valikosta vaarantuneella sivustolla.",
     "description": "Description of the generate password slide on the at-risk password page carousel"
   },
   "generatePasswordSlideImgAltPeriod": {
-    "message": "Kuvitus Bitwardenin automaattitäytön valikosta, luodulla salasanalla."
+    "message": "Kuvitus Hecatein automaattitäytön valikosta, luodulla salasanalla."
   },
   "updateInBitwarden": {
-    "message": "Päivitä Bitwardenissa"
+    "message": "Päivitä Hecateissa"
   },
   "updateInBitwardenSlideDesc": {
-    "message": "Bitwarden pyytää sinua sitten päivittämään salasanan salasanahallinnassa.",
+    "message": "Hecate pyytää sinua sitten päivittämään salasanan salasanahallinnassa.",
     "description": "Description of the update in Bitwarden slide on the at-risk password page carousel"
   },
   "updateInBitwardenSlideImgAltPeriod": {
-    "message": "Kuvitus ilmoituksesta, jossa Bitwarden tarjoaa kirjautumistiedon päivitystä."
+    "message": "Kuvitus ilmoituksesta, jossa Hecate tarjoaa kirjautumistiedon päivitystä."
   },
   "turnOnAutofill": {
     "message": "Ota automaattitäyttö käyttöön"
@@ -4393,10 +4393,10 @@
     "message": "Virhe haettaessa automaattitäytön tietoja"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Bitwarden ei voinut purkaa alla luetellun holvikohteen salausta. Ota yhteyttä Bitwardenin asiakastukeen ja toimita alla oleva kohteen tunnus, jotta voidaan selvittää, voidaanko se palauttaa."
+    "message": "Hecate ei voinut purkaa alla luetellun holvikohteen salausta. Ota yhteyttä Hecatein asiakastukeen ja toimita alla oleva kohteen tunnus, jotta voidaan selvittää, voidaanko se palauttaa."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Bitwarden ei voinut purkaa alla lueteltujen holvikohteiden salausta. Ota yhteyttä Bitwardenin asiakastukeen ja toimita alla olevat kohteiden tunnukset, jotta voidaan selvittää, voidaanko ne palauttaa."
+    "message": "Hecate ei voinut purkaa alla lueteltujen holvikohteiden salausta. Ota yhteyttä Hecatein asiakastukeen ja toimita alla olevat kohteiden tunnukset, jotta voidaan selvittää, voidaanko ne palauttaa."
   },
   "itemId": {
     "message": "Kohteen tunnus",
@@ -4506,11 +4506,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Bitwardenin luoma.",
+    "message": "Hecatein luoma.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "Verkkosivusto: $WEBSITE$. Bitwardenin luoma.",
+    "message": "Verkkosivusto: $WEBSITE$. Hecatein luoma.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -4732,7 +4732,7 @@
     "message": "Laitteellesi on lähetetty ilmoitus."
   },
   "notificationSentDevicePart1": {
-    "message": "Avaa Bitwarden laitteellasi tai"
+    "message": "Avaa Hecate laitteellasi tai"
   },
   "notificationSentDeviceAnchor": {
     "message": "verkkosovelluksena"
@@ -5232,15 +5232,15 @@
     "message": "Siirry sisältöön"
   },
   "bitwardenOverlayButton": {
-    "message": "Bitwardenin automaattitäytön painike",
+    "message": "Hecatein automaattitäytön painike",
     "description": "Page title for the iframe containing the overlay button"
   },
   "toggleBitwardenVaultOverlay": {
-    "message": "Kytke Bitwardenin automaattitäytön valikko",
+    "message": "Kytke Hecatein automaattitäytön valikko",
     "description": "Screen reader and tool tip label for the overlay button"
   },
   "bitwardenVault": {
-    "message": "Bitwardenin automaattitäytön valikko",
+    "message": "Hecatein automaattitäytön valikko",
     "description": "Page title in overlay"
   },
   "unlockYourAccountToViewMatchingLogins": {
@@ -5316,7 +5316,7 @@
     "description": "Screen reader text (aria-label) for new identity button within inline menu"
   },
   "bitwardenOverlayMenuAvailable": {
-    "message": "Bitwardenin automaattitäytön valikko on käytettävissä. Avaa se painamalla alas-nuolinäppäintä.",
+    "message": "Hecatein automaattitäytön valikko on käytettävissä. Avaa se painamalla alas-nuolinäppäintä.",
     "description": "Screen reader text for announcing when the overlay opens on the page"
   },
   "turnOn": {
@@ -5353,7 +5353,7 @@
     "message": "Import successful"
   },
   "importConfirmationBody": {
-    "message": "You’ve successfully imported $AMOUNT$ items into Bitwarden.",
+    "message": "You’ve successfully imported $AMOUNT$ items into Hecate.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -5362,7 +5362,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "You’ve successfully imported 1 item into Bitwarden."
+    "message": "You’ve successfully imported 1 item into Hecate."
   },
   "importConfirmationTipLabel": {
     "message": "Tip:"
@@ -5407,13 +5407,13 @@
     "message": "Something went wrong..."
   },
   "openingExtensionError": {
-    "message": "We had trouble opening the Bitwarden browser extension. Click the button to open it now."
+    "message": "We had trouble opening the Hecate browser extension. Click the button to open it now."
   },
   "openExtension": {
     "message": "Open extension"
   },
   "openingExtensionToolbarErrorPart1": {
-    "message": "We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon ",
+    "message": "We had trouble opening the Hecate browser extension. Open the Hecate icon ",
     "description": "This will be used as part of a larger sentence, broken up to include the Bitwarden icon. The full sentence will read 'We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon [Bitwarden Icon] from the toolbar.'"
   },
   "openingExtensionToolbarErrorPart2": {
@@ -5759,7 +5759,7 @@
     "message": "Secure by design"
   },
   "importDataSecureByDesignBody": {
-    "message": "End-to-end encrypted handoff. Bitwarden never sees your $VENDOR$ login details.",
+    "message": "End-to-end encrypted handoff. Hecate never sees your $VENDOR$ login details.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5934,7 +5934,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "tiedosto tähän Bitwardeniin.",
+    "message": "tiedosto tähän Hecateiin.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -6503,7 +6503,7 @@
     "message": "Log in with SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Switch to the SSO sign-in page to finish importing into Bitwarden."
+    "message": "Switch to the SSO sign-in page to finish importing into Hecate."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Encryption key transfer"
@@ -6728,7 +6728,7 @@
     "message": "Aktiivinen tili"
   },
   "bitwardenAccount": {
-    "message": "Bitwarden-tili"
+    "message": "Hecate-tili"
   },
   "availableAccounts": {
     "message": "Käytettävissä olevat tilit"
@@ -6774,7 +6774,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "URI:n Säännöllinen lauseke -asetus on se tapa, jolla Bitwarden tekee automaattisen täytön.",
+    "message": "URI:n Säännöllinen lauseke -asetus on se tapa, jolla Hecate tekee automaattisen täytön.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6818,15 +6818,15 @@
     "description": "Body content for dialog which asks if the user wants to proceed to the browser's keyboard shortcut settings page"
   },
   "overrideDefaultBrowserAutofillTitle": {
-    "message": "Määritetäänkö Bitwarden oletusarvoiseksi salasanahallinnaksi?",
+    "message": "Määritetäänkö Hecate oletusarvoiseksi salasanahallinnaksi?",
     "description": "Dialog title facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutofillDescription": {
-    "message": "Tämän asetuksen ohituksesta voi seurata ongelmia Bitwardenin ja selaimen automaattitäytön välillä.",
+    "message": "Tämän asetuksen ohituksesta voi seurata ongelmia Hecatein ja selaimen automaattitäytön välillä.",
     "description": "Dialog message facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutoFillSettings": {
-    "message": "Määritä Bitwarden oletusarvoiseksi salasanahallinnaksi",
+    "message": "Määritä Hecate oletusarvoiseksi salasanahallinnaksi",
     "description": "Label for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerCalloutTitle": {
@@ -6834,7 +6834,7 @@
     "description": "Title for the callout that prompts users to set Bitwarden as their default password manager"
   },
   "defaultPasswordManagerCalloutDesc": {
-    "message": "Sinua pyydetään myöntämään $BROWSER$-selaimelle käyttöoikeus, jotta Bitwardenista tulee oletussalasananhallintasi.",
+    "message": "Sinua pyydetään myöntämään $BROWSER$-selaimelle käyttöoikeus, jotta Hecateista tulee oletussalasananhallintasi.",
     "description": "Description for the callout that prompts users to set Bitwarden as their default password manager",
     "placeholders": {
       "browser": {
@@ -6844,11 +6844,11 @@
     }
   },
   "privacyPermissionAdditionNotGrantedTitle": {
-    "message": "Bitwardenia ei voida määrittää oletusarvoiseksi salasanahallinnaksi",
+    "message": "Hecateia ei voida määrittää oletusarvoiseksi salasanahallinnaksi",
     "description": "Title for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "privacyPermissionAdditionNotGrantedDescription": {
-    "message": "Jotta Bitwarden voidaan määrittää oletusarvoiseksi salasanahallinnaksi, on sille myönettävä oikeus käsitellä yksityisiä tietoja selaimessa.",
+    "message": "Jotta Hecate voidaan määrittää oletusarvoiseksi salasanahallinnaksi, on sille myönettävä oikeus käsitellä yksityisiä tietoja selaimessa.",
     "description": "Description for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "makeDefault": {
@@ -6856,10 +6856,10 @@
     "description": "Button text for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerPromptTitle": {
-    "message": "Aseta Bitwarden selaimesi oletussalasananhallinnaksi"
+    "message": "Aseta Hecate selaimesi oletussalasananhallinnaksi"
   },
   "defaultPasswordManagerPromptTitleV2": {
-    "message": "Aseta Bitwarden oletussalasananhallinnaksesi",
+    "message": "Aseta Hecate oletussalasananhallinnaksesi",
     "description": "Label for the setting to make Bitwarden the default password manager"
   },
   "defaultPasswordManagerSettingHintV2": {
@@ -6871,13 +6871,13 @@
     "description": "Link text to browser autofill settings in the default password manager setting hint."
   },
   "defaultPasswordManagerPromptStep2AfterAllow": {
-    "message": "selaimen kehotteesta antaaksesi Bitwardenille luvan muuttaa asetuksiasi."
+    "message": "selaimen kehotteesta antaaksesi Hecateille luvan muuttaa asetuksiasi."
   },
   "defaultPasswordManagerPromptStep3": {
     "message": "Poistamme selaimesi sisäänrakennetun salasananhallinnan käytöstä, jotta voit nauttia turvallisesta kirjautumiskokemuksesta."
   },
   "defaultPasswordManagerSuccessToast": {
-    "message": "Bitwarden asetettu selaimesi oletussalasananhallinnaksi"
+    "message": "Hecate asetettu selaimesi oletussalasananhallinnaksi"
   },
   "allow": {
     "message": "Salli",
@@ -7255,16 +7255,16 @@
     "message": "Lataa liite"
   },
   "downloadBitwarden": {
-    "message": "Lataa Bitwarden"
+    "message": "Lataa Hecate"
   },
   "downloadBitwardenOnAllDevices": {
-    "message": "Lataa Bitwarden kaikille laitteille"
+    "message": "Lataa Hecate kaikille laitteille"
   },
   "getTheMobileApp": {
     "message": "Hanki mobiilisovellus"
   },
   "getTheMobileAppDesc": {
-    "message": "Pääse käsiksi salasanoihisi, jos et pääse tietokoneen ääreen Bitwarden-mobiilisovelluksella."
+    "message": "Pääse käsiksi salasanoihisi, jos et pääse tietokoneen ääreen Hecate-mobiilisovelluksella."
   },
   "getTheDesktopApp": {
     "message": "Hanki työpöytäsovellus"
@@ -7273,7 +7273,7 @@
     "message": "Käytä holviasi ilman selainta ja aseta sitten lukitus biometriikan avulla nopeuttaaksesi lukituksen avaamista sekä työpöytäsovelluksessa että selaimessa."
   },
   "downloadFromBitwardenNow": {
-    "message": "Lataa bitwarden.comista nyt"
+    "message": "Lataa Hecate.comista nyt"
   },
   "getItOnGooglePlay": {
     "message": "Hanki se Google Playstä"
@@ -7325,7 +7325,7 @@
     "message": "Todennusavain"
   },
   "authenticatorKeyDescription": {
-    "message": "Bitwarden stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
+    "message": "Hecate stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
   },
   "deleteAuthenticatorKey": {
     "message": "Delete authenticator key"
@@ -7796,10 +7796,10 @@
     "message": "Biometrinen avaus ei ole käytettävissä, koska järjestelmätiedostoja ei ole määritetty."
   },
   "biometricsStatusHelptextDesktopDisconnected": {
-    "message": "Biometrinen avaus ei ole käytettävissä, koska Bitwardenin työpöytäsovellus on suljettu."
+    "message": "Biometrinen avaus ei ole käytettävissä, koska Hecatein työpöytäsovellus on suljettu."
   },
   "biometricsStatusHelptextNotEnabledInDesktop": {
-    "message": "Biometrinen avaus ei ole käytettävissä, koska sitä ei ole otettu käyttöön osoitteelle $EMAIL$ Bitwardenin työpöytäsovelluksessa.",
+    "message": "Biometrinen avaus ei ole käytettävissä, koska sitä ei ole otettu käyttöön osoitteelle $EMAIL$ Hecatein työpöytäsovelluksessa.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -7831,7 +7831,7 @@
     "description": "Notification message for when a password has been regenerated"
   },
   "saveToBitwarden": {
-    "message": "Tallenna Bitwardeniin",
+    "message": "Tallenna Hecateiin",
     "description": "Confirmation message for saving a login to Bitwarden"
   },
   "spaceCharacterDescriptor": {
@@ -8069,13 +8069,13 @@
     "message": "Use folders to organize vault items. They're just for you. No one else will see or use them."
   },
   "introCarouselLabel": {
-    "message": "Tervetuloa Bitwardeniin"
+    "message": "Tervetuloa Hecateiin"
   },
   "securityPrioritized": {
     "message": "Tietoturva etusijalla"
   },
   "securityPrioritizedBody": {
-    "message": "Tallenna kirjautumistiedot, kortit ja henkilöllisyydet suojattuun holviisi. Bitwarden suojaa tärkeät tietosi nollatietoisella päästä päähän -salauksella."
+    "message": "Tallenna kirjautumistiedot, kortit ja henkilöllisyydet suojattuun holviisi. Hecate suojaa tärkeät tietosi nollatietoisella päästä päähän -salauksella."
   },
   "quickLogin": {
     "message": "Nopea ja helppo kirjautuminen"
@@ -8093,7 +8093,7 @@
     "message": "Sinun tietosi, missä ja milloin tarvitset niitä"
   },
   "secureDevicesBody": {
-    "message": "Tallenna rajattomasti salasanoja, rajattomalla määrällä laitteita, Bitwardenin mobiili-, selain- ja työpöytäsovelluksilla."
+    "message": "Tallenna rajattomasti salasanoja, rajattomalla määrällä laitteita, Hecatein mobiili-, selain- ja työpöytäsovelluksilla."
   },
   "nudgeBadgeAria": {
     "message": "1 ilmoitus"
@@ -8102,7 +8102,7 @@
     "message": "Tuo olemassa olevat salasanat"
   },
   "emptyVaultNudgeBody": {
-    "message": "Käytä tuojaa siirtääksesi kirjautumisia nopeasti Bitwardeniin lisäämättä niitä manuaalisesti."
+    "message": "Käytä tuojaa siirtääksesi kirjautumisia nopeasti Hecateiin lisäämättä niitä manuaalisesti."
   },
   "emptyVaultNudgeButton": {
     "message": "Tuo nyt"
@@ -8214,7 +8214,7 @@
     "message": "Tietoja tästä asetuksesta"
   },
   "permitCipherDetailsDescription": {
-    "message": "Bitwarden käyttää tallennettuja kirjautumis-URI-osoitteita tunnistamaan, mitä kuvaketta tai salasanan vaihto-URL-osoitetta tulisi käyttää kokemuksesi parantamiseksi. Tietoja ei kerätä tai tallenneta, kun käytät tätä palvelua."
+    "message": "Hecate käyttää tallennettuja kirjautumis-URI-osoitteita tunnistamaan, mitä kuvaketta tai salasanan vaihto-URL-osoitetta tulisi käyttää kokemuksesi parantamiseksi. Tietoja ei kerätä tai tallenneta, kun käytät tätä palvelua."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "Lisää 3 pikakopiointipainiketta kohteiden viereen kopioidaksesi käyttäjänimesi, salasanasi tai vahvistuskoodisi leikepöydälle."
@@ -8223,7 +8223,7 @@
     "message": "Sinulla ei ole oikeuksia tähän sivuun. Yritä kirjautua sisään toisella tilillä."
   },
   "wasmNotSupported": {
-    "message": "WebAssembly ei ole tuettu selaimessasi tai se ei ole käytössä. WebAssembly vaaditaan, jotta voi käyttää Bitwardenia.",
+    "message": "WebAssembly ei ole tuettu selaimessasi tai se ei ole käytössä. WebAssembly vaaditaan, jotta voi käyttää Hecateia.",
     "description": "'WebAssembly' is a technical term and should not be translated."
   },
   "showMore": {
@@ -8326,7 +8326,7 @@
     "message": "Virhe: ei voi purkaa salausta"
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "Organisaatiosi ei enää käytä pääsalasanoja Bitwardeniin kirjautumiseen. Jatkaaksesi vahvista organisaatio ja verkkotunnus."
+    "message": "Organisaatiosi ei enää käytä pääsalasanoja Hecateiin kirjautumiseen. Jatkaaksesi vahvista organisaatio ja verkkotunnus."
   },
   "continueWithLogIn": {
     "message": "Jatka kirjautumisella"
@@ -8412,7 +8412,7 @@
     "message": "Aseta avausmenetelmä muuttaaksesi aikakatkaisutoimintoa"
   },
   "sessionTimeoutSuppressedByConnectedDevice": {
-    "message": "Bitwarden-työpöytäsovellus hallinnoi tätä. Avaa työpöytäsovellus muokataksesi."
+    "message": "Hecate-työpöytäsovellus hallinnoi tätä. Avaa työpöytäsovellus muokataksesi."
   },
   "percentageCompleted": {
     "message": "$PERCENT$ % valmis",
@@ -8505,13 +8505,13 @@
     "message": "Syötä useita sähköpostiosoitteita erottamalla ne pilkulla."
   },
   "emailPlaceholder": {
-    "message": "user@bitwarden.com , user@acme.com"
+    "message": "user@example.com , user@acme.com"
   },
   "emailPlaceholderMultiple": {
-    "message": "user@bitwarden.com, user@acme.com"
+    "message": "user@example.com, user@acme.com"
   },
   "downloadBitwardenApps": {
-    "message": "Lataa Bitwarden-sovellukset"
+    "message": "Lataa Hecate-sovellukset"
   },
   "emailProtected": {
     "message": "Sähköposti suojattu"
@@ -8530,7 +8530,7 @@
     "message": "Synchronize unlock with desktop"
   },
   "syncUnlockWithDesktopDescription1": {
-    "message": "The Bitwarden browser extension and desktop app lock and unlock together. Biometrics will be used if available."
+    "message": "The Hecate browser extension and desktop app lock and unlock together. Biometrics will be used if available."
   },
   "sharedUnlockUnavailableUntrustedDevice": {
     "message": "Jaettu avaus ei ole käytettävissä, koska valitsit, ettet muista tätä laitetta. Ota tämä asetus käyttöön yrittämällä kirjautua uudelleen."
@@ -8539,13 +8539,13 @@
     "message": "Uusi käyttöoikeus tarvitaan"
   },
   "sharedUnlockDesktopPermissionDesc": {
-    "message": "Jotta voit käyttää jaettua avausta, Bitwarden tarvitsee käyttöoikeuden viestiä työpöytäsovelluksen kanssa. Kun jatkat, selaimesi pyytää sinua hyväksymään sen."
+    "message": "Jotta voit käyttää jaettua avausta, Hecate tarvitsee käyttöoikeuden viestiä työpöytäsovelluksen kanssa. Kun jatkat, selaimesi pyytää sinua hyväksymään sen."
   },
   "sharedUnlockDesktopPermissionWarning": {
-    "message": "Bitwarden lukittuu ja latautuu uudelleen. Kun olet hyväksynyt, laajennus latautuu uudelleen ja lukitsee holvisi."
+    "message": "Hecate lukittuu ja latautuu uudelleen. Kun olet hyväksynyt, laajennus latautuu uudelleen ja lukitsee holvisi."
   },
   "biometricPermissionDesc": {
-    "message": "Jotta voit käyttää biometrista avausta, Bitwarden tarvitsee käyttöoikeuden viestiä työpöytäsovelluksen kanssa. Kun jatkat, selaimesi pyytää sinua hyväksymään sen."
+    "message": "Jotta voit käyttää biometrista avausta, Hecate tarvitsee käyttöoikeuden viestiä työpöytäsovelluksen kanssa. Kun jatkat, selaimesi pyytää sinua hyväksymään sen."
   },
   "enterMonth": {
     "message": "Anna kuukausi."
@@ -9048,15 +9048,15 @@
     "message": "Unable to determine item ID"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden has a new look",
+    "message": "Hecate has a new look",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Better experience, same trusted security. The Bitwarden vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
+    "message": "Better experience, same trusted security. The Hecate vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "A preview of the redesigned Bitwarden vault.",
+    "message": "A preview of the redesigned Hecate vault.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {

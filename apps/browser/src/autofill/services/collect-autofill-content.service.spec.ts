@@ -1724,7 +1724,7 @@ describe("CollectAutofillContentService", () => {
     });
   });
 
-  describe("Bitwarden autofill attribute settings", () => {
+  describe("Hecate autofill attribute settings", () => {
     const attributeMarkup = `
       <div>
         <input type="text" id="ignored-input" data-bwignore />

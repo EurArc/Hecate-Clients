@@ -30,7 +30,7 @@ function createPort(name = IPC_FOREGROUND_PORT_NAME, origin = "chrome-extension:
 
 function ipcMessage(destination: unknown, payload = [1, 2, 3]): IpcMessage {
   return {
-    type: "bitwarden-ipc-message",
+    type: "hecate-ipc-message",
     message: { destination, payload, topic: "topic" },
   } as IpcMessage;
 }

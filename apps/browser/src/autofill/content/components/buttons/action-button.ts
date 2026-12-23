@@ -4,7 +4,7 @@ import { html, TemplateResult } from "lit";
 import { Theme } from "@bitwarden/common/platform/enums";
 
 import { EventSecurity } from "../../../utils/event-security";
-import { border, themes, typography, spacing } from "../constants/styles";
+import { themes, typography, spacing } from "../constants/styles";
 import { Spinner } from "../icons";
 
 export type ActionButtonProps = {
@@ -65,7 +65,7 @@ const actionButtonStyles = ({
   align-items: center;
   justify-content: center;
   border: 1px solid transparent;
-  border-radius: ${border.radius.full};
+  border-radius: 3px;
   padding: ${spacing["1"]} ${spacing["3"]};
   width: ${fullWidth ? "100%" : "auto"};
   overflow: hidden;

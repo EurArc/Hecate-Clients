@@ -84,7 +84,7 @@ const optionsStyles = ({ theme, topOffset }: { theme: Theme; topOffset: number }
   /* top offset + line-height of dropdown button + top and bottom padding of button + border-width */
   top: calc(${topOffset}px + 20px + ${spacing["1"]} + ${spacing["1"]} + 1px);
   border: 1px solid ${themes[theme].secondary["500"]};
-  border-radius: 0.5rem;
+  border-radius: 4px;
   background-clip: padding-box;
   background-color: ${themes[theme].background.DEFAULT};
   padding: 0.25rem 0;

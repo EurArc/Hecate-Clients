@@ -39,7 +39,7 @@ const notificationConfirmationFooterStyles = ({ theme }: { theme: Theme }) => cs
   max-width: min-content;
 
   :last-child {
-    border-radius: 0 0 ${spacing["4"]} ${spacing["4"]};
+    border-radius: 0 0 4px 4px;
     padding-bottom: ${spacing[4]};
   }
 `;

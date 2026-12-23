@@ -92,13 +92,13 @@ const notificationContainerStyles = (theme: Theme) => css`
   position: absolute;
   right: 20px;
   border: 1px solid ${themes[theme].secondary["300"]};
-  border-radius: ${spacing["4"]};
+  border-radius: 4px;
   box-shadow: -2px 4px 6px 0px #0000001a;
   background-color: ${themes[theme].background.alt};
   width: 400px;
 
   [class*="${notificationHeaderClassPrefix}-"] {
-    border-radius: ${spacing["4"]} ${spacing["4"]} 0 0;
+    border-radius: 4px 4px 0 0;
   }
 
   [class*="${notificationBodyClassPrefix}-"] {

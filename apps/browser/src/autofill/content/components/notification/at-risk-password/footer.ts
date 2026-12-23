@@ -36,6 +36,6 @@ const atRiskNotificationFooterStyles = css`
   padding: ${spacing[2]} ${spacing[4]} ${spacing[4]} ${spacing[4]};
 
   :last-child {
-    border-radius: 0 0 ${spacing["4"]} ${spacing["4"]};
+    border-radius: 0 0 4px 4px;
   }
 `;

@@ -87,7 +87,7 @@ export class WebIpcTransport {
     await BrowserApi.tabSendMessage(
       { id: message.destination.Web.tab_id } as chrome.tabs.Tab,
       {
-        type: "bitwarden-ipc-message",
+        type: "hecate-ipc-message",
         message: {
           destination: message.destination,
           payload: [...message.payload],

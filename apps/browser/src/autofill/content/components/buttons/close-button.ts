@@ -4,7 +4,7 @@ import { html } from "lit";
 import { Theme } from "@bitwarden/common/platform/enums";
 
 import { I18n } from "../common-types";
-import { spacing, themes } from "../constants/styles";
+import { themes } from "../constants/styles";
 import { Close as CloseIcon } from "../icons";
 
 export type CloseButtonProps = {
@@ -28,7 +28,7 @@ export function CloseButton({ handleCloseNotification, i18n, theme }: CloseButto
 
 const closeButtonStyles = (theme: Theme) => css`
   border: 1px solid transparent;
-  border-radius: ${spacing["1"]};
+  border-radius: 3px;
   background-color: transparent;
   cursor: pointer;
   width: 36px;

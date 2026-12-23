@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { map, Observable } from "rxjs";
+import { filter, firstValueFrom, map, Observable } from "rxjs";
 
 import {
   GlobalState,
@@ -30,5 +30,8 @@ export class IntroCarouselService {
 
   async setIntroCarouselDismissed(): Promise<void> {
     await this.introCarouselState.update(() => true);
+    // The storage event can arrive after the write. Without this wait, the route guard
+    // still reads the old value and sends the user back to the introduction.
+    await firstValueFrom(this.introCarouselState$.pipe(filter((dismissed) => dismissed)));
   }
 }

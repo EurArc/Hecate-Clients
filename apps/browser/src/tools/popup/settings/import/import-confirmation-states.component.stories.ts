@@ -21,10 +21,10 @@ export default {
               openedExtensionTitle: "Opened the browser extension",
               somethingWentWrong: "Something went wrong...",
               openingExtensionError:
-                "We had trouble opening the Bitwarden browser extension. Click the button to open it now.",
+                "We had trouble opening the Hecate browser extension. Click the button to open it now.",
               openExtension: "Open extension",
               openingExtensionToolbarErrorPart1:
-                "We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon ",
+                "We had trouble opening the Hecate browser extension. Open the Hecate icon ",
               openingExtensionToolbarErrorPart2: " from the toolbar.",
               loading: "Loading",
             }),

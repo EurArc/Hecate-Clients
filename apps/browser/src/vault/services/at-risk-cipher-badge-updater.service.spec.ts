@@ -57,7 +57,7 @@ describe("AtRiskCipherBadgeUpdaterService", () => {
   });
 
   it("clears the tab state when there are no ciphers and no pending tasks", async () => {
-    const tab: Tab = { tabId: 1, url: "https://bitwarden.com" };
+    const tab: Tab = { tabId: 1, url: "https://eurarc.invalid/hecate" };
     const stateFunction = setState.mock.calls[0][1];
 
     const state = await firstValueFrom(stateFunction(tab));
@@ -66,7 +66,7 @@ describe("AtRiskCipherBadgeUpdaterService", () => {
   });
 
   it("sets state when there are pending tasks for the tab", async () => {
-    const tab: Tab = { tabId: 3, url: "https://bitwarden.com" };
+    const tab: Tab = { tabId: 3, url: "https://eurarc.invalid/hecate" };
     const stateFunction: BadgeStateFunction = setState.mock.calls[0][1];
     const pendingTasks: SecurityTask[] = [
       {

@@ -78,7 +78,7 @@ const colorizedPasswordStyles = (theme: Theme) => css`
   flex-wrap: wrap;
   align-items: center;
   width: 100%;
-  font-family: "Source Code Pro", ui-monospace, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 12px;
   font-weight: 400;
   line-height: 1.3;

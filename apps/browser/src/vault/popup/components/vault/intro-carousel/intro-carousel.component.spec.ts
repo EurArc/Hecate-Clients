@@ -57,12 +57,12 @@ describe("IntroCarouselComponent", () => {
     jest.mocked(consumeDefaultPasswordManagerSuccessToast).mockResolvedValue(true);
     jest
       .spyOn(mockI18nService, "t")
-      .mockReturnValue("Made Bitwarden your default browser password manager");
+      .mockReturnValue("Made Hecate your default browser password manager");
     await component.ngOnInit();
 
     expect(mockToastService.showToast).toHaveBeenCalledWith({
       variant: "success",
-      message: "Made Bitwarden your default browser password manager",
+      message: "Made Hecate your default browser password manager",
     });
   });
 

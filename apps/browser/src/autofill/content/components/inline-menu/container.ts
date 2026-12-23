@@ -3,7 +3,7 @@ import { html, TemplateResult } from "lit";
 
 import { Theme } from "@bitwarden/common/platform/enums";
 
-import { spacing, themes } from "../constants/styles";
+import { themes } from "../constants/styles";
 
 export type InlineMenuContainerProps = {
   children: TemplateResult | TemplateResult[];
@@ -22,7 +22,7 @@ const inlineMenuContainerStyles = (theme: Theme) => css`
   overflow: hidden;
   width: 100%;
   border: 1px solid ${themes[theme].secondary["300"]};
-  border-radius: ${spacing["1"]};
+  border-radius: 3px;
   background-color: ${themes[theme].background.DEFAULT};
   color: ${themes[theme].text.main};
 `;

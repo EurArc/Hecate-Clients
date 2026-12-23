@@ -63,7 +63,7 @@ const notificationBodyStyles = ({ isSafari, theme }: { isSafari: boolean; theme:
   font-weight: 400;
 
   :last-child {
-    border-radius: 0 0 ${spacing["4"]} ${spacing["4"]};
+    border-radius: 0 0 4px 4px;
   }
 
   ${isSafari ? scrollbarStyles(theme).safari : scrollbarStyles(theme).default}

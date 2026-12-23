@@ -6,7 +6,7 @@ import { IncomingMessage } from "@bitwarden/sdk-internal";
 import { WebIpcTransport } from "./web-ipc.transport";
 
 const message = {
-  type: "bitwarden-ipc-message",
+  type: "hecate-ipc-message",
   message: { destination: { BrowserBackground: { id: "Own" } }, payload: [1], topic: "topic" },
 };
 

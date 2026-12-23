@@ -14,7 +14,7 @@ describe("Messenger", () => {
     window.MessageChannel = MockMessageChannel as any;
     Object.defineProperty(window, "location", {
       value: {
-        origin: "https://bitwarden.com",
+        origin: "https://eurarc.invalid/hecate",
       },
       writable: true,
     });
@@ -84,10 +84,10 @@ describe("Messenger", () => {
       const port = new MessageChannel().port2;
       listener({
         isTrusted: true,
-        origin: "https://bitwarden.com",
+        origin: "https://eurarc.invalid/hecate",
         data: {
           ...createRequest(),
-          SENDER: "bitwarden-webauthn",
+          SENDER: "hecate-webauthn",
           senderId: "other",
           ...(dataOverrides ?? {}),
         },
@@ -143,8 +143,8 @@ describe("Messenger", () => {
       messengerB.handler = handlerB.handler;
 
       const event = new MessageEvent<MessageWithMetadata>("message", {
-        data: { ...createRequest(), SENDER: "bitwarden-webauthn", senderId: "other" },
-        origin: "https://bitwarden.com",
+        data: { ...createRequest(), SENDER: "hecate-webauthn", senderId: "other" },
+        origin: "https://eurarc.invalid/hecate",
         ports: [],
       });
       listener(event);
@@ -288,7 +288,7 @@ class MockMessagePort<T> {
   postMessage(message: T, port?: MessagePort) {
     const event = {
       isTrusted: true,
-      origin: "https://bitwarden.com",
+      origin: "https://eurarc.invalid/hecate",
       data: message,
       ports: port ? [port] : [],
     };

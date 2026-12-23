@@ -55,13 +55,13 @@ describe("WelcomePageComponent", () => {
 
   it("shows the success toast when the default password manager was applied", async () => {
     jest.mocked(consumeDefaultPasswordManagerSuccessToast).mockResolvedValue(true);
-    mockI18nService.t.mockReturnValue("Made Bitwarden your default browser password manager");
+    mockI18nService.t.mockReturnValue("Made Hecate your default browser password manager");
 
     await component.ngOnInit();
 
     expect(mockToastService.showToast).toHaveBeenCalledWith({
       variant: "success",
-      message: "Made Bitwarden your default browser password manager",
+      message: "Made Hecate your default browser password manager",
     });
   });
 

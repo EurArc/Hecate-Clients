@@ -107,7 +107,7 @@ const actionButtonStyles = (theme: Theme) => css`
   margin: 0;
   padding: ${spacing["2"]};
   border: none;
-  border-radius: ${spacing["1"]};
+  border-radius: 3px;
   background: transparent;
   cursor: pointer;
   text-align: left;

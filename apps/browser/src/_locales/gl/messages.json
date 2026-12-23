@@ -1,16 +1,16 @@
 {
   "appName": {
-    "message": "Bitwarden"
+    "message": "EurArc Hecate"
   },
   "appLogoLabel": {
-    "message": "Logotipo de Bitwarden"
+    "message": "Logotipo de EurArc Hecate"
   },
   "extName": {
-    "message": "Xestor de Contrasinais Bitwarden",
+    "message": "Xestor de Contrasinais EurArc Hecate",
     "description": "Extension name, MUST be less than 40 characters (Safari restriction)"
   },
   "extNameBeta": {
-    "message": "Bitwarden Xestor de Contrasinais Beta",
+    "message": "Hecate Xestor de Contrasinais Beta",
     "description": "Extension name for the beta channel, MUST be less than 40 characters (Safari restriction)"
   },
   "extDescV2": {
@@ -27,13 +27,13 @@
     "message": "Crea unha conta"
   },
   "welcomeToBitwarden": {
-    "message": "Welcome to Bitwarden"
+    "message": "Welcome to Hecate"
   },
   "createYourAccountOrLogIn": {
     "message": "Create your account or log in"
   },
   "newToBitwarden": {
-    "message": "Novo en Bitwarden?"
+    "message": "Novo en Hecate?"
   },
   "logInWithPasskey": {
     "message": "Iniciar sesión con Clave de acceso"
@@ -330,19 +330,19 @@
     "message": "Continuar á aplicación web?"
   },
   "continueToWebAppDesc": {
-    "message": "Descobre máis funcionalidades da túa conta de Bitwarden na aplicación web."
+    "message": "Descobre máis funcionalidades da túa conta de Hecate na aplicación web."
   },
   "continueToHelpCenter": {
     "message": "Ir ó Centro de Axuda?"
   },
   "continueToHelpCenterDesc": {
-    "message": "Aprende máis acerca de como usar Bitwarden no Centro de Axuda."
+    "message": "Aprende máis acerca de como usar Hecate no Centro de Axuda."
   },
   "continueToBrowserExtensionStore": {
     "message": "Ir á tenda de extensións do navegador?"
   },
   "continueToBrowserExtensionStoreDesc": {
-    "message": "Axuda a outros a saber que Bitwarden é o que buscan! Visita a tenda de extensións do navegador e déixanos a túa opinión."
+    "message": "Axuda a outros a saber que Hecate é o que buscan! Visita a tenda de extensións do navegador e déixanos a túa opinión."
   },
   "fingerprintPhrase": {
     "message": "Frase de pegada dixital",
@@ -359,43 +359,43 @@
     "message": "Pechar sesión"
   },
   "aboutBitwarden": {
-    "message": "Acerca de Bitwarden"
+    "message": "Acerca de Hecate"
   },
   "about": {
     "message": "Acerca de"
   },
   "moreFromBitwarden": {
-    "message": "Máis de Bitwarden"
+    "message": "Máis de Hecate"
   },
   "continueToBitwardenDotCom": {
-    "message": "Ir a bitwarden.com?"
+    "message": "Ir a EurArc?"
   },
   "bitwardenForBusiness": {
-    "message": "Bitwarden para Empresas"
+    "message": "Hecate para Empresas"
   },
   "bitwardenAuthenticator": {
-    "message": "Autenticador Bitwarden"
+    "message": "Autenticador Hecate"
   },
   "continueToAuthenticatorPageDesc": {
-    "message": "O Autenticador Bitwarden permite almacenar claves de autenticación e xerar códigos de un uso para fluxos de verificación en 2 pasos. Aprende máis en bitwarden.com"
+    "message": "O Autenticador Hecate permite almacenar claves de autenticación e xerar códigos de un uso para fluxos de verificación en 2 pasos. Aprende máis en EurArc"
   },
   "bitwardenSecretsManager": {
-    "message": "Xestor de Segredos de Bitwarden"
+    "message": "Xestor de Segredos de Hecate"
   },
   "continueToSecretsManagerPageDesc": {
-    "message": "Almacenar, xestionar e compartir de maneira segura segredos de desarrollo co Xestor de Segredos de Bitwarden. Aprende máis en bitwarden.com."
+    "message": "Almacenar, xestionar e compartir de maneira segura segredos de desarrollo co Xestor de Segredos de Hecate. Aprende máis en EurArc."
   },
   "passwordlessDotDev": {
     "message": "Passwordless.dev"
   },
   "continueToPasswordlessDotDevPageDesc": {
-    "message": "Crea experiencias de inicio de sesión cómodas e seguras libres de contrasinais tradicionais con Passwordless.dev. Descobre como en bitwarden.com."
+    "message": "Crea experiencias de inicio de sesión cómodas e seguras libres de contrasinais tradicionais con Passwordless.dev. Descobre como en EurArc."
   },
   "freeBitwardenFamilies": {
-    "message": "Plan Familiar Gratuíto Bitwarden"
+    "message": "Plan Familiar Gratuíto Hecate"
   },
   "freeBitwardenFamiliesPageDesc": {
-    "message": "Es candidato para Bitwarden Familiar Gratuíto. Troca esta oferta hoxe mesmo na aplicación web."
+    "message": "Es candidato para Hecate Familiar Gratuíto. Troca esta oferta hoxe mesmo na aplicación web."
   },
   "version": {
     "message": "Versión"
@@ -475,13 +475,13 @@
     "message": "Axuda e comentarios"
   },
   "helpCenter": {
-    "message": "Centro de axuda de Bitwarden"
+    "message": "Centro de axuda de Hecate"
   },
   "communityForums": {
-    "message": "Explorar os foros da comunidade de Bitwarden"
+    "message": "Explorar os foros da comunidade de Hecate"
   },
   "contactSupport": {
-    "message": "Contactar co soporte de Bitwarden"
+    "message": "Contactar co soporte de Hecate"
   },
   "sync": {
     "message": "Sincronizar"
@@ -503,7 +503,7 @@
     "message": "Xera automaticamente contrasinais fortes e únicos para os teus inicios de sesión."
   },
   "bitWebVaultApp": {
-    "message": "Aplicación web de Bitwarden"
+    "message": "Aplicación web de Hecate"
   },
   "select": {
     "message": "Seleccionar"
@@ -899,7 +899,7 @@
     "message": "Descarga e comparte o informe de diagnóstico con"
   },
   "bitwardenSupport": {
-    "message": "Asistencia de Bitwarden",
+    "message": "Asistencia de Hecate",
     "description": "Link text following the troubleshooting description sentence. 'Bitwarden' should not be translated."
   },
   "download": {
@@ -1116,10 +1116,10 @@
     "message": "Fai a verificación en 2 pasos imperceptible"
   },
   "totpHelper": {
-    "message": "Bitwarden pode gardar e encher códigos de verificación en 2 pasos. Copia e pega a clave neste campo."
+    "message": "Hecate pode gardar e encher códigos de verificación en 2 pasos. Copia e pega a clave neste campo."
   },
   "totpHelperWithCapture": {
-    "message": "Bitwarden pode gardar e encher códigos de verificación en 2 pasos. Preme a icona da cámara para extraer o código QR do autenticador desta web, ou copia e pega a clave neste campo."
+    "message": "Hecate pode gardar e encher códigos de verificación en 2 pasos. Preme a icona da cámara para extraer o código QR do autenticador desta web, ou copia e pega a clave neste campo."
   },
   "learnMoreAboutAuthenticators": {
     "message": "Aprende máis sobre autenticadores."
@@ -1368,7 +1368,7 @@
     "message": "Ir á configuración"
   },
   "notificationAddDesc": {
-    "message": "Debería Bitwarden lembrar este contrasinal?"
+    "message": "Debería Hecate lembrar este contrasinal?"
   },
   "notificationAddSave": {
     "message": "Gardar"
@@ -1404,11 +1404,11 @@
     }
   },
   "notificationLoginSaveConfirmation": {
-    "message": "gardado en Bitwarden.",
+    "message": "gardado en Hecate.",
     "description": "Shown to user after item is saved."
   },
   "notificationLoginUpdatedConfirmation": {
-    "message": "actualizado en Bitwarden.",
+    "message": "actualizado en Hecate.",
     "description": "Shown to user after item is updated."
   },
   "selectItemAriaLabel": {
@@ -1506,13 +1506,13 @@
     "message": "Ofrecer gardar e empregar Claves de acceso na caixa forte. Aplica a tódalas sesións iniciadas."
   },
   "notificationChangeDesc": {
-    "message": "Queres actualizar este contrasinal en Bitwarden?"
+    "message": "Queres actualizar este contrasinal en Hecate?"
   },
   "notificationChangeSave": {
     "message": "Actualizar"
   },
   "notificationUnlockDesc": {
-    "message": "Abre a caixa forte de Bitwarden para poder continuar co autoenchido."
+    "message": "Abre a caixa forte de Hecate para poder continuar co autoenchido."
   },
   "notificationUnlock": {
     "message": "Abrir"
@@ -1536,7 +1536,7 @@
     "message": "Autofill now works on more sites"
   },
   "fillAssistDefaultOnDialogBody": {
-    "message": "Fill assist is now on. It uses rules built for popular sites' login pages to help Bitwarden autofill more reliably. You can turn it off anytime in Settings."
+    "message": "Fill assist is now on. It uses rules built for popular sites' login pages to help Hecate autofill more reliably. You can turn it off anytime in Settings."
   },
   "goToSettings": {
     "message": "Go to Settings"
@@ -1816,7 +1816,7 @@
     "message": "Empregar a clave de cifrado da túa conta, derivada do teu nome de usuario e contrasinal, para cifrar o arquivo exportado e limitar o importado á conta de usuario actual."
   },
   "passwordProtectedOptionDescription": {
-    "message": "Crea un contrasinal para cifrar o arquivo exportado e importalo en calquera conta de Bitwarden empregando este contrasinal."
+    "message": "Crea un contrasinal para cifrar o arquivo exportado e importalo en calquera conta de Hecate empregando este contrasinal."
   },
   "exportTypeHeading": {
     "message": "Tipo de exportado"
@@ -1873,7 +1873,7 @@
     "message": "Engadir cartafol compartido"
   },
   "bitwardenForBusinessPageDesc": {
-    "message": "Bitwarden para Empresas permite compartir entradas da caixa forte empregando unha organización. Aprende máis en bitwarden.com."
+    "message": "Hecate para Empresas permite compartir entradas da caixa forte empregando unha organización. Aprende máis en EurArc."
   },
   "movedItemToOrg": {
     "message": "$ITEMNAME$ moveuse a $ORGNAME$",
@@ -2033,7 +2033,7 @@
     "message": "Xestionar plan"
   },
   "premiumManageAlert": {
-    "message": "Podes xestionar o teu plan na caixa forte web de bitwarden.com. Queres visitala agora?"
+    "message": "Podes xestionar o teu plan na caixa forte web de EurArc. Queres visitala agora?"
   },
   "premiumRefresh": {
     "message": "Actualizar o teu plan"
@@ -2081,7 +2081,7 @@
     "message": "Adquirir Prémium"
   },
   "premiumPurchaseAlertV2": {
-    "message": "Podes adquirir o plan Prémium dende os axustes de conta da aplicación web de Bitwarden."
+    "message": "Podes adquirir o plan Prémium dende os axustes de conta da aplicación web de Hecate."
   },
   "premiumFeatures": {
     "message": "Mellora a Prémium e recibe:"
@@ -2187,7 +2187,7 @@
     "message": "Aplicación de autenticación"
   },
   "authenticatorAppDescV2": {
-    "message": "Insire un código xerado por unha aplicación de autenticación coma Bitwarden Authenticator.",
+    "message": "Insire un código xerado por unha aplicación de autenticación coma Hecate Authenticator.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -2220,7 +2220,7 @@
     "message": "Entorno de aloxamento propio"
   },
   "selfHostedBaseUrlHint": {
-    "message": "Especifica a URL base do teu servidor Bitwarden de aloxamento propio. Ex.: https://bitwarden.compañia.com"
+    "message": "Especifica a URL base do teu servidor Hecate de aloxamento propio. Ex.: https://eurarc.invalid/hecatepañia.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "Para configuración avanzada, específica de forma independente a URL base de cada servizo."
@@ -2273,7 +2273,7 @@
     "message": "Atopa facilmente as suxestións de autorrelleno"
   },
   "autofillSpotlightDesc": {
-    "message": "Desactiva a configuración de autorrelleno do teu navegador para que non entre en conflito con Bitwarden."
+    "message": "Desactiva a configuración de autorrelleno do teu navegador para que non entre en conflito con Hecate."
   },
   "turnOffBrowserAutofill": {
     "message": "Desactivar o autorrelleno de $BROWSER$",
@@ -2333,7 +2333,7 @@
     "message": "Filter suggestions by entered field values"
   },
   "howDoesBitwardenProtectFromPhishing": {
-    "message": "Como protexe Bitwarden os teus datos contra o phishing?"
+    "message": "Como protexe Hecate os teus datos contra o phishing?"
   },
   "currentWebsite": {
     "message": "Sitio web actual"
@@ -2357,7 +2357,7 @@
     "message": "Amosar as chaves SSH como suxestións"
   },
   "showInlineMenuOnIconSelectionLabel": {
-    "message": "Amosar as suxestións ó premer a icona de Bitwarden"
+    "message": "Amosar as suxestións ó premer a icona de Hecate"
   },
   "showInlineMenuOnFormFieldsDescAlt": {
     "message": "Aplica a tódalas sesións iniciadas."
@@ -3293,7 +3293,7 @@
     "message": "Estás seguro de que queres rotar a chave de cifrado da túa conta?"
   },
   "updateEncryptionKeyWarning": {
-    "message": "Despois de actualizar a túa chave de cifrado, débese pechar sesión e volver iniciar sesión en todas as aplicacións de Bitwarden que esteas usando actualmente (como a aplicación móbil ou as extensións do navegador). Se non pechas sesión e volves iniciar sesión (o que descarga a túa nova chave de cifrado), poderían corromperse os datos. Intentaremos pechar a túa sesión automaticamente, pero podería atrasarse."
+    "message": "Despois de actualizar a túa chave de cifrado, débese pechar sesión e volver iniciar sesión en todas as aplicacións de Hecate que esteas usando actualmente (como a aplicación móbil ou as extensións do navegador). Se non pechas sesión e volves iniciar sesión (o que descarga a túa nova chave de cifrado), poderían corromperse os datos. Intentaremos pechar a túa sesión automaticamente, pero podería atrasarse."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "Calquera exportación restrinxida da conta que teñas gardada quedará invalidada."
@@ -3321,10 +3321,10 @@
     "message": "Crear PIN"
   },
   "setYourPinCode": {
-    "message": "Crea un PIN para abrir a caixa forte. Se algunha vez pechas a sesión en Bitwarden perderase a configuración deste PIN."
+    "message": "Crea un PIN para abrir a caixa forte. Se algunha vez pechas a sesión en Hecate perderase a configuración deste PIN."
   },
   "setPinCode": {
-    "message": "Podes usar este PIN para desbloquear Bitwarden. O teu PIN restablecerase se algunha vez pechas completamente a sesión na aplicación."
+    "message": "Podes usar este PIN para desbloquear Hecate. O teu PIN restablecerase se algunha vez pechas completamente a sesión na aplicación."
   },
   "pinRequired": {
     "message": "PIN requirido."
@@ -3345,7 +3345,7 @@
     "message": "Agardando pola confirmación do escritorio"
   },
   "awaitDesktopDesc": {
-    "message": "Por favor confirma o uso de biometría na aplicación de escritorio de Bitwarden para activar a biometría no navegador."
+    "message": "Por favor confirma o uso de biometría na aplicación de escritorio de Hecate para activar a biometría no navegador."
   },
   "lockWithMasterPassOnRestart": {
     "message": "Bloquear con contrasinal mestre ó pechar o navegador"
@@ -3460,7 +3460,7 @@
     "message": "O formulario está aloxado nun dominio diferente da URI que gardaches. Clica Aceptar para autoencher igualmente, ou Cancelar para parar."
   },
   "autofillIframeWarningTip": {
-    "message": "Para prever este aviso no futuro, garda este URI, $HOSTNAME$, na túa entrada en Bitwarden para este sitio.",
+    "message": "Para prever este aviso no futuro, garda este URI, $HOSTNAME$, na túa entrada en Hecate para este sitio.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -3469,7 +3469,7 @@
     }
   },
   "topLayerHijackWarning": {
-    "message": "Esta páxina está a interferir coa experiencia de Bitwarden. O menú integrado de Bitwarden desactivouse temporalmente como medida de seguridade."
+    "message": "Esta páxina está a interferir coa experiencia de Hecate. O menú integrado de Hecate desactivouse temporalmente como medida de seguridade."
   },
   "setMasterPassword": {
     "message": "Definir contrasinal mestre"
@@ -3526,7 +3526,7 @@
     "message": "Este contrasinal mestre non cumpre cas directivas."
   },
   "receiveMarketingEmails": {
-    "message": "Recibe actualizacións de Bitwarden na túa caixa de entrada."
+    "message": "Recibe actualizacións de Hecate na túa caixa de entrada."
   },
   "unsubscribe": {
     "message": "Cancelar subscrición"
@@ -3571,13 +3571,13 @@
     "message": "Integración co navegador non configurada"
   },
   "desktopIntegrationDisabledDesc": {
-    "message": "A integración co navegador non está activada na app de escritorio de Bitwarden. Por favor configúraa dende os axustes da app de escritorio."
+    "message": "A integración co navegador non está activada na app de escritorio de Hecate. Por favor configúraa dende os axustes da app de escritorio."
   },
   "startDesktopTitle": {
-    "message": "Abrir a app de escritorio de Bitwarden"
+    "message": "Abrir a app de escritorio de Hecate"
   },
   "startDesktopDesc": {
-    "message": "Para poder empregar a biometría a aplicación de escritorio de Bitwarden debe estar executada."
+    "message": "Para poder empregar a biometría a aplicación de escritorio de Hecate debe estar executada."
   },
   "errorEnableBiometricTitle": {
     "message": "Non foi posible activar a biometría"
@@ -3637,7 +3637,7 @@
     "message": "Permiso non proporcionado"
   },
   "nativeMessagingPermissionErrorDesc": {
-    "message": "Sen permiso para comunicarse coa aplicación de escritorio de Bitwarden, non podemos proporcionar biometría na extensión do navegador. Por favor, téntao de novo."
+    "message": "Sen permiso para comunicarse coa aplicación de escritorio de Hecate, non podemos proporcionar biometría na extensión do navegador. Por favor, téntao de novo."
   },
   "nativeMessagingPermissionSidebarTitle": {
     "message": "Erro na solicitude de permiso"
@@ -3674,7 +3674,7 @@
     "message": "Dominios excluídos"
   },
   "excludedDomainsDesc": {
-    "message": "Bitwarden non ofrecerá gardar contas para estes dominios. Recarga a páxina para que os cambios fagan efecto."
+    "message": "Hecate non ofrecerá gardar contas para estes dominios. Recarga a páxina para que os cambios fagan efecto."
   },
   "blockedDomainsDesc": {
     "message": "O autoenchido e outras funcións relacionadas non estarán dispoñibles para estas webs. Debes recargar a páxina para que os cambios teñan efecto."
@@ -3806,24 +3806,24 @@
     "message": "Ilustración dunha lista de inicios de sesión que están en risco."
   },
   "welcomeDialogGraphicAlt": {
-    "message": "Ilustración do deseño da páxina do cofre de Bitwarden."
+    "message": "Ilustración do deseño da páxina do cofre de Hecate."
   },
   "generatePasswordSlideDesc": {
-    "message": "Xera rapidamente un contrasinal forte e único co menú de autorrelleno de Bitwarden no sitio en risco.",
+    "message": "Xera rapidamente un contrasinal forte e único co menú de autorrelleno de Hecate no sitio en risco.",
     "description": "Description of the generate password slide on the at-risk password page carousel"
   },
   "generatePasswordSlideImgAltPeriod": {
-    "message": "Ilustración do menú de autorrelleno de Bitwarden mostrando un contrasinal xerado."
+    "message": "Ilustración do menú de autorrelleno de Hecate mostrando un contrasinal xerado."
   },
   "updateInBitwarden": {
-    "message": "Actualizar en Bitwarden"
+    "message": "Actualizar en Hecate"
   },
   "updateInBitwardenSlideDesc": {
-    "message": "Bitwarden pedirache entón que actualices o contrasinal no xestor de contrasinais.",
+    "message": "Hecate pedirache entón que actualices o contrasinal no xestor de contrasinais.",
     "description": "Description of the update in Bitwarden slide on the at-risk password page carousel"
   },
   "updateInBitwardenSlideImgAltPeriod": {
-    "message": "Ilustración dunha notificación de Bitwarden que solicita ao usuario actualizar o inicio de sesión."
+    "message": "Ilustración dunha notificación de Hecate que solicita ao usuario actualizar o inicio de sesión."
   },
   "turnOnAutofill": {
     "message": "Activar autorrelleno"
@@ -4393,10 +4393,10 @@
     "message": "Erro ao obter os datos de autorrelleno"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Bitwarden non puido descifrar o elemento do cofre listado a continuación. Contacta coa asistencia ao cliente de Bitwarden e proporciona o ID do elemento a continuación para ver se se pode recuperar."
+    "message": "Hecate non puido descifrar o elemento do cofre listado a continuación. Contacta coa asistencia ao cliente de Hecate e proporciona o ID do elemento a continuación para ver se se pode recuperar."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Bitwarden non puido descifrar os elementos do cofre listados a continuación. Contacta coa asistencia ao cliente de Bitwarden e proporciona os ID dos elementos a continuación para ver se se poden recuperar."
+    "message": "Hecate non puido descifrar os elementos do cofre listados a continuación. Contacta coa asistencia ao cliente de Hecate e proporciona os ID dos elementos a continuación para ver se se poden recuperar."
   },
   "itemId": {
     "message": "ID do elemento",
@@ -4506,11 +4506,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Xerado por Bitwarden.",
+    "message": "Xerado por Hecate.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "Web: $WEBSITE$. Xerada por Bitwarden.",
+    "message": "Web: $WEBSITE$. Xerada por Hecate.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -4732,7 +4732,7 @@
     "message": "Enviouse unha notificación ó teu dispositivo."
   },
   "notificationSentDevicePart1": {
-    "message": "Desbloquea Bitwarden no teu dispositivo ou na"
+    "message": "Desbloquea Hecate no teu dispositivo ou na"
   },
   "notificationSentDeviceAnchor": {
     "message": "aplicación web"
@@ -5353,7 +5353,7 @@
     "message": "Import successful"
   },
   "importConfirmationBody": {
-    "message": "You’ve successfully imported $AMOUNT$ items into Bitwarden.",
+    "message": "You’ve successfully imported $AMOUNT$ items into Hecate.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -5362,7 +5362,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "You’ve successfully imported 1 item into Bitwarden."
+    "message": "You’ve successfully imported 1 item into Hecate."
   },
   "importConfirmationTipLabel": {
     "message": "Tip:"
@@ -5407,13 +5407,13 @@
     "message": "Something went wrong..."
   },
   "openingExtensionError": {
-    "message": "We had trouble opening the Bitwarden browser extension. Click the button to open it now."
+    "message": "We had trouble opening the Hecate browser extension. Click the button to open it now."
   },
   "openExtension": {
     "message": "Open extension"
   },
   "openingExtensionToolbarErrorPart1": {
-    "message": "We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon ",
+    "message": "We had trouble opening the Hecate browser extension. Open the Hecate icon ",
     "description": "This will be used as part of a larger sentence, broken up to include the Bitwarden icon. The full sentence will read 'We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon [Bitwarden Icon] from the toolbar.'"
   },
   "openingExtensionToolbarErrorPart2": {
@@ -5759,7 +5759,7 @@
     "message": "Secure by design"
   },
   "importDataSecureByDesignBody": {
-    "message": "End-to-end encrypted handoff. Bitwarden never sees your $VENDOR$ login details.",
+    "message": "End-to-end encrypted handoff. Hecate never sees your $VENDOR$ login details.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5934,7 +5934,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "ficheiro aquí a Bitwarden.",
+    "message": "ficheiro aquí a Hecate.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -6503,7 +6503,7 @@
     "message": "Log in with SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Switch to the SSO sign-in page to finish importing into Bitwarden."
+    "message": "Switch to the SSO sign-in page to finish importing into Hecate."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Encryption key transfer"
@@ -6728,7 +6728,7 @@
     "message": "Activar conta"
   },
   "bitwardenAccount": {
-    "message": "Conta de Bitwarden"
+    "message": "Conta de Hecate"
   },
   "availableAccounts": {
     "message": "Contas dispoñibles"
@@ -6774,7 +6774,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "A detección de coincidencia de URI é como Bitwarden identifica as suxestións de autorrelleno.",
+    "message": "A detección de coincidencia de URI é como Hecate identifica as suxestións de autorrelleno.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6818,15 +6818,15 @@
     "description": "Body content for dialog which asks if the user wants to proceed to the browser's keyboard shortcut settings page"
   },
   "overrideDefaultBrowserAutofillTitle": {
-    "message": "Facer de Bitwarden o teu xestor de contrasinais por defecto?",
+    "message": "Facer de Hecate o teu xestor de contrasinais por defecto?",
     "description": "Dialog title facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutofillDescription": {
-    "message": "Ignorar esta opción pode causar conflitos entre Bitwarden e o xestor de contrasinais do teu navegador.",
+    "message": "Ignorar esta opción pode causar conflitos entre Hecate e o xestor de contrasinais do teu navegador.",
     "description": "Dialog message facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutoFillSettings": {
-    "message": "Facer de Bitwarden o teu xestor de contrasinais por defecto",
+    "message": "Facer de Hecate o teu xestor de contrasinais por defecto",
     "description": "Label for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerCalloutTitle": {
@@ -6834,7 +6834,7 @@
     "description": "Title for the callout that prompts users to set Bitwarden as their default password manager"
   },
   "defaultPasswordManagerCalloutDesc": {
-    "message": "Pediráseche que concedas un permiso do navegador $BROWSER$ para facer de Bitwarden o teu xestor de contrasinais predeterminado.",
+    "message": "Pediráseche que concedas un permiso do navegador $BROWSER$ para facer de Hecate o teu xestor de contrasinais predeterminado.",
     "description": "Description for the callout that prompts users to set Bitwarden as their default password manager",
     "placeholders": {
       "browser": {
@@ -6844,11 +6844,11 @@
     }
   },
   "privacyPermissionAdditionNotGrantedTitle": {
-    "message": "Non se puido facer de Bitwarden o xestor de contrasinais por defecto",
+    "message": "Non se puido facer de Hecate o xestor de contrasinais por defecto",
     "description": "Title for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "privacyPermissionAdditionNotGrantedDescription": {
-    "message": "Debes conceder ó navegador permisos de privacidade sobre Bitwarden para facelo o xestor de contrasinais por defecto.",
+    "message": "Debes conceder ó navegador permisos de privacidade sobre Hecate para facelo o xestor de contrasinais por defecto.",
     "description": "Description for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "makeDefault": {
@@ -6856,10 +6856,10 @@
     "description": "Button text for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerPromptTitle": {
-    "message": "Fai de Bitwarden o xestor de contrasinais predeterminado do teu navegador"
+    "message": "Fai de Hecate o xestor de contrasinais predeterminado do teu navegador"
   },
   "defaultPasswordManagerPromptTitleV2": {
-    "message": "Fai de Bitwarden o teu xestor de contrasinais predeterminado",
+    "message": "Fai de Hecate o teu xestor de contrasinais predeterminado",
     "description": "Label for the setting to make Bitwarden the default password manager"
   },
   "defaultPasswordManagerSettingHintV2": {
@@ -6871,13 +6871,13 @@
     "description": "Link text to browser autofill settings in the default password manager setting hint."
   },
   "defaultPasswordManagerPromptStep2AfterAllow": {
-    "message": "desde o aviso do navegador para dar permiso a Bitwarden para cambiar a túa configuración."
+    "message": "desde o aviso do navegador para dar permiso a Hecate para cambiar a túa configuración."
   },
   "defaultPasswordManagerPromptStep3": {
     "message": "Desactivaremos o xestor de contrasinais integrado do teu navegador para que poidas gozar dunha experiencia de inicio de sesión segura."
   },
   "defaultPasswordManagerSuccessToast": {
-    "message": "Bitwarden convertido no teu xestor de contrasinais predeterminado do navegador"
+    "message": "Hecate convertido no teu xestor de contrasinais predeterminado do navegador"
   },
   "allow": {
     "message": "Permitir",
@@ -7255,16 +7255,16 @@
     "message": "Descargar adxunto"
   },
   "downloadBitwarden": {
-    "message": "Descargar Bitwarden"
+    "message": "Descargar Hecate"
   },
   "downloadBitwardenOnAllDevices": {
-    "message": "Descargar Bitwarden en todos os dispositivos"
+    "message": "Descargar Hecate en todos os dispositivos"
   },
   "getTheMobileApp": {
     "message": "Obtén a aplicación móbil"
   },
   "getTheMobileAppDesc": {
-    "message": "Accede aos teus contrasinais en movemento coa aplicación móbil de Bitwarden."
+    "message": "Accede aos teus contrasinais en movemento coa aplicación móbil de Hecate."
   },
   "getTheDesktopApp": {
     "message": "Obtén a aplicación de escritorio"
@@ -7273,7 +7273,7 @@
     "message": "Accede ao teu cofre sen un navegador e despois configura o desbloqueo con biometría para acelerar o desbloqueo tanto na aplicación de escritorio como na extensión do navegador."
   },
   "downloadFromBitwardenNow": {
-    "message": "Descarga desde bitwarden.com agora"
+    "message": "Descarga desde EurArc agora"
   },
   "getItOnGooglePlay": {
     "message": "Consíguelo en Google Play"
@@ -7325,7 +7325,7 @@
     "message": "Clave de autenticación"
   },
   "authenticatorKeyDescription": {
-    "message": "Bitwarden stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
+    "message": "Hecate stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
   },
   "deleteAuthenticatorKey": {
     "message": "Delete authenticator key"
@@ -7831,7 +7831,7 @@
     "description": "Notification message for when a password has been regenerated"
   },
   "saveToBitwarden": {
-    "message": "Gardar en Bitwarden",
+    "message": "Gardar en Hecate",
     "description": "Confirmation message for saving a login to Bitwarden"
   },
   "spaceCharacterDescriptor": {
@@ -8069,13 +8069,13 @@
     "message": "Use folders to organize vault items. They're just for you. No one else will see or use them."
   },
   "introCarouselLabel": {
-    "message": "Benvido a Bitwarden"
+    "message": "Benvido a Hecate"
   },
   "securityPrioritized": {
     "message": "Seguridade, priorizada"
   },
   "securityPrioritizedBody": {
-    "message": "Garda inicios de sesión, tarxetas e identidades no teu cofre seguro. Bitwarden usa cifrado de extremo a extremo de coñecemento cero para protexer o que é importante para ti."
+    "message": "Garda inicios de sesión, tarxetas e identidades no teu cofre seguro. Hecate usa cifrado de extremo a extremo de coñecemento cero para protexer o que é importante para ti."
   },
   "quickLogin": {
     "message": "Inicio de sesión rápido e sinxelo"
@@ -8093,7 +8093,7 @@
     "message": "Os teus datos, cando e onde os necesites"
   },
   "secureDevicesBody": {
-    "message": "Garda contrasinais ilimitados en dispositivos ilimitados coas aplicacións móbiles, de navegador e de escritorio de Bitwarden."
+    "message": "Garda contrasinais ilimitados en dispositivos ilimitados coas aplicacións móbiles, de navegador e de escritorio de Hecate."
   },
   "nudgeBadgeAria": {
     "message": "1 notificación"
@@ -8102,7 +8102,7 @@
     "message": "Importar contrasinais existentes"
   },
   "emptyVaultNudgeBody": {
-    "message": "Usa o importador para transferir rapidamente inicios de sesión a Bitwarden sen engadilos manualmente."
+    "message": "Usa o importador para transferir rapidamente inicios de sesión a Hecate sen engadilos manualmente."
   },
   "emptyVaultNudgeButton": {
     "message": "Importar agora"
@@ -8214,7 +8214,7 @@
     "message": "Acerca desta configuración"
   },
   "permitCipherDetailsDescription": {
-    "message": "Bitwarden usará os URI de inicio de sesión gardados para identificar que icona ou URL de cambio de contrasinal se debe usar para mellorar a túa experiencia. Non se recolle nin garda información cando usas este servizo."
+    "message": "Hecate usará os URI de inicio de sesión gardados para identificar que icona ou URL de cambio de contrasinal se debe usar para mellorar a túa experiencia. Non se recolle nin garda información cando usas este servizo."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "Engade 3 botóns de copia rápida xunto aos elementos para copiar o teu nome de usuario, contrasinal ou código de verificación ao portapapeis."
@@ -8223,7 +8223,7 @@
     "message": "Non tes permisos para ver esta páxina. Proba a iniciar sesión cunha conta diferente."
   },
   "wasmNotSupported": {
-    "message": "WebAssembly non é compatible co teu navegador ou non está activado. WebAssembly é necesario para usar a aplicación Bitwarden.",
+    "message": "WebAssembly non é compatible co teu navegador ou non está activado. WebAssembly é necesario para usar a aplicación Hecate.",
     "description": "'WebAssembly' is a technical term and should not be translated."
   },
   "showMore": {
@@ -8326,7 +8326,7 @@
     "message": "Erro: Non se pode descifrar"
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "A túa organización xa non usa contrasinais mestres para iniciar sesión en Bitwarden. Para continuar, verifica a organización e o dominio."
+    "message": "A túa organización xa non usa contrasinais mestres para iniciar sesión en Hecate. Para continuar, verifica a organización e o dominio."
   },
   "continueWithLogIn": {
     "message": "Continuar co inicio de sesión"
@@ -8412,7 +8412,7 @@
     "message": "Establece un método de desbloqueo para cambiar a túa acción de tempo de espera"
   },
   "sessionTimeoutSuppressedByConnectedDevice": {
-    "message": "Xestionado pola aplicación de escritorio Bitwarden. Abre a aplicación de escritorio para editar."
+    "message": "Xestionado pola aplicación de escritorio Hecate. Abre a aplicación de escritorio para editar."
   },
   "percentageCompleted": {
     "message": "$PERCENT$% completado",
@@ -8505,13 +8505,13 @@
     "message": "Introduce varios correos electrónicos separándoos cunha coma."
   },
   "emailPlaceholder": {
-    "message": "user@bitwarden.com , user@acme.com"
+    "message": "user@example.com , user@acme.com"
   },
   "emailPlaceholderMultiple": {
-    "message": "user@bitwarden.com, user@acme.com"
+    "message": "user@example.com, user@acme.com"
   },
   "downloadBitwardenApps": {
-    "message": "Descargar aplicacións de Bitwarden"
+    "message": "Descargar aplicacións de Hecate"
   },
   "emailProtected": {
     "message": "Correo electrónico protexido"
@@ -8530,7 +8530,7 @@
     "message": "Synchronize unlock with desktop"
   },
   "syncUnlockWithDesktopDescription1": {
-    "message": "The Bitwarden browser extension and desktop app lock and unlock together. Biometrics will be used if available."
+    "message": "The Hecate browser extension and desktop app lock and unlock together. Biometrics will be used if available."
   },
   "sharedUnlockUnavailableUntrustedDevice": {
     "message": "O desbloqueo compartido non está dispoñible porque escolliches non lembrar este dispositivo. Para activar esta configuración, proba a iniciar sesión de novo."
@@ -8539,13 +8539,13 @@
     "message": "Necesítase un novo permiso"
   },
   "sharedUnlockDesktopPermissionDesc": {
-    "message": "Para usar o desbloqueo compartido, Bitwarden necesita permiso para comunicarse coa aplicación de escritorio. Cando continúes, o teu navegador pedirache que o aprobes."
+    "message": "Para usar o desbloqueo compartido, Hecate necesita permiso para comunicarse coa aplicación de escritorio. Cando continúes, o teu navegador pedirache que o aprobes."
   },
   "sharedUnlockDesktopPermissionWarning": {
-    "message": "Bitwarden bloquearase e recargarase. Despois de aprobar, a extensión recargarase e bloqueará o teu cofre."
+    "message": "Hecate bloquearase e recargarase. Despois de aprobar, a extensión recargarase e bloqueará o teu cofre."
   },
   "biometricPermissionDesc": {
-    "message": "Para usar o desbloqueo biométrico, Bitwarden necesita permiso para comunicarse coa aplicación de escritorio. Cando continúes, o teu navegador pedirache que o aprobes."
+    "message": "Para usar o desbloqueo biométrico, Hecate necesita permiso para comunicarse coa aplicación de escritorio. Cando continúes, o teu navegador pedirache que o aprobes."
   },
   "enterMonth": {
     "message": "Introduce o mes."
@@ -9048,15 +9048,15 @@
     "message": "Unable to determine item ID"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden has a new look",
+    "message": "Hecate has a new look",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Better experience, same trusted security. The Bitwarden vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
+    "message": "Better experience, same trusted security. The Hecate vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "A preview of the redesigned Bitwarden vault.",
+    "message": "A preview of the redesigned Hecate vault.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {

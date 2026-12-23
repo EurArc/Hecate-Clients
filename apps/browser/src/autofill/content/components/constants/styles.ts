@@ -6,61 +6,61 @@ const lightTheme = {
   transparent: {
     hover: `rgb(0 0 0 / 0.02)`,
   },
-  shadow: `rgba(168 179 200)`,
+  shadow: `rgba(202, 209, 209)`,
   primary: {
-    100: `rgba(219, 229, 246)`,
-    300: `rgba(121, 161, 233)`,
-    600: `rgba(23, 93, 220)`,
-    700: `rgba(26, 65, 172)`,
+    100: `rgba(225, 240, 242)`,
+    300: `rgba(164, 207, 212)`,
+    600: `rgba(11, 59, 64)`,
+    700: `rgba(21, 78, 84)`,
   },
   secondary: {
-    100: `rgba(230, 233, 239)`,
-    300: `rgba(168, 179, 200)`,
-    500: `rgba(90, 109, 145)`,
-    600: `rgba(83, 99, 131)`,
-    700: `rgba(63, 75, 99)`,
+    100: `rgba(240, 243, 243)`,
+    300: `rgba(202, 209, 209)`,
+    500: `rgba(127, 137, 138)`,
+    600: `rgba(103, 115, 116)`,
+    700: `rgba(77, 88, 89)`,
   },
   success: {
-    100: `rgba(219, 229, 246)`,
-    600: `rgba(121, 161, 233)`,
-    700: `rgba(26, 65, 172)`,
+    100: `rgba(219, 244, 227)`,
+    600: `rgba(33, 103, 64)`,
+    700: `rgba(29, 81, 51)`,
   },
   danger: {
-    100: `rgba(255, 236, 239)`,
-    600: `rgba(203, 38, 58)`,
-    700: `rgba(149, 27, 42)`,
+    100: `rgba(253, 231, 228)`,
+    600: `rgba(165, 46, 46)`,
+    700: `rgba(129, 38, 37)`,
   },
   warning: {
-    100: `rgba(255, 248, 228)`,
-    600: `rgba(255, 191, 0)`,
-    700: `rgba(172, 88, 0)`,
+    100: `rgba(255, 237, 216)`,
+    600: `rgba(131, 86, 13)`,
+    700: `rgba(101, 66, 14)`,
   },
   info: {
-    100: `rgba(219, 229, 246)`,
-    600: `rgba(121, 161, 233)`,
-    700: `rgba(26, 65, 172)`,
+    100: `rgba(225, 239, 251)`,
+    600: `rgba(29, 94, 141)`,
+    700: `rgba(26, 74, 110)`,
   },
   art: {
-    primary: `rgba(2, 15, 102)`,
-    accent: `rgba(44, 221, 223)`,
+    primary: `rgba(11, 59, 64)`,
+    accent: `rgba(124, 181, 187)`,
   },
   text: {
-    main: `rgba(27, 32, 41)`,
-    muted: `rgba(90, 109, 145)`,
+    main: `rgba(33, 41, 41)`,
+    muted: `rgba(77, 88, 89)`,
     contrast: `rgba(255, 255, 255)`,
     alt2: `rgba(255, 255, 255)`,
-    code: `rgba(192, 17, 118)`,
+    code: `rgba(32, 99, 106)`,
   },
   background: {
     DEFAULT: `rgba(255, 255, 255)`,
-    alt: `rgba(243, 246, 249)`,
-    alt2: `rgba(23, 92, 219)`,
-    alt3: `rgba(26, 65, 172)`,
-    alt4: `rgba(2, 15, 102)`,
+    alt: `rgba(248, 249, 250)`,
+    alt2: `rgba(11, 59, 64)`,
+    alt3: `rgba(21, 78, 84)`,
+    alt4: `rgba(5, 39, 42)`,
   },
-  brandLogo: `rgba(23, 93, 220)`,
-  passwordSpecial: `rgba(184, 0, 23)`,
-  passwordNumber: `rgba(20, 82, 193)`,
+  brandLogo: `rgba(11, 59, 64)`,
+  passwordSpecial: `rgba(165, 46, 46)`,
+  passwordNumber: `rgba(32, 99, 106)`,
 };
 
 const darkTheme = {
@@ -69,59 +69,59 @@ const darkTheme = {
   },
   shadow: `rgba(0, 0, 0)`,
   primary: {
-    100: `rgba(26, 39, 78)`,
-    300: `rgba(26, 65, 172)`,
-    600: `rgba(101, 171, 255)`,
-    700: `rgba(170, 195, 239)`,
+    100: `rgba(21, 78, 84)`,
+    300: `rgba(32, 99, 106)`,
+    600: `rgba(164, 207, 212)`,
+    700: `rgba(198, 226, 229)`,
   },
   secondary: {
-    100: `rgba(48, 57, 70)`,
-    300: `rgba(82, 91, 106)`,
-    500: `rgba(121, 128, 142)`,
-    600: `rgba(143, 152, 166)`,
-    700: `rgba(158, 167, 181)`,
+    100: `rgba(33, 41, 41)`,
+    300: `rgba(57, 67, 68)`,
+    500: `rgba(107, 118, 119)`,
+    600: `rgba(148, 157, 158)`,
+    700: `rgba(202, 209, 209)`,
   },
   success: {
-    100: `rgba(11, 111, 21)`,
-    600: `rgba(107, 241, 120)`,
-    700: `rgba(191, 236, 195)`,
+    100: `rgba(24, 62, 39)`,
+    600: `rgba(149, 218, 172)`,
+    700: `rgba(186, 232, 200)`,
   },
   danger: {
-    100: `rgba(149, 27, 42)`,
-    600: `rgba(255, 78, 99)`,
-    700: `rgba(255, 236, 239)`,
+    100: `rgba(101, 32, 30)`,
+    600: `rgba(245, 173, 167)`,
+    700: `rgba(250, 207, 202)`,
   },
   warning: {
-    100: `rgba(172, 88, 0)`,
-    600: `rgba(255, 191, 0)`,
-    700: `rgba(255, 248, 228)`,
+    100: `rgba(79, 52, 13)`,
+    600: `rgba(250, 196, 129)`,
+    700: `rgba(255, 219, 175)`,
   },
   info: {
-    100: `rgba(26, 65, 172)`,
-    600: `rgba(121, 161, 233)`,
-    700: `rgba(219, 229, 246)`,
+    100: `rgba(21, 58, 86)`,
+    600: `rgba(158, 202, 239)`,
+    700: `rgba(195, 223, 247)`,
   },
   art: {
-    primary: `rgba(243, 246, 249)`,
-    accent: `rgba(44, 221, 233)`,
+    primary: `rgba(225, 240, 242)`,
+    accent: `rgba(124, 181, 187)`,
   },
   text: {
-    main: `rgba(243, 246, 249)`,
-    muted: `rgba(136, 152, 181)`,
-    contrast: `rgba(18 26 39)`,
+    main: `rgba(224, 229, 229)`,
+    muted: `rgba(202, 209, 209)`,
+    contrast: `rgba(11, 17, 18)`,
     alt2: `rgba(255, 255, 255)`,
-    code: `rgba(255, 143, 208)`,
+    code: `rgba(164, 207, 212)`,
   },
   background: {
-    DEFAULT: `rgba(32, 39, 51)`,
-    alt: `rgba(18, 26, 39)`,
-    alt2: `rgba(47, 52, 61)`,
-    alt3: `rgba(48, 57, 70)`,
-    alt4: `rgba(18, 26, 39)`,
+    DEFAULT: `rgba(20, 27, 28)`,
+    alt: `rgba(11, 17, 18)`,
+    alt2: `rgba(25, 33, 34)`,
+    alt3: `rgba(33, 41, 41)`,
+    alt4: `rgba(11, 17, 18)`,
   },
-  brandLogo: `rgba(255, 255, 255)`,
-  passwordSpecial: `rgba(255, 141, 133)`,
-  passwordNumber: `rgba(111, 157, 241)`,
+  brandLogo: `rgba(225, 240, 242)`,
+  passwordSpecial: `rgba(245, 173, 167)`,
+  passwordNumber: `rgba(164, 207, 212)`,
 };
 
 export const themes = {
@@ -142,7 +142,7 @@ export const spacing = {
 
 export const border = {
   radius: {
-    large: `8px`,
+    large: `4px`,
     full: `9999px`,
   },
 };
@@ -161,7 +161,7 @@ export const typography = {
   helperMedium: `
     line-height: 16px;
     font-family: Inter, sans-serif;
-    font-size: 12px;
+    font-size: 13px;
   `,
 };
 
@@ -211,7 +211,7 @@ export function scrollbarStyles(theme: Theme, color?: { thumb?: string; track?: 
       ::-webkit-scrollbar-thumb {
         border-width: 4px;
         border-style: solid;
-        border-radius: 0.5rem;
+        border-radius: 4px;
         border-color: transparent;
         background-clip: content-box;
         background-color: ${thumbColor};

@@ -18,7 +18,7 @@ export default {
   },
   args: {
     buttonText: "View",
-    message: "[item name] updated in Bitwarden.",
+    message: "[item name] updated in Hecate.",
     messageDetails: "It was added to your vault.",
     handleClick: () => window.alert("link was clicked!"),
     theme: ThemeTypes.Light,

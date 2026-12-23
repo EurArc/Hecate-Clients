@@ -95,7 +95,7 @@ describe("VaultSwitcherComponent", () => {
             type: VaultNavItemType.Personal,
             label: "My vault",
             icon: "bwi-user",
-            color: "#175ddc",
+            color: "#0b3b40",
             enabled: true,
           },
           {

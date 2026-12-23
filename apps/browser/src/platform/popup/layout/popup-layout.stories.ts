@@ -883,7 +883,7 @@ const popupLayoutI18nProvider = {
       back: "Back",
       loading: "Loading",
       search: "Search",
-      appLogoLabel: "Bitwarden",
+      appLogoLabel: "Hecate",
       popOutNewWindow: "Pop out to a new window",
       vault: "Vault",
       generator: "Generator",

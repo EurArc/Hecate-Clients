@@ -84,7 +84,7 @@ export default {
           provide: I18nService,
           useFactory: () =>
             new I18nMockService({
-              appLogoLabel: "Bitwarden logo",
+              appLogoLabel: "Hecate logo",
               back: "Back",
               loading: "Loading",
               close: "Close",

@@ -97,7 +97,7 @@ describe("PopupHeaderComponent", () => {
         { provide: PopupRouterCacheService, useValue: { back: jest.fn() } },
         {
           provide: I18nService,
-          useValue: new I18nMockService({ back: "Back", appLogoLabel: "Bitwarden" }),
+          useValue: new I18nMockService({ back: "Back", appLogoLabel: "Hecate" }),
         },
       ],
     }).compileComponents();

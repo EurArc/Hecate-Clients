@@ -1,42 +1,42 @@
-﻿/**
+/**
  * DEPRECATED: DO NOT MODIFY OR USE!
  */
 
 $dark-icon-themes: "theme_dark";
 
 $font-family-sans-serif: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
-$font-family-monospace: Menlo, Monaco, Consolas, "Courier New", monospace;
-$text-color: #000000;
-$border-color-dark: #ddd;
-$brand-primary: #175ddc;
-$brand-success: #017e45;
-$background-color: #f0f0f0;
-$button-color-primary: darken($brand-primary, 8%);
+$font-family-monospace: "IBM Plex Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+$text-color: #212929;
+$border-color-dark: #cad1d1;
+$brand-primary: #0b3b40;
+$brand-success: #216740;
+$background-color: #f8f9fa;
+$button-color-primary: $brand-primary;
 
 $themes: (
   light: (
     textColor: $text-color,
     borderColor: $border-color-dark,
     backgroundColor: $background-color,
-    inputBorderColor: darken($border-color-dark, 7%),
+    inputBorderColor: #7f898a,
     inputBackgroundColor: #ffffff,
     buttonPrimaryColor: $button-color-primary,
     primaryColor: $brand-primary,
     successColor: $brand-success,
-    passwordNumberColor: #007fde,
-    passwordSpecialColor: #c40800,
+    passwordNumberColor: #20636a,
+    passwordSpecialColor: #a52e2e,
   ),
   dark: (
-    textColor: #ffffff,
-    borderColor: #161c26,
-    backgroundColor: #161c26,
-    inputBorderColor: #4c525f,
-    inputBackgroundColor: #2f343d,
-    buttonPrimaryColor: #6f9df1,
-    primaryColor: #6f9df1,
-    successColor: #52e07c,
-    passwordNumberColor: #6f9df1,
-    passwordSpecialColor: #ff8d85,
+    textColor: #e0e5e5,
+    borderColor: #394344,
+    backgroundColor: #141b1c,
+    inputBorderColor: #6b7677,
+    inputBackgroundColor: #141b1c,
+    buttonPrimaryColor: #a4cfd4,
+    primaryColor: #a4cfd4,
+    successColor: #95daac,
+    passwordNumberColor: #a4cfd4,
+    passwordSpecialColor: #f5ada7,
   ),
 );
 

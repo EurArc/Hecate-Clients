@@ -4,7 +4,7 @@ import { BiometricsCommands } from "@bitwarden/key-management";
 import { BrowserApi } from "../platform/browser/browser-api";
 
 // The Safari app extension answers native messages addressed to any application id.
-const SafariNativeApplication = "com.bitwarden.desktop";
+const SafariNativeApplication = "eu.eurarc.hecate.desktop";
 
 /** Reply of the Swift biometrics handler, unwrapped from its `{ message: … }` envelope. */
 export type SafariBiometricsReply = {

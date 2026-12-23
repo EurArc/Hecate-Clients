@@ -1,16 +1,16 @@
 {
   "appName": {
-    "message": "Bitwarden"
+    "message": "EurArc Hecate"
   },
   "appLogoLabel": {
-    "message": "Bitwarden-kjennemerke"
+    "message": "EurArc Hecate-kjennemerke"
   },
   "extName": {
-    "message": "Bitwarden Password Manager",
+    "message": "EurArc Hecate",
     "description": "Extension name, MUST be less than 40 characters (Safari restriction)"
   },
   "extNameBeta": {
-    "message": "Bitwarden Password Manager Beta",
+    "message": "EurArc Hecate Beta",
     "description": "Extension name for the beta channel, MUST be less than 40 characters (Safari restriction)"
   },
   "extDescV2": {
@@ -27,13 +27,13 @@
     "message": "Opprett ein konto"
   },
   "welcomeToBitwarden": {
-    "message": "Velkomen til Bitwarden"
+    "message": "Velkomen til Hecate"
   },
   "createYourAccountOrLogIn": {
     "message": "Create your account or log in"
   },
   "newToBitwarden": {
-    "message": "Ny på Bitwarden?"
+    "message": "Ny på Hecate?"
   },
   "logInWithPasskey": {
     "message": "Logg inn med passnøkkel"
@@ -330,19 +330,19 @@
     "message": "Haldt fram til nett-app?"
   },
   "continueToWebAppDesc": {
-    "message": "Utforsk fleire funksjonar i Bitwarden-kontoen din i nettappen."
+    "message": "Utforsk fleire funksjonar i Hecate-kontoen din i nettappen."
   },
   "continueToHelpCenter": {
     "message": "Haldt fram til hjelpesenteret?"
   },
   "continueToHelpCenterDesc": {
-    "message": "Lær meir om korleis ein nyttar Bitwarden på hjelpesenteret."
+    "message": "Lær meir om korleis ein nyttar Hecate på hjelpesenteret."
   },
   "continueToBrowserExtensionStore": {
     "message": "Halde fram til nettlesarutvidingsbutikken?"
   },
   "continueToBrowserExtensionStoreDesc": {
-    "message": "Hjelp andre med å finne ut om Bitwarden passar for dei. Besøk utvidingsbutikken til nettlesaren din og gi ei vurdering no."
+    "message": "Hjelp andre med å finne ut om Hecate passar for dei. Besøk utvidingsbutikken til nettlesaren din og gi ei vurdering no."
   },
   "fingerprintPhrase": {
     "message": "Fingeravtrykksfrase",
@@ -359,43 +359,43 @@
     "message": "Logg ut"
   },
   "aboutBitwarden": {
-    "message": "Om Bitwarden"
+    "message": "Om Hecate"
   },
   "about": {
     "message": "Om"
   },
   "moreFromBitwarden": {
-    "message": "Meir frå Bitwarden"
+    "message": "Meir frå Hecate"
   },
   "continueToBitwardenDotCom": {
-    "message": "Haldt fram til bitwarden.com?"
+    "message": "Haldt fram til EurArc?"
   },
   "bitwardenForBusiness": {
-    "message": "Bitwarden for verksemder"
+    "message": "Hecate for verksemder"
   },
   "bitwardenAuthenticator": {
-    "message": "Bitwarden Authenticator"
+    "message": "Hecate Authenticator"
   },
   "continueToAuthenticatorPageDesc": {
-    "message": "Bitwarden Authenticator lèt deg lagre autentiseringsnøklar og generere TOTP-kodar for tostegs stadfestingsflytar. Lær meir på bitwarden.com"
+    "message": "Hecate Authenticator lèt deg lagre autentiseringsnøklar og generere TOTP-kodar for tostegs stadfestingsflytar. Lær meir på EurArc"
   },
   "bitwardenSecretsManager": {
-    "message": "Bitwarden Secrets Manager"
+    "message": "Hecate Secrets Manager"
   },
   "continueToSecretsManagerPageDesc": {
-    "message": "Lagre, handsam og del utviklarlynndomar trygt med Bitwarden Secrets Manager. Lær meir på bitwarden.com."
+    "message": "Lagre, handsam og del utviklarlynndomar trygt med Hecate Secrets Manager. Lær meir på EurArc."
   },
   "passwordlessDotDev": {
     "message": "Passwordless.dev"
   },
   "continueToPasswordlessDotDevPageDesc": {
-    "message": "Skap smidige og trygge innloggingsopplevingar utan tradisjonelle passord med Passwordless.dev. Lær meir på bitwarden.com."
+    "message": "Skap smidige og trygge innloggingsopplevingar utan tradisjonelle passord med Passwordless.dev. Lær meir på EurArc."
   },
   "freeBitwardenFamilies": {
-    "message": "Gratis Bitwarden Families"
+    "message": "Gratis Hecate Families"
   },
   "freeBitwardenFamiliesPageDesc": {
-    "message": "Du er kvalifisert for Gratis Bitwarden Families. Løys inn tilbodet i dag i nettappen."
+    "message": "Du er kvalifisert for Gratis Hecate Families. Løys inn tilbodet i dag i nettappen."
   },
   "version": {
     "message": "Versjon"
@@ -475,13 +475,13 @@
     "message": "Hjelp og tilbakemelding"
   },
   "helpCenter": {
-    "message": "Bitwarden-hjelpesenter"
+    "message": "Hecate-hjelpesenter"
   },
   "communityForums": {
-    "message": "Utforsk Bitwarden-samfunnsforum"
+    "message": "Utforsk Hecate-samfunnsforum"
   },
   "contactSupport": {
-    "message": "Kontakt Bitwarden-støtte"
+    "message": "Kontakt Hecate-støtte"
   },
   "sync": {
     "message": "Synkroniser"
@@ -503,7 +503,7 @@
     "message": "Generer automatisk sterke, unike passord for innloggingane dine."
   },
   "bitWebVaultApp": {
-    "message": "Bitwarden-nettapp"
+    "message": "Hecate-nettapp"
   },
   "select": {
     "message": "Vel"
@@ -899,7 +899,7 @@
     "message": "Last ned og del deretter diagnostikkrapporten med"
   },
   "bitwardenSupport": {
-    "message": "Bitwarden-støtte",
+    "message": "Hecate-støtte",
     "description": "Link text following the troubleshooting description sentence. 'Bitwarden' should not be translated."
   },
   "download": {
@@ -1116,10 +1116,10 @@
     "message": "Gjer tostegs stadfesting sømlaus"
   },
   "totpHelper": {
-    "message": "Bitwarden kan lagre og fylle ut tostegs stadfestingskodar. Kopier og lim inn nøkkelen i dette feltet."
+    "message": "Hecate kan lagre og fylle ut tostegs stadfestingskodar. Kopier og lim inn nøkkelen i dette feltet."
   },
   "totpHelperWithCapture": {
-    "message": "Bitwarden kan lagre og fylle ut tostegs stadfestingskodar. Vel kameraikonet for å ta eit skjermbilete av autentiserings-QR-koden til denne nettsida, eller kopier og lim inn nøkkelen i dette feltet."
+    "message": "Hecate kan lagre og fylle ut tostegs stadfestingskodar. Vel kameraikonet for å ta eit skjermbilete av autentiserings-QR-koden til denne nettsida, eller kopier og lim inn nøkkelen i dette feltet."
   },
   "learnMoreAboutAuthenticators": {
     "message": "Lær meir om autentisering"
@@ -1206,10 +1206,10 @@
     "message": "Skriv inn eit namn."
   },
   "twoStepLoginConfirmation": {
-    "message": "Tostegsinnlogging gjer kontoen din tryggare ved å krevje at du stadfestar innlogginga di med ei anna eining, til dømes ein tryggingsnøkkel, autentiseringsapp, SMS, telefonsamtale eller e-post. Tostegsinnlogging kan setjast opp i nettkvelven på bitwarden.com. Vil du besøkje nettstaden no?"
+    "message": "Tostegsinnlogging gjer kontoen din tryggare ved å krevje at du stadfestar innlogginga di med ei anna eining, til dømes ein tryggingsnøkkel, autentiseringsapp, SMS, telefonsamtale eller e-post. Tostegsinnlogging kan setjast opp i nettkvelven på EurArc. Vil du besøkje nettstaden no?"
   },
   "twoStepLoginConfirmationContent": {
-    "message": "Gjer kontoen din tryggare ved å setje opp tostegsinnlogging i Bitwarden-nettappen."
+    "message": "Gjer kontoen din tryggare ved å setje opp tostegsinnlogging i Hecate-nettappen."
   },
   "twoStepLoginConfirmationTitle": {
     "message": "Haldt fram til nettappen?"
@@ -1368,7 +1368,7 @@
     "message": "Hopp til innstilling"
   },
   "notificationAddDesc": {
-    "message": "Skal Bitwarden hugse dette passordet for deg?"
+    "message": "Skal Hecate hugse dette passordet for deg?"
   },
   "notificationAddSave": {
     "message": "Lagre"
@@ -1404,11 +1404,11 @@
     }
   },
   "notificationLoginSaveConfirmation": {
-    "message": "lagra i Bitwarden.",
+    "message": "lagra i Hecate.",
     "description": "Shown to user after item is saved."
   },
   "notificationLoginUpdatedConfirmation": {
-    "message": "oppdatert i Bitwarden.",
+    "message": "oppdatert i Hecate.",
     "description": "Shown to user after item is updated."
   },
   "selectItemAriaLabel": {
@@ -1506,13 +1506,13 @@
     "message": "Spør om å lagre nye passnøklar eller logg inn med passnøklar lagra i kvelven din. Gjeld alle innlogga kontoar."
   },
   "notificationChangeDesc": {
-    "message": "Vil du oppdatere dette passordet i Bitwarden?"
+    "message": "Vil du oppdatere dette passordet i Hecate?"
   },
   "notificationChangeSave": {
     "message": "Oppdater"
   },
   "notificationUnlockDesc": {
-    "message": "Lås opp Bitwarden-kvelven din for å fullføre autofyllingsførespurnaden."
+    "message": "Lås opp Hecate-kvelven din for å fullføre autofyllingsførespurnaden."
   },
   "notificationUnlock": {
     "message": "Lås opp"
@@ -1536,7 +1536,7 @@
     "message": "Autofill now works on more sites"
   },
   "fillAssistDefaultOnDialogBody": {
-    "message": "Fill assist is now on. It uses rules built for popular sites' login pages to help Bitwarden autofill more reliably. You can turn it off anytime in Settings."
+    "message": "Fill assist is now on. It uses rules built for popular sites' login pages to help Hecate autofill more reliably. You can turn it off anytime in Settings."
   },
   "goToSettings": {
     "message": "Go to Settings"
@@ -1813,10 +1813,10 @@
     "message": "Dette passordet vil bli brukt til å eksportere og importere denne fila"
   },
   "accountRestrictedOptionDescription": {
-    "message": "Bruk kontokrypteringsnøkkelen din, utleidd frå brukarnamnet og hovudpassordet til kontoen, for å kryptere eksporten og avgrense import til berre den gjeldande Bitwarden-kontoen."
+    "message": "Bruk kontokrypteringsnøkkelen din, utleidd frå brukarnamnet og hovudpassordet til kontoen, for å kryptere eksporten og avgrense import til berre den gjeldande Hecate-kontoen."
   },
   "passwordProtectedOptionDescription": {
-    "message": "Set eit filpassord for å kryptere eksporten og importere han til ein kvar Bitwarden-konto ved hjelp av passordet for dekryptering."
+    "message": "Set eit filpassord for å kryptere eksporten og importere han til ein kvar Hecate-konto ved hjelp av passordet for dekryptering."
   },
   "exportTypeHeading": {
     "message": "Eksporttype"
@@ -1849,7 +1849,7 @@
     "message": "Denne eksporten krypterer dataa dine med krypteringsnøkkelen til kontoen din. Dersom du nokon gong roterer krypteringsnøkkelen til kontoen, bør du eksportere på nytt, sidan du ikkje vil kunne dekryptere denne eksportfila."
   },
   "encExportAccountWarningDesc": {
-    "message": "Kontokrypteringsnøklar er unike for kvar Bitwarden-brukarkonto, så du kan ikkje importere ein kryptert eksport til ein annan konto."
+    "message": "Kontokrypteringsnøklar er unike for kvar Hecate-brukarkonto, så du kan ikkje importere ein kryptert eksport til ein annan konto."
   },
   "exportMasterPassword": {
     "message": "Skriv inn hovudpassordet ditt for å eksportere kvelvdataa dine."
@@ -1873,7 +1873,7 @@
     "message": "Legg til delt mappe"
   },
   "bitwardenForBusinessPageDesc": {
-    "message": "Bitwarden for Business lèt deg dele kvelvelementa dine med andre ved hjelp av ein organisasjon. Lær meir på bitwarden.com."
+    "message": "Hecate for Business lèt deg dele kvelvelementa dine med andre ved hjelp av ein organisasjon. Lær meir på EurArc."
   },
   "movedItemToOrg": {
     "message": "$ITEMNAME$ flytta til $ORGNAME$",
@@ -2033,7 +2033,7 @@
     "message": "Handsam medlemskap"
   },
   "premiumManageAlert": {
-    "message": "Du kan handsame medlemskapen din i nettkvelven på bitwarden.com. Vil du besøkje nettstaden no?"
+    "message": "Du kan handsame medlemskapen din i nettkvelven på EurArc. Vil du besøkje nettstaden no?"
   },
   "premiumRefresh": {
     "message": "Oppdater medlemskap"
@@ -2081,7 +2081,7 @@
     "message": "Kjøp Premium"
   },
   "premiumPurchaseAlertV2": {
-    "message": "Du kan kjøpe Premium frå kontoinnstillingane dine i Bitwarden-nettappen."
+    "message": "Du kan kjøpe Premium frå kontoinnstillingane dine i Hecate-nettappen."
   },
   "premiumFeatures": {
     "message": "Oppgrader til Premium og få:"
@@ -2187,7 +2187,7 @@
     "message": "Autentiseringsapp"
   },
   "authenticatorAppDescV2": {
-    "message": "Skriv inn ein kode generert av ein autentiseringsapp som Bitwarden Authenticator.",
+    "message": "Skriv inn ein kode generert av ein autentiseringsapp som Hecate Authenticator.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -2220,7 +2220,7 @@
     "message": "Sjølvdriven maskinmiljø"
   },
   "selfHostedBaseUrlHint": {
-    "message": "Spesifiser basis-URL-en til den lokalt drivne Bitwarden-installasjonen din. Døme: https://bitwarden.company.com"
+    "message": "Spesifiser basis-URL-en til den lokalt drivne Hecate-installasjonen din. Døme: https://hecate.example.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "For avansert konfigurasjon kan du spesifisere basis-URL-en til kvar teneste uavhengig."
@@ -2273,7 +2273,7 @@
     "message": "Finn autofyllingsforslag enkelt"
   },
   "autofillSpotlightDesc": {
-    "message": "Slå av autofyllingsinnstillingane i nettlesaren, slik at dei ikkje kjem i konflikt med Bitwarden."
+    "message": "Slå av autofyllingsinnstillingane i nettlesaren, slik at dei ikkje kjem i konflikt med Hecate."
   },
   "turnOffBrowserAutofill": {
     "message": "Slå av autofylling i $BROWSER$",
@@ -2333,7 +2333,7 @@
     "message": "Filter suggestions by entered field values"
   },
   "howDoesBitwardenProtectFromPhishing": {
-    "message": "Korleis verner Bitwarden dataa dine mot nettfiske?"
+    "message": "Korleis verner Hecate dataa dine mot nettfiske?"
   },
   "currentWebsite": {
     "message": "Gjeldande nettstad"
@@ -3281,7 +3281,7 @@
     "message": "Svakt hovudpassord"
   },
   "weakMasterPasswordDesc": {
-    "message": "Hovudpassordet du har valt er svakt. Du bør bruke eit sterkt hovudpassord (eller ei passfrase) for å verna Bitwarden-kontoen din forsvarleg. Er du sikker på at du vil bruke dette hovudpassordet?"
+    "message": "Hovudpassordet du har valt er svakt. Du bør bruke eit sterkt hovudpassord (eller ei passfrase) for å verna Hecate-kontoen din forsvarleg. Er du sikker på at du vil bruke dette hovudpassordet?"
   },
   "rotateAccountEncKey": {
     "message": "Roter også krypteringsnøkkelen til kontoen min"
@@ -3293,7 +3293,7 @@
     "message": "Er du sikker på at du vil rotere krypteringsnøkkelen til kontoen din?"
   },
   "updateEncryptionKeyWarning": {
-    "message": "Etter å ha oppdatert krypteringsnøkkelen din, må du logge ut og inn igjen i alle Bitwarden-applikasjonar du brukar (som mobilappen eller nettlesarutvidingar). Viss du ikkje loggar ut og inn igjen (som lastar ned den nye krypteringsnøkkelen din), kan det føre til datakorrupsjon. Vi vil prøve å logge deg ut automatisk, men det kan bli forseinka."
+    "message": "Etter å ha oppdatert krypteringsnøkkelen din, må du logge ut og inn igjen i alle Hecate-applikasjonar du brukar (som mobilappen eller nettlesarutvidingar). Viss du ikkje loggar ut og inn igjen (som lastar ned den nye krypteringsnøkkelen din), kan det føre til datakorrupsjon. Vi vil prøve å logge deg ut automatisk, men det kan bli forseinka."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "Alle kontobegrensa eksportar du har lagra vil bli ugyldige."
@@ -3321,10 +3321,10 @@
     "message": "Set PIN"
   },
   "setYourPinCode": {
-    "message": "Set PIN-koden din for å låse opp Bitwarden. PIN-innstillingane dine vil bli nullstilte dersom du nokon gong loggar heilt ut av applikasjonen."
+    "message": "Set PIN-koden din for å låse opp Hecate. PIN-innstillingane dine vil bli nullstilte dersom du nokon gong loggar heilt ut av applikasjonen."
   },
   "setPinCode": {
-    "message": "Du kan bruke denne PIN-en til å låse opp Bitwarden. PIN-en din vil bli nullstilt dersom du nokon gong loggar heilt ut av applikasjonen."
+    "message": "Du kan bruke denne PIN-en til å låse opp Hecate. PIN-en din vil bli nullstilt dersom du nokon gong loggar heilt ut av applikasjonen."
   },
   "pinRequired": {
     "message": "PIN-kode er påkravd."
@@ -3345,7 +3345,7 @@
     "message": "Ventar på stadfesting frå skrivebord"
   },
   "awaitDesktopDesc": {
-    "message": "Stadfest med biometri i Bitwarden-skrivebordsapplikasjonen for å setje opp biometri for nettlesaren."
+    "message": "Stadfest med biometri i Hecate-skrivebordsapplikasjonen for å setje opp biometri for nettlesaren."
   },
   "lockWithMasterPassOnRestart": {
     "message": "Lås med hovudpassord ved omstart av nettlesar"
@@ -3460,7 +3460,7 @@
     "message": "Skjemaet vert drive av eit anna domene enn URI-en til den lagra innlogginga di. Vel OK for å autofylle likevel, eller Avbryt for å stoppe."
   },
   "autofillIframeWarningTip": {
-    "message": "For å unngå denne åtvaringa i framtida, lagre denne URI-en, $HOSTNAME$, til Bitwarden-innloggingselementet ditt for denne nettstaden.",
+    "message": "For å unngå denne åtvaringa i framtida, lagre denne URI-en, $HOSTNAME$, til Hecate-innloggingselementet ditt for denne nettstaden.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -3469,7 +3469,7 @@
     }
   },
   "topLayerHijackWarning": {
-    "message": "Denne sida forstyrrar Bitwarden-opplevinga. Bitwarden sin innebygde meny er mellombels deaktivert som ei tryggingstiltak."
+    "message": "Denne sida forstyrrar Hecate-opplevinga. Hecate sin innebygde meny er mellombels deaktivert som ei tryggingstiltak."
   },
   "setMasterPassword": {
     "message": "Set hovudpassord"
@@ -3526,7 +3526,7 @@
     "message": "Det nye hovudpassordet ditt oppfyller ikkje retningslinjekrava."
   },
   "receiveMarketingEmails": {
-    "message": "Få oppdateringar frå Bitwarden i innboksen din."
+    "message": "Få oppdateringar frå Hecate i innboksen din."
   },
   "unsubscribe": {
     "message": "Meld av"
@@ -3571,13 +3571,13 @@
     "message": "Nettlesarintegrering er ikkje sett opp"
   },
   "desktopIntegrationDisabledDesc": {
-    "message": "Nettlesarintegrering er ikkje sett opp i Bitwarden-skrivebordsapplikasjonen. Set det opp i innstillingane i skrivebordsapplikasjonen."
+    "message": "Nettlesarintegrering er ikkje sett opp i Hecate-skrivebordsapplikasjonen. Set det opp i innstillingane i skrivebordsapplikasjonen."
   },
   "startDesktopTitle": {
-    "message": "Start Bitwarden-skrivebordsapplikasjonen"
+    "message": "Start Hecate-skrivebordsapplikasjonen"
   },
   "startDesktopDesc": {
-    "message": "Bitwarden-skrivebordsapplikasjonen må startast før opplåsing med biometri kan brukast."
+    "message": "Hecate-skrivebordsapplikasjonen må startast før opplåsing med biometri kan brukast."
   },
   "errorEnableBiometricTitle": {
     "message": "Klarte ikkje setje opp biometri"
@@ -3631,13 +3631,13 @@
     "message": "Biometri mislykkast"
   },
   "biometricsFailedDesc": {
-    "message": "Biometri kan ikkje fullførast, vurder å bruke eit hovudpassord eller logge ut. Dersom dette held fram, kontakt Bitwarden-støtte."
+    "message": "Biometri kan ikkje fullførast, vurder å bruke eit hovudpassord eller logge ut. Dersom dette held fram, kontakt Hecate-støtte."
   },
   "nativeMessagingPermissionErrorTitle": {
     "message": "Løyve ikkje gitt"
   },
   "nativeMessagingPermissionErrorDesc": {
-    "message": "Utan løyve til å kommunisere med Bitwarden skrivebordsapplikasjon kan vi ikkje tilby biometri i nettlesarutvidinga. Prøv igjen."
+    "message": "Utan løyve til å kommunisere med Hecate skrivebordsapplikasjon kan vi ikkje tilby biometri i nettlesarutvidinga. Prøv igjen."
   },
   "nativeMessagingPermissionSidebarTitle": {
     "message": "Feil ved løyveførespurnad"
@@ -3674,7 +3674,7 @@
     "message": "Ekskluderte domene"
   },
   "excludedDomainsDesc": {
-    "message": "Bitwarden vil ikkje spørje om å lagre innloggingsdetaljar for desse domenea. Du må oppdatere sida for at endringane skal tre i kraft."
+    "message": "Hecate vil ikkje spørje om å lagre innloggingsdetaljar for desse domenea. Du må oppdatere sida for at endringane skal tre i kraft."
   },
   "blockedDomainsDesc": {
     "message": "Autofylling og andre relaterte funksjonar vil ikkje bli tilbodne for desse nettstadane. Du må oppdatere sida for at endringane skal tre i kraft."
@@ -3806,24 +3806,24 @@
     "message": "Illustrasjon av ei liste med innloggingar som er risikable."
   },
   "welcomeDialogGraphicAlt": {
-    "message": "Illustrasjon av utforminga av Bitwarden-kvelvsida."
+    "message": "Illustrasjon av utforminga av Hecate-kvelvsida."
   },
   "generatePasswordSlideDesc": {
-    "message": "Generer raskt eit sterkt, unikt passord med Bitwarden-autofyllingsmenyen på den risikable nettstaden.",
+    "message": "Generer raskt eit sterkt, unikt passord med Hecate-autofyllingsmenyen på den risikable nettstaden.",
     "description": "Description of the generate password slide on the at-risk password page carousel"
   },
   "generatePasswordSlideImgAltPeriod": {
-    "message": "Illustrasjon av Bitwarden-autofyllingsmenyen som viser eit generert passord."
+    "message": "Illustrasjon av Hecate-autofyllingsmenyen som viser eit generert passord."
   },
   "updateInBitwarden": {
-    "message": "Oppdater i Bitwarden"
+    "message": "Oppdater i Hecate"
   },
   "updateInBitwardenSlideDesc": {
-    "message": "Bitwarden vil deretter be deg oppdatere passordet i passordhandsamaren.",
+    "message": "Hecate vil deretter be deg oppdatere passordet i passordhandsamaren.",
     "description": "Description of the update in Bitwarden slide on the at-risk password page carousel"
   },
   "updateInBitwardenSlideImgAltPeriod": {
-    "message": "Illustrasjon av eit Bitwarden-varsel som ber brukaren oppdatere innlogginga."
+    "message": "Illustrasjon av eit Hecate-varsel som ber brukaren oppdatere innlogginga."
   },
   "turnOnAutofill": {
     "message": "Slå på autofylling"
@@ -4393,10 +4393,10 @@
     "message": "Feil ved henting av autofyllingsdata"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Bitwarden klarte ikkje dekryptere kvelvelementet som er lista opp nedanfor. Kontakt Bitwarden kundestøtte og oppgi element-ID-en nedanfor for å sjå om det kan gjenopprettast."
+    "message": "Hecate klarte ikkje dekryptere kvelvelementet som er lista opp nedanfor. Kontakt Hecate kundestøtte og oppgi element-ID-en nedanfor for å sjå om det kan gjenopprettast."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Bitwarden klarte ikkje dekryptere kvelvelementa som er lista opp nedanfor. Kontakt Bitwarden kundestøtte og oppgi element-ID-ane nedanfor for å sjå om dei kan gjenopprettast."
+    "message": "Hecate klarte ikkje dekryptere kvelvelementa som er lista opp nedanfor. Kontakt Hecate kundestøtte og oppgi element-ID-ane nedanfor for å sjå om dei kan gjenopprettast."
   },
   "itemId": {
     "message": "Element-ID",
@@ -4506,11 +4506,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Generert av Bitwarden.",
+    "message": "Generert av Hecate.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "Nettstad: $WEBSITE$. Generert av Bitwarden.",
+    "message": "Nettstad: $WEBSITE$. Generert av Hecate.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -4732,7 +4732,7 @@
     "message": "Eit varsel er sendt til eininga di."
   },
   "notificationSentDevicePart1": {
-    "message": "Lås opp Bitwarden på eininga di eller på"
+    "message": "Lås opp Hecate på eininga di eller på"
   },
   "notificationSentDeviceAnchor": {
     "message": "nettappen"
@@ -5232,15 +5232,15 @@
     "message": "Hopp til innhald"
   },
   "bitwardenOverlayButton": {
-    "message": "Bitwarden autofyllingsmenyknapp",
+    "message": "Hecate autofyllingsmenyknapp",
     "description": "Page title for the iframe containing the overlay button"
   },
   "toggleBitwardenVaultOverlay": {
-    "message": "Veksle Bitwarden autofyllingsmeny",
+    "message": "Veksle Hecate autofyllingsmeny",
     "description": "Screen reader and tool tip label for the overlay button"
   },
   "bitwardenVault": {
-    "message": "Bitwarden autofyllingsmeny",
+    "message": "Hecate autofyllingsmeny",
     "description": "Page title in overlay"
   },
   "unlockYourAccountToViewMatchingLogins": {
@@ -5316,7 +5316,7 @@
     "description": "Screen reader text (aria-label) for new identity button within inline menu"
   },
   "bitwardenOverlayMenuAvailable": {
-    "message": "Bitwarden autofyllingsmeny tilgjengeleg. Trykk pil ned for å velje.",
+    "message": "Hecate autofyllingsmeny tilgjengeleg. Trykk pil ned for å velje.",
     "description": "Screen reader text for announcing when the overlay opens on the page"
   },
   "turnOn": {
@@ -5353,7 +5353,7 @@
     "message": "Import successful"
   },
   "importConfirmationBody": {
-    "message": "You’ve successfully imported $AMOUNT$ items into Bitwarden.",
+    "message": "You’ve successfully imported $AMOUNT$ items into Hecate.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -5362,7 +5362,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "You’ve successfully imported 1 item into Bitwarden."
+    "message": "You’ve successfully imported 1 item into Hecate."
   },
   "importConfirmationTipLabel": {
     "message": "Tip:"
@@ -5407,13 +5407,13 @@
     "message": "Something went wrong..."
   },
   "openingExtensionError": {
-    "message": "We had trouble opening the Bitwarden browser extension. Click the button to open it now."
+    "message": "We had trouble opening the Hecate browser extension. Click the button to open it now."
   },
   "openExtension": {
     "message": "Open extension"
   },
   "openingExtensionToolbarErrorPart1": {
-    "message": "We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon ",
+    "message": "We had trouble opening the Hecate browser extension. Open the Hecate icon ",
     "description": "This will be used as part of a larger sentence, broken up to include the Bitwarden icon. The full sentence will read 'We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon [Bitwarden Icon] from the toolbar.'"
   },
   "openingExtensionToolbarErrorPart2": {
@@ -5759,7 +5759,7 @@
     "message": "Secure by design"
   },
   "importDataSecureByDesignBody": {
-    "message": "End-to-end encrypted handoff. Bitwarden never sees your $VENDOR$ login details.",
+    "message": "End-to-end encrypted handoff. Hecate never sees your $VENDOR$ login details.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5934,7 +5934,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "fila her til Bitwarden.",
+    "message": "fila her til Hecate.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -6503,7 +6503,7 @@
     "message": "Log in with SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Switch to the SSO sign-in page to finish importing into Bitwarden."
+    "message": "Switch to the SSO sign-in page to finish importing into Hecate."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Encryption key transfer"
@@ -6728,7 +6728,7 @@
     "message": "Aktiv konto"
   },
   "bitwardenAccount": {
-    "message": "Bitwarden-konto"
+    "message": "Hecate-konto"
   },
   "availableAccounts": {
     "message": "Tilgjengelege kontoar"
@@ -6774,7 +6774,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "URI-samsvarsgjenkjenning er korleis Bitwarden identifiserer autofyllingsforslag.",
+    "message": "URI-samsvarsgjenkjenning er korleis Hecate identifiserer autofyllingsforslag.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6818,15 +6818,15 @@
     "description": "Body content for dialog which asks if the user wants to proceed to the browser's keyboard shortcut settings page"
   },
   "overrideDefaultBrowserAutofillTitle": {
-    "message": "Gjere Bitwarden til standard passordhandsamar?",
+    "message": "Gjere Hecate til standard passordhandsamar?",
     "description": "Dialog title facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutofillDescription": {
-    "message": "Viss du ignorerer dette valet, kan det oppstå konfliktar mellom Bitwarden sine autofyllingsforslag og nettlesaren sine.",
+    "message": "Viss du ignorerer dette valet, kan det oppstå konfliktar mellom Hecate sine autofyllingsforslag og nettlesaren sine.",
     "description": "Dialog message facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutoFillSettings": {
-    "message": "Gjer Bitwarden til standard passordhandsamar",
+    "message": "Gjer Hecate til standard passordhandsamar",
     "description": "Label for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerCalloutTitle": {
@@ -6834,7 +6834,7 @@
     "description": "Title for the callout that prompts users to set Bitwarden as their default password manager"
   },
   "defaultPasswordManagerCalloutDesc": {
-    "message": "Du vil bli beden om å gi $BROWSER$-nettlesaren løyve til å gjere Bitwarden til standard passordhandsamaren din.",
+    "message": "Du vil bli beden om å gi $BROWSER$-nettlesaren løyve til å gjere Hecate til standard passordhandsamaren din.",
     "description": "Description for the callout that prompts users to set Bitwarden as their default password manager",
     "placeholders": {
       "browser": {
@@ -6844,11 +6844,11 @@
     }
   },
   "privacyPermissionAdditionNotGrantedTitle": {
-    "message": "Klarte ikkje setje Bitwarden som standard passordhandsamar",
+    "message": "Klarte ikkje setje Hecate som standard passordhandsamar",
     "description": "Title for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "privacyPermissionAdditionNotGrantedDescription": {
-    "message": "Du må gi Bitwarden nettlesarpersonvernløyve for å setje det som standard passordhandsamar.",
+    "message": "Du må gi Hecate nettlesarpersonvernløyve for å setje det som standard passordhandsamar.",
     "description": "Description for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "makeDefault": {
@@ -6856,10 +6856,10 @@
     "description": "Button text for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerPromptTitle": {
-    "message": "Gjer Bitwarden til nettlesarens standard passordhandsamar"
+    "message": "Gjer Hecate til nettlesarens standard passordhandsamar"
   },
   "defaultPasswordManagerPromptTitleV2": {
-    "message": "Gjer Bitwarden til standard passordhandsamaren din",
+    "message": "Gjer Hecate til standard passordhandsamaren din",
     "description": "Label for the setting to make Bitwarden the default password manager"
   },
   "defaultPasswordManagerSettingHintV2": {
@@ -6871,13 +6871,13 @@
     "description": "Link text to browser autofill settings in the default password manager setting hint."
   },
   "defaultPasswordManagerPromptStep2AfterAllow": {
-    "message": "frå nettlesarførespurnaden for å gi Bitwarden løyve til å endre innstillingane dine."
+    "message": "frå nettlesarførespurnaden for å gi Hecate løyve til å endre innstillingane dine."
   },
   "defaultPasswordManagerPromptStep3": {
     "message": "Vi vil slå av den innebygde passordhandsamaren i nettlesaren din slik at du kan nyte ei trygg innloggingsoppleving."
   },
   "defaultPasswordManagerSuccessToast": {
-    "message": "Gjorde Bitwarden til standard passordhandsamar i nettlesaren"
+    "message": "Gjorde Hecate til standard passordhandsamar i nettlesaren"
   },
   "allow": {
     "message": "Tillat",
@@ -7255,16 +7255,16 @@
     "message": "Last ned vedlegg"
   },
   "downloadBitwarden": {
-    "message": "Last ned Bitwarden"
+    "message": "Last ned Hecate"
   },
   "downloadBitwardenOnAllDevices": {
-    "message": "Last ned Bitwarden på alle einingar"
+    "message": "Last ned Hecate på alle einingar"
   },
   "getTheMobileApp": {
     "message": "Få mobilappen"
   },
   "getTheMobileAppDesc": {
-    "message": "Få tilgang til passorda dine på farten med Bitwarden-mobilappen."
+    "message": "Få tilgang til passorda dine på farten med Hecate-mobilappen."
   },
   "getTheDesktopApp": {
     "message": "Få skrivebordsappen"
@@ -7273,7 +7273,7 @@
     "message": "Få tilgang til kvelven din utan ein nettlesar, og set deretter opp opplåsing med biometri for å framskynde opplåsing i både skrivebordsappen og nettlesarutvidinga."
   },
   "downloadFromBitwardenNow": {
-    "message": "Last ned frå bitwarden.com no"
+    "message": "Last ned frå EurArc no"
   },
   "getItOnGooglePlay": {
     "message": "Få det på Google Play"
@@ -7325,7 +7325,7 @@
     "message": "Autentiseringsnøkkel"
   },
   "authenticatorKeyDescription": {
-    "message": "Bitwarden stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
+    "message": "Hecate stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
   },
   "deleteAuthenticatorKey": {
     "message": "Delete authenticator key"
@@ -7796,10 +7796,10 @@
     "message": "Biometrisk opplåsing er utilgjengeleg på grunn av feilkonfigurerte systemfiler."
   },
   "biometricsStatusHelptextDesktopDisconnected": {
-    "message": "Biometrisk opplåsing er utilgjengeleg fordi Bitwarden-skrivebordsappen er lukka."
+    "message": "Biometrisk opplåsing er utilgjengeleg fordi Hecate-skrivebordsappen er lukka."
   },
   "biometricsStatusHelptextNotEnabledInDesktop": {
-    "message": "Biometrisk opplåsing er utilgjengeleg fordi det ikkje er aktivert for $EMAIL$ i Bitwarden-skrivebordsappen.",
+    "message": "Biometrisk opplåsing er utilgjengeleg fordi det ikkje er aktivert for $EMAIL$ i Hecate-skrivebordsappen.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -7831,7 +7831,7 @@
     "description": "Notification message for when a password has been regenerated"
   },
   "saveToBitwarden": {
-    "message": "Lagre til Bitwarden",
+    "message": "Lagre til Hecate",
     "description": "Confirmation message for saving a login to Bitwarden"
   },
   "spaceCharacterDescriptor": {
@@ -8069,13 +8069,13 @@
     "message": "Use folders to organize vault items. They're just for you. No one else will see or use them."
   },
   "introCarouselLabel": {
-    "message": "Velkomen til Bitwarden"
+    "message": "Velkomen til Hecate"
   },
   "securityPrioritized": {
     "message": "Tryggleik, prioritert"
   },
   "securityPrioritizedBody": {
-    "message": "Lagre innloggingar, kort og identitetar i den sikre kvelven din. Bitwarden brukar nullkunnskaps, ende-til-ende-kryptering for å verne det som er viktig for deg."
+    "message": "Lagre innloggingar, kort og identitetar i den sikre kvelven din. Hecate brukar nullkunnskaps, ende-til-ende-kryptering for å verne det som er viktig for deg."
   },
   "quickLogin": {
     "message": "Rask og enkel innlogging"
@@ -8093,7 +8093,7 @@
     "message": "Dataa dine, når og der du treng dei"
   },
   "secureDevicesBody": {
-    "message": "Lagre ubegrensa med passord på tvers av ubegrensa einingar med Bitwarden mobil-, nettlesar- og skrivebordsappar."
+    "message": "Lagre ubegrensa med passord på tvers av ubegrensa einingar med Hecate mobil-, nettlesar- og skrivebordsappar."
   },
   "nudgeBadgeAria": {
     "message": "1 varsel"
@@ -8102,7 +8102,7 @@
     "message": "Importer eksisterande passord"
   },
   "emptyVaultNudgeBody": {
-    "message": "Bruk importøren til å raskt overføre innloggingar til Bitwarden utan å leggje dei til manuelt."
+    "message": "Bruk importøren til å raskt overføre innloggingar til Hecate utan å leggje dei til manuelt."
   },
   "emptyVaultNudgeButton": {
     "message": "Importer no"
@@ -8214,7 +8214,7 @@
     "message": "Om denne innstillinga"
   },
   "permitCipherDetailsDescription": {
-    "message": "Bitwarden vil bruke lagra innloggings-URI-ar for å identifisere kva ikon eller URL for passordendring som bør brukast for å forbetre opplevinga di. Ingen informasjon vert samla inn eller lagra når du brukar denne tenesta."
+    "message": "Hecate vil bruke lagra innloggings-URI-ar for å identifisere kva ikon eller URL for passordendring som bør brukast for å forbetre opplevinga di. Ingen informasjon vert samla inn eller lagra når du brukar denne tenesta."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "Legg til 3 snøggkopieringsknappar ved sida av element for å kopiere brukarnamnet, passordet eller stadfestingskoden din til utklippstavla."
@@ -8223,7 +8223,7 @@
     "message": "Du har ikkje løyve til å sjå denne sida. Prøv å logge inn med ein annan konto."
   },
   "wasmNotSupported": {
-    "message": "WebAssembly er ikkje støtta i nettlesaren din eller er ikkje aktivert. WebAssembly er påkravd for å bruke Bitwarden-appen.",
+    "message": "WebAssembly er ikkje støtta i nettlesaren din eller er ikkje aktivert. WebAssembly er påkravd for å bruke Hecate-appen.",
     "description": "'WebAssembly' is a technical term and should not be translated."
   },
   "showMore": {
@@ -8326,7 +8326,7 @@
     "message": "Feil: Kan ikkje dekryptere"
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "Organisasjonen din brukar ikkje lenger hovudpassord for å logge inn på Bitwarden. Stadfest organisasjonen og domenet for å halde fram."
+    "message": "Organisasjonen din brukar ikkje lenger hovudpassord for å logge inn på Hecate. Stadfest organisasjonen og domenet for å halde fram."
   },
   "continueWithLogIn": {
     "message": "Hald fram med innlogging"
@@ -8412,7 +8412,7 @@
     "message": "Set ein opplåsingsmetode for å endre tidsavbrotshandlinga di"
   },
   "sessionTimeoutSuppressedByConnectedDevice": {
-    "message": "Handsama av Bitwarden-skrivebordsappen. Opne skrivebordsappen for å redigere."
+    "message": "Handsama av Hecate-skrivebordsappen. Opne skrivebordsappen for å redigere."
   },
   "percentageCompleted": {
     "message": "$PERCENT$% fullført",
@@ -8505,13 +8505,13 @@
     "message": "Skriv inn fleire e-postar ved å skilje dei med komma."
   },
   "emailPlaceholder": {
-    "message": "brukar@bitwarden.com , brukar@acme.com"
+    "message": "brukar@EurArc , brukar@acme.com"
   },
   "emailPlaceholderMultiple": {
-    "message": "brukar@bitwarden.com, brukar@acme.com"
+    "message": "brukar@EurArc, brukar@acme.com"
   },
   "downloadBitwardenApps": {
-    "message": "Last ned Bitwarden-appar"
+    "message": "Last ned Hecate-appar"
   },
   "emailProtected": {
     "message": "E-post verna"
@@ -8530,7 +8530,7 @@
     "message": "Synchronize unlock with desktop"
   },
   "syncUnlockWithDesktopDescription1": {
-    "message": "The Bitwarden browser extension and desktop app lock and unlock together. Biometrics will be used if available."
+    "message": "The Hecate browser extension and desktop app lock and unlock together. Biometrics will be used if available."
   },
   "sharedUnlockUnavailableUntrustedDevice": {
     "message": "Delt opplåsing er ikkje tilgjengeleg fordi du valde å ikkje hugse denne eininga. Prøv å logge inn igjen for å aktivere denne innstillinga."
@@ -8539,13 +8539,13 @@
     "message": "Nytt løyve naudsynt"
   },
   "sharedUnlockDesktopPermissionDesc": {
-    "message": "For å bruke delt opplåsing treng Bitwarden løyve til å kommunisere med skrivebordsappen. Når du held fram, vil nettlesaren din be deg godkjenne det."
+    "message": "For å bruke delt opplåsing treng Hecate løyve til å kommunisere med skrivebordsappen. Når du held fram, vil nettlesaren din be deg godkjenne det."
   },
   "sharedUnlockDesktopPermissionWarning": {
-    "message": "Bitwarden vil låse og laste på nytt. Etter at du godkjenner, lastar utvidinga på nytt og vil låse kvelven din."
+    "message": "Hecate vil låse og laste på nytt. Etter at du godkjenner, lastar utvidinga på nytt og vil låse kvelven din."
   },
   "biometricPermissionDesc": {
-    "message": "For å bruke biometrisk opplåsing treng Bitwarden løyve til å kommunisere med skrivebordsappen. Når du held fram, vil nettlesaren din be deg godkjenne det."
+    "message": "For å bruke biometrisk opplåsing treng Hecate løyve til å kommunisere med skrivebordsappen. Når du held fram, vil nettlesaren din be deg godkjenne det."
   },
   "enterMonth": {
     "message": "Skriv inn månad."
@@ -9048,15 +9048,15 @@
     "message": "Unable to determine item ID"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden has a new look",
+    "message": "Hecate has a new look",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Better experience, same trusted security. The Bitwarden vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
+    "message": "Better experience, same trusted security. The Hecate vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "A preview of the redesigned Bitwarden vault.",
+    "message": "A preview of the redesigned Hecate vault.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {

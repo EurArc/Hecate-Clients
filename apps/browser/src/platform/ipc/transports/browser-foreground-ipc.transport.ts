@@ -81,7 +81,7 @@ export class BrowserForegroundIpcTransport {
 
     try {
       port.postMessage({
-        type: "bitwarden-ipc-message",
+        type: "hecate-ipc-message",
         message: {
           destination: message.destination,
           payload: [...message.payload],

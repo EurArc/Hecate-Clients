@@ -1,16 +1,16 @@
 {
   "appName": {
-    "message": "Bitwarden"
+    "message": "EurArc Hecate"
   },
   "appLogoLabel": {
-    "message": "Logo ng Bitwarden"
+    "message": "Logo ng EurArc Hecate"
   },
   "extName": {
-    "message": "Bitwarden Password Manager",
+    "message": "EurArc Hecate",
     "description": "Extension name, MUST be less than 40 characters (Safari restriction)"
   },
   "extNameBeta": {
-    "message": "Bitwarden Password Manager Beta",
+    "message": "EurArc Hecate Beta",
     "description": "Extension name for the beta channel, MUST be less than 40 characters (Safari restriction)"
   },
   "extDescV2": {
@@ -27,13 +27,13 @@
     "message": "Gumawa ng Account"
   },
   "welcomeToBitwarden": {
-    "message": "Welcome to Bitwarden"
+    "message": "Welcome to Hecate"
   },
   "createYourAccountOrLogIn": {
     "message": "Create your account or log in"
   },
   "newToBitwarden": {
-    "message": "Bago sa Bitwarden?"
+    "message": "Bago sa Hecate?"
   },
   "logInWithPasskey": {
     "message": "Mag-log in gamit ang passkey"
@@ -330,19 +330,19 @@
     "message": "Magpatuloy sa web app?"
   },
   "continueToWebAppDesc": {
-    "message": "Galugarin ang higit pang mga feature ng iyong Bitwarden account sa web app."
+    "message": "Galugarin ang higit pang mga feature ng iyong Hecate account sa web app."
   },
   "continueToHelpCenter": {
     "message": "Magpatuloy sa Help Center?"
   },
   "continueToHelpCenterDesc": {
-    "message": "Matuto nang higit pa tungkol sa kung paano gamitin ang Bitwarden sa Help Center."
+    "message": "Matuto nang higit pa tungkol sa kung paano gamitin ang Hecate sa Help Center."
   },
   "continueToBrowserExtensionStore": {
     "message": "Magpatuloy sa browser extension store?"
   },
   "continueToBrowserExtensionStoreDesc": {
-    "message": "Tulungan ang iba na malaman kung ang Bitwarden ay angkop para sa kanila. Bisitahin ang extension store ng iyong browser at mag-iwan ng rating ngayon."
+    "message": "Tulungan ang iba na malaman kung ang Hecate ay angkop para sa kanila. Bisitahin ang extension store ng iyong browser at mag-iwan ng rating ngayon."
   },
   "fingerprintPhrase": {
     "message": "Hulmabig ng Hilik ng Dako",
@@ -359,43 +359,43 @@
     "message": "Mag-Log Out"
   },
   "aboutBitwarden": {
-    "message": "Tungkol sa Bitwarden"
+    "message": "Tungkol sa Hecate"
   },
   "about": {
     "message": "Tungkol"
   },
   "moreFromBitwarden": {
-    "message": "Higit pa mula sa Bitwarden"
+    "message": "Higit pa mula sa Hecate"
   },
   "continueToBitwardenDotCom": {
-    "message": "Magpatuloy sa bitwarden.com?"
+    "message": "Magpatuloy sa EurArc?"
   },
   "bitwardenForBusiness": {
-    "message": "Bitwarden for Business"
+    "message": "Hecate for Business"
   },
   "bitwardenAuthenticator": {
-    "message": "Bitwarden Authenticator"
+    "message": "Hecate Authenticator"
   },
   "continueToAuthenticatorPageDesc": {
-    "message": "Ang Bitwarden Authenticator ay nagbibigay-daan sa iyo na mag-imbak ng mga authenticator key at bumuo ng mga TOTP code para sa 2-step verification flows. Matuto pa sa website ng bitwarden.com"
+    "message": "Ang Hecate Authenticator ay nagbibigay-daan sa iyo na mag-imbak ng mga authenticator key at bumuo ng mga TOTP code para sa 2-step verification flows. Matuto pa sa website ng EurArc"
   },
   "bitwardenSecretsManager": {
-    "message": "Bitwarden Secrets Manager"
+    "message": "Hecate Secrets Manager"
   },
   "continueToSecretsManagerPageDesc": {
-    "message": "Ligtas na mag-imbak, mamahala, at magbahagi ng mga developer secret gamit ang Bitwarden Secrets Manager. Matuto pa sa website ng bitwarden.com."
+    "message": "Ligtas na mag-imbak, mamahala, at magbahagi ng mga developer secret gamit ang Hecate Secrets Manager. Matuto pa sa website ng EurArc."
   },
   "passwordlessDotDev": {
     "message": "Passwordless.dev"
   },
   "continueToPasswordlessDotDevPageDesc": {
-    "message": "Gumawa ng maayos at ligtas na karanasan sa pag-log in na walang tradisyonal na password gamit ang Passwordless.dev. Matuto pa sa website ng bitwarden.com."
+    "message": "Gumawa ng maayos at ligtas na karanasan sa pag-log in na walang tradisyonal na password gamit ang Passwordless.dev. Matuto pa sa website ng EurArc."
   },
   "freeBitwardenFamilies": {
-    "message": "Libreng Bitwarden Families"
+    "message": "Libreng Hecate Families"
   },
   "freeBitwardenFamiliesPageDesc": {
-    "message": "Kwalipikado ka para sa Libreng Bitwarden Families. I-redeem ang alok na ito ngayon sa web app."
+    "message": "Kwalipikado ka para sa Libreng Hecate Families. I-redeem ang alok na ito ngayon sa web app."
   },
   "version": {
     "message": "Bersyon"
@@ -475,13 +475,13 @@
     "message": "Tulong at Mga Feedback"
   },
   "helpCenter": {
-    "message": "Bitwarden Tulong sentro"
+    "message": "Hecate Tulong sentro"
   },
   "communityForums": {
-    "message": "I-eksplorang Bitwarden komunidad na mga forum"
+    "message": "I-eksplorang Hecate komunidad na mga forum"
   },
   "contactSupport": {
-    "message": "Kontakin ang Bitwarden suporta"
+    "message": "Kontakin ang Hecate suporta"
   },
   "sync": {
     "message": "Ikintal"
@@ -503,7 +503,7 @@
     "message": "Automatiko na gumawa ng mga malakas at natatanging mga password para sa iyong mga logins."
   },
   "bitWebVaultApp": {
-    "message": "Bitwarden web app"
+    "message": "Hecate web app"
   },
   "select": {
     "message": "Piliin"
@@ -899,7 +899,7 @@
     "message": "I-download at ibahagi ang diagnostic report sa"
   },
   "bitwardenSupport": {
-    "message": "Bitwarden support",
+    "message": "Hecate support",
     "description": "Link text following the troubleshooting description sentence. 'Bitwarden' should not be translated."
   },
   "download": {
@@ -1116,10 +1116,10 @@
     "message": "Gawing tuluy-tuloy ang 2-step verification"
   },
   "totpHelper": {
-    "message": "Maaaring mag-imbak at magpunan ang Bitwarden ng 2-step verification code. Kopyahin at i-paste ang key sa field na ito."
+    "message": "Maaaring mag-imbak at magpunan ang Hecate ng 2-step verification code. Kopyahin at i-paste ang key sa field na ito."
   },
   "totpHelperWithCapture": {
-    "message": "Maaaring mag-imbak at magpunan ang Bitwarden ng 2-step verification code. Piliin ang icon ng camera upang kumuha ng screenshot ng authenticator QR code ng website na ito, o kopyahin at i-paste ang key sa field na ito."
+    "message": "Maaaring mag-imbak at magpunan ang Hecate ng 2-step verification code. Piliin ang icon ng camera upang kumuha ng screenshot ng authenticator QR code ng website na ito, o kopyahin at i-paste ang key sa field na ito."
   },
   "learnMoreAboutAuthenticators": {
     "message": "Matuto nang higit pa tungkol sa mga authenticator"
@@ -1206,10 +1206,10 @@
     "message": "Maglagay ng pangalan."
   },
   "twoStepLoginConfirmation": {
-    "message": "Ang two-step login ay nagpapagaan sa iyong account sa pamamagitan ng pag-verify sa iyong login sa isa pang device tulad ng security key, authenticator app, SMS, tawag sa telepono o email. Ang two-step login ay maaaring magawa sa bitwarden.com web vault. Gusto mo bang bisitahin ang website ngayon?"
+    "message": "Ang two-step login ay nagpapagaan sa iyong account sa pamamagitan ng pag-verify sa iyong login sa isa pang device tulad ng security key, authenticator app, SMS, tawag sa telepono o email. Ang two-step login ay maaaring magawa sa EurArc web vault. Gusto mo bang bisitahin ang website ngayon?"
   },
   "twoStepLoginConfirmationContent": {
-    "message": "Gawing mas secure ang iyong account sa pamamagitan ng pag-set up ng two-step login sa Bitwarden web app."
+    "message": "Gawing mas secure ang iyong account sa pamamagitan ng pag-set up ng two-step login sa Hecate web app."
   },
   "twoStepLoginConfirmationTitle": {
     "message": "Magpatuloy sa web app?"
@@ -1368,7 +1368,7 @@
     "message": "Lumaktaw sa setting"
   },
   "notificationAddDesc": {
-    "message": "Dapat bang tandaan ng Bitwarden ang password na ito para sa iyo?"
+    "message": "Dapat bang tandaan ng Hecate ang password na ito para sa iyo?"
   },
   "notificationAddSave": {
     "message": "I-save"
@@ -1404,11 +1404,11 @@
     }
   },
   "notificationLoginSaveConfirmation": {
-    "message": "nai-save sa Bitwarden.",
+    "message": "nai-save sa Hecate.",
     "description": "Shown to user after item is saved."
   },
   "notificationLoginUpdatedConfirmation": {
-    "message": "na-update sa Bitwarden.",
+    "message": "na-update sa Hecate.",
     "description": "Shown to user after item is updated."
   },
   "selectItemAriaLabel": {
@@ -1497,7 +1497,7 @@
     "message": "Tanungin ang update ng password ng isang login kapag napansin ang pagbabago sa websi."
   },
   "changedPasswordNotificationDescAlt": {
-    "message": "Hilingin na i-update ang password ng login kapag may nakitang pagbabago sa isang website. Nalalapat sa lahat ng naka-log in na account.\nI-unlock ang iyong Bitwarden vault para makumpleto ang kahilingan sa auto-fill."
+    "message": "Hilingin na i-update ang password ng login kapag may nakitang pagbabago sa isang website. Nalalapat sa lahat ng naka-log in na account.\nI-unlock ang iyong Hecate vault para makumpleto ang kahilingan sa auto-fill."
   },
   "enableUsePasskeys": {
     "message": "Magtanong upang i-save at gamitin ang mga passkey"
@@ -1506,13 +1506,13 @@
     "message": "Magtanong upang i-save ang mga bagong passkey o mag-log in gamit ang mga passkey na nakaimbak sa iyong vault. Naaangkop sa lahat ng naka-log in na account."
   },
   "notificationChangeDesc": {
-    "message": "Nais mo bang i-update ang password na ito sa Bitwarden?"
+    "message": "Nais mo bang i-update ang password na ito sa Hecate?"
   },
   "notificationChangeSave": {
     "message": "I-update"
   },
   "notificationUnlockDesc": {
-    "message": "I-unlock ang iyong Bitwarden vault para makumpleto ang kahilingan sa auto-fill."
+    "message": "I-unlock ang iyong Hecate vault para makumpleto ang kahilingan sa auto-fill."
   },
   "notificationUnlock": {
     "message": "I-unlock"
@@ -1536,7 +1536,7 @@
     "message": "Autofill now works on more sites"
   },
   "fillAssistDefaultOnDialogBody": {
-    "message": "Fill assist is now on. It uses rules built for popular sites' login pages to help Bitwarden autofill more reliably. You can turn it off anytime in Settings."
+    "message": "Fill assist is now on. It uses rules built for popular sites' login pages to help Hecate autofill more reliably. You can turn it off anytime in Settings."
   },
   "goToSettings": {
     "message": "Go to Settings"
@@ -1813,10 +1813,10 @@
     "message": "Ang password na ito ay gagamitin upang i-export at i-import ang file na ito"
   },
   "accountRestrictedOptionDescription": {
-    "message": "Gamitin ang encryption key ng iyong account, na nagmula sa username at Master Password ng iyong account, upang i-encrypt ang export at limitahan ang import sa kasalukuyang Bitwarden account lamang."
+    "message": "Gamitin ang encryption key ng iyong account, na nagmula sa username at Master Password ng iyong account, upang i-encrypt ang export at limitahan ang import sa kasalukuyang Hecate account lamang."
   },
   "passwordProtectedOptionDescription": {
-    "message": "Magtakda ng file password upang i-encrypt ang export at i-import ito sa anumang Bitwarden account gamit ang password para sa decryption."
+    "message": "Magtakda ng file password upang i-encrypt ang export at i-import ito sa anumang Hecate account gamit ang password para sa decryption."
   },
   "exportTypeHeading": {
     "message": "Uri ng export"
@@ -1849,7 +1849,7 @@
     "message": "Ang export na ito ay naka-encrypt ng iyong data gamit ang encryption key ng iyong account. Kung kailanman mo i-rotate ang encryption key ng iyong account, dapat mong i-export muli dahil hindi mo na mababawasan ang export file na ito."
   },
   "encExportAccountWarningDesc": {
-    "message": "Ang encryption keys ng account ay isa-isa lamang sa bawat user account ng Bitwarden, kaya hindi mo ma-import ang naka-encrypt na export sa ibang account."
+    "message": "Ang encryption keys ng account ay isa-isa lamang sa bawat user account ng Hecate, kaya hindi mo ma-import ang naka-encrypt na export sa ibang account."
   },
   "exportMasterPassword": {
     "message": "Ipasok ang iyong master password para i-export ang iyong data sa vault."
@@ -1873,7 +1873,7 @@
     "message": "Magdagdag ng shared folder"
   },
   "bitwardenForBusinessPageDesc": {
-    "message": "Ang Bitwarden for Business ay nagbibigay-daan sa iyo na ibahagi ang iyong mga vault item sa iba sa pamamagitan ng paggamit ng isang organisasyon. Matuto pa sa website ng bitwarden.com."
+    "message": "Ang Hecate for Business ay nagbibigay-daan sa iyo na ibahagi ang iyong mga vault item sa iba sa pamamagitan ng paggamit ng isang organisasyon. Matuto pa sa website ng EurArc."
   },
   "movedItemToOrg": {
     "message": "$ITEMNAME$ lumipat sa $ORGNAME$",
@@ -2033,7 +2033,7 @@
     "message": "Pamahalaan ang pagiging miyembro"
   },
   "premiumManageAlert": {
-    "message": "Maaari mong i-manage ang iyong membership sa bitwarden.com web vault. Gusto mo bang bisitahin ang website ngayon?"
+    "message": "Maaari mong i-manage ang iyong membership sa EurArc web vault. Gusto mo bang bisitahin ang website ngayon?"
   },
   "premiumRefresh": {
     "message": "I-refresh ang membership"
@@ -2081,7 +2081,7 @@
     "message": "Bilhin ang Premium"
   },
   "premiumPurchaseAlertV2": {
-    "message": "Maaari kang bumili ng Premium mula sa mga setting ng iyong account sa Bitwarden web app."
+    "message": "Maaari kang bumili ng Premium mula sa mga setting ng iyong account sa Hecate web app."
   },
   "premiumFeatures": {
     "message": "Mag-upgrade sa Premium at makatanggap ng:"
@@ -2187,7 +2187,7 @@
     "message": "App ng Authenticator"
   },
   "authenticatorAppDescV2": {
-    "message": "Ilagay ang code na nabuo ng isang authenticator app tulad ng Bitwarden Authenticator.",
+    "message": "Ilagay ang code na nabuo ng isang authenticator app tulad ng Hecate Authenticator.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -2220,7 +2220,7 @@
     "message": "Kapaligirang self-hosted"
   },
   "selfHostedBaseUrlHint": {
-    "message": "Tukuyin ang base URL ng iyong on-premises hosted Bitwarden installation. Halimbawa: https://bitwarden.company.com"
+    "message": "Tukuyin ang base URL ng iyong on-premises hosted Hecate installation. Halimbawa: https://hecate.example.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "Para sa advanced configuration, maaari mong tukuyin ang base URL ng bawat serbisyo nang hiwalay."
@@ -2273,7 +2273,7 @@
     "message": "Madaling mahanap ang mga autofill suggestion"
   },
   "autofillSpotlightDesc": {
-    "message": "I-off ang autofill settings ng iyong browser, upang hindi sila sumalungat sa Bitwarden."
+    "message": "I-off ang autofill settings ng iyong browser, upang hindi sila sumalungat sa Hecate."
   },
   "turnOffBrowserAutofill": {
     "message": "I-off ang $BROWSER$ autofill",
@@ -2333,7 +2333,7 @@
     "message": "Filter suggestions by entered field values"
   },
   "howDoesBitwardenProtectFromPhishing": {
-    "message": "Paano pinoprotektahan ng Bitwarden ang iyong data mula sa phishing?"
+    "message": "Paano pinoprotektahan ng Hecate ang iyong data mula sa phishing?"
   },
   "currentWebsite": {
     "message": "Kasalukuyang website"
@@ -3281,7 +3281,7 @@
     "message": "Mahinang master password"
   },
   "weakMasterPasswordDesc": {
-    "message": "Ang master password na pinili mo ay mahina. Dapat gamitin mo ang isang makapangyarihang master password (o passphrase) para maayos na protektahan ang iyong account sa Bitwarden. Sigurado ka bang nais mong gamitin ang master password na ito?"
+    "message": "Ang master password na pinili mo ay mahina. Dapat gamitin mo ang isang makapangyarihang master password (o passphrase) para maayos na protektahan ang iyong account sa Hecate. Sigurado ka bang nais mong gamitin ang master password na ito?"
   },
   "rotateAccountEncKey": {
     "message": "I-rotate din ang encryption key ng aking account"
@@ -3293,7 +3293,7 @@
     "message": "Sigurado ka bang gusto mong i-rotate ang encryption key ng iyong account?"
   },
   "updateEncryptionKeyWarning": {
-    "message": "Pagkatapos i-update ang iyong encryption key, kailangan mong mag-log out at mag-log in muli sa lahat ng Bitwarden application na kasalukuyang ginagamit mo (tulad ng mobile app o browser extension). Ang kabiguan na mag-log out at mag-log in muli (na nagda-download ng iyong bagong encryption key) ay maaaring magresulta sa data corruption. Susubukan naming awtomatikong i-log out ka, gayunpaman, maaari itong maantala."
+    "message": "Pagkatapos i-update ang iyong encryption key, kailangan mong mag-log out at mag-log in muli sa lahat ng Hecate application na kasalukuyang ginagamit mo (tulad ng mobile app o browser extension). Ang kabiguan na mag-log out at mag-log in muli (na nagda-download ng iyong bagong encryption key) ay maaaring magresulta sa data corruption. Susubukan naming awtomatikong i-log out ka, gayunpaman, maaari itong maantala."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "Ang anumang account restricted export na nai-save mo ay magiging invalid."
@@ -3321,10 +3321,10 @@
     "message": "Magtakda ng PIN"
   },
   "setYourPinCode": {
-    "message": "Itakda ang iyong PIN code para sa pag-unlock ng Bitwarden. Ang iyong mga setting ng PIN ay ma-reset kung kailanman ay lubusang lumabas ka mula sa application."
+    "message": "Itakda ang iyong PIN code para sa pag-unlock ng Hecate. Ang iyong mga setting ng PIN ay ma-reset kung kailanman ay lubusang lumabas ka mula sa application."
   },
   "setPinCode": {
-    "message": "Maaari mong gamitin ang PIN na ito upang i-unlock ang Bitwarden. Ang iyong PIN ay ire-reset kung kailanman ay ganap kang mag-log out sa application."
+    "message": "Maaari mong gamitin ang PIN na ito upang i-unlock ang Hecate. Ang iyong PIN ay ire-reset kung kailanman ay ganap kang mag-log out sa application."
   },
   "pinRequired": {
     "message": "Kinakailangan ang PIN code."
@@ -3345,7 +3345,7 @@
     "message": "Naghihintay ng kumpirmasyon mula sa desktop"
   },
   "awaitDesktopDesc": {
-    "message": "Mangyaring kumpirmahin gamit ang biometrics sa Bitwarden desktop application upang makapagtakda ng biometrics para sa browser."
+    "message": "Mangyaring kumpirmahin gamit ang biometrics sa Hecate desktop application upang makapagtakda ng biometrics para sa browser."
   },
   "lockWithMasterPassOnRestart": {
     "message": "I-lock sa master password sa restart ng browser"
@@ -3460,7 +3460,7 @@
     "message": "Ang form ay naka-host sa ibang domain kaysa sa URI ng iyong nai-save na login. Piliin ang OK upang i-autofill pa rin, o Cancel upang ihinto."
   },
   "autofillIframeWarningTip": {
-    "message": "Upang maiwasan ang babalang ito sa hinaharap, i-save ang URI na ito, $HOSTNAME$, sa iyong Bitwarden login item para sa site na ito.",
+    "message": "Upang maiwasan ang babalang ito sa hinaharap, i-save ang URI na ito, $HOSTNAME$, sa iyong Hecate login item para sa site na ito.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -3469,7 +3469,7 @@
     }
   },
   "topLayerHijackWarning": {
-    "message": "Ang page na ito ay nakikialam sa karanasan ng Bitwarden. Ang Bitwarden inline menu ay pansamantalang na-disable bilang isang hakbang sa kaligtasan."
+    "message": "Ang page na ito ay nakikialam sa karanasan ng Hecate. Ang Hecate inline menu ay pansamantalang na-disable bilang isang hakbang sa kaligtasan."
   },
   "setMasterPassword": {
     "message": "Itakda ang master password"
@@ -3526,7 +3526,7 @@
     "message": "Hindi matugunan ng iyong bagong pangunahing password ang mga kinakailangan ng patakaran."
   },
   "receiveMarketingEmails": {
-    "message": "Makatanggap ng mga update mula sa Bitwarden sa iyong inbox."
+    "message": "Makatanggap ng mga update mula sa Hecate sa iyong inbox."
   },
   "unsubscribe": {
     "message": "Mag-unsubscribe"
@@ -3571,13 +3571,13 @@
     "message": "Hindi naka set up ang pagsasama ng browser"
   },
   "desktopIntegrationDisabledDesc": {
-    "message": "Ang browser integration ay hindi naka-set up sa Bitwarden desktop application. Paki-set up ito sa settings sa loob ng desktop application."
+    "message": "Ang browser integration ay hindi naka-set up sa Hecate desktop application. Paki-set up ito sa settings sa loob ng desktop application."
   },
   "startDesktopTitle": {
-    "message": "Simulan ang Bitwarden desktop application"
+    "message": "Simulan ang Hecate desktop application"
   },
   "startDesktopDesc": {
-    "message": "Kinakailangan na simulan ang Bitwarden desktop application bago magamit ang unlock with biometrics."
+    "message": "Kinakailangan na simulan ang Hecate desktop application bago magamit ang unlock with biometrics."
   },
   "errorEnableBiometricTitle": {
     "message": "Hindi makapag-set up ng biometrics"
@@ -3631,13 +3631,13 @@
     "message": "Nabigo ang biometrics"
   },
   "biometricsFailedDesc": {
-    "message": "Hindi makumpleto ang biometrics, isaalang-alang ang paggamit ng master password o pag-log out. Kung magpapatuloy ito, mangyaring makipag-ugnayan sa Bitwarden support."
+    "message": "Hindi makumpleto ang biometrics, isaalang-alang ang paggamit ng master password o pag-log out. Kung magpapatuloy ito, mangyaring makipag-ugnayan sa Hecate support."
   },
   "nativeMessagingPermissionErrorTitle": {
     "message": "Hindi ibinigay ang pahintulot"
   },
   "nativeMessagingPermissionErrorDesc": {
-    "message": "Kung walang pahintulot na makipag-ugnayan sa Bitwarden Desktop Application, hindi kami makakapagbigay ng biometrics sa browser extension. Pakisubukang muli."
+    "message": "Kung walang pahintulot na makipag-ugnayan sa Hecate Desktop Application, hindi kami makakapagbigay ng biometrics sa browser extension. Pakisubukang muli."
   },
   "nativeMessagingPermissionSidebarTitle": {
     "message": "Error sa kahilingan ng pahintulot"
@@ -3674,7 +3674,7 @@
     "message": "Inilayo na Domain"
   },
   "excludedDomainsDesc": {
-    "message": "Hindi tatanungin ng Bitwarden na i-save ang mga detalye ng pag-login para sa mga domain na ito. Kailangan mo nang i-refresh ang page para maipatupad ang mga pagbabago."
+    "message": "Hindi tatanungin ng Hecate na i-save ang mga detalye ng pag-login para sa mga domain na ito. Kailangan mo nang i-refresh ang page para maipatupad ang mga pagbabago."
   },
   "blockedDomainsDesc": {
     "message": "Ang autofill at iba pang kaugnay na mga feature ay hindi iaalok para sa mga website na ito. Kailangan mong i-refresh ang page upang magkabisa ang mga pagbabago."
@@ -3806,24 +3806,24 @@
     "message": "Ilustrasyon ng isang listahan ng mga login na nasa panganib."
   },
   "welcomeDialogGraphicAlt": {
-    "message": "Ilustrasyon ng layout ng Bitwarden vault page."
+    "message": "Ilustrasyon ng layout ng Hecate vault page."
   },
   "generatePasswordSlideDesc": {
-    "message": "Mabilis na bumuo ng matibay at natatanging password gamit ang Bitwarden autofill menu sa site na nasa panganib.",
+    "message": "Mabilis na bumuo ng matibay at natatanging password gamit ang Hecate autofill menu sa site na nasa panganib.",
     "description": "Description of the generate password slide on the at-risk password page carousel"
   },
   "generatePasswordSlideImgAltPeriod": {
-    "message": "Ilustrasyon ng Bitwarden autofill menu na nagpapakita ng nabuong password."
+    "message": "Ilustrasyon ng Hecate autofill menu na nagpapakita ng nabuong password."
   },
   "updateInBitwarden": {
-    "message": "I-update sa Bitwarden"
+    "message": "I-update sa Hecate"
   },
   "updateInBitwardenSlideDesc": {
-    "message": "Pagkatapos, hihilingin ng Bitwarden na i-update mo ang password sa password manager.",
+    "message": "Pagkatapos, hihilingin ng Hecate na i-update mo ang password sa password manager.",
     "description": "Description of the update in Bitwarden slide on the at-risk password page carousel"
   },
   "updateInBitwardenSlideImgAltPeriod": {
-    "message": "Ilustrasyon ng notification ng Bitwarden na humihiling sa user na i-update ang login."
+    "message": "Ilustrasyon ng notification ng Hecate na humihiling sa user na i-update ang login."
   },
   "turnOnAutofill": {
     "message": "I-on ang autofill"
@@ -4393,10 +4393,10 @@
     "message": "Error sa pagkuha ng autofill data"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Hindi ma-decrypt ng Bitwarden ang vault item na nakalista sa ibaba. Makipag-ugnayan sa Bitwarden Customer Support at ibigay ang item ID sa ibaba upang makita kung ito ay mababawi."
+    "message": "Hindi ma-decrypt ng Hecate ang vault item na nakalista sa ibaba. Makipag-ugnayan sa Hecate Customer Support at ibigay ang item ID sa ibaba upang makita kung ito ay mababawi."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Hindi ma-decrypt ng Bitwarden ang mga vault item na nakalista sa ibaba. Makipag-ugnayan sa Bitwarden Customer Support at ibigay ang mga item ID sa ibaba upang makita kung mababawi ang mga ito."
+    "message": "Hindi ma-decrypt ng Hecate ang mga vault item na nakalista sa ibaba. Makipag-ugnayan sa Hecate Customer Support at ibigay ang mga item ID sa ibaba upang makita kung mababawi ang mga ito."
   },
   "itemId": {
     "message": "Item ID",
@@ -4506,11 +4506,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Nabuo ng Bitwarden.",
+    "message": "Nabuo ng Hecate.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "Website: $WEBSITE$. Nabuo ng Bitwarden.",
+    "message": "Website: $WEBSITE$. Nabuo ng Hecate.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -4732,7 +4732,7 @@
     "message": "Naipadala na ang notification sa iyong device."
   },
   "notificationSentDevicePart1": {
-    "message": "I-unlock ang Bitwarden sa iyong device o sa"
+    "message": "I-unlock ang Hecate sa iyong device o sa"
   },
   "notificationSentDeviceAnchor": {
     "message": "web app"
@@ -5232,15 +5232,15 @@
     "message": "Lumaktaw sa nilalaman"
   },
   "bitwardenOverlayButton": {
-    "message": "Button ng Bitwarden autofill menu",
+    "message": "Button ng Hecate autofill menu",
     "description": "Page title for the iframe containing the overlay button"
   },
   "toggleBitwardenVaultOverlay": {
-    "message": "I-toggle ang Bitwarden autofill menu",
+    "message": "I-toggle ang Hecate autofill menu",
     "description": "Screen reader and tool tip label for the overlay button"
   },
   "bitwardenVault": {
-    "message": "Bitwarden autofill menu",
+    "message": "Hecate autofill menu",
     "description": "Page title in overlay"
   },
   "unlockYourAccountToViewMatchingLogins": {
@@ -5316,7 +5316,7 @@
     "description": "Screen reader text (aria-label) for new identity button within inline menu"
   },
   "bitwardenOverlayMenuAvailable": {
-    "message": "Available ang Bitwarden autofill menu. Pindutin ang down arrow key upang pumili.",
+    "message": "Available ang Hecate autofill menu. Pindutin ang down arrow key upang pumili.",
     "description": "Screen reader text for announcing when the overlay opens on the page"
   },
   "turnOn": {
@@ -5353,7 +5353,7 @@
     "message": "Import successful"
   },
   "importConfirmationBody": {
-    "message": "You’ve successfully imported $AMOUNT$ items into Bitwarden.",
+    "message": "You’ve successfully imported $AMOUNT$ items into Hecate.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -5362,7 +5362,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "You’ve successfully imported 1 item into Bitwarden."
+    "message": "You’ve successfully imported 1 item into Hecate."
   },
   "importConfirmationTipLabel": {
     "message": "Tip:"
@@ -5407,13 +5407,13 @@
     "message": "Something went wrong..."
   },
   "openingExtensionError": {
-    "message": "We had trouble opening the Bitwarden browser extension. Click the button to open it now."
+    "message": "We had trouble opening the Hecate browser extension. Click the button to open it now."
   },
   "openExtension": {
     "message": "Open extension"
   },
   "openingExtensionToolbarErrorPart1": {
-    "message": "We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon ",
+    "message": "We had trouble opening the Hecate browser extension. Open the Hecate icon ",
     "description": "This will be used as part of a larger sentence, broken up to include the Bitwarden icon. The full sentence will read 'We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon [Bitwarden Icon] from the toolbar.'"
   },
   "openingExtensionToolbarErrorPart2": {
@@ -5759,7 +5759,7 @@
     "message": "Secure by design"
   },
   "importDataSecureByDesignBody": {
-    "message": "End-to-end encrypted handoff. Bitwarden never sees your $VENDOR$ login details.",
+    "message": "End-to-end encrypted handoff. Hecate never sees your $VENDOR$ login details.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5934,7 +5934,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "file dito sa Bitwarden.",
+    "message": "file dito sa Hecate.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -6503,7 +6503,7 @@
     "message": "Log in with SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Switch to the SSO sign-in page to finish importing into Bitwarden."
+    "message": "Switch to the SSO sign-in page to finish importing into Hecate."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Encryption key transfer"
@@ -6728,7 +6728,7 @@
     "message": "Aktibong account"
   },
   "bitwardenAccount": {
-    "message": "Bitwarden account"
+    "message": "Hecate account"
   },
   "availableAccounts": {
     "message": "Mga available na account"
@@ -6774,7 +6774,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "Ang URI match detection ay kung paano tinutukoy ng Bitwarden ang mga autofill suggestion.",
+    "message": "Ang URI match detection ay kung paano tinutukoy ng Hecate ang mga autofill suggestion.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6818,15 +6818,15 @@
     "description": "Body content for dialog which asks if the user wants to proceed to the browser's keyboard shortcut settings page"
   },
   "overrideDefaultBrowserAutofillTitle": {
-    "message": "Gawing Bitwarden ang iyong default password manager?",
+    "message": "Gawing Hecate ang iyong default password manager?",
     "description": "Dialog title facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutofillDescription": {
-    "message": "Ang pagbalewala sa opsyon na ito ay maaaring maging sanhi ng mga salungatan sa pagitan ng Bitwarden autofill suggestion at ng iyong browser.",
+    "message": "Ang pagbalewala sa opsyon na ito ay maaaring maging sanhi ng mga salungatan sa pagitan ng Hecate autofill suggestion at ng iyong browser.",
     "description": "Dialog message facilitating the ability to override a chrome browser's default autofill behavior"
   },
   "overrideDefaultBrowserAutoFillSettings": {
-    "message": "Gawing Bitwarden ang iyong default password manager",
+    "message": "Gawing Hecate ang iyong default password manager",
     "description": "Label for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerCalloutTitle": {
@@ -6834,7 +6834,7 @@
     "description": "Title for the callout that prompts users to set Bitwarden as their default password manager"
   },
   "defaultPasswordManagerCalloutDesc": {
-    "message": "Hihilingin sa iyo na magbigay ng pahintulot sa $BROWSER$ browser upang gawing Bitwarden ang iyong default password manager.",
+    "message": "Hihilingin sa iyo na magbigay ng pahintulot sa $BROWSER$ browser upang gawing Hecate ang iyong default password manager.",
     "description": "Description for the callout that prompts users to set Bitwarden as their default password manager",
     "placeholders": {
       "browser": {
@@ -6844,11 +6844,11 @@
     }
   },
   "privacyPermissionAdditionNotGrantedTitle": {
-    "message": "Hindi maitakda ang Bitwarden bilang default password manager",
+    "message": "Hindi maitakda ang Hecate bilang default password manager",
     "description": "Title for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "privacyPermissionAdditionNotGrantedDescription": {
-    "message": "Dapat mong bigyan ang Bitwarden ng browser privacy permissions upang itakda ito bilang default password manager.",
+    "message": "Dapat mong bigyan ang Hecate ng browser privacy permissions upang itakda ito bilang default password manager.",
     "description": "Description for the dialog that appears when the user has not granted the extension permission to set privacy settings"
   },
   "makeDefault": {
@@ -6856,10 +6856,10 @@
     "description": "Button text for the setting that allows overriding the default browser autofill settings"
   },
   "defaultPasswordManagerPromptTitle": {
-    "message": "Gawing Bitwarden ang default password manager ng iyong browser"
+    "message": "Gawing Hecate ang default password manager ng iyong browser"
   },
   "defaultPasswordManagerPromptTitleV2": {
-    "message": "Gawing Bitwarden ang iyong default password manager",
+    "message": "Gawing Hecate ang iyong default password manager",
     "description": "Label for the setting to make Bitwarden the default password manager"
   },
   "defaultPasswordManagerSettingHintV2": {
@@ -6871,13 +6871,13 @@
     "description": "Link text to browser autofill settings in the default password manager setting hint."
   },
   "defaultPasswordManagerPromptStep2AfterAllow": {
-    "message": "mula sa browser prompt upang bigyan ang Bitwarden ng pahintulot na baguhin ang iyong mga setting."
+    "message": "mula sa browser prompt upang bigyan ang Hecate ng pahintulot na baguhin ang iyong mga setting."
   },
   "defaultPasswordManagerPromptStep3": {
     "message": "I-off namin ang built-in password manager ng iyong browser upang masiyahan ka sa isang secure na karanasan sa pag-log in."
   },
   "defaultPasswordManagerSuccessToast": {
-    "message": "Ginawang Bitwarden ang iyong default browser password manager"
+    "message": "Ginawang Hecate ang iyong default browser password manager"
   },
   "allow": {
     "message": "Payagan",
@@ -7255,16 +7255,16 @@
     "message": "I-download ang Attachment"
   },
   "downloadBitwarden": {
-    "message": "I-download ang Bitwarden"
+    "message": "I-download ang Hecate"
   },
   "downloadBitwardenOnAllDevices": {
-    "message": "I-download ang Bitwarden sa lahat ng device"
+    "message": "I-download ang Hecate sa lahat ng device"
   },
   "getTheMobileApp": {
     "message": "Kunin ang mobile app"
   },
   "getTheMobileAppDesc": {
-    "message": "I-access ang iyong mga password kahit saan gamit ang Bitwarden mobile app."
+    "message": "I-access ang iyong mga password kahit saan gamit ang Hecate mobile app."
   },
   "getTheDesktopApp": {
     "message": "Kunin ang desktop app"
@@ -7273,7 +7273,7 @@
     "message": "I-access ang iyong vault nang walang browser, pagkatapos ay i-set up ang unlock gamit ang biometrics upang mapabilis ang pag-unlock sa parehong desktop app at browser extension."
   },
   "downloadFromBitwardenNow": {
-    "message": "I-download mula sa bitwarden.com ngayon"
+    "message": "I-download mula sa EurArc ngayon"
   },
   "getItOnGooglePlay": {
     "message": "Kunin ito sa Google Play"
@@ -7325,7 +7325,7 @@
     "message": "Authenticator key"
   },
   "authenticatorKeyDescription": {
-    "message": "Bitwarden stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
+    "message": "Hecate stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
   },
   "deleteAuthenticatorKey": {
     "message": "Delete authenticator key"
@@ -7796,10 +7796,10 @@
     "message": "Hindi available ang biometric unlock dahil sa maling configuration ng mga system file."
   },
   "biometricsStatusHelptextDesktopDisconnected": {
-    "message": "Hindi available ang biometric unlock dahil sarado ang Bitwarden desktop app."
+    "message": "Hindi available ang biometric unlock dahil sarado ang Hecate desktop app."
   },
   "biometricsStatusHelptextNotEnabledInDesktop": {
-    "message": "Hindi available ang biometric unlock dahil hindi ito naka-enable para sa $EMAIL$ sa Bitwarden desktop app.",
+    "message": "Hindi available ang biometric unlock dahil hindi ito naka-enable para sa $EMAIL$ sa Hecate desktop app.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -7831,7 +7831,7 @@
     "description": "Notification message for when a password has been regenerated"
   },
   "saveToBitwarden": {
-    "message": "I-save sa Bitwarden",
+    "message": "I-save sa Hecate",
     "description": "Confirmation message for saving a login to Bitwarden"
   },
   "spaceCharacterDescriptor": {
@@ -8069,13 +8069,13 @@
     "message": "Use folders to organize vault items. They're just for you. No one else will see or use them."
   },
   "introCarouselLabel": {
-    "message": "Maligayang pagdating sa Bitwarden"
+    "message": "Maligayang pagdating sa Hecate"
   },
   "securityPrioritized": {
     "message": "Seguridad, prayoridad"
   },
   "securityPrioritizedBody": {
-    "message": "I-save ang mga login, card, at identity sa iyong secure na vault. Gumagamit ang Bitwarden ng zero-knowledge, end-to-end encryption upang protektahan ang mahalaga sa iyo."
+    "message": "I-save ang mga login, card, at identity sa iyong secure na vault. Gumagamit ang Hecate ng zero-knowledge, end-to-end encryption upang protektahan ang mahalaga sa iyo."
   },
   "quickLogin": {
     "message": "Mabilis at madaling pag-log in"
@@ -8093,7 +8093,7 @@
     "message": "Ang iyong data, kung kailan at saan mo ito kailangan"
   },
   "secureDevicesBody": {
-    "message": "Mag-save ng walang limitasyong password sa walang limitasyong device gamit ang Bitwarden mobile, browser, at desktop apps."
+    "message": "Mag-save ng walang limitasyong password sa walang limitasyong device gamit ang Hecate mobile, browser, at desktop apps."
   },
   "nudgeBadgeAria": {
     "message": "1 notification"
@@ -8102,7 +8102,7 @@
     "message": "Mag-import ng mga umiiral na password"
   },
   "emptyVaultNudgeBody": {
-    "message": "Gamitin ang importer upang mabilis na ilipat ang mga login sa Bitwarden nang hindi manu-manong idinadagdag ang mga ito."
+    "message": "Gamitin ang importer upang mabilis na ilipat ang mga login sa Hecate nang hindi manu-manong idinadagdag ang mga ito."
   },
   "emptyVaultNudgeButton": {
     "message": "Mag-import ngayon"
@@ -8214,7 +8214,7 @@
     "message": "Tungkol sa setting na ito"
   },
   "permitCipherDetailsDescription": {
-    "message": "Gagamitin ng Bitwarden ang mga nai-save na login URI upang matukoy kung aling icon o change password URL ang dapat gamitin upang mapabuti ang iyong karanasan. Walang impormasyong nakokolekta o nai-save kapag ginagamit mo ang serbisyong ito."
+    "message": "Gagamitin ng Hecate ang mga nai-save na login URI upang matukoy kung aling icon o change password URL ang dapat gamitin upang mapabuti ang iyong karanasan. Walang impormasyong nakokolekta o nai-save kapag ginagamit mo ang serbisyong ito."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "Magdagdag ng 3 quick copy button sa tabi ng mga item upang kopyahin ang iyong username, password, o verification code sa clipboard."
@@ -8223,7 +8223,7 @@
     "message": "Wala kang pahintulot na tingnan ang page na ito. Subukang mag-log in gamit ang ibang account."
   },
   "wasmNotSupported": {
-    "message": "Hindi sinusuportahan ang WebAssembly sa iyong browser o hindi ito naka-enable. Kinakailangan ang WebAssembly upang magamit ang Bitwarden app.",
+    "message": "Hindi sinusuportahan ang WebAssembly sa iyong browser o hindi ito naka-enable. Kinakailangan ang WebAssembly upang magamit ang Hecate app.",
     "description": "'WebAssembly' is a technical term and should not be translated."
   },
   "showMore": {
@@ -8326,7 +8326,7 @@
     "message": "Error: Hindi ma-decrypt"
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "Hindi na gumagamit ang iyong organisasyon ng master password upang mag-log in sa Bitwarden. Upang magpatuloy, i-verify ang organisasyon at domain."
+    "message": "Hindi na gumagamit ang iyong organisasyon ng master password upang mag-log in sa Hecate. Upang magpatuloy, i-verify ang organisasyon at domain."
   },
   "continueWithLogIn": {
     "message": "Magpatuloy sa pag-log in"
@@ -8412,7 +8412,7 @@
     "message": "Magtakda ng paraan ng pag-unlock upang baguhin ang iyong timeout action"
   },
   "sessionTimeoutSuppressedByConnectedDevice": {
-    "message": "Pinamamahalaan ng Bitwarden desktop app. Buksan ang desktop app upang i-edit."
+    "message": "Pinamamahalaan ng Hecate desktop app. Buksan ang desktop app upang i-edit."
   },
   "percentageCompleted": {
     "message": "$PERCENT$% kumpleto",
@@ -8505,13 +8505,13 @@
     "message": "Maglagay ng maraming email sa pamamagitan ng paghihiwalay gamit ang kuwit."
   },
   "emailPlaceholder": {
-    "message": "user@bitwarden.com , user@acme.com"
+    "message": "user@example.com , user@acme.com"
   },
   "emailPlaceholderMultiple": {
-    "message": "user@bitwarden.com, user@acme.com"
+    "message": "user@example.com, user@acme.com"
   },
   "downloadBitwardenApps": {
-    "message": "I-download ang mga Bitwarden app"
+    "message": "I-download ang mga Hecate app"
   },
   "emailProtected": {
     "message": "Protektado ang email"
@@ -8530,7 +8530,7 @@
     "message": "Synchronize unlock with desktop"
   },
   "syncUnlockWithDesktopDescription1": {
-    "message": "The Bitwarden browser extension and desktop app lock and unlock together. Biometrics will be used if available."
+    "message": "The Hecate browser extension and desktop app lock and unlock together. Biometrics will be used if available."
   },
   "sharedUnlockUnavailableUntrustedDevice": {
     "message": "Hindi available ang shared unlock dahil pinili mong huwag tandaan ang device na ito. Upang paganahin ang setting na ito, subukang mag-log in muli."
@@ -8539,13 +8539,13 @@
     "message": "Kailangan ng bagong pahintulot"
   },
   "sharedUnlockDesktopPermissionDesc": {
-    "message": "Upang magamit ang shared unlock, kailangan ng Bitwarden ng pahintulot na makipag-ugnayan sa desktop app. Kapag nagpatuloy ka, hihilingin ng iyong browser na aprubahan mo ito."
+    "message": "Upang magamit ang shared unlock, kailangan ng Hecate ng pahintulot na makipag-ugnayan sa desktop app. Kapag nagpatuloy ka, hihilingin ng iyong browser na aprubahan mo ito."
   },
   "sharedUnlockDesktopPermissionWarning": {
-    "message": "Magla-lock at magre-reload ang Bitwarden. Pagkatapos mong aprubahan, magre-reload ang extension at ila-lock ang iyong vault."
+    "message": "Magla-lock at magre-reload ang Hecate. Pagkatapos mong aprubahan, magre-reload ang extension at ila-lock ang iyong vault."
   },
   "biometricPermissionDesc": {
-    "message": "Upang magamit ang biometric unlock, kailangan ng Bitwarden ng pahintulot na makipag-ugnayan sa desktop app. Kapag nagpatuloy ka, hihilingin ng iyong browser na aprubahan mo ito."
+    "message": "Upang magamit ang biometric unlock, kailangan ng Hecate ng pahintulot na makipag-ugnayan sa desktop app. Kapag nagpatuloy ka, hihilingin ng iyong browser na aprubahan mo ito."
   },
   "enterMonth": {
     "message": "Ilagay ang buwan."
@@ -9048,15 +9048,15 @@
     "message": "Unable to determine item ID"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden has a new look",
+    "message": "Hecate has a new look",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Better experience, same trusted security. The Bitwarden vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
+    "message": "Better experience, same trusted security. The Hecate vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "A preview of the redesigned Bitwarden vault.",
+    "message": "A preview of the redesigned Hecate vault.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {

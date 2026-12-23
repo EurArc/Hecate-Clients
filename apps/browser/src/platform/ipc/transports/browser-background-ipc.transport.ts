@@ -45,7 +45,7 @@ export class BrowserBackgroundIpcTransport {
 
     try {
       this.connect().postMessage({
-        type: "bitwarden-ipc-message",
+        type: "hecate-ipc-message",
         message: {
           destination: message.destination,
           payload: [...message.payload],

@@ -4,7 +4,7 @@ import { html } from "lit";
 import { Theme } from "@bitwarden/common/platform/enums";
 
 import { EventSecurity } from "../../../utils/event-security";
-import { border, themes, typography, spacing } from "../constants/styles";
+import { themes, typography, spacing } from "../constants/styles";
 
 export type BadgeButtonProps = {
   buttonAction: (e: Event) => void;
@@ -46,7 +46,7 @@ const badgeButtonStyles = ({ disabled, theme }: { disabled: boolean; theme: Them
   ${typography.helperMedium}
 
   user-select: none;
-  border-radius: ${border.radius.full};
+  border-radius: 3px;
   padding: ${spacing["1"]} ${spacing["2"]};
   max-height: fit-content;
   overflow: hidden;

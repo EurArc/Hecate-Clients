@@ -21,7 +21,7 @@ export default {
     error: "",
     buttonAria: "View",
     buttonText: "View",
-    confirmationMessage: "[item name] updated in Bitwarden.",
+    confirmationMessage: "[item name] updated in Hecate.",
     messageDetails: "You can view it in your vault.",
     tasksAreComplete: false,
     handleOpenVault: () => window.alert("Link was clicked!"),

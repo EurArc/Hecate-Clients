@@ -275,7 +275,7 @@ const cipherItemContentStyles = (theme: Theme) => css`
   align-items: center;
   width: 100%;
   padding: ${spacing["2"]} ${spacing["1"]} ${spacing["2"]} ${spacing["2"]};
-  border-radius: ${spacing["1"]};
+  border-radius: 3px;
 
   :has(:focus-visible):not(.remove-outline) {
     outline: 2px solid ${themes[theme].primary["600"]};
@@ -315,7 +315,7 @@ const viewCipherButtonStyles = (theme: Theme) => css`
   margin: 0;
   padding: 0;
   border: none;
-  border-radius: ${spacing["1"]};
+  border-radius: 3px;
   background: transparent;
   cursor: pointer;
   line-height: 0;
