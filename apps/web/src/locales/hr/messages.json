@@ -21,7 +21,7 @@
     "message": "Sve kritične aplikacije"
   },
   "appLogoLabel": {
-    "message": "Bitwarden logo"
+    "message": "EurArc Hecate logo"
   },
   "criticalApplications": {
     "message": "Kritične aplikacije"
@@ -236,7 +236,7 @@
     "message": "Track improvements across your team"
   },
   "membersAreAutomaticallyNotified": {
-    "message": "Members are automatically notified of at-risk passwords in their Bitwarden extension. No chasing required."
+    "message": "Members are automatically notified of at-risk passwords in their Hecate extension. No chasing required."
   },
   "importYourOrgDataToGetStarted": {
     "message": "Import your org data to get started"
@@ -399,7 +399,7 @@
     }
   },
   "membersWillReceiveSecurityTask": {
-    "message": "Članovima tvoje organizacije biti će dodijeljen zadatak promjene ranjivih lozinki. Primiti će obavijest unutar Bitwarden proširenja preglednika."
+    "message": "Članovima tvoje organizacije biti će dodijeljen zadatak promjene ranjivih lozinki. Primiti će obavijest unutar Hecate proširenja preglednika."
   },
   "membersAtRiskCount": {
     "message": "Rizičnih članova: $COUNT$",
@@ -634,7 +634,7 @@
     "message": "Ključ autentifikatora"
   },
   "authenticatorKeyDescription": {
-    "message": "Bitwarden stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
+    "message": "Hecate stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
   },
   "deleteAuthenticatorKey": {
     "message": "Delete authenticator key"
@@ -877,10 +877,10 @@
     "message": "Učini dvostruku autentifikaciju besprijekornom"
   },
   "totpHelper": {
-    "message": "Bitwarden može pohraniti i ispuniti kodove za dvostruku autentifikaciju. Kopiraj i zalijepi ključ u ovo polje."
+    "message": "Hecate može pohraniti i ispuniti kodove za dvostruku autentifikaciju. Kopiraj i zalijepi ključ u ovo polje."
   },
   "totpHelperWithCapture": {
-    "message": "Bitwarden može pohraniti i ispuniti kodove provjeru dvostruke autentifikacije. Odaberi ikonu kamere i označi QR kôd za provjeru autentičnosti ove web stranice ili kopiraj i zalijepi ključ u ovo polje."
+    "message": "Hecate može pohraniti i ispuniti kodove provjeru dvostruke autentifikacije. Odaberi ikonu kamere i označi QR kôd za provjeru autentičnosti ove web stranice ili kopiraj i zalijepi ključ u ovo polje."
   },
   "totpCapture": {
     "message": "Skeniraj QR kôd autentifikatora s trenutne web stranice"
@@ -2341,7 +2341,7 @@
     "message": "Prijava uređajem"
   },
   "loginWithDeviceEnabledNote": {
-    "message": "Prijava uređajem mora biti namještena u postavka Bitwarden mobilne aplikacije. Trebaš drugu opciju?"
+    "message": "Prijava uređajem mora biti namještena u postavka Hecate mobilne aplikacije. Trebaš drugu opciju?"
   },
   "needAnotherOptionV1": {
     "message": "Trebaš drugu opciju?"
@@ -2458,7 +2458,7 @@
     "message": "Stvori račun"
   },
   "newToBitwarden": {
-    "message": "Novi u Bitwardenu?"
+    "message": "Novi u Hecateu?"
   },
   "setAStrongPassword": {
     "message": "Postavi jaku lozinku"
@@ -2476,7 +2476,7 @@
     "message": "Prijavi se"
   },
   "loginPageEmailEntryScreenTitle": {
-    "message": "Log in to Bitwarden"
+    "message": "Log in to Hecate"
   },
   "enterTheCodeSentToYourEmail": {
     "message": "Unesi kôd poslan e-poštom"
@@ -2506,7 +2506,7 @@
     "message": "Što je uređaj?"
   },
   "aDeviceIs": {
-    "message": "Uređaj je jedinstvena instalacija Bitwarden aplikacije gdje si prijavljen/a. Ponovna instalacija, brisanje podataka aplikacije ili kolačića može rezultirati višestrukim prikazom uređaja."
+    "message": "Uređaj je jedinstvena instalacija Hecate aplikacije gdje si prijavljen/a. Ponovna instalacija, brisanje podataka aplikacije ili kolačića može rezultirati višestrukim prikazom uređaja."
   },
   "logInInitiated": {
     "message": "Pokrenuta prijava"
@@ -2856,7 +2856,7 @@
     "message": "Obavijest je poslana na tvoj uređaj."
   },
   "notificationSentDevicePart1": {
-    "message": "Otključaj Bitwarden na svojem uređaju ili na "
+    "message": "Otključaj Hecate na svojem uređaju ili na "
   },
   "accessAttemptBy": {
     "message": "$EMAIL$ pokušava pristupiti",
@@ -2880,7 +2880,7 @@
     "message": "Provjeri slaže li se jedinstvena fraza s ovdje prikazanom prije odobravanja."
   },
   "notificationSentDeviceComplete": {
-    "message": "Otključaj Bitwarden na svojem uređaju. Provjeri slaže li se jedinstvena fraza s ovdje prikazanom prije odobravanja."
+    "message": "Otključaj Hecate na svojem uređaju. Provjeri slaže li se jedinstvena fraza s ovdje prikazanom prije odobravanja."
   },
   "aNotificationWasSentToYourDevice": {
     "message": "Obavijest je poslana na tvoj uređaj"
@@ -2941,7 +2941,7 @@
     "message": "Autentifikatorska aplikacija"
   },
   "authenticatorAppDescV2": {
-    "message": "Unesi kôd generiran autentifikatorskom aplikacijom kao npr. Bitwarden Authenticatorom.",
+    "message": "Unesi kôd generiran autentifikatorskom aplikacijom kao npr. Hecate Authenticatorom.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -3071,7 +3071,7 @@
     "message": "Ovaj izvoz šifrira tvoje podatke koristeći ključ za šifriranje. Promijeniš li naknadno ključ za šifriranje, potrebno je ponovno napraviti izvoz jer nećeš moći dešifrirati ovu izvezenu datoteku."
   },
   "encExportAccountWarningDesc": {
-    "message": "Ključ za šifriranje jedinstven je za svakog Bitwarden korisnika, kako bi se šifrirani izvoz mogao uvesti u drugi korisnički račun."
+    "message": "Ključ za šifriranje jedinstven je za svakog Hecate korisnika, kako bi se šifrirani izvoz mogao uvesti u drugi korisnički račun."
   },
   "exportNoun": {
     "message": "Izvoz",
@@ -3257,10 +3257,10 @@
     "message": "This KeePass database is too large to import."
   },
   "accountRestrictedOptionDescription": {
-    "message": "Upotrijebi svoj ključ za šifriranje računa, izveden iz korisničkog imena i glavne lozinke za šifriranje izvoza i ograničavanje uvoza samo na trenutni Bitwarden račun."
+    "message": "Upotrijebi svoj ključ za šifriranje računa, izveden iz korisničkog imena i glavne lozinke za šifriranje izvoza i ograničavanje uvoza samo na trenutni Hecate račun."
   },
   "passwordProtectedOptionDescription": {
-    "message": "Postavi lozinku za šifriranje izvozne datoteke. Datoteku uvezi u u bilo koji Bitwarden račun koristeći lozinku."
+    "message": "Postavi lozinku za šifriranje izvozne datoteke. Datoteku uvezi u u bilo koji Hecate račun koristeći lozinku."
   },
   "exportTypeHeading": {
     "message": "Tip izvoza"
@@ -3443,7 +3443,7 @@
     "message": "Zahtjev u tijeku"
   },
   "logBackInOthersToo": {
-    "message": "Molimo, ponovno se prijavi. Ako koristiš druge aplikacije Bitwarden i u njima napravi odjavu/prijavu."
+    "message": "Molimo, ponovno se prijavi. Ako koristiš druge aplikacije Hecate i u njima napravi odjavu/prijavu."
   },
   "changeMasterPassword": {
     "message": "Promjeni glavnu lozinku"
@@ -3476,7 +3476,7 @@
     }
   },
   "kdfIterationsWarning": {
-    "message": "Postavljanje previsoke KDF iteracije može rezultirati slabijom izvedbom prilikom otključavanja Bitwardena na uređajima sa sporijim CPU-om. Predlažemo da vrijednost povećavaš za $INCREMENT$ i isprobaš na svim svojim uređajima.",
+    "message": "Postavljanje previsoke KDF iteracije može rezultirati slabijom izvedbom prilikom otključavanja Hecatea na uređajima sa sporijim CPU-om. Predlažemo da vrijednost povećavaš za $INCREMENT$ i isprobaš na svim svojim uređajima.",
     "placeholders": {
       "increment": {
         "content": "$1",
@@ -3489,7 +3489,7 @@
     "description": "Memory refers to computer memory (RAM). MB is short for megabytes."
   },
   "argon2Warning": {
-    "message": "Postavljanje previsokih KDF iteracija, memorije i paralelizama može rezultirati slabijom izvedbom prilikom prijave/odjave u Bitwarden na starijim ili slabijim uređajima. Predlažemo da vrijednost povećavaš malo po malo i isprobaš na svim svojim uređajima."
+    "message": "Postavljanje previsokih KDF iteracija, memorije i paralelizama može rezultirati slabijom izvedbom prilikom prijave/odjave u Hecate na starijim ili slabijim uređajima. Predlažemo da vrijednost povećavaš malo po malo i isprobaš na svim svojim uređajima."
   },
   "kdfParallelism": {
     "message": "KDF paralelizam"
@@ -3644,7 +3644,7 @@
     "message": "Import successful"
   },
   "importConfirmationBody": {
-    "message": "You’ve successfully imported $AMOUNT$ items into Bitwarden.",
+    "message": "You’ve successfully imported $AMOUNT$ items into Hecate.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -3653,7 +3653,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "You’ve successfully imported 1 item into Bitwarden."
+    "message": "You’ve successfully imported 1 item into Hecate."
   },
   "importConfirmationTipLabel": {
     "message": "Tip:"
@@ -4183,7 +4183,7 @@
     "message": "Secure by design"
   },
   "importDataSecureByDesignBody": {
-    "message": "End-to-end encrypted handoff. Bitwarden never sees your $VENDOR$ login details.",
+    "message": "End-to-end encrypted handoff. Hecate never sees your $VENDOR$ login details.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -4358,7 +4358,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "file here to Bitwarden.",
+    "message": "file here to Hecate.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -4491,7 +4491,7 @@
     "message": "Pravila domene"
   },
   "domainRulesDesc": {
-    "message": "Ako imaš iste pristupne podatke na više web domena, možeš web mjesto označiti kao „ekvivalentno”. Globalne domene su one koje je za tebe već stvorio Bitwarden."
+    "message": "Ako imaš iste pristupne podatke na više web domena, možeš web mjesto označiti kao „ekvivalentno”. Globalne domene su one koje je za tebe već stvorio Hecate."
   },
   "globalEqDomains": {
     "message": "Globalne ekvivalentne domene"
@@ -4558,7 +4558,7 @@
     "message": "Ako je uključen SSO, prijava dvofaktorskom autentifikacijom može biti nametnuta od strane davatelja usluga."
   },
   "twoStepLoginRecoveryWarning": {
-    "message": "Uključivanje prijave dvostrukom autentifikacijom može ti trajno onemogućiti pristup Bitwarden računu. Kôd za oporavak ti omogućuje pristup računu u slučaju kada više ne možeš koristiti redovnog pružatelja prijave dvostrukom autentifikacijom (npr. izgubiš svoj uređaj). Bitwarden podrška neće ti moći pomoći ako izgubiš pristup svojem računu. Savjetujemo da zapišeš ili ispišeš kôd za oporavak i spremiš ga na sigurno mjesto."
+    "message": "Uključivanje prijave dvostrukom autentifikacijom može ti trajno onemogućiti pristup Hecate računu. Kôd za oporavak ti omogućuje pristup računu u slučaju kada više ne možeš koristiti redovnog pružatelja prijave dvostrukom autentifikacijom (npr. izgubiš svoj uređaj). Hecate podrška neće ti moći pomoći ako izgubiš pristup svojem računu. Savjetujemo da zapišeš ili ispišeš kôd za oporavak i spremiš ga na sigurno mjesto."
   },
   "restrictedItemTypePolicy": {
     "message": "Ukloni stavku Platna kartica"
@@ -4577,7 +4577,7 @@
     "message": "Pravila jedne ili više organizacija onemogućuju uvoz stavke vrste Platna kartica u tvoj trezor."
   },
   "yourSingleUseRecoveryCode": {
-    "message": "Tvoj jednokratni kôd za oporavak može se koristiti za isključivanje prijave dvostruke autentifikacije u slučaju da izgubiš pristup svom davatelju usluge dvostruke autentifikacije. Bitwarden preporučuje da zapišeš kôd za oporavak i čuvaš ga na sigurnom mjestu."
+    "message": "Tvoj jednokratni kôd za oporavak može se koristiti za isključivanje prijave dvostruke autentifikacije u slučaju da izgubiš pristup svom davatelju usluge dvostruke autentifikacije. Hecate preporučuje da zapišeš kôd za oporavak i čuvaš ga na sigurnom mjestu."
   },
   "viewRecoveryCode": {
     "message": "Kôd za oporavak"
@@ -4675,13 +4675,13 @@
     }
   },
   "continueToExternalUrlDesc": {
-    "message": "Napuštaš Bitwarden i otvaraš vanjsku web stranicu u novom prozoru."
+    "message": "Napuštaš Hecate i otvaraš vanjsku web stranicu u novom prozoru."
   },
   "twoStepContinueToBitwardenUrlTitle": {
-    "message": "Nastavi na bitwarden.com?"
+    "message": "Nastavi na EurArc?"
   },
   "twoStepContinueToBitwardenUrlDesc": {
-    "message": "Bitwarden autentifikator omogućuje pohranu ključeva za autentifikator i generiranje TOTP kodova za provjeru dvostruke autentifikacije. Saznaj više na bitwarden.com."
+    "message": "Hecate autentifikator omogućuje pohranu ključeva za autentifikator i generiranje TOTP kodova za provjeru dvostruke autentifikacije. Saznaj više na EurArc."
   },
   "twoStepAuthenticatorScanCodeV2": {
     "message": "Skeniraj donji QR kôd svojom autentifikatorskom aplikacijom ili unesi ključ."
@@ -4723,7 +4723,7 @@
     "message": "Spremite obrazac."
   },
   "twoFactorYubikeyWarning": {
-    "message": "Zbog platformskih ograničenja, YubiKey nije moguće koristiti s Bitwarden aplikacijama na svim platformama. Za pristup računu kada nije moguće koristiti YubiKey, trebalo bi uključiti drugog pružatelja prijave dvostrukom autentifikacijom. Platforme na kojima je YubiKey podržan:"
+    "message": "Zbog platformskih ograničenja, YubiKey nije moguće koristiti s Hecate aplikacijama na svim platformama. Za pristup računu kada nije moguće koristiti YubiKey, trebalo bi uključiti drugog pružatelja prijave dvostrukom autentifikacijom. Platforme na kojima je YubiKey podržan:"
   },
   "twoFactorYubikeySupportUsb": {
     "message": "Web trezor, desktop aplikacija, CLI i sva proširenja preglednika na uređajima s USB priključkom na koji se može spojiti tvoj YubiKey."
@@ -4774,7 +4774,7 @@
     "message": "Onemogući sve ključeve"
   },
   "twoFactorDuoDesc": {
-    "message": "Unesi podatke o Bitwarden aplikaciji iz svoje Duo Admin ploče."
+    "message": "Unesi podatke o Hecate aplikaciji iz svoje Duo Admin ploče."
   },
   "twoFactorDuoClientId": {
     "message": "ID klijenta"
@@ -4825,7 +4825,7 @@
     "message": "Spremi obrazac."
   },
   "twoFactorU2fWarning": {
-    "message": "Zbog platformskih ograničenja, FIDO U2F nije moguće koristiti s Bitwarden aplikacijama na svim platformama. Za pristup računu kada nije moguće koristiti FIDO U2F trebalo bi uključiti drugog pružatelja prijave dvostrukom autentifikacijom. Platforme na kojima je FIDO U2F podržan:"
+    "message": "Zbog platformskih ograničenja, FIDO U2F nije moguće koristiti s Hecate aplikacijama na svim platformama. Za pristup računu kada nije moguće koristiti FIDO U2F trebalo bi uključiti drugog pružatelja prijave dvostrukom autentifikacijom. Platforme na kojima je FIDO U2F podržan:"
   },
   "twoFactorU2fSupportWeb": {
     "message": "Web trezor i proširenja preglednika na stolnim/prijenosnim računalima s U2F podržanim preglednikom (npr. Chrome, Opera, Vivaldi ili Firefox s omogućenim FIDO U2F)."
@@ -4840,7 +4840,7 @@
     "message": "Došlo je do pogreške kod očitavanja sigurnosnog ključa. Pokušaj ponovno."
   },
   "twoFactorRecoveryYourCode": {
-    "message": "Tvoj kôd za oporavak Bitwarden prijave dvostrukom autentifikacijom"
+    "message": "Tvoj kôd za oporavak Hecate prijave dvostrukom autentifikacijom"
   },
   "twoFactorRecoveryNoCode": {
     "message": "Još nije omogućen niti jedan pružatelj prijave dvostrukom autentifikacijom. Nakon omogućavanja, ovdje ćeš pronaći svoj kôd za oporavak."
@@ -4944,7 +4944,7 @@
     "message": "and "
   },
   "passkeyLoginReportHowToUse": {
-    "message": "how to use them in Bitwarden."
+    "message": "how to use them in Hecate."
   },
   "passkeyLoginFound": {
     "message": "Logins that support passkeys"
@@ -5017,7 +5017,7 @@
     "message": "Izvještaj o slabim lozinkama"
   },
   "weakPasswordsReportDesc": {
-    "message": "Slabe lozinke relativno jednostanvo mogu pogoditi hakeri i automatski alati koji se koriste za probijanje lozniki. Bitwardenov generator lozinki ti može pomoći stvoriti jake lozinke."
+    "message": "Slabe lozinke relativno jednostanvo mogu pogoditi hakeri i automatski alati koji se koriste za probijanje lozniki. Hecateov generator lozinki ti može pomoći stvoriti jake lozinke."
   },
   "weakPasswordsFound": {
     "message": "Pronađene slabe lozinke"
@@ -5215,7 +5215,7 @@
     }
   },
   "bitwardenFamiliesPlan": {
-    "message": "Paket Bitwarden Families."
+    "message": "Paket Hecate Families."
   },
   "addons": {
     "message": "Dodaci"
@@ -5418,7 +5418,7 @@
     }
   },
   "churnOfferDiscountBody": {
-    "message": "As a thank-you for being a long-time Bitwarden customer, we'd like to offer you a $DISCOUNT$ discount on your next $DURATION$ of service.",
+    "message": "As a thank-you for being a long-time Hecate customer, we'd like to offer you a $DISCOUNT$ discount on your next $DURATION$ of service.",
     "description": "Body copy on the churn-mitigation offer card. DISCOUNT = discount amount; DURATION = service duration (e.g. 'year' or '6 months')",
     "placeholders": {
       "discount": {
@@ -5480,7 +5480,7 @@
     }
   },
   "churnOfferDiscountBodyRecurringAmount": {
-    "message": "As a thank-you for being a long-time Bitwarden customer, we'd like to offer you $AMOUNT$ off each $INTERVAL$ for the next $DURATION$.",
+    "message": "As a thank-you for being a long-time Hecate customer, we'd like to offer you $AMOUNT$ off each $INTERVAL$ for the next $DURATION$.",
     "description": "Body copy on the churn-mitigation offer card for a fixed-amount discount that repeats each billing period. AMOUNT = discount amount (e.g. '$15.00'); INTERVAL = billing interval unit (e.g. 'month'); DURATION = discount duration (e.g. 'year' or '6 months')",
     "placeholders": {
       "amount": {
@@ -5902,7 +5902,7 @@
     }
   },
   "trialSecretsManagerThankYou": {
-    "message": "Hvala na prijavi za $PLAN$ Bitwarden Secrets Manager!",
+    "message": "Hvala na prijavi za $PLAN$ Hecate Secrets Manager!",
     "placeholders": {
       "plan": {
         "content": "$1",
@@ -5914,13 +5914,13 @@
     "message": "Your trial includes Privileged Controls."
   },
   "trialPrivilegedControlsThroughSales": {
-    "message": "Privileged Controls is available through the Bitwarden sales team and isn't included with this organization."
+    "message": "Privileged Controls is available through the Hecate sales team and isn't included with this organization."
   },
   "contactSales": {
     "message": "Contact sales"
   },
   "privilegedControlsAddThroughSales": {
-    "message": "Privileged Controls is available through the Bitwarden sales team. Contact sales to add it to your organization."
+    "message": "Privileged Controls is available through the Hecate sales team. Contact sales to add it to your organization."
   },
   "privilegedControlsChangeThroughSales": {
     "message": "To change your Privileged Controls seats, contact sales."
@@ -6104,13 +6104,13 @@
     "message": "Vanjski Id"
   },
   "externalIdDesc": {
-    "message": "Vanjski id je nešifrirana referenca koju koristi Bitwarden Directory Connector i API."
+    "message": "Vanjski id je nešifrirana referenca koju koristi Hecate Directory Connector i API."
   },
   "ssoExternalId": {
     "message": "SSO vanjski Id"
   },
   "ssoExternalIdDesc": {
-    "message": "SSO vanjski ID je nešifrirana referenca između Bitwardena i tvojeg konfiguriranog SSO davatelja usluge."
+    "message": "SSO vanjski ID je nešifrirana referenca između Hecatea i tvojeg konfiguriranog SSO davatelja usluge."
   },
   "nestSharedFolderUnder": {
     "message": "Nest shared folder under",
@@ -6161,7 +6161,7 @@
     "message": "Pozovi nove korisnike u svoju organizaciju unosom njihove adrese e-pošte."
   },
   "inviteUserDescSharedFolders": {
-    "message": "Invite a new user to your organization vault by entering their Bitwarden account email address below. If they do not have a Bitwarden account already, they will be prompted to create a new account.",
+    "message": "Invite a new user to your organization vault by entering their Hecate account email address below. If they do not have a Hecate account already, they will be prompted to create a new account.",
     "description": "VFO1 (shared folder terminology) variant of inviteUserDesc, shown when the vfo1-foundation flag is enabled."
   },
   "inviteMultipleEmailDesc": {
@@ -6289,10 +6289,10 @@
     "message": "CLI"
   },
   "bitWebVault": {
-    "message": "Bitwarden Web trezor"
+    "message": "EurArc Hecate Web trezor"
   },
   "bitSecretsManager": {
-    "message": "Bitwarden Secrets Manager"
+    "message": "Hecate Secrets Manager"
   },
   "loggedIn": {
     "message": "Prijava"
@@ -7709,7 +7709,7 @@
     "message": "Klikni ovdje za dodavanje načina plaćanja."
   },
   "freeTrialSalesAssistedContactRep": {
-    "message": "Contact your Bitwarden sales representative to set up billing."
+    "message": "Contact your Hecate sales representative to set up billing."
   },
   "joinOrganization": {
     "message": "Pridruži se organizaciji"
@@ -7742,7 +7742,7 @@
     "message": "Return to registration"
   },
   "joinOrganizationDesc": {
-    "message": "Primljen je poziv za pridruživanje gore navedenoj organizaciji. Za prihvaćanje poziva potrebno je prijaviti se na svoj postojeći Bitwarden račun ili stvoriti novi."
+    "message": "Primljen je poziv za pridruživanje gore navedenoj organizaciji. Za prihvaćanje poziva potrebno je prijaviti se na svoj postojeći Hecate račun ili stvoriti novi."
   },
   "finishJoiningThisOrganizationBySettingAMasterPassword": {
     "message": "Dovrši pridruživanje organizaciji postavljanjem glavne lozinke."
@@ -7895,10 +7895,10 @@
     "message": "Ako tvoj račun postoji, poslali smo ti e-poštu s daljnjim uputama."
   },
   "deleteRecoverConfirmDesc": {
-    "message": "Zatraženo je brisanje tvojeg Bitwarden računa. Klikni u nastavku za potvrdu brisanja računa."
+    "message": "Zatraženo je brisanje tvojeg Hecate računa. Klikni u nastavku za potvrdu brisanja računa."
   },
   "deleteRecoverOrgConfirmDesc": {
-    "message": "Zatraženo je brisanje tvoje Bitwarden organizacije."
+    "message": "Zatraženo je brisanje tvoje Hecate organizacije."
   },
   "myOrganization": {
     "message": "Moja organizacija"
@@ -8252,7 +8252,7 @@
     }
   },
   "updateEncryptionKeyWarning": {
-    "message": "Nakon ažuriranja svojeg ključa za šifriranje, obavezno se trebaš odjaviti i ponovno prijaviti u sve Bitwarden aplikacije koje trenutno koristiš (npr. mobilna aplikacija, proširenje preglednika, ...). Ako se ne odjaviš i ponovno prijaviš (čime se preuzima tvoj novi ključ za šifriranje) može doći do oštećenja spremljenih podataka. Pokušati ćemo te automatski odjaviti, no, to bi možda moglo potrajati."
+    "message": "Nakon ažuriranja svojeg ključa za šifriranje, obavezno se trebaš odjaviti i ponovno prijaviti u sve Hecate aplikacije koje trenutno koristiš (npr. mobilna aplikacija, proširenje preglednika, ...). Ako se ne odjaviš i ponovno prijaviš (čime se preuzima tvoj novi ključ za šifriranje) može doći do oštećenja spremljenih podataka. Pokušati ćemo te automatski odjaviti, no, to bi možda moglo potrajati."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "Svi prethodni izvozi ograničeni ovim računom postati će nevažeći."
@@ -8288,7 +8288,7 @@
     "message": "Ništa nije odabrano."
   },
   "receiveMarketingEmails": {
-    "message": "Receive updates from Bitwarden in your inbox."
+    "message": "Receive updates from Hecate in your inbox."
   },
   "subscribe": {
     "message": "Pretplati se"
@@ -8389,7 +8389,7 @@
     "message": "Copy and paste the link where your team will find it: your onboarding checklist, a Slack #new-joiners channel, Notion docs, or an email template."
   },
   "viewBitwardenOnboardingGuide": {
-    "message": "View Bitwarden onboarding guide"
+    "message": "View Hecate onboarding guide"
   },
   "coachMarkStepOfTotal": {
     "message": "$CURRENT$ of $TOTAL$",
@@ -8434,7 +8434,7 @@
     "message": "Couldn't complete login"
   },
   "ssoOrgInviteRequiredContactAdmin": {
-    "message": "You need to be invited to $ORGANIZATION_NAME$ in order to join and view its Bitwarden vault. Contact your admin for help.",
+    "message": "You need to be invited to $ORGANIZATION_NAME$ in order to join and view its Hecate vault. Contact your admin for help.",
     "placeholders": {
       "organization_name": {
         "content": "$1",
@@ -8670,7 +8670,7 @@
     "message": "API ključ"
   },
   "apiKeyDesc": {
-    "message": "API ključ se može koristiti za autentifikaciju prema javnom Bitwarden API-ju."
+    "message": "API ključ se može koristiti za autentifikaciju prema javnom Hecate API-ju."
   },
   "apiKeyRotateDesc": {
     "message": "Rotacija API ključa poništiti će prethodno važeći ključ. Možeš napraviti rotaciju svog API ključa ako misliš da treutni ključ više nije siguran za upotrebu."
@@ -8679,7 +8679,7 @@
     "message": "API ključ ima potpuni pristup organizaciji. Treba ga držati tajnim."
   },
   "userApiKeyDesc": {
-    "message": "API ključ se može koristiti za autentifikaciju u Bitwarden CLI-ju."
+    "message": "API ključ se može koristiti za autentifikaciju u Hecate CLI-ju."
   },
   "userApiKeyWarning": {
     "message": "API ključ je zamjenska mogućnost autentifikacije. Treba ga držati tajnim."
@@ -9029,7 +9029,7 @@
     "description": "VFO1 terminology variant of 'singleOrgPolicyDescV2'"
   },
   "singleOrgBlockCreateMessage": {
-    "message": "Tvoja organizacija ima pravilo koje ti ne dozvoljava pridruživanje drugim organizacijama. Molimo kontaktiraj administratora svoje organizacije ili se prijavi s privatnim Bitwarden računom."
+    "message": "Tvoja organizacija ima pravilo koje ti ne dozvoljava pridruživanje drugim organizacijama. Molimo kontaktiraj administratora svoje organizacije ili se prijavi s privatnim Hecate računom."
   },
   "requireSso": {
     "message": "Zahtijevaj SSO autentifikaciju"
@@ -9295,7 +9295,7 @@
     "message": "Imaš problem? Preuzmi dijagnostičko izvješće i podijeli ga s"
   },
   "bitwardenSupport": {
-    "message": "Bitwarden podrškom",
+    "message": "Hecate podrškom",
     "description": "Link text that follows the troubleshooting description sentence. 'Bitwarden' should not be translated."
   },
   "download": {
@@ -9362,7 +9362,7 @@
     "message": "Uredi kontakt u nuždi"
   },
   "inviteEmergencyContactDesc": {
-    "message": "Pozovi novi kontakt u nuždi unosom njihove Bitwarden adrese e-pošte. Ako još nemaju Bitwarden račun, biti će pozvani da stvore novi."
+    "message": "Pozovi novi kontakt u nuždi unosom njihove Hecate adrese e-pošte. Ako još nemaju Hecate račun, biti će pozvani da stvore novi."
   },
   "emergencyAccessRecoveryInitiated": {
     "message": "Pokrenut pristup u nuždi"
@@ -9401,7 +9401,7 @@
     "message": "Pozvani korisnik."
   },
   "acceptEmergencyAccess": {
-    "message": "Pozvani ste da postanete kontakt u nuždi za našeg gore navedenog korisnika. Za prihvat poziva, prijavite se u Bitwarden. Ako još nemate Bitwarden račun, možete jednostavno stvoriti novi."
+    "message": "Pozvani ste da postanete kontakt u nuždi za našeg gore navedenog korisnika. Za prihvat poziva, prijavite se u Hecate. Ako još nemate Hecate račun, možete jednostavno stvoriti novi."
   },
   "emergencyInviteAcceptFailed": {
     "message": "Nije moguće prihvatiti poziv. Zamolite korisnika da pošalje novi poziv."
@@ -9571,7 +9571,7 @@
     "message": "Kako uključiti automatsku potvrdu korisnika"
   },
   "autoConfirmExtension1": {
-    "message": "Otvori svoje Bitwarden proširenje"
+    "message": "Otvori svoje Hecate proširenje"
   },
   "autoConfirmExtension2": {
     "message": "Odaberi",
@@ -9582,7 +9582,7 @@
     "description": "This is a fragment of a larger sencence. The whole sentence will read: 'Select Turn on'"
   },
   "autoConfirmExtensionOpened": {
-    "message": "Uspješno otvoreno Bitwarden proširenje za preglednik. Sada možeš aktivirati postavku automatske potvrde korisnika."
+    "message": "Uspješno otvoreno Hecate proširenje za preglednik. Sada možeš aktivirati postavku automatske potvrde korisnika."
   },
   "autoConfirmPolicyEditDescriptionVfo1": {
     "message": "New users invited to the organization vault will be automatically confirmed when an admin’s device is unlocked. Before turning on this policy, please review and agree to the following: ",
@@ -9736,7 +9736,7 @@
     "message": "Members can change this keyboard shortcut at any time."
   },
   "autotypeDefaultShortcutDesc": {
-    "message": "Use the Bitwarden default shortcut: $SHORTCUT$.",
+    "message": "Use the Hecate default shortcut: $SHORTCUT$.",
     "placeholders": {
       "shortcut": {
         "content": "$1",
@@ -9842,7 +9842,7 @@
     "description": "VFO1 terminology variant of 'uriMatchDetectionPolicyDesc', shown in the policies list"
   },
   "uriMatchDetectionPolicyDescV2": {
-    "message": "Set a default for which parts of a website address (URI) need to match for Bitwarden to suggest a login for autofill. This policy won't be enforced for owners and admins."
+    "message": "Set a default for which parts of a website address (URI) need to match for Hecate to suggest a login for autofill. This policy won't be enforced for owners and admins."
   },
   "uriMatchDetectionOptionsLabel": {
     "message": "Zadano otkrivanje podudaranja URI-ja"
@@ -9869,7 +9869,7 @@
     "message": "Default"
   },
   "fillAssistRuleSourceDefaultDesc": {
-    "message": "Use the Bitwarden-reviewed autofill rule set."
+    "message": "Use the Hecate-reviewed autofill rule set."
   },
   "fillAssistRuleSourceCustom": {
     "message": "Custom"
@@ -10010,7 +10010,7 @@
     "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
   "sendAccessTaglineProductDesc": {
-    "message": "Pomoću Bitwarden Send jednostavno i sigurno pošalji osjetljive, privremene podatke.",
+    "message": "Pomoću Hecate Send jednostavno i sigurno pošalji osjetljive, privremene podatke.",
     "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
   "sendAccessTaglineLearnMore": {
@@ -10037,7 +10037,7 @@
     "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Learn more, see how it works, **or** try it now.'"
   },
   "developmentDevOpsAndITTeamsChooseBWSecret": {
-    "message": "Razvoj, DevOps i IT timovi biraju Bitwarden Secrets Manager za sigurno upravljanje i implementaciju infrastrukture i tajni strojeva."
+    "message": "Razvoj, DevOps i IT timovi biraju Hecate Secrets Manager za sigurno upravljanje i implementaciju infrastrukture i tajni strojeva."
   },
   "centralizeSecretsManagement": {
     "message": "Centraliziracija upravljanja tajnama."
@@ -10073,10 +10073,10 @@
     "message": "Dodaj napomenu"
   },
   "bitwardenSecretsManager": {
-    "message": "Bitwarden Secrets Manager"
+    "message": "Hecate Secrets Manager"
   },
   "moreProductsFromBitwarden": {
-    "message": "Više Bitwarden proizvoda"
+    "message": "Više Hecate proizvoda"
   },
   "requestAccessToSecretsManager": {
     "message": "Zatraži pristup za Secrets Manager"
@@ -10088,7 +10088,7 @@
     "message": "Zahtjev za pristup Secrets Manageru poslan administratorima e-poštom."
   },
   "requestAccessSMDefaultEmailContent": {
-    "message": "Pozdrav,\n\nMolim pretplatu na Bitwarden Secrets Manager za naš tim. Vaša podrška bi nam puno značila!\n\nBitwarden Secrets Manager je end-to-end kriptirano rješenje za upravljanje tajnama za sigurno pohranjivanje, dijeljenje i implementaciju strojnih vjerodajnica kao što su API ključevi, lozinke za baze podataka i certifikata za autentifikaciju.\n\nSecrets Manager će nam pomoći da:\n\n- poboljšamo sigurnost\n- pojednostavimo poslovanje\n- spriječimo skupa curenja tajnih podataka\n\nZa besplatno probno razdoblje za naš tim, molimo obratite se Bitwardenu.\n\nHvala vam na pomoći!"
+    "message": "Pozdrav,\n\nMolim pretplatu na Hecate Secrets Manager za naš tim. Vaša podrška bi nam puno značila!\n\nHecate Secrets Manager je end-to-end kriptirano rješenje za upravljanje tajnama za sigurno pohranjivanje, dijeljenje i implementaciju strojnih vjerodajnica kao što su API ključevi, lozinke za baze podataka i certifikata za autentifikaciju.\n\nSecrets Manager će nam pomoći da:\n\n- poboljšamo sigurnost\n- pojednostavimo poslovanje\n- spriječimo skupa curenja tajnih podataka\n\nZa besplatno probno razdoblje za naš tim, molimo obratite se Hecateu.\n\nHvala vam na pomoći!"
   },
   "giveMembersAccess": {
     "message": "Daj članovima pristup do:"
@@ -10122,7 +10122,7 @@
     "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Learn more about Bitwarden Send or sign up to **try it today.**'"
   },
   "sendAccessCreatorIdentifier": {
-    "message": "Bitwarden korisnik $USER_IDENTIFIER$ je s tobom podijelio/la",
+    "message": "Hecate korisnik $USER_IDENTIFIER$ je s tobom podijelio/la",
     "placeholders": {
       "user_identifier": {
         "content": "$1",
@@ -10147,7 +10147,7 @@
     "description": "Toast message shown when a user clicks the resend code link on the Send access page. 'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
   "viewSendHiddenEmailWarning": {
-    "message": "Bitwarden korisnik koji je stvorio ovaj Send odabrao/la je sakriti svoju e-poštu. Koristi i/ili preuzmi ove podatke samo ako vjeruješ izvoru iz kojeg je primljena ova vezu.",
+    "message": "Hecate korisnik koji je stvorio ovaj Send odabrao/la je sakriti svoju e-poštu. Koristi i/ili preuzmi ove podatke samo ako vjeruješ izvoru iz kojeg je primljena ova vezu.",
     "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
   "expirationDateIsInvalid": {
@@ -10516,10 +10516,10 @@
     "message": "Pogreška pri dešifriranju"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Bitwarden could not decrypt the vault item listed below. Contact Bitwarden Customer Support and provide the item ID below to see if it can be recovered."
+    "message": "Hecate could not decrypt the vault item listed below. Contact Hecate Customer Support and provide the item ID below to see if it can be recovered."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Bitwarden could not decrypt the vault items listed below. Contact Bitwarden Customer Support and provide the item IDs below to see if they can be recovered."
+    "message": "Hecate could not decrypt the vault items listed below. Contact Hecate Customer Support and provide the item IDs below to see if they can be recovered."
   },
   "itemId": {
     "message": "Item ID",
@@ -10542,7 +10542,7 @@
     "message": "Postavke davatelja"
   },
   "setupProviderLoginDesc": {
-    "message": "Trebaš postaviti novog davatelja usluga. Za nastavak, potrebno se prijaviti ili stvoriti novi Bitwarden račun."
+    "message": "Trebaš postaviti novog davatelja usluga. Za nastavak, potrebno se prijaviti ili stvoriti novi Hecate račun."
   },
   "setupProviderDesc": {
     "message": "Unesi detalje u nastavku za dovršetak postavljanja davatelja usluga. Obrati se korisničkoj podršci ako imaš pitanja."
@@ -10573,13 +10573,13 @@
     "message": "Servisni korisnik može pristupiti i upravljati svim organizacijama."
   },
   "providerInviteUserDesc": {
-    "message": "Pozovi novog korisnika svom davatelju usluga unosom adrese e-pošte Bitwarden računa. Ako nemaju Bitwarden račun, trebati će napraviti novi."
+    "message": "Pozovi novog korisnika svom davatelju usluga unosom adrese e-pošte Hecate računa. Ako nemaju Hecate račun, trebati će napraviti novi."
   },
   "joinProvider": {
     "message": "Pridruži se davatelju usluga"
   },
   "joinProviderDesc": {
-    "message": "Pozvan/a si da se pridružiš gore navedenom davatelju usluga. Za prihvat poziva, moraš se prijaviti ili stvoriti novi Bitwarden račun."
+    "message": "Pozvan/a si da se pridružiš gore navedenom davatelju usluga. Za prihvat poziva, moraš se prijaviti ili stvoriti novi Hecate račun."
   },
   "providerInviteAcceptFailed": {
     "message": "Nije moguće prihvatiti poziv. Zamoli administratora davatelja usluge da pošalje novu pozivnicu."
@@ -10731,7 +10731,7 @@
     "message": "Radnja kod isteka sesije"
   },
   "sessionTimeoutSuppressedByConnectedDevice": {
-    "message": "Upravlja se Bitwarden proširenjem. Za uređivanje, otvori web Bitwarden."
+    "message": "Upravlja se Hecate proširenjem. Za uređivanje, otvori web Hecate."
   },
   "immediately": {
     "message": "Odmah"
@@ -10983,7 +10983,7 @@
     "message": "Konfiguracija za jedinstvenu prijavu (SSO) je spremljena."
   },
   "sponsoredFamilies": {
-    "message": "Besplatan Bitwarden Families"
+    "message": "Besplatan Hecate Families"
   },
   "sponsoredBitwardenFamiliesV2": {
     "message": "Non-member redemptions"
@@ -10995,19 +10995,19 @@
     "message": "No non-members have redeemed the Sponsored Family Plan."
   },
   "sponsorshipFreeBitwardenFamiliesV2": {
-    "message": "Your members are eligible to redeem a Sponsored Families Plan. You can sponsor a Families plan for employees who are not members of your Bitwarden organization, but this will require available seats within your organization."
+    "message": "Your members are eligible to redeem a Sponsored Families Plan. You can sponsor a Families plan for employees who are not members of your Hecate organization, but this will require available seats within your organization."
   },
   "sponsoredFamiliesRemoveActiveSponsorship": {
     "message": "Kada ukloniš aktivno sponzorstvo, mjesto unutar tvoje organizacije bit će dostupno nakon datuma obnove sponzorirane organizacije."
   },
   "sponsoredFamiliesEligibleV2": {
-    "message": "You and your family are eligible for a Sponsored Families Plan at no additional cost to you. Redeem this plan with your personal email to keep your data secure and separate from your Bitwarden work account."
+    "message": "You and your family are eligible for a Sponsored Families Plan at no additional cost to you. Redeem this plan with your personal email to keep your data secure and separate from your Hecate work account."
   },
   "sponsoredFamiliesEligibleCard": {
-    "message": "Iskoristi svoju ponudu za besplatni Bitwarden Families paket već danas kako bi tvoji podaci bili sigurni čak i kada nisi na poslu."
+    "message": "Iskoristi svoju ponudu za besplatni Hecate Families paket već danas kako bi tvoji podaci bili sigurni čak i kada nisi na poslu."
   },
   "sponsoredFamiliesIncludeMessageV2": {
-    "message": "The Bitwarden Families plan includes"
+    "message": "The Hecate Families plan includes"
   },
   "sponsoredFamiliesPremiumAccess": {
     "message": "Premium pristup do 6 korisnika"
@@ -11025,7 +11025,7 @@
     "message": "Članovi koji su iskoristili obiteljske pakete biti će prikazani ovdje"
   },
   "membersWithSponsoredFamilies": {
-    "message": "Članovi tvoje organizacije ispunjavaju uvjete za besplatni Bitwarden Families paket. Ovdje možeš vidjeti članove koji su sponzorirali Families organizaciju."
+    "message": "Članovi tvoje organizacije ispunjavaju uvjete za besplatni Hecate Families paket. Ovdje možeš vidjeti članove koji su sponzorirali Families organizaciju."
   },
   "organizationHasMemberMessage": {
     "message": "Nije moguće poslati sponzorstvo na $EMAIL$ jer je taj korisnik član tvoje organizacije.",
@@ -11052,13 +11052,13 @@
     "message": "Koju ponudu besplatnog Families paketa želiš iskoristiti?"
   },
   "sponsoredFamiliesEmail": {
-    "message": "Unesi svoju privatnu e-poštu za korištenje Bitwarden Families"
+    "message": "Unesi svoju privatnu e-poštu za korištenje Hecate Families"
   },
   "sponsoredFamiliesLeaveCopy": {
     "message": "Ako ukloniš ponudu ili budeš uklonjen/a iz sponzorske organizacije, tvoje će sponzorstvo Families paketa isteći na sljedeći datum obnove."
   },
   "acceptSponsoredFamiliesPlanHelp": {
-    "message": "$ORGANIZATION$ has sponsored a free Bitwarden Families plan for you! You can apply your complimentary plan to an existing family vault or create a new one.",
+    "message": "$ORGANIZATION$ has sponsored a free Hecate Families plan for you! You can apply your complimentary plan to an existing family vault or create a new one.",
     "description": "Sponsored Families redemption page. The single 'or' is the approved copy.",
     "placeholders": {
       "organization": {
@@ -11068,11 +11068,11 @@
     }
   },
   "acceptSponsoredFamiliesPlanHelpNoOrg": {
-    "message": "You've been sponsored a free Bitwarden Families plan! You can apply your complimentary plan to an existing family vault or create a new one.",
+    "message": "You've been sponsored a free Hecate Families plan! You can apply your complimentary plan to an existing family vault or create a new one.",
     "description": "Fallback for the redemption page when the sponsoring organization name is unavailable. The single 'or' is the approved copy."
   },
   "setupSponsoredFamiliesLoginDesc": {
-    "message": "Ponuđen ti je besplatni Bitwarden Families paket. Za nastavak, prijavi se korisničkim računom koji je dobio ponudu."
+    "message": "Ponuđen ti je besplatni Hecate Families paket. Za nastavak, prijavi se korisničkim računom koji je dobio ponudu."
   },
   "sponsoredFamiliesAcceptFailed": {
     "message": "Nije moguće prihvatiti ponudu. Ponovo pošalji e-poštu ponude sa svog poslovnog računa i pokušaj ponovno."
@@ -11093,7 +11093,7 @@
     "message": "Sponsored plan details"
   },
   "sponsoredFamiliesOfferRedeemed": {
-    "message": "Besplatna ponuda Bitwarden Families je uspješno iskorištena"
+    "message": "Besplatna ponuda Hecate Families je uspješno iskorištena"
   },
   "redeemed": {
     "message": "Kôd iskorišten"
@@ -11224,7 +11224,7 @@
     "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Connect login with SSO to your self-hosted decryption key server. Using this option, members won’t need to use their master passwords to decrypt vault data. The require SSO authentication and single organization policies are required to set up Key Connector decryption. Contact Bitwarden Support for set up assistance.'"
   },
   "memberDecryptionKeyConnectorDescEnd": {
-    "message": "su potrebni za postavljanje Key Connector dekripcije. Kontaktiraj Bitwarden podršku za pomoć pri postavljanju.",
+    "message": "su potrebni za postavljanje Key Connector dekripcije. Kontaktiraj Hecate podršku za pomoć pri postavljanju.",
     "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Connect login with SSO to your self-hosted decryption key server. Using this option, members won’t need to use their master passwords to decrypt vault data. The require SSO authentication and single organization policies are required to set up Key Connector decryption. Contact Bitwarden Support for set up assistance.'"
   },
   "keyConnectorPolicyRestriction": {
@@ -11327,7 +11327,7 @@
     "message": "Prilagođeno okruženje"
   },
   "selfHostedBaseUrlHint": {
-    "message": "Navedi osnovni URL svoje lokalne Bitwarden instalacije, npr.: https://bitwarden.company.com"
+    "message": "Navedi osnovni URL svoje lokalne Hecate instalacije, npr.: https://hecate.example.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "Kao naprednu postavku, možeš odrediti osnovni URL svake usluge zasebno."
@@ -11375,7 +11375,7 @@
     "message": "Token za sinkronizaciju naplate"
   },
   "automaticBillingSyncDesc": {
-    "message": "Automatska sinkronizacija otključava Families sponzorstva i omogućuje sinkronizaciju licence bez učitavanja datoteke. Nakon ažuriranja Bitwarden poslužitelja u oblaku, odaberi Sinkronizacija Licence za primjenu promjena."
+    "message": "Automatska sinkronizacija otključava Families sponzorstva i omogućuje sinkronizaciju licence bez učitavanja datoteke. Nakon ažuriranja Hecate poslužitelja u oblaku, odaberi Sinkronizacija Licence za primjenu promjena."
   },
   "active": {
     "message": "Aktivno"
@@ -11741,11 +11741,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Generirao Bitwarden.",
+    "message": "Generirao Hecate.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "Web: $WEBSITE$. Generirao Bitwarden.",
+    "message": "Web: $WEBSITE$. Generirao Hecate.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -13014,7 +13014,7 @@
     "message": "Više postavki"
   },
   "moreFromBitwarden": {
-    "message": "Više od Bitwardena"
+    "message": "Više od Hecatea"
   },
   "switchProducts": {
     "message": "Zamijeni proizvode"
@@ -13216,7 +13216,7 @@
     "description": "'Privileged Controls' is a product name and should not be translated."
   },
   "privilegedControlsPurchaseDesc": {
-    "message": "Quickly and easily protect your privileged and business-critical accounts with this add-on for Bitwarden Password Manager.",
+    "message": "Quickly and easily protect your privileged and business-critical accounts with this add-on for EurArc Hecate.",
     "description": "'Bitwarden Password Manager' is a product name and should not be translated."
   },
   "privilegedControlsFeatureCredentialLeasing": {
@@ -13988,7 +13988,7 @@
     "message": "Korisnik je postavio glavnu lozinku tijekom TDE offboardinga."
   },
   "startYour7DayFreeTrialOfBitwardenFor": {
-    "message": "Pokreni besplatnih 7 dana Bitwardena za $ORG$",
+    "message": "Pokreni besplatnih 7 dana Hecatea za $ORG$",
     "placeholders": {
       "org": {
         "content": "$1",
@@ -13997,7 +13997,7 @@
     }
   },
   "startYour7DayFreeTrialOfBitwardenSecretsManagerFor": {
-    "message": "Pokreni besplatnih 7 dana za Bitwarden Secrets Manager za $ORG$",
+    "message": "Pokreni besplatnih 7 dana za Hecate Secrets Manager za $ORG$",
     "placeholders": {
       "org": {
         "content": "$1",
@@ -14302,7 +14302,7 @@
     "message": "Get started with your vault"
   },
   "onboardingChecklistSubtitle": {
-    "message": "Complete these steps to secure your personal data and get the most out of Bitwarden"
+    "message": "Complete these steps to secure your personal data and get the most out of Hecate"
   },
   "dismissThisChecklist": {
     "message": "Dismiss this checklist"
@@ -14381,7 +14381,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "Otkrivanje podudaranja URI-ja je način na koji Bitwarden identificira prijedloge za auto-ispunu.",
+    "message": "Otkrivanje podudaranja URI-ja je način na koji Hecate identificira prijedloge za auto-ispunu.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -14950,20 +14950,20 @@
     "message": "Integracije"
   },
   "integrationsDesc": {
-    "message": "Automatski sinkroniziraj tajne iz Bitwarden Secrets Managera s uslugom treće strane."
+    "message": "Automatski sinkroniziraj tajne iz Hecate Secrets Managera s uslugom treće strane."
   },
   "sdks": {
     "message": "SDK"
   },
   "sdksDesc": {
-    "message": "Koristi Bitwarden Secrets Manager SDK u sljedećim programskim jezicima za izradu vlastitih aplikacija."
+    "message": "Koristi Hecate Secrets Manager SDK u sljedećim programskim jezicima za izradu vlastitih aplikacija."
   },
   "ssoDescStart": {
     "message": "Podesi",
     "description": "This represents the beginning of a sentence, broken up to include links. The full sentence will be 'Configure single sign-on for Bitwarden using the implementation guide for your Identity Provider."
   },
   "ssoDescEnd": {
-    "message": "za Bitwarden koristeći vodič za implementaciju za tvojeg davatelja identiteta.",
+    "message": "za Hecate koristeći vodič za implementaciju za tvojeg davatelja identiteta.",
     "description": "This represents the end of a sentence, broken up to include links. The full sentence will be 'Configure single sign-on for Bitwarden using the implementation guide for your Identity Provider."
   },
   "userProvisioning": {
@@ -14977,26 +14977,26 @@
     "description": "This represents the beginning of a sentence, broken up to include links. The full sentence will be 'Configure SCIM (System for Cross-domain Identity Management) to automatically provision users and groups to Bitwarden using the implementation guide for your Identity Provider"
   },
   "scimIntegrationDescEnd": {
-    "message": "(Sustav za upravljanje identitetom između domena) za automatsko dodjeljivanje korisnika i grupa Bitwardenu korištenjem vodiča za implementaciju za vašeg pružatelja identiteta.",
+    "message": "(Sustav za upravljanje identitetom između domena) za automatsko dodjeljivanje korisnika i grupa Hecateu korištenjem vodiča za implementaciju za vašeg pružatelja identiteta.",
     "description": "This represents the end of a sentence, broken up to include links. The full sentence will be 'Configure SCIM (System for Cross-domain Identity Management) to automatically provision users and groups to Bitwarden using the implementation guide for your Identity Provider"
   },
   "bwdc": {
-    "message": "Bitwarden Directory Connector"
+    "message": "Hecate Directory Connector"
   },
   "bwdcDesc": {
-    "message": "Konfiguriraj Bitwarden Directory Connector za automatsko dodjeljivanje korisnika i grupa pomoću vodiča za implementaciju za vašeg pružatelja identiteta."
+    "message": "Konfiguriraj Hecate Directory Connector za automatsko dodjeljivanje korisnika i grupa pomoću vodiča za implementaciju za vašeg pružatelja identiteta."
   },
   "eventManagement": {
     "message": "Upravljanje događajima"
   },
   "eventManagementDesc": {
-    "message": "Integrirajte Bitwarden zapisnike događaja sa svojim SIEM (system information and event management) sustavom pomoću vodiča za implementaciju za vašu platformu."
+    "message": "Integrirajte Hecate zapisnike događaja sa svojim SIEM (system information and event management) sustavom pomoću vodiča za implementaciju za vašu platformu."
   },
   "deviceManagement": {
     "message": "Upravljanje uređajima"
   },
   "deviceManagementDesc": {
-    "message": "Konfiguriraj upravljanje uređajima za Bitwarden pomoću vodiča za implementaciju za svoju platformu."
+    "message": "Konfiguriraj upravljanje uređajima za Hecate pomoću vodiča za implementaciju za svoju platformu."
   },
   "crowdstrikeEventIntegrationDesc": {
     "message": "Pošaljite podatke o događajima svojoj Logscale instanci"
@@ -15191,19 +15191,19 @@
     "message": "Upravljanje naplatom s Portala pružatelja usluga"
   },
   "continueSettingUp": {
-    "message": "Nastavi Bitwarden postavljanje"
+    "message": "Nastavi Hecate postavljanje"
   },
   "continueSettingUpFreeTrial": {
-    "message": "Nastavi s postavljanjem besplatne probe Bitwardena"
+    "message": "Nastavi s postavljanjem besplatne probe Hecatea"
   },
   "continueSettingUpPasswordManager": {
-    "message": "Nastavi postavljanje Bitwarden upravitelja lozinki"
+    "message": "Nastavi postavljanje Hecate upravitelja lozinki"
   },
   "continueSettingUpFreeTrialPasswordManager": {
-    "message": "Nastavi s postavljanjem besplatne probe Bitwarden Upravitelja Lozinki"
+    "message": "Nastavi s postavljanjem besplatne probe Hecate Upravitelja Lozinki"
   },
   "continueSettingUpSecretsManager": {
-    "message": "Nastavi postavljanje Bitwarden Secrets Managera"
+    "message": "Nastavi postavljanje Hecate Secrets Managera"
   },
   "continueSettingUpFreeTrialSecretsManager": {
     "message": "Nastavi s postavljanjem besplatne probe Btwarden Secrets Managera"
@@ -15501,11 +15501,11 @@
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'."
   },
   "contactBitwardenSupport": {
-    "message": "kontaktiraj Bitwarden podršku.",
+    "message": "kontaktiraj Hecate podršku.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
   "licenseAndBillingManagementDesc": {
-    "message": "Nakon ažuriranja Bitwarden poslužitelja u oblaku, prenesite datoteku licence za primjenu najnovijih izmjena."
+    "message": "Nakon ažuriranja Hecate poslužitelja u oblaku, prenesite datoteku licence za primjenu najnovijih izmjena."
   },
   "addToFolder": {
     "message": "Dodaj u mapu"
@@ -15611,7 +15611,7 @@
     "message": "Što je CVV broj?"
   },
   "learnMoreAboutApi": {
-    "message": "Saznaj više o Bitwarden API"
+    "message": "Saznaj više o Hecate API"
   },
   "fileSends": {
     "message": "Send datoteke"
@@ -15773,7 +15773,7 @@
     "message": "Tvoja pretplata na Secrets Manager će se nadograditi na temelju odabranog plana"
   },
   "bitwardenPasswordManager": {
-    "message": "Bitwarden upravitelj lozinki"
+    "message": "Hecate upravitelj lozinki"
   },
   "secretsManagerComplimentaryPasswordManager": {
     "message": "Tvoja besplatna jednogodišnja pretplata na Password Manager nadogradit će se na odabrani plan. Neće ti ništa biti naplaćeno dok besplatno razdoblje ne završi."
@@ -15851,7 +15851,7 @@
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
   },
   "toHostBitwardenOnYourOwnServer": {
-    "message": "Za smještanje Bitwardena na vlastiti poslužitelj, morat ćeš prenijeti datoteku licence. Kako bi podržali besplatne Families pakete i napredne mogućnosti naplate za svoj poslužitelj, morat ćeš postaviti automatsku sinkronizaciju."
+    "message": "Za smještanje Hecatea na vlastiti poslužitelj, morat ćeš prenijeti datoteku licence. Kako bi podržali besplatne Families pakete i napredne mogućnosti naplate za svoj poslužitelj, morat ćeš postaviti automatsku sinkronizaciju."
   },
   "selfHostingTitleProper": {
     "message": "Vlastiti poslužitelj"
@@ -15961,7 +15961,7 @@
     "message": "Uspješno izbrisano"
   },
   "freeFamiliesSponsorship": {
-    "message": "Ukloni besplatno sponzorstvo Bitwarden Families"
+    "message": "Ukloni besplatno sponzorstvo Hecate Families"
   },
   "freeFamiliesSponsorshipPolicyTitleV2": {
     "message": "Remove sponsored Families plan"
@@ -16039,10 +16039,10 @@
     "message": "Automatski potvrđene domene"
   },
   "automaticDomainClaimProcess": {
-    "message": "Bitwarden će pokušati potvrditi domenu 3 puta tijekom prva 72 sata. Ako se domena ne može potvrditi, provjeri DNS zapis na svom poslužitelju i ručno potvrdi. Domena će, ako se ne potvrdi, biti uklonjena iz vaše organizacije nakon 7 dana."
+    "message": "Hecate će pokušati potvrditi domenu 3 puta tijekom prva 72 sata. Ako se domena ne može potvrditi, provjeri DNS zapis na svom poslužitelju i ručno potvrdi. Domena će, ako se ne potvrdi, biti uklonjena iz vaše organizacije nakon 7 dana."
   },
   "automaticDomainClaimProcess1": {
-    "message": "Bitwarden će pokušati preuzeti domenu u roku od 72 sata. Ako se domena ne može preuzeti, provjeri DNS zapis i ručno zatraži. Nepreuzete domene uklanjaju se nakon 7 dana."
+    "message": "Hecate će pokušati preuzeti domenu u roku od 72 sata. Ako se domena ne može preuzeti, provjeri DNS zapis i ručno zatraži. Nepreuzete domene uklanjaju se nakon 7 dana."
   },
   "automaticDomainClaimProcess2": {
     "message": "Nakon preuzimanja, postojeći članovi sa zatraženim domenama bit će obaviješteni e-poštom o "
@@ -16210,19 +16210,19 @@
     "message": "Kopiraj privatni ključ"
   },
   "openingExtension": {
-    "message": "Otvaranje Bitwarden proširenja preglednika"
+    "message": "Otvaranje Hecate proširenja preglednika"
   },
   "somethingWentWrong": {
     "message": "Dogodila se greška..."
   },
   "openingExtensionError": {
-    "message": "Nismo mogli otvoriti Bitwarden proširenje preglednika. Klikni na tipku za otvaranje."
+    "message": "Nismo mogli otvoriti Hecate proširenje preglednika. Klikni na tipku za otvaranje."
   },
   "openExtension": {
     "message": "Otvori proširenje"
   },
   "doNotHaveExtension": {
-    "message": "Nemaš Bitwarden proširenje preglednika?"
+    "message": "Nemaš Hecate proširenje preglednika?"
   },
   "installExtension": {
     "message": "Instaliraj proširenje"
@@ -16231,7 +16231,7 @@
     "message": "Proširenje preglednika otvoreno"
   },
   "openedExtensionViewAtRiskPasswords": {
-    "message": "Uspjšeno otvoreno Bitwarden proširenje preglednika. Sada možeš pregledati svoje rizične lozinke."
+    "message": "Uspjšeno otvoreno Hecate proširenje preglednika. Sada možeš pregledati svoje rizične lozinke."
   },
   "resellerRenewalWarningMsg": {
     "message": "Tvoja će se pretplata uskoro obnoviti. Za neprekinutu uslugu, kontaktiraj $RESELLER$ za potvrdu obnove prije $RENEWAL_DATE$.",
@@ -16286,7 +16286,7 @@
     }
   },
   "resellerPastDueWarningMsgV2": {
-    "message": "Faktura za tvoju pretplatu nije plaćena. Za neprekinutu uslugu, kontaktiraj svog davatelja usluga Bitwarden za potvrdu obnovu prije $GRACE_PERIOD_END$.",
+    "message": "Faktura za tvoju pretplatu nije plaćena. Za neprekinutu uslugu, kontaktiraj svog davatelja usluga Hecate za potvrdu obnovu prije $GRACE_PERIOD_END$.",
     "placeholders": {
       "grace_period_end": {
         "content": "$1",
@@ -16432,7 +16432,7 @@
     "message": "Nadogradi za pregled zapisnika događaja tvoje organizacije."
   },
   "upgradeEventLogMessage": {
-    "message": "Ovi događaji su samo primjeri i ne odražavaju stvarne događaje unutar tvoje Bitwarden organizacije."
+    "message": "Ovi događaji su samo primjeri i ne odražavaju stvarne događaje unutar tvoje Hecate organizacije."
   },
   "viewEvents": {
     "message": "Pregled događaja"
@@ -16631,7 +16631,7 @@
     "message": "Siguerno auto-ispuni svoje lozinke jednim klikom"
   },
   "setupExtensionPageDescription": {
-    "message": "Nabavi Bitwarden proširenje za preglednik za jednostavnu auto-ispunu lozinki"
+    "message": "Nabavi Hecate proširenje za preglednik za jednostavnu auto-ispunu lozinki"
   },
   "getTheExtension": {
     "message": "Nabavi prošitenje"
@@ -16649,19 +16649,19 @@
     "message": "Preskoči na web stranicu"
   },
   "bitwardenExtensionInstalled": {
-    "message": "Bitwarden proširenje je instalirano!"
+    "message": "Hecate proširenje je instalirano!"
   },
   "bitwardenExtensionIsInstalled": {
-    "message": "Bitwarden proširenje je instalirano!"
+    "message": "Hecate proširenje je instalirano!"
   },
   "openExtensionToAutofill": {
     "message": "Otvori proširenje i prijavi se za početak korištenja auto-ispune."
   },
   "openBitwardenExtension": {
-    "message": "Otvori Bitwarden proširenje"
+    "message": "Otvori Hecate proširenje"
   },
   "gettingStartedWithBitwardenPart1": {
-    "message": "Za savjete o korištenju Bitwardena posjeti",
+    "message": "Za savjete o korištenju Hecatea posjeti",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'For tips on getting started with Bitwarden visit the Learning Center and Help Center'"
   },
   "gettingStartedWithBitwardenPart2": {
@@ -16669,7 +16669,7 @@
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'For tips on getting started with Bitwarden visit the Learning Center and Help Center'"
   },
   "openExtensionFromToolbarPart1": {
-    "message": "Ako se proširenje nije otvorilo, možda ćeš trebati otvoriti Bitwarden iz ikone ",
+    "message": "Ako se proširenje nije otvorilo, možda ćeš trebati otvoriti Hecate iz ikone ",
     "description": "This will be used as part of a larger sentence, broken up to include the Bitwarden icon. The full sentence will read 'If the extension didn't open, you may need to open Bitwarden from the icon [Bitwarden Icon] on the toolbar.'"
   },
   "openExtensionFromToolbarPart2": {
@@ -16681,7 +16681,7 @@
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'For tips on getting started with Bitwarden visit the Learning Center and Help Center'"
   },
   "setupExtensionContentAlt": {
-    "message": "Pomoću Bitwarden proširenja za preglednik možeš jednostavno stvoriti nove prijave, pristupiti spremljenim prijavama izravno s alatne trake preglednika i brzo se prijaviti na svoje račune pomoću Bitwarden auto-ispune."
+    "message": "Pomoću Hecate proširenja za preglednik možeš jednostavno stvoriti nove prijave, pristupiti spremljenim prijavama izravno s alatne trake preglednika i brzo se prijaviti na svoje račune pomoću Hecate auto-ispune."
   },
   "restart": {
     "message": "Saznaj više o SSH agentu"
@@ -16713,7 +16713,7 @@
     "message": "O ovoj postavci"
   },
   "permitCipherDetailsDescription": {
-    "message": "Bitwarden će koristiti spremljene URI-je za prijavu kako bi identificirao ikonu ili URL za promjenu lozinke koji treba koristiti za poboljšanje tvojeg iskustva. Nikakvi podaci se ne prikupljaju, niti spremaju kada koristiš ovu uslugu."
+    "message": "Hecate će koristiti spremljene URI-je za prijavu kako bi identificirao ikonu ili URL za promjenu lozinke koji treba koristiti za poboljšanje tvojeg iskustva. Nikakvi podaci se ne prikupljaju, niti spremaju kada koristiš ovu uslugu."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "Add 3 quick copy buttons next to items to copy your username, password, or verification code to the clipboard."
@@ -16783,7 +16783,7 @@
     }
   },
   "restoreProviderPortalAccessViaCustomerSupport": {
-    "message": "Za vraćanje pristupa portalu tvojeg davatelja usluga, obrati se korisničkoj podršci Bitwardena za obnavljanje pretplate.",
+    "message": "Za vraćanje pristupa portalu tvojeg davatelja usluga, obrati se korisničkoj podršci Hecatea za obnavljanje pretplate.",
     "description": "A message shown in a non-dismissible dialog to any user of a suspended providers."
   },
   "restoreProviderPortalAccessViaPaymentMethod": {
@@ -16825,7 +16825,7 @@
     "message": "Pretplata otkazana"
   },
   "providersubCanceledmessage": {
-    "message": "Za ponovnu pretplatu, kontaktiraj Bitwarden korisničku podršku."
+    "message": "Za ponovnu pretplatu, kontaktiraj Hecate korisničku podršku."
   },
   "showAll": {
     "message": "Show all"
@@ -16968,7 +16968,7 @@
     "message": "Vlastiti paket"
   },
   "planDescCustom": {
-    "message": "Bitwarden se prilagođava tvrtkama svih veličina kako bi osigurao lozinke i osjetljive podatke. Ako si dio velike tvrtke, zatraži ponudu od odjela prodaje."
+    "message": "Hecate se prilagođava tvrtkama svih veličina kako bi osigurao lozinke i osjetljive podatke. Ako si dio velike tvrtke, zatraži ponudu od odjela prodaje."
   },
   "builtInAuthenticator": {
     "message": "Ugrađeni autentifikator"
@@ -17091,7 +17091,7 @@
     "message": "Families nadogradnja uspješna!"
   },
   "individualUpgradeWelcomeMessage": {
-    "message": "Dobrodošli u Bitwarden"
+    "message": "Dobrodošli u Hecate"
   },
   "individualUpgradeDescriptionMessage": {
     "message": "Otključaj više sigurnosnih značajki uz Premium ili počni dijeliti stavke s obitelji pomoću Families"
@@ -17115,7 +17115,7 @@
     "message": "Nadogradi sada"
   },
   "getAdvancedOnlineSecurityWithBitwardenPremiumCapitalized": {
-    "message": "Get advanced online security with Bitwarden Premium."
+    "message": "Get advanced online security with Hecate Premium."
   },
   "formWillCreateNewFamiliesOrgMessage": {
     "message": "Ispunjavanjem ovog obrasca stvorit ćeš novu obiteljsku organizaciju. Svoju besplatnu organizaciju možeš nadograditi u administratorskoj konzoli."
@@ -17124,7 +17124,7 @@
     "message": "Došlo je do pogreške prilikom obrade nadogradnje. Pokušaj ponovno."
   },
   "bitwardenFreeplanMessage": {
-    "message": "Imaš besplatni Bitwarden paket"
+    "message": "Imaš besplatni Hecate paket"
   },
   "upgradeCompleteSecurity": {
     "message": "Nadogradi za potpunu sigurnost"
@@ -17142,7 +17142,7 @@
     "message": "Algoritam"
   },
   "encryptionKeySettingsHowShouldWeEncryptYourData": {
-    "message": "Odaberi kako Bitwarden treba šifrirati podatke tvojeg trezora. Sve opcije su sigurne, ali jače metode nude bolju zaštitu - posebno od napada grubom silom. Bitwarden preporučuje zadanu postavku za većinu korisnika."
+    "message": "Odaberi kako Hecate treba šifrirati podatke tvojeg trezora. Sve opcije su sigurne, ali jače metode nude bolju zaštitu - posebno od napada grubom silom. Hecate preporučuje zadanu postavku za većinu korisnika."
   },
   "encryptionKeySettingsIncreaseImproveSecurity": {
     "message": "Povećanje vrijednosti iznad zadanih poboljšat će sigurnost, ali će zbog toga otključavanje tvojeg trezora možda trajati dulje."
@@ -17173,7 +17173,7 @@
     "description": "VFO1 terminology variant of 'blockClaimedDomainAccountCreationDesc', shown in the policies list"
   },
   "blockClaimedDomainAccountCreationDescV2Vfo1": {
-    "message": "Block members from using your claimed domain to create Bitwarden accounts outside of your organization vault.",
+    "message": "Block members from using your claimed domain to create Hecate accounts outside of your organization vault.",
     "description": "VFO1 terminology variant of 'blockClaimedDomainAccountCreationDescV2'"
   },
   "blockClaimedDomainAccountCreationPrerequisiteV2": {
@@ -17211,7 +17211,7 @@
     }
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "Tvoja organizacija više ne koristi glavne lozinke za prijavu u Bitwarden. Za nastavak, potvrdi orgnaizaciju i domenu."
+    "message": "Tvoja organizacija više ne koristi glavne lozinke za prijavu u Hecate. Za nastavak, potvrdi orgnaizaciju i domenu."
   },
   "continueWithLogIn": {
     "message": "Nastavi s prijavom"
@@ -17411,7 +17411,7 @@
     "message": "Odbij i napusti"
   },
   "youHaveBitwardenPremium": {
-    "message": "Imaš Bitwarden Premium"
+    "message": "Imaš Hecate Premium"
   },
   "viewAndManagePremiumSubscription": {
     "message": "Pogledaj i upravljaj svojom Premium pretplatom"
@@ -17442,7 +17442,7 @@
     "placeholders": {
       "file_name": {
         "content": "$1",
-        "example": "bitwarden_license.json"
+        "example": "hecate_license.json"
       }
     }
   },
@@ -17450,10 +17450,10 @@
     "message": "Već imaš pretplatu?"
   },
   "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "Open the subscription page on your Bitwarden account and download your license file. Then return to this screen and upload it below."
+    "message": "Open the subscription page on your Hecate account and download your license file. Then return to this screen and upload it below."
   },
   "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "On your cloud environment, log in to your Bitwarden account, open the subscription page, and download your license file. Then, return to this screen and upload it."
+    "message": "On your cloud environment, log in to your Hecate account, open the subscription page, and download your license file. Then, return to this screen and upload it."
   },
   "viewAllPlans": {
     "message": "Prikaži sve pakete"
@@ -17539,10 +17539,10 @@
     "message": "Za jednostavan pristup trezoru, preuzmi proširenje"
   },
   "extensionPromptBody": {
-    "message": "S instaliranim proširenjem za preglednik, Bitwarden ćeš moći koristiti svugdje na internetu. Ispunjavat će lozinke tako da ćeš se moći prijaviti na svoje račune jednim klikom."
+    "message": "S instaliranim proširenjem za preglednik, Hecate ćeš moći koristiti svugdje na internetu. Ispunjavat će lozinke tako da ćeš se moći prijaviti na svoje račune jednim klikom."
   },
   "extensionPromptImageAlt": {
-    "message": "Web preglednik koji prikazuje Bitwarden ekstenziju s auto-ispunom stavki za trenutnu web stranicu."
+    "message": "Web preglednik koji prikazuje Hecate ekstenziju s auto-ispunom stavki za trenutnu web stranicu."
   },
   "skip": {
     "message": "Preskoči"
@@ -17563,10 +17563,10 @@
     "message": "Unesi više adresa, odvojenih zarezom."
   },
   "emailPlaceholder": {
-    "message": "korisnik@bitwarden.com , korisnik@primjer.hr"
+    "message": "korisnik@EurArc , korisnik@primjer.hr"
   },
   "emailPlaceholderMultiple": {
-    "message": "korisnik@bitwarden.com, korisnik@primjer.hr"
+    "message": "korisnik@EurArc, korisnik@primjer.hr"
   },
   "whenYouRemoveStorage": {
     "message": "Kada ukloniš prostor za pohranu, proporcionalna razlika će se automatski koristiti za umanjennje tvog sljedećeg računa."
@@ -17590,10 +17590,10 @@
     "message": "Neispravna Send lozinka"
   },
   "vaultWelcomeDialogTitle": {
-    "message": "Želimo ti dobrodošlicu u Bitwarden"
+    "message": "Želimo ti dobrodošlicu u Hecate"
   },
   "vaultWelcomeDialogDescription": {
-    "message": "Spremi sve svoje lozinke i osobne podatke u Bitwarden trezor. Pokazat ćemo ti ga."
+    "message": "Spremi sve svoje lozinke i osobne podatke u Hecate trezor. Pokazat ćemo ti ga."
   },
   "vaultWelcomeDialogPrimaryCta": {
     "message": "Započni obilazak"
@@ -17812,7 +17812,7 @@
     "message": "Switch between products"
   },
   "coachmarkSwitchProductsDescription": {
-    "message": "Click to see other Bitwarden products you have access to, or discover new products and plans."
+    "message": "Click to see other Hecate products you have access to, or discover new products and plans."
   },
   "coachmarkVaultListTitle": {
     "message": "All your vaults in one place"
@@ -17848,7 +17848,7 @@
     "message": "Help members improve"
   },
   "aiCoachmarkHelpMembersDescription": {
-    "message": "Once you've selected critical applications, prompt members to change at-risk passwords. They'll receive a message in their Bitwarden extension."
+    "message": "Once you've selected critical applications, prompt members to change at-risk passwords. They'll receive a message in their Hecate extension."
   },
   "aiCoachmarkRunReportTitle": {
     "message": "Stay on top of new risks"
@@ -17964,7 +17964,7 @@
     "message": "Log in with SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Switch to the SSO sign-in page to finish importing into Bitwarden."
+    "message": "Switch to the SSO sign-in page to finish importing into Hecate."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Encryption key transfer"
@@ -19780,7 +19780,7 @@
     "message": "Something went wrong. Your rule wasn't saved, but your information is still here."
   },
   "pamAccessRuleUnsupportedConditions": {
-    "message": "This rule has a condition this version of Bitwarden can't edit, so it can't be saved here."
+    "message": "This rule has a condition this version of Hecate can't edit, so it can't be saved here."
   },
   "pamAccessRuleNameRequired": {
     "message": "Enter a name."
@@ -19963,7 +19963,7 @@
     "message": "Payment successful"
   },
   "paymentSuccessfulProcessingMessage": {
-    "message": "Your upgrade is being processed. It may be a few minutes before you see Premium features in Bitwarden."
+    "message": "Your upgrade is being processed. It may be a few minutes before you see Premium features in Hecate."
   },
   "planPurchased": {
     "message": "Plan purchased"
@@ -20181,15 +20181,15 @@
     "message": "Unable to determine item ID"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden has a new look",
+    "message": "Hecate has a new look",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Better experience, same trusted security. The Bitwarden vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
+    "message": "Better experience, same trusted security. The Hecate vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "A preview of the redesigned Bitwarden vault.",
+    "message": "A preview of the redesigned Hecate vault.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {
@@ -20438,7 +20438,7 @@
     "message": "No target systems yet"
   },
   "pamNoTargetSystemsYetDescription": {
-    "message": "Add the system whose credentials Bitwarden should rotate."
+    "message": "Add the system whose credentials Hecate should rotate."
   },
   "pamTargetSystemsStartFromTemplate": {
     "message": "Start from a template"
@@ -20447,16 +20447,16 @@
     "message": "Use template"
   },
   "pamTargetSystemTemplateManualSummary": {
-    "message": "You rotate the credential yourself; Bitwarden tracks the schedule and logs each rotation."
+    "message": "You rotate the credential yourself; Hecate tracks the schedule and logs each rotation."
   },
   "pamTargetSystemTemplateEntraSummary": {
-    "message": "Bitwarden automatically rotates a Microsoft Entra ID application secret."
+    "message": "Hecate automatically rotates a Microsoft Entra ID application secret."
   },
   "pamTargetSystemTemplateActiveDirectorySummary": {
-    "message": "Bitwarden automatically rotates a domain account password on an Active Directory server you run."
+    "message": "Hecate automatically rotates a domain account password on an Active Directory server you run."
   },
   "pamTargetSystemTemplateCustomScriptSummaryConnector": {
-    "message": "Bitwarden automatically rotates the credential by running your script on a registered access connector."
+    "message": "Hecate automatically rotates the credential by running your script on a registered access connector."
   },
   "pamTargetSystemEditTarget": {
     "message": "Edit target system"
@@ -20832,7 +20832,7 @@
     "message": "Choose target systems"
   },
   "pamAccessConnectorDisconnectedCallout": {
-    "message": "This access connector isn't connected, so it can't rotate passwords. Check that it's running on its machine and can reach Bitwarden."
+    "message": "This access connector isn't connected, so it can't rotate passwords. Check that it's running on its machine and can reach Hecate."
   },
   "pamAccessConnectorNeverConnectedCallout": {
     "message": "Finish setting up. Add the token and each target system's connection details to this access connector's configuration, then start it."
@@ -21024,7 +21024,7 @@
     "message": "Rotation is paused, so this credential won't rotate on its schedule or when someone's access ends."
   },
   "pamRotationDetailCalloutRetrying": {
-    "message": "The first attempt failed, so Bitwarden is retrying. No action is needed unless all attempts fail."
+    "message": "The first attempt failed, so Hecate is retrying. No action is needed unless all attempts fail."
   },
   "pamRotationDetailCalloutNoConnector": {
     "message": "This target system has no access connector, so this credential can't rotate."
@@ -21066,7 +21066,7 @@
     "message": "The value your script uses to identify the account, for example its username."
   },
   "pamRotationDetailUsernameHintManual": {
-    "message": "The account's username on the target system, for your records. Bitwarden doesn't use it to rotate."
+    "message": "The account's username on the target system, for your records. Hecate doesn't use it to rotate."
   },
   "pamRotationDetailUsernameHintDefault": {
     "message": "The account's username on the target system, entered exactly as that system expects it."
@@ -22128,10 +22128,10 @@
     }
   },
   "deleteMemberAccountConfirmBody": {
-    "message": "You are deleting this member's Bitwarden account including all items in their personal vault. This cannot be undone."
+    "message": "You are deleting this member's Hecate account including all items in their personal vault. This cannot be undone."
   },
   "deleteMemberAccountsConfirmBody": {
-    "message": "You are deleting the Bitwarden accounts of $COUNT$ members including all items in their personal vaults. This cannot be undone.",
+    "message": "You are deleting the Hecate accounts of $COUNT$ members including all items in their personal vaults. This cannot be undone.",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -22140,10 +22140,10 @@
     }
   },
   "revokeMemberNoMasterPasswordWarning": {
-    "message": "1 member doesn't have a master password. Once revoked, they'll be locked out of their Bitwarden account unless a master password is set first."
+    "message": "1 member doesn't have a master password. Once revoked, they'll be locked out of their Hecate account unless a master password is set first."
   },
   "revokeMembersNoMasterPasswordWarning": {
-    "message": "$COUNT$ members don't have master passwords. Once revoked, they'll be locked out of their Bitwarden account unless master passwords are set for them first.",
+    "message": "$COUNT$ members don't have master passwords. Once revoked, they'll be locked out of their Hecate account unless master passwords are set for them first.",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -22152,10 +22152,10 @@
     }
   },
   "removeMemberNoMasterPasswordWarning": {
-    "message": "1 member doesn't have a master password. After removal, they'll be locked out of their Bitwarden account unless a master password is set first."
+    "message": "1 member doesn't have a master password. After removal, they'll be locked out of their Hecate account unless a master password is set first."
   },
   "removeMembersNoMasterPasswordWarning": {
-    "message": "$COUNT$ members don't have master passwords. After removal, they'll be locked out of their Bitwarden account unless master passwords are set for them first.",
+    "message": "$COUNT$ members don't have master passwords. After removal, they'll be locked out of their Hecate account unless master passwords are set for them first.",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -22167,10 +22167,10 @@
     "message": "Revoke this member's access"
   },
   "revokeThisMemberNoMasterPasswordWarning": {
-    "message": "This member doesn't have a master password. Once revoked, they'll be locked out of their Bitwarden account unless a master password is set first."
+    "message": "This member doesn't have a master password. Once revoked, they'll be locked out of their Hecate account unless a master password is set first."
   },
   "removeThisMemberNoMasterPasswordWarning": {
-    "message": "This member doesn't have a master password. After removal, they'll be locked out of their Bitwarden account unless a master password is set first."
+    "message": "This member doesn't have a master password. After removal, they'll be locked out of their Hecate account unless a master password is set first."
   },
   "deleteMemberAccountTitle": {
     "message": "Delete member account"

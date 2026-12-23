@@ -57,11 +57,11 @@ const mockBillingAccountProfileStateService = { hasPremiumFromAnySource$: () => 
 const mockVaultTimeoutSettingsService = { availableVaultTimeoutActions$: () => of([]) };
 const mockLogoutService = { logout: () => Promise.resolve() };
 const mockLockService = { lock: () => Promise.resolve() };
-const mockAvatarService = { avatarColor$: of("#175DDC") };
+const mockAvatarService = { avatarColor$: of("#0b3b40") };
 const mockConfigService = { getFeatureFlag$: () => of(false) } as unknown as ConfigService;
 
 export default {
-  title: "Billing/Members/Free Bitwarden Families",
+  title: "Billing/Members/Free Hecate Families",
   component: FreeBitwardenFamiliesComponent,
   decorators: [
     moduleMetadata({

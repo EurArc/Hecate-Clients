@@ -22,7 +22,7 @@ function createMember(
     revocationReason: RevocationReasonType.Unknown,
     status,
     permissions: new PermissionsApi(),
-    avatarColor: "#175ddc",
+    avatarColor: "#0b3b40",
     name: "Member",
     claimedByOrganization,
   });
@@ -407,7 +407,7 @@ function memberInit() {
     revocationReason: RevocationReasonType.Unknown,
     status: OrganizationUserStatusType.Confirmed,
     permissions: new PermissionsApi(),
-    avatarColor: "#175ddc",
+    avatarColor: "#0b3b40",
     name: "Member",
   };
 }

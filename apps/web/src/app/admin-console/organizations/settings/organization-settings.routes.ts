@@ -65,6 +65,46 @@ export const organizationSettingsRoutes: Routes = [
         },
       },
       {
+        path: "domain-verification",
+        loadComponent: () =>
+          import("../../../hecate/claimed-domains/claimed-domains.component").then(
+            (m) => m.ClaimedDomainsComponent,
+          ),
+        canActivate: [organizationPermissionsGuard((org) => org.canManageDomainVerification)],
+        data: {
+          titleId: "claimedDomains",
+        },
+      },
+      {
+        path: "sso",
+        loadComponent: () =>
+          import("../../../hecate/sso/sso.component").then((m) => m.SsoComponent),
+        canActivate: [organizationPermissionsGuard((org) => org.canManageSso)],
+        data: {
+          titleId: "singleSignOn",
+        },
+      },
+      {
+        path: "device-approvals",
+        loadComponent: () =>
+          import("../../../hecate/device-approvals/device-approvals.component").then(
+            (m) => m.DeviceApprovalsComponent,
+          ),
+        canActivate: [organizationPermissionsGuard((org) => org.canManageDeviceApprovals)],
+        data: {
+          titleId: "deviceApprovals",
+        },
+      },
+      {
+        path: "scim",
+        loadComponent: () =>
+          import("../../../hecate/scim/scim.component").then((m) => m.ScimComponent),
+        canActivate: [organizationPermissionsGuard((org) => org.canManageScim)],
+        data: {
+          titleId: "scim",
+        },
+      },
+      {
         path: "tools",
         children: [
           {

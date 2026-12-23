@@ -77,7 +77,7 @@ describe("WebIpcService", () => {
     await backendSend(TO_EXTENSION);
 
     expect(postMessage).toHaveBeenCalledWith(
-      expect.objectContaining({ type: "bitwarden-ipc-message" }),
+      expect.objectContaining({ type: "hecate-ipc-message" }),
       window.location.origin,
     );
   });

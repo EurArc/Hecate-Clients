@@ -19,7 +19,7 @@ describe("OrganizationFreeTrialWarningComponent", () => {
 
   const organization = { id: "org-id-123", name: "Test Organization" } as Organization;
 
-  const salesAssistedText = "Contact your Bitwarden sales representative to set up billing.";
+  const salesAssistedText = "Contact your Hecate sales representative to set up billing.";
   const addPaymentMethodText = "Click here to add a payment method.";
 
   const setWarning = (warning: OrganizationFreeTrialWarning | null) => {

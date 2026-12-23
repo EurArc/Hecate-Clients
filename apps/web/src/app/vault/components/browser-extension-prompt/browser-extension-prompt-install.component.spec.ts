@@ -78,7 +78,7 @@ describe("BrowserExtensionInstallComponent", () => {
       const link = fixture.debugElement.query(By.css("a")).nativeElement;
 
       expect(link.getAttribute("href")).toBe(
-        "https://bitwarden.com/download/#downloads-web-browser",
+        "https://eurarc.invalid/hecate/download/#downloads-web-browser",
       );
     });
 
@@ -89,9 +89,7 @@ describe("BrowserExtensionInstallComponent", () => {
 
       const link = fixture.debugElement.query(By.css("a")).nativeElement;
 
-      expect(link.getAttribute("href")).toBe(
-        "https://chrome.google.com/webstore/detail/bitwarden-password-manage/nngceckbapebfimnlniiiahkandclblb",
-      );
+      expect(link.getAttribute("href")).toBe("https://eurarc.invalid/hecate/download/chrome");
     });
 
     it("links to bitwarden installation page for Firefox", () => {
@@ -101,9 +99,7 @@ describe("BrowserExtensionInstallComponent", () => {
 
       const link = fixture.debugElement.query(By.css("a")).nativeElement;
 
-      expect(link.getAttribute("href")).toBe(
-        "https://addons.mozilla.org/en-US/firefox/addon/bitwarden-password-manager/",
-      );
+      expect(link.getAttribute("href")).toBe("https://eurarc.invalid/hecate/download/firefox");
     });
 
     it("links to bitwarden installation page for Safari", () => {
@@ -113,9 +109,7 @@ describe("BrowserExtensionInstallComponent", () => {
 
       const link = fixture.debugElement.query(By.css("a")).nativeElement;
 
-      expect(link.getAttribute("href")).toBe(
-        "https://apps.apple.com/us/app/bitwarden/id1352778147?mt=12",
-      );
+      expect(link.getAttribute("href")).toBe("https://eurarc.invalid/hecate/download/apple");
     });
 
     it("links to bitwarden installation page for Opera", () => {
@@ -125,9 +119,7 @@ describe("BrowserExtensionInstallComponent", () => {
 
       const link = fixture.debugElement.query(By.css("a")).nativeElement;
 
-      expect(link.getAttribute("href")).toBe(
-        "https://addons.opera.com/extensions/details/bitwarden-free-password-manager/",
-      );
+      expect(link.getAttribute("href")).toBe("https://eurarc.invalid/hecate/download/opera");
     });
 
     it("links to bitwarden installation page for Edge", () => {
@@ -137,9 +129,7 @@ describe("BrowserExtensionInstallComponent", () => {
 
       const link = fixture.debugElement.query(By.css("a")).nativeElement;
 
-      expect(link.getAttribute("href")).toBe(
-        "https://microsoftedge.microsoft.com/addons/detail/jbkfoedolllekgbhcbcoahefnbanhhlh",
-      );
+      expect(link.getAttribute("href")).toBe("https://eurarc.invalid/hecate/download/edge");
     });
   });
 });

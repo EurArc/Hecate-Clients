@@ -14,15 +14,11 @@ import {
 
 /** Device specific Urls for the extension  */
 const WebStoreUrls: Partial<Record<DeviceType, string>> = {
-  [DeviceType.ChromeBrowser]:
-    "https://chrome.google.com/webstore/detail/bitwarden-password-manage/nngceckbapebfimnlniiiahkandclblb",
-  [DeviceType.FirefoxBrowser]:
-    "https://addons.mozilla.org/en-US/firefox/addon/bitwarden-password-manager/",
-  [DeviceType.SafariBrowser]: "https://apps.apple.com/us/app/bitwarden/id1352778147?mt=12",
-  [DeviceType.OperaBrowser]:
-    "https://addons.opera.com/extensions/details/bitwarden-free-password-manager/",
-  [DeviceType.EdgeBrowser]:
-    "https://microsoftedge.microsoft.com/addons/detail/jbkfoedolllekgbhcbcoahefnbanhhlh",
+  [DeviceType.ChromeBrowser]: "https://eurarc.invalid/hecate/download/chrome",
+  [DeviceType.FirefoxBrowser]: "https://eurarc.invalid/hecate/download/firefox",
+  [DeviceType.SafariBrowser]: "https://eurarc.invalid/hecate/download/apple",
+  [DeviceType.OperaBrowser]: "https://eurarc.invalid/hecate/download/opera",
+  [DeviceType.EdgeBrowser]: "https://eurarc.invalid/hecate/download/edge",
   // DuckDuckGoBrowser is intentionally absent: only its Windows (Chromium) build can install
   // Chrome Web Store extensions, and this map carries no platform information.
 };
@@ -46,7 +42,7 @@ export class BrowserExtensionPromptInstallComponent implements OnInit {
   /**
    * Installation link for the extension
    */
-  protected webStoreUrl: string = "https://bitwarden.com/download/#downloads-web-browser";
+  protected webStoreUrl: string = "https://eurarc.invalid/hecate/download/#downloads-web-browser";
 
   constructor(
     private browserExtensionPromptService: BrowserExtensionPromptService,

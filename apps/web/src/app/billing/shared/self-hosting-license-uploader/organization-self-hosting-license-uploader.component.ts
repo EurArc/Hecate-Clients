@@ -95,6 +95,6 @@ export class OrganizationSelfHostingLicenseUploaderComponent extends AbstractSel
   }
 
   get hintFileName(): string {
-    return "bitwarden_organization_license.json";
+    return "hecate_organization_license.json";
   }
 }

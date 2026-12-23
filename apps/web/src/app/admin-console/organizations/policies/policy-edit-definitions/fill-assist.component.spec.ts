@@ -9,6 +9,7 @@ import { PolicyApiServiceAbstraction } from "@bitwarden/common/admin-console/abs
 import { PolicyType } from "@bitwarden/common/admin-console/enums";
 import { PolicyStatusResponse } from "@bitwarden/common/admin-console/models/response/policy-status.response";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
+import { DEFAULT_FILL_ASSIST_RULES_URL } from "@bitwarden/common/autofill/constants";
 import {
   Environment,
   EnvironmentService,
@@ -22,6 +23,7 @@ import { FillAssistPolicy, FillAssistPolicyComponent, RuleSource } from "./fill-
 
 const ORG_ID = "org1" as OrganizationId;
 const USER_ID = "user1" as UserId;
+// The original default, still recognized as "Default" for imported organizations.
 const DEFAULT_URL = "https://fillassist.bitwarden.com";
 // A historical value of DEFAULT_FILL_ASSIST_RULES_URL. Kept in sync with
 // LEGACY_DEFAULT_FILL_ASSIST_RULES_URLS in libs/common/src/autofill/constants.
@@ -340,7 +342,7 @@ describe("FillAssistPolicyComponent", () => {
 
       const request = await component.buildRequest();
 
-      expect(request.policy.data?.rulesUrl).toBe(DEFAULT_URL);
+      expect(request.policy.data?.rulesUrl).toBe(DEFAULT_FILL_ASSIST_RULES_URL);
     });
 
     it("submits DEFAULT_FILL_ASSIST_RULES_URL regardless of any URL value in the form", async () => {
@@ -354,7 +356,7 @@ describe("FillAssistPolicyComponent", () => {
 
       const request = await component.buildRequest();
 
-      expect(request.policy.data?.rulesUrl).toBe(DEFAULT_URL);
+      expect(request.policy.data?.rulesUrl).toBe(DEFAULT_FILL_ASSIST_RULES_URL);
     });
 
     it("does not throw when saving an enabled policy without a rulesUrl (Default)", async () => {

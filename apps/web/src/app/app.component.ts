@@ -147,17 +147,13 @@ export class AppComponent implements OnDestroy, OnInit {
             break;
           }
           case "emailVerificationRequired": {
-            const emailVerificationConfirmed = await this.dialogService.openSimpleDialog({
+            await this.dialogService.openSimpleDialog({
               title: { key: "emailVerificationRequired" },
               content: { key: "emailVerificationRequiredDesc" },
-              acceptButtonText: { key: "learnMore" },
+              acceptButtonText: { key: "ok" },
+              cancelButtonText: null,
               type: "info",
             });
-            if (emailVerificationConfirmed) {
-              this.platformUtilsService.launchUri(
-                "https://bitwarden.com/help/create-bitwarden-account/",
-              );
-            }
             break;
           }
           case "showToast":

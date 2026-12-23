@@ -1,25 +1,11 @@
 /**
- * Returns true when the connector page is served from a Bitwarden-managed domain.
- * Determined by window.location.hostname, which reflects the actual serving domain.
- */
-export function isKnownCloudOrigin(): boolean {
-  // https://bitwarden.atlassian.net/browse/PM-32091
-  const managedSuffixes = [
-    ".bitwarden.com",
-    ".bitwarden.eu",
-    ".bitwarden.pw",
-    ".bitwarden-gov.com",
-  ];
-  const hostname = window.location.hostname || "";
-  return managedSuffixes.some((suffix) => hostname.endsWith(suffix));
-}
-
-/**
  * Determines the targetOrigin for postMessage calls from the connector.
  *
  * Desktop (file:// parent): preserves the provided parentUrl for Electron compatibility.
+ * Everything else gets this page's own origin. The parent URL comes from the query string, so
+ * trusting it would hand the login response to any site that embeds or opens the connector.
  */
-export function resolvePostMessageOrigin(parentUrl: string | null): string | null {
+export function resolvePostMessageOrigin(parentUrl: string | null): string {
   if (parentUrl) {
     try {
       if (new URL(parentUrl).protocol === "file:") {
@@ -30,10 +16,7 @@ export function resolvePostMessageOrigin(parentUrl: string | null): string | nul
     }
   }
 
-  if (isKnownCloudOrigin()) {
-    return window.location.origin;
-  }
-  return parentUrl;
+  return window.location.origin;
 }
 
 export function getQsParam(name: string) {
@@ -72,25 +55,11 @@ export function navigateToUrl(uri: string) {
   document.location.replace(uri);
 }
 
-function appLinkHost(): string {
-  const hostName = window.location.hostname || "";
-  if (hostName.endsWith("bitwarden.eu")) {
-    return "bitwarden.eu";
-  }
-  if (hostName.endsWith("bitwarden-gov.com")) {
-    return "bitwarden-gov.com";
-  }
-  if (hostName.endsWith("bitwarden.pw")) {
-    return "bitwarden.pw";
-  }
-  return "bitwarden.com";
-}
-
 export function buildMobileDeeplinkUriFromParam(kind: "duo" | "webauthn"): string {
   const scheme = (getQsParam("deeplinkScheme") || "").toLowerCase();
   const path = `${kind}-callback`;
   if (scheme === "https") {
-    return `https://${appLinkHost()}/${path}`;
+    return `https://${window.location.host}/${path}`;
   }
-  return `bitwarden://${path}`;
+  return `hecate://${path}`;
 }

@@ -114,12 +114,12 @@ const positiveNumberValidator =
       <input
         type="hidden"
         name="image_url"
-        value="https://bitwarden.com/images/paypal-banner.png"
+        value="https://eurarc.invalid/hecate/images/paypal-banner.png"
       />
       <input type="hidden" name="bn" value="PP-BuyNowBF:btn_buynow_LG.gif:NonHosted" />
       <input type="hidden" name="amount" value="{{ amount }}" />
       <input type="hidden" name="custom" value="{{ payPalCustom$ | async }}" />
-      <input type="hidden" name="item_name" value="Bitwarden Account Credit" />
+      <input type="hidden" name="item_name" value="Hecate Account Credit" />
       <input type="hidden" name="item_number" value="{{ payPalSubject }}" />
     </form>
   `,

@@ -51,7 +51,7 @@ export class WebIpcService extends IpcService {
 
             window.postMessage(
               {
-                type: "bitwarden-ipc-message",
+                type: "hecate-ipc-message",
                 message: {
                   destination: message.destination,
                   payload: [...message.payload],

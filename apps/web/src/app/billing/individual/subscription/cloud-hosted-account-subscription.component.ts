@@ -241,7 +241,7 @@ export class CloudHostedAccountSubscriptionComponent {
   readonly onSubscriptionCardAction = async (action: SubscriptionCardAction) => {
     switch (action) {
       case SubscriptionCardActions.ContactSupport:
-        window.open("https://bitwarden.com/contact/", "_blank");
+        window.open("https://eurarc.invalid/hecate/contact/", "_blank");
         break;
       case SubscriptionCardActions.ManageInvoices:
         await this.router.navigate(["../billing-history"], { relativeTo: this.activatedRoute });
@@ -316,7 +316,7 @@ export class CloudHostedAccountSubscriptionComponent {
         const license = await this.accountBillingClient.getLicense();
         const json = JSON.stringify(license, null, 2);
         this.fileDownloadService.download({
-          fileName: "bitwarden_premium_license.json",
+          fileName: "hecate_premium_license.json",
           blobData: json,
         });
         break;

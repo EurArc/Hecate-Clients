@@ -1,9 +1,13 @@
 @if (hideEmail()) {
   <bit-callout type="warning" title="{{ 'warning' | i18n }}">
     {{ "viewSendHiddenEmailWarning" | i18n }}
-    <a bitLink href="https://bitwarden.com/help/receive-send/" target="_blank" rel="noreferrer">{{
-      "learnMore" | i18n
-    }}</a>
+    <a
+      bitLink
+      href="https://eurarc.invalid/hecate/help/receive-send/"
+      target="_blank"
+      rel="noreferrer"
+      >{{ "learnMore" | i18n }}</a
+    >
   </bit-callout>
 }
 

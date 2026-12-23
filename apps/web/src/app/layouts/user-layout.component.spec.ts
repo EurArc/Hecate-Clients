@@ -323,11 +323,11 @@ describe("UserLayoutComponent", () => {
     });
   });
 
-  it("renders Add plan after Appearance and before Domain rules", () => {
+  it("renders New organization after Appearance and before Domain rules", () => {
     const children = childText(expandGroup("settings"));
 
-    expect(children).toContain("addPlan");
-    expect(children.indexOf("appearance")).toBeLessThan(children.indexOf("addPlan"));
-    expect(children.indexOf("addPlan")).toBeLessThan(children.indexOf("domainRules"));
+    expect(children).toContain("newOrganization");
+    expect(children.indexOf("appearance")).toBeLessThan(children.indexOf("newOrganization"));
+    expect(children.indexOf("newOrganization")).toBeLessThan(children.indexOf("domainRules"));
   });
 });

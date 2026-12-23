@@ -6,8 +6,8 @@ import { firstValueFrom } from "rxjs";
 
 import { Region, Urls } from "@bitwarden/common/platform/abstractions/environment.service";
 import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { PRODUCTION_REGIONS } from "@bitwarden/common/platform/services/default-environment.service";
 import {
+  FAKE_REGIONS,
   FakeAccountService,
   FakeStateProvider,
   mockAccountServiceWith,
@@ -35,18 +35,18 @@ describe("WebEnvironmentService", () => {
     describe("US Region", () => {
       const mockInitialProdUSUrls = {
         base: null,
-        api: "https://api.bitwarden.com",
-        identity: "https://identity.bitwarden.com",
-        icons: "https://icons.bitwarden.net",
-        webVault: "https://vault.bitwarden.com",
-        notifications: "https://notifications.bitwarden.com",
-        events: "https://events.bitwarden.com",
-        scim: "https://scim.bitwarden.com",
+        api: "https://api.us.example.com",
+        identity: "https://identity.us.example.com",
+        icons: "https://icons.us.example.com",
+        webVault: "https://vault.us.example.com",
+        notifications: "https://notifications.us.example.com",
+        events: "https://events.us.example.com",
+        scim: "https://scim.us.example.com",
       } as Urls;
 
-      const mockProdUSBaseUrl = "https://vault.bitwarden.com";
+      const mockProdUSBaseUrl = "https://vault.us.example.com";
 
-      const PROD_US_REGION = PRODUCTION_REGIONS.find((r) => r.key === Region.US);
+      const PROD_US_REGION = FAKE_REGIONS.find((r) => r.key === Region.US);
 
       const expectedProdUSUrls: Urls = {
         ...mockInitialProdUSUrls,
@@ -56,7 +56,7 @@ describe("WebEnvironmentService", () => {
       };
 
       const expectedModifiedScimUrl = expectedProdUSUrls.scim + "/v2";
-      const expectedSendUrl = PROD_US_REGION.urls.send + "/#";
+      const expectedSendUrl = PROD_US_REGION.urls.send + "/#/send/";
 
       const prodUSEnv = new WebCloudEnvironment(PROD_US_REGION, {
         ...expectedProdUSUrls,
@@ -81,7 +81,7 @@ describe("WebEnvironmentService", () => {
           window,
           stateProvider,
           accountService,
-          [], // no additional region configs required for prod envs
+          FAKE_REGIONS as WebRegionConfig[],
           router,
           mockInitialProdUSUrls,
         );
@@ -132,7 +132,7 @@ describe("WebEnvironmentService", () => {
           (router as any).url = routeAndQueryParams;
 
           const newRegion = Region.EU;
-          const newRegionConfig = PRODUCTION_REGIONS.find((r) => r.key === newRegion);
+          const newRegionConfig = FAKE_REGIONS.find((r) => r.key === newRegion);
 
           await service.setEnvironment(newRegion);
 
@@ -143,7 +143,7 @@ describe("WebEnvironmentService", () => {
       });
 
       it("envUrls.send takes precedence over config.urls.send when both are set", async () => {
-        const customSendUrl = "https://vault.bitwarden.com/#/send/";
+        const customSendUrl = "https://vault.us.example.com/#/send/";
         const env = new WebCloudEnvironment(PROD_US_REGION, {
           ...expectedProdUSUrls,
           send: customSendUrl,
@@ -155,18 +155,18 @@ describe("WebEnvironmentService", () => {
     describe("EU Region", () => {
       const mockInitialProdEUUrls = {
         base: null,
-        api: "https://api.bitwarden.eu",
-        identity: "https://identity.bitwarden.eu",
-        icons: "https://icons.bitwarden.eu",
-        webVault: "https://vault.bitwarden.eu",
-        notifications: "https://notifications.bitwarden.eu",
-        events: "https://events.bitwarden.eu",
-        scim: "https://scim.bitwarden.eu",
+        api: "https://api.eu.example.com",
+        identity: "https://identity.eu.example.com",
+        icons: "https://icons.eu.example.com",
+        webVault: "https://vault.eu.example.com",
+        notifications: "https://notifications.eu.example.com",
+        events: "https://events.eu.example.com",
+        scim: "https://scim.eu.example.com",
       } as Urls;
 
-      const mockProdEUBaseUrl = "https://vault.bitwarden.eu";
+      const mockProdEUBaseUrl = "https://vault.eu.example.com";
 
-      const prodEURegionConfig = PRODUCTION_REGIONS.find((r) => r.key === Region.EU);
+      const prodEURegionConfig = FAKE_REGIONS.find((r) => r.key === Region.EU);
 
       const expectedProdEUUrls: Urls = {
         ...mockInitialProdEUUrls,
@@ -176,7 +176,7 @@ describe("WebEnvironmentService", () => {
       };
 
       const expectedModifiedScimUrl = expectedProdEUUrls.scim + "/v2";
-      const expectedSendUrl = prodEURegionConfig.urls.send + "/#";
+      const expectedSendUrl = prodEURegionConfig.urls.send + "/#/send/";
 
       const prodEUEnv = new WebCloudEnvironment(prodEURegionConfig, {
         ...expectedProdEUUrls,
@@ -199,7 +199,7 @@ describe("WebEnvironmentService", () => {
           window,
           stateProvider,
           accountService,
-          [], // no additional region configs required for prod envs
+          FAKE_REGIONS as WebRegionConfig[],
           router,
           mockInitialProdEUUrls,
         );
@@ -221,7 +221,7 @@ describe("WebEnvironmentService", () => {
         expect(env.getEventsUrl()).toEqual(expectedProdEUUrls.events);
 
         expect(env.getScimUrl()).toEqual(expectedModifiedScimUrl);
-        expect(env.getSendUrl()).toEqual(expectedSendUrl + "/send/");
+        expect(env.getSendUrl()).toEqual(expectedSendUrl);
 
         expect(env.getHostname()).toEqual(prodEURegionConfig.domain);
       });
@@ -249,7 +249,7 @@ describe("WebEnvironmentService", () => {
           (router as any).url = routeAndQueryParams;
 
           const newRegion = Region.US;
-          const newRegionConfig = PRODUCTION_REGIONS.find((r) => r.key === newRegion);
+          const newRegionConfig = FAKE_REGIONS.find((r) => r.key === newRegion);
 
           await service.setEnvironment(newRegion);
 
@@ -263,19 +263,19 @@ describe("WebEnvironmentService", () => {
     describe("Gov Region", () => {
       const mockInitialProdGovUrls = {
         base: null,
-        api: "https://api.bitwarden-gov.com",
-        identity: "https://identity.bitwarden-gov.com",
-        icons: "https://icons.bitwarden-gov.com",
-        webVault: "https://vault.bitwarden-gov.com",
-        notifications: "https://notifications.bitwarden-gov.com",
-        events: "https://events.bitwarden-gov.com",
-        scim: "https://scim.bitwarden-gov.com",
-        send: "https://send.bitwarden-gov.com",
+        api: "https://api.gov.example.com",
+        identity: "https://identity.gov.example.com",
+        icons: "https://icons.gov.example.com",
+        webVault: "https://vault.gov.example.com",
+        notifications: "https://notifications.gov.example.com",
+        events: "https://events.gov.example.com",
+        scim: "https://scim.gov.example.com",
+        send: "https://send.gov.example.com",
       } as Urls;
 
-      const mockProdGovBaseUrl = "https://vault.bitwarden-gov.com";
+      const mockProdGovBaseUrl = "https://vault.gov.example.com";
 
-      const prodGovRegionConfig = PRODUCTION_REGIONS.find((r) => r.key === Region.Gov);
+      const prodGovRegionConfig = FAKE_REGIONS.find((r) => r.key === Region.Gov);
 
       const expectedProdGovUrls: Urls = {
         ...mockInitialProdGovUrls,
@@ -305,7 +305,7 @@ describe("WebEnvironmentService", () => {
           window,
           stateProvider,
           accountService,
-          [], // no additional region configs required for prod envs
+          FAKE_REGIONS as WebRegionConfig[],
           router,
           mockInitialProdGovUrls,
         );

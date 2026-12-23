@@ -181,7 +181,6 @@ module.exports.buildConfig = function buildConfig(params) {
           from: path.resolve(__dirname, "../../libs/angular/src/billing/images/premium"),
           to: "images/premium",
         },
-        { from: path.resolve(__dirname, "src/videos"), to: "videos" },
         { from: path.resolve(__dirname, "src/locales"), to: "locales" },
         {
           from: path.resolve(__dirname, "../../node_modules/qrious/dist/qrious.min.js"),
@@ -315,14 +314,12 @@ module.exports.buildConfig = function buildConfig(params) {
                     ;img-src
                     'self'
                     data:
-                    https://icons.bitwarden.net
                     https://*.paypal.com
                     https://www.paypalobjects.com
                     https://q.stripe.com
                     https://logos.haveibeenpwned.com
                     ;media-src
                     'self'
-                    https://assets.bitwarden.com
                     ;child-src
                     'self'
                     https://js.stripe.com
@@ -338,9 +335,6 @@ module.exports.buildConfig = function buildConfig(params) {
                     ;connect-src
                     'self'
                     ${envConfig.dev.wsConnectSrc ?? ""}
-                    wss://notifications.bitwarden.com
-                    https://notifications.bitwarden.com
-                    https://cdn.bitwarden.net
                     https://api.pwnedpasswords.com
                     https://api.2fa.directory/v3/totp.json
                     https://api.stripe.com

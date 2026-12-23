@@ -4,6 +4,7 @@ import { RouterModule, Routes } from "@angular/router";
 import { authGuard } from "@bitwarden/angular/auth/guards";
 import { featureFlaggedRoute } from "@bitwarden/angular/platform/utils/feature-flagged-route";
 import {
+  canAccessAccessIntelligence,
   canAccessOrgAdmin,
   canAccessAccessRulesTab,
   canAccessGroupsTab,
@@ -48,6 +49,65 @@ const routes: Routes = [
           import("./settings/organization-settings.routes").then(
             (m) => m.organizationSettingsRoutes,
           ),
+      },
+      {
+        path: "access-intelligence",
+        loadComponent: () =>
+          import("../../hecate/access-intelligence/access-intelligence.component").then(
+            (m) => m.AccessIntelligenceComponent,
+          ),
+        canActivate: [organizationPermissionsGuard(canAccessAccessIntelligence)],
+        data: {
+          titleId: "accessIntelligence",
+        },
+      },
+      {
+        path: "integrations",
+        loadComponent: () =>
+          import("../../hecate/event-integrations/event-integrations.component").then(
+            (m) => m.EventIntegrationsComponent,
+          ),
+        canActivate: [organizationPermissionsGuard((org) => org.canAccessIntegrations)],
+        data: {
+          titleId: "integrations",
+        },
+      },
+      {
+        path: "pam/access-rules",
+        loadComponent: () =>
+          import("../../hecate/privileged-controls/access-rules.component").then(
+            (m) => m.AccessRulesComponent,
+          ),
+        canActivate: [organizationPermissionsGuard((org) => org.canManageAccessRules)],
+        data: { titleId: "pamAccessRules" },
+      },
+      {
+        path: "pam/audit",
+        loadComponent: () =>
+          import("../../hecate/privileged-controls/audit.component").then(
+            (m) => m.PrivilegedAuditComponent,
+          ),
+        canActivate: [organizationPermissionsGuard((org) => org.usePam && org.canAccessEventLogs)],
+        data: { titleId: "pamAuditLog" },
+      },
+      {
+        path: "pam/rotation",
+        loadComponent: () =>
+          import("../../hecate/privileged-controls/rotation.component").then(
+            (m) => m.RotationComponent,
+          ),
+        canActivate: [organizationPermissionsGuard((org) => org.canManageRotation)],
+        data: { titleId: "pamRotation" },
+      },
+      {
+        path: "pam",
+        pathMatch: "full",
+        canActivate: [
+          organizationRedirectGuard((org) =>
+            org.canManageAccessRules ? "pam/access-rules" : "pam/rotation",
+          ),
+        ],
+        children: [],
       },
       {
         path: "members",

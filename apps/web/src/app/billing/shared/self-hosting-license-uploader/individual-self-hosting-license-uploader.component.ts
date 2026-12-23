@@ -65,6 +65,6 @@ export class IndividualSelfHostingLicenseUploaderComponent extends AbstractSelfH
   }
 
   get hintFileName(): string {
-    return "bitwarden_premium_license.json";
+    return "hecate_premium_license.json";
   }
 }

@@ -18,7 +18,6 @@ import { OrganizationId, UserId } from "@bitwarden/common/types/guid";
 
 import { OrganizationWarningsService } from "../../../billing/organizations/warnings/services/organization-warnings.service";
 import { FreeFamiliesPolicyService } from "../../../billing/services/free-families-policy.service";
-import { InviteLinkCalloutService } from "../members/services/invite-link-callout/invite-link-callout.service";
 import { NeedsConfirmationCountService } from "../members/services/needs-confirmation-count/needs-confirmation-count.service";
 
 import { OrganizationLayoutComponent } from "./organization-layout.component";
@@ -33,7 +32,6 @@ describe("OrganizationLayoutComponent", () => {
   let mockProviderService: MockProxy<ProviderService>;
   let mockFreeFamiliesPolicyService: MockProxy<FreeFamiliesPolicyService>;
   let mockOrganizationWarningsService: MockProxy<OrganizationWarningsService>;
-  let mockInviteLinkCalloutService: MockProxy<InviteLinkCalloutService>;
   let mockAccountService: ReturnType<typeof mockAccountServiceWith>;
   let mockNeedsConfirmationCountService: MockProxy<NeedsConfirmationCountService>;
   let membersTableV2: boolean;
@@ -90,7 +88,6 @@ describe("OrganizationLayoutComponent", () => {
     mockProviderService = mock<ProviderService>();
     mockFreeFamiliesPolicyService = mock<FreeFamiliesPolicyService>();
     mockOrganizationWarningsService = mock<OrganizationWarningsService>();
-    mockInviteLinkCalloutService = mock<InviteLinkCalloutService>();
     mockAccountService = mockAccountServiceWith(userId);
     mockNeedsConfirmationCountService = mock<NeedsConfirmationCountService>();
     mockNeedsConfirmationCountService.count$.mockReturnValue(of(0));
@@ -106,7 +103,6 @@ describe("OrganizationLayoutComponent", () => {
     mockProviderService.get$.mockReturnValue(of(undefined));
     mockFreeFamiliesPolicyService.showSponsoredFamiliesDropdown$.mockReturnValue(of(false));
     mockOrganizationWarningsService.getTaxIdWarning$.mockReturnValue(of(null));
-    mockInviteLinkCalloutService.showIfEligible.mockResolvedValue(undefined);
 
     await TestBed.configureTestingModule({
       imports: [OrganizationLayoutComponent],
@@ -119,7 +115,6 @@ describe("OrganizationLayoutComponent", () => {
         { provide: AccountService, useValue: mockAccountService },
         { provide: FreeFamiliesPolicyService, useValue: mockFreeFamiliesPolicyService },
         { provide: OrganizationWarningsService, useValue: mockOrganizationWarningsService },
-        { provide: InviteLinkCalloutService, useValue: mockInviteLinkCalloutService },
         {
           provide: ConfigService,
           useValue: {

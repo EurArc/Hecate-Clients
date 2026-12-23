@@ -4,13 +4,12 @@ import {
   b64Decode,
   buildMobileDeeplinkUriFromParam,
   getQsParam,
-  isKnownCloudOrigin,
   navigateToUrl,
   resolvePostMessageOrigin,
 } from "./common";
 import { buildDataString, parseWebauthnJson } from "./common-webauthn";
 
-const mobileCallbackUri = "bitwarden://webauthn-callback";
+const mobileCallbackUri = "hecate://webauthn-callback";
 
 /**
  * Determines the callback URI for mobile deep-link return.
@@ -241,8 +240,7 @@ function onMessage() {
     "message",
     (event) => {
       const isFileParent = parentUrl && parentUrl.startsWith("file:");
-      const expectedOrigin =
-        !isFileParent && isKnownCloudOrigin() ? window.location.origin : parentOrigin;
+      const expectedOrigin = isFileParent ? parentOrigin : window.location.origin;
       if (
         expectedOrigin &&
         (!event.origin || event.origin === "" || event.origin !== expectedOrigin)

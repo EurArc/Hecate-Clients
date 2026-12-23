@@ -51,7 +51,7 @@ export class TwoFactorRecoveryComponent {
         "<p>" +
         this.i18nService.t("twoFactorRecoveryYourCode") +
         ":</p>" +
-        "<code style=\"font-family: Menlo, Monaco, Consolas, 'Courier New', monospace;\">" +
+        "<code style=\"font-family: 'IBM Plex Mono', Menlo, Monaco, Consolas, 'Courier New', monospace;\">" +
         this.code +
         "</code></div>" +
         '<p style="text-align: center;">' +

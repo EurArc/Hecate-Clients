@@ -1,7 +1,7 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
 import { CommonModule } from "@angular/common";
-import { APP_INITIALIZER, NgModule, Optional, SkipSelf } from "@angular/core";
+import { APP_INITIALIZER, ErrorHandler, NgModule, Optional, SkipSelf } from "@angular/core";
 import { Router } from "@angular/router";
 
 import {
@@ -199,10 +199,15 @@ import { HtmlStorageService } from "../core/html-storage.service";
 import { I18nService } from "../core/i18n.service";
 import { WebFileDownloadService } from "../core/web-file-download.service";
 import { EventService } from "../dirt/event-logs";
+import { hecatePolicyEditRegister } from "../hecate/policies";
+import { HecateNavBadgeService } from "../hecate/privileged-controls/nav-badge.service";
 import { WebLockComponentService } from "../key-management/lock/services/web-lock-component.service";
 import { WebProcessReloadService } from "../key-management/services/web-process-reload.service";
 import { WebSessionTimeoutTypeService } from "../key-management/session-timeout/services/web-session-timeout-type.service";
 import { WebBiometricsService } from "../key-management/web-biometric.service";
+import { PamNavBadgeService } from "../pam/pam-nav-badge.service";
+import { PAM_ORG_ADMIN_ROUTE } from "../pam/pam-org-admin-route.token";
+import { PAM_ROUTES } from "../pam/pam-routes.token";
 import { WebIpcService } from "../platform/ipc/web-ipc.service";
 import { WebEnvironmentService } from "../platform/web-environment.service";
 import { WebMigrationRunner } from "../platform/web-migration-runner";
@@ -212,6 +217,7 @@ import { WebSystemService } from "../platform/web-system.service";
 
 import { InitService } from "./init.service";
 import { ENV_URLS } from "./injection-tokens";
+import { NotifyingErrorHandler } from "./notifying-error-handler";
 import { RouterService } from "./router.service";
 import { WebPlatformUtilsService } from "./web-platform-utils.service";
 
@@ -223,6 +229,11 @@ import { WebPlatformUtilsService } from "./web-platform-utils.service";
 const safeProviders: SafeProvider[] = [
   safeProvider(InitService),
   safeProvider(RouterService),
+  safeProvider({
+    provide: ErrorHandler,
+    useClass: NotifyingErrorHandler,
+    deps: [],
+  }),
   safeProvider({
     provide: DeepLinkRedirectService,
     useClass: WebDeepLinkRedirectService,
@@ -254,7 +265,7 @@ const safeProviders: SafeProvider[] = [
   safeProvider(EventService),
   safeProvider({
     provide: POLICY_EDIT_REGISTER,
-    useValue: ossPolicyEditRegister,
+    useValue: [...ossPolicyEditRegister, ...hecatePolicyEditRegister],
   }),
   safeProvider({
     provide: DEFAULT_VAULT_TIMEOUT,
@@ -639,6 +650,19 @@ const safeProviders: SafeProvider[] = [
     provide: SHARE_ITEM_ENTRY_POINT,
     useValue: ShareButtonComponent,
   }),
+  safeProvider({
+    provide: PAM_ROUTES,
+    useValue: () =>
+      import("../hecate/privileged-controls/access-requests.component").then((m) => [
+        {
+          path: "",
+          component: m.AccessRequestsComponent,
+          data: { titleId: "pamAccessRequestsTitle" },
+        },
+      ]),
+  }),
+  safeProvider({ provide: PAM_ORG_ADMIN_ROUTE, useValue: "pam" }),
+  safeProvider({ provide: PamNavBadgeService, useClass: HecateNavBadgeService, deps: [] }),
   safeProvider({
     provide: CIPHER_SHARE_ACCESS,
     useExisting: CipherShareAccessService,

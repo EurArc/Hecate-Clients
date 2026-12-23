@@ -655,7 +655,7 @@ export class OrganizationSubscriptionCloudComponent {
         void this.router.navigate(["../payment-details"], { relativeTo: this.route });
         return;
       case SubscriptionCardActions.ContactSupport:
-        this.platformUtilsService.launchUri("https://bitwarden.com/contact/");
+        this.platformUtilsService.launchUri("https://eurarc.invalid/hecate/contact/");
         return;
     }
   }

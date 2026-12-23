@@ -9,7 +9,11 @@ import { AccountService } from "@bitwarden/common/auth/abstractions/account.serv
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import { Utils } from "@bitwarden/common/platform/misc/utils";
-import { StateProvider } from "@bitwarden/common/platform/state";
+import {
+  SETUP_EXTENSION_DISMISSED_DISK,
+  StateProvider,
+  UserKeyDefinition,
+} from "@bitwarden/common/platform/state";
 import { UnionOfValues } from "@bitwarden/common/vault/types/union-of-values";
 import { getWebStoreUrl } from "@bitwarden/common/vault/utils/get-web-store-url";
 import {
@@ -21,7 +25,6 @@ import {
   LinkModule,
 } from "@bitwarden/components";
 
-import { SETUP_EXTENSION_DISMISSED } from "../../guards/setup-extension-redirect.guard";
 import { WebBrowserInteractionService } from "../../services/web-browser-interaction.service";
 import { ManuallyOpenExtensionComponent } from "../manually-open-extension/manually-open-extension.component";
 
@@ -29,7 +32,6 @@ import {
   AddExtensionLaterDialogComponent,
   AddExtensionLaterDialogData,
 } from "./add-extension-later-dialog.component";
-import { AddExtensionVideosComponent } from "./add-extension-videos.component";
 
 export const SetupExtensionState = {
   Loading: "loading",
@@ -40,6 +42,15 @@ export const SetupExtensionState = {
 } as const;
 
 type SetupExtensionState = UnionOfValues<typeof SetupExtensionState>;
+
+const SETUP_EXTENSION_DISMISSED = new UserKeyDefinition<boolean>(
+  SETUP_EXTENSION_DISMISSED_DISK,
+  "setupExtensionDismissed",
+  {
+    deserializer: (dismissed) => dismissed,
+    clearOn: [],
+  },
+);
 
 // FIXME(https://bitwarden.atlassian.net/browse/CL-764): Migrate to OnPush
 // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
@@ -52,7 +63,6 @@ type SetupExtensionState = UnionOfValues<typeof SetupExtensionState>;
     LinkModule,
     SvgModule,
     RouterModule,
-    AddExtensionVideosComponent,
     ManuallyOpenExtensionComponent,
   ],
 })

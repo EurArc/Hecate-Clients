@@ -38,7 +38,6 @@ import {
   ActiveSendIcon,
   TwoFactorAuthAuthenticatorIcon,
   AccountWarning,
-  BusinessWelcome,
   DomainIcon,
 } from "@bitwarden/assets/svg";
 import {
@@ -71,11 +70,6 @@ import { premiumInterestRedirectGuard } from "@bitwarden/web-vault/app/vault/gua
 import { flagEnabled, Flags } from "../utils/flags";
 
 import { VerifyRecoverDeleteOrgComponent } from "./admin-console/organizations/manage/verify-recover-delete-org.component";
-import { AcceptFamilySponsorshipComponent } from "./admin-console/organizations/sponsorships/accept-family-sponsorship.component";
-import { FamiliesForEnterpriseSetupComponent } from "./admin-console/organizations/sponsorships/families-for-enterprise-setup.component";
-import { sponsoredFamiliesTitleResolver } from "./admin-console/organizations/sponsorships/sponsored-families-title.resolver";
-import { addPlanRedirectGuard } from "./admin-console/settings/add-plan-redirect.guard";
-import { CreateOrganizationComponent } from "./admin-console/settings/create-organization.component";
 import { AuthWebRoute, AuthWebRouteSegment } from "./auth/constants/auth-web-route.constant";
 import { deepLinkGuard } from "./auth/guards/deep-link/deep-link.guard";
 import { AcceptOrgDirectInviteComponent } from "./auth/organization-invite/accept-org-direct-invite.component";
@@ -90,20 +84,15 @@ import { SecurityRoutingModule } from "./auth/settings/security/security-routing
 import { SsoLoginFailedComponent } from "./auth/sso/sso-login-failed.component";
 import { VerifyEmailTokenComponent } from "./auth/verify-email-token.component";
 import { VerifyRecoverDeleteComponent } from "./auth/verify-recover-delete.component";
-import { PremiumCheckoutSuccessComponent } from "./billing/individual/premium-checkout/premium-checkout-success.component";
-import { SponsoredFamiliesComponent } from "./billing/settings/sponsored-families.component";
-import { CompleteTrialInitiationComponent } from "./billing/trial-initiation/complete-trial-initiation/complete-trial-initiation.component";
-import { freeTrialTextResolver } from "./billing/trial-initiation/complete-trial-initiation/resolver/free-trial-text.resolver";
 import { EnvironmentSelectorComponent } from "./components/environment-selector/environment-selector.component";
 import { RouteDataProperties } from "./core";
 import { ReportsModule } from "./dirt/reports";
+import { CreateOrganizationComponent } from "./hecate/organizations/create-organization.component";
 import { DataRecoveryComponent } from "./key-management/data-recovery/data-recovery.component";
 import { ConfirmKeyConnectorDomainComponent } from "./key-management/key-connector/confirm-key-connector-domain.component";
 import { FrontendLayoutComponent } from "./layouts/frontend-layout.component";
 import { UserLayoutComponent } from "./layouts/user-layout.component";
 import { PAM_ROUTES } from "./pam/pam-routes.token";
-import { RequestSMAccessComponent } from "./secrets-manager/secrets-manager-landing/request-sm-access.component";
-import { SMLandingComponent } from "./secrets-manager/secrets-manager-landing/sm-landing.component";
 import { AppearanceComponent } from "./settings/appearance.component";
 import { DomainRulesComponent } from "./settings/domain-rules.component";
 import { CredentialGeneratorComponent } from "./tools/credential-generator/credential-generator.component";
@@ -114,7 +103,6 @@ import { SendComponent } from "./tools/send/send.component";
 import { BrowserExtensionPromptInstallComponent } from "./vault/components/browser-extension-prompt/browser-extension-prompt-install.component";
 import { BrowserExtensionPromptComponent } from "./vault/components/browser-extension-prompt/browser-extension-prompt.component";
 import { SetupExtensionComponent } from "./vault/components/setup-extension/setup-extension.component";
-import { setupExtensionRedirectGuard } from "./vault/guards/setup-extension-redirect.guard";
 import { VaultModule } from "./vault/individual-vault/vault.module";
 import { MyFoldersComponent } from "./vault/my-folders/my-folders.component";
 
@@ -148,15 +136,6 @@ const routes: Routes = [
         canActivate: [deepLinkGuard()],
         component: AcceptOrgDirectInviteComponent,
         data: { titleId: "joinOrganization", doNotSaveUrl: false } satisfies RouteDataProperties,
-      },
-      {
-        path: "accept-families-for-enterprise",
-        component: AcceptFamilySponsorshipComponent,
-        canActivate: [deepLinkGuard()],
-        data: {
-          titleId: "acceptFamilySponsorship",
-          doNotSaveUrl: false,
-        } satisfies RouteDataProperties,
       },
       { path: "recover", pathMatch: "full", redirectTo: AuthWebRoute.RecoverTwoFactor },
       {
@@ -612,40 +591,28 @@ const routes: Routes = [
         } satisfies RouteDataProperties & AnonLayoutWrapperData,
       },
       {
-        path: "trial-initiation",
-        canActivate: [unauthGuardFn()],
-        component: CompleteTrialInitiationComponent,
-        resolve: {
-          pageTitle: freeTrialTextResolver,
-        },
+        path: "providers/setup-provider",
+        loadComponent: () =>
+          import("./hecate/providers/setup-provider.component").then(
+            (m) => m.SetupProviderComponent,
+          ),
+        canActivate: [deepLinkGuard(), authGuard],
         data: {
-          maxWidth: "3xl",
-          pageIcon: BusinessWelcome,
-        } satisfies AnonLayoutWrapperData,
+          pageTitle: { key: "hecateSetupProvider" },
+          titleId: "hecateSetupProvider",
+        } satisfies RouteDataProperties & AnonLayoutWrapperData,
       },
       {
-        path: "secrets-manager-trial-initiation",
-        canActivate: [unauthGuardFn()],
-        component: CompleteTrialInitiationComponent,
-        resolve: {
-          pageTitle: freeTrialTextResolver,
-        },
+        path: "providers/accept-provider",
+        loadComponent: () =>
+          import("./hecate/providers/accept-provider.component").then(
+            (m) => m.AcceptProviderComponent,
+          ),
+        canActivate: [deepLinkGuard(), authGuard],
         data: {
-          maxWidth: "3xl",
-          pageIcon: BusinessWelcome,
-        } satisfies AnonLayoutWrapperData,
-      },
-      {
-        path: "privileged-controls-trial-initiation",
-        canActivate: [unauthGuardFn()],
-        component: CompleteTrialInitiationComponent,
-        resolve: {
-          pageTitle: freeTrialTextResolver,
-        },
-        data: {
-          maxWidth: "3xl",
-          pageIcon: BusinessWelcome,
-        } satisfies AnonLayoutWrapperData,
+          pageTitle: { key: "joinProvider" },
+          titleId: "joinProvider",
+        } satisfies RouteDataProperties & AnonLayoutWrapperData,
       },
       {
         path: "browser-extension-prompt",
@@ -663,16 +630,6 @@ const routes: Routes = [
             outlet: "secondary",
           },
         ],
-      },
-      {
-        path: "premium/checkout/success",
-        data: {
-          titleId: "paymentSuccessful",
-          pageIcon: null,
-          doNotSaveUrl: true,
-          maxWidth: "lg",
-        } satisfies RouteDataProperties & AnonLayoutWrapperData,
-        children: [{ path: "", component: PremiumCheckoutSuccessComponent }],
       },
       {
         path: AuthRoute.ChangePassword,
@@ -705,7 +662,7 @@ const routes: Routes = [
     children: [
       {
         path: "vault",
-        canActivate: [premiumInterestRedirectGuard, setupExtensionRedirectGuard],
+        canActivate: [premiumInterestRedirectGuard],
         loadChildren: () => VaultModule,
       },
       {
@@ -745,19 +702,8 @@ const routes: Routes = [
           VaultScopeRouteData,
       },
       {
-        path: "sm-landing",
-        component: SMLandingComponent,
-        data: { titleId: "moreProductsFromBitwarden" },
-      },
-      {
-        path: "request-sm-access",
-        component: RequestSMAccessComponent,
-        data: { titleId: "requestAccessToSecretsManager" },
-      },
-      {
         path: "create-organization",
         component: CreateOrganizationComponent,
-        canActivate: [addPlanRedirectGuard],
         data: { titleId: "newOrganization" } satisfies RouteDataProperties,
       },
       {
@@ -789,18 +735,6 @@ const routes: Routes = [
             data: { titleId: "domainRules" } satisfies RouteDataProperties,
           },
           {
-            path: "add-plan",
-            component: CreateOrganizationComponent,
-            data: { titleId: "addPlan" } satisfies RouteDataProperties,
-          },
-          {
-            path: "subscription",
-            loadChildren: () =>
-              import("./billing/individual/individual-billing.module").then(
-                (m) => m.IndividualBillingModule,
-              ),
-          },
-          {
             path: AuthWebRouteSegment.EmergencyAccess,
             children: [
               {
@@ -816,11 +750,6 @@ const routes: Routes = [
                 data: { titleId: "emergencyAccess" } satisfies RouteDataProperties,
               },
             ],
-          },
-          {
-            path: "sponsored-families",
-            component: SponsoredFamiliesComponent,
-            data: { titleId: "sponsoredFamilies" } satisfies RouteDataProperties,
           },
           {
             path: "export",
@@ -908,12 +837,16 @@ const routes: Routes = [
         path: "reports",
         loadChildren: () => ReportsModule,
       },
-      {
-        path: "setup/families-for-enterprise",
-        component: FamiliesForEnterpriseSetupComponent,
-        resolve: { title: sponsoredFamiliesTitleResolver },
-      },
     ],
+  },
+  {
+    path: "providers",
+    loadChildren: () => import("./hecate/providers/provider.routes").then((m) => m.providerRoutes),
+  },
+  {
+    path: "sm",
+    loadChildren: () =>
+      import("./hecate/secrets-manager/secrets-manager.routes").then((m) => m.secretsManagerRoutes),
   },
   {
     path: "organizations",

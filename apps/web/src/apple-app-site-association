@@ -1,12 +1,12 @@
 {
   "webcredentials": {
     "apps": [
-      "LTZ2PFU5D6.com.8bit.bitwarden",
-      "LTZ2PFU5D6.com.8bit.bitwarden.beta",
-      "LTZ2PFU5D6.com.bitwarden.testharness",
-      "LTZ2PFU5D6.com.bitwarden.desktop",
-      "LTZ2PFU5D6.com.bitwarden.beta.desktop",
-      "LTZ2PFU5D6.com.bitwarden.dev.desktop"
+      "EURARCTEAM.eu.eurarc.hecate",
+      "EURARCTEAM.eu.eurarc.hecate.beta",
+      "EURARCTEAM.com.bitwarden.testharness",
+      "EURARCTEAM.eu.eurarc.hecate.desktop",
+      "EURARCTEAM.eu.eurarc.hecate.beta.desktop",
+      "EURARCTEAM.com.bitwarden.dev.desktop"
     ]
   }
 }

@@ -19,7 +19,7 @@ export default {
               upgradeYourPlan: "Upgrade your plan",
               upgradeNow: "Upgrade now",
               getAdvancedOnlineSecurityWithBitwardenPremiumCapitalized:
-                "Get advanced online security with Bitwarden Premium.",
+                "Get advanced online security with Hecate Premium.",
               close: "Close",
             });
           },

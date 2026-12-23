@@ -1126,7 +1126,9 @@ describe("OrganizationSubscriptionCloudComponent", () => {
     it("opens the contact page on the contact-support action", () => {
       createComponent();
       component.handleCardAction(SubscriptionCardActions.ContactSupport);
-      expect(platformUtilsService.launchUri).toHaveBeenCalledWith("https://bitwarden.com/contact/");
+      expect(platformUtilsService.launchUri).toHaveBeenCalledWith(
+        "https://eurarc.invalid/hecate/contact/",
+      );
     });
   });
 
@@ -1427,7 +1429,7 @@ describe("OrganizationSubscriptionCloudComponent", () => {
         (heading) => heading.textContent?.trim() === "moreFromBitwarden",
       );
 
-    it("shows its own More from Bitwarden heading when Secrets Manager subscribe is hidden", async () => {
+    it("shows its own More from Hecate heading when Secrets Manager subscribe is hidden", async () => {
       await render({
         organization: buildEligibleOrganization({ useSecretsManager: true }),
         subscription: buildEnterpriseSubscription(),
@@ -1436,7 +1438,7 @@ describe("OrganizationSubscriptionCloudComponent", () => {
       expect(moreFromBitwardenHeadings().length).toBe(1);
     });
 
-    it("leaves the More from Bitwarden heading to Secrets Manager subscribe when it is shown", async () => {
+    it("leaves the More from Hecate heading to Secrets Manager subscribe when it is shown", async () => {
       await render({
         organization: buildEligibleOrganization({ useSecretsManager: false }),
         subscription: buildEnterpriseSubscription(),
@@ -1699,7 +1701,7 @@ describe("OrganizationSubscriptionCloudComponent", () => {
           "#organization-subscription-cloud_button_privileged-controls-contact-sales-change",
         );
         expect(link.getAttribute("href")).toBe(
-          "https://bitwarden.com/contact-sales-privileged-controls/",
+          "https://eurarc.invalid/hecate/contact-sales-privileged-controls/",
         );
         expect(link.getAttribute("target")).toBe("_blank");
         expect(changeElement().textContent).toContain("privilegedControlsChangeThroughSales");
@@ -1852,7 +1854,7 @@ describe("OrganizationSubscriptionCloudComponent", () => {
           "#organization-subscription-cloud_button_privileged-controls-contact-sales-add",
         );
         expect(link.getAttribute("href")).toBe(
-          "https://bitwarden.com/contact-sales-privileged-controls/",
+          "https://eurarc.invalid/hecate/contact-sales-privileged-controls/",
         );
         expect(link.getAttribute("target")).toBe("_blank");
         expect(addElement().textContent).toContain("privilegedControlsAddThroughSales");

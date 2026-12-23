@@ -87,6 +87,17 @@ export const organizationReportingRoutes: Routes = [
             canActivate: [isPaidOrgGuard()],
           },
           {
+            path: "member-access-report",
+            loadComponent: () =>
+              import("../../../hecate/member-access/member-access-report.component").then(
+                (m) => m.MemberAccessReportComponent,
+              ),
+            data: {
+              titleId: "memberAccessReport",
+            },
+            canActivate: [organizationPermissionsGuard((org) => org.canAccessReports)],
+          },
+          {
             path: "passkey-report",
             component: OrgPasskeyReportComponent,
             data: {

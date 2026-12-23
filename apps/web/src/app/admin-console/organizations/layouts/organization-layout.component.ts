@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 import { Component, inject } from "@angular/core";
-import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, RouterModule } from "@angular/router";
 import {
   combineLatest,
@@ -10,7 +9,6 @@ import {
   Observable,
   of,
   switchMap,
-  take,
   withLatestFrom,
 } from "rxjs";
 
@@ -48,7 +46,6 @@ import { FreeFamiliesPolicyService } from "../../../billing/services/free-famili
 import { OrgSwitcherComponent } from "../../../layouts/org-switcher/org-switcher.component";
 import { WebLayoutModule } from "../../../layouts/web-layout.module";
 import { PamOrgNavSlotComponent } from "../../../pam/org-nav-slot/pam-org-nav-slot.component";
-import { InviteLinkCalloutService } from "../members/services/invite-link-callout/invite-link-callout.service";
 import { NeedsConfirmationCountService } from "../members/services/needs-confirmation-count/needs-confirmation-count.service";
 
 /** The Members nav item's count of members waiting for confirmation, with its labels. */
@@ -82,7 +79,6 @@ export class OrganizationLayoutComponent {
   private readonly accountService = inject(AccountService);
   private readonly freeFamiliesPolicyService = inject(FreeFamiliesPolicyService);
   private readonly organizationWarningsService = inject(OrganizationWarningsService);
-  private readonly inviteLinkCalloutService = inject(InviteLinkCalloutService);
   private readonly configService = inject(ConfigService);
   private readonly i18nService = inject(I18nService);
   private readonly needsConfirmationCountService = inject(NeedsConfirmationCountService);
@@ -180,14 +176,6 @@ export class OrganizationLayoutComponent {
 
   constructor() {
     document.body.classList.remove("layout_frontend");
-
-    this.organization$
-      .pipe(
-        take(1),
-        switchMap((organization) => this.inviteLinkCalloutService.showIfEligible(organization)),
-        takeUntilDestroyed(),
-      )
-      .subscribe();
   }
 
   canShowVaultTab(organization: Organization): boolean {

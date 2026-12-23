@@ -60,9 +60,7 @@ describe("WebVaultExtensionPromptDialogComponent", () => {
     it("sets webStoreUrl", () => {
       expect(getDevice).toHaveBeenCalled();
 
-      expect(component["webStoreUrl"]).toBe(
-        "https://chromewebstore.google.com/detail/bitwarden-password-manage/nngceckbapebfimnlniiiahkandclblb",
-      );
+      expect(component["webStoreUrl"]).toBe("https://eurarc.invalid/hecate/download/chrome");
     });
   });
 

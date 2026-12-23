@@ -35,7 +35,7 @@ describe("SubscriptionChangesBlockedCalloutComponent", () => {
     const link = element.querySelector("a");
 
     expect([link?.getAttribute("href"), link?.getAttribute("target")]).toEqual([
-      "https://bitwarden.com/contact/",
+      "https://eurarc.invalid/hecate/contact/",
       "_blank",
     ]);
   });

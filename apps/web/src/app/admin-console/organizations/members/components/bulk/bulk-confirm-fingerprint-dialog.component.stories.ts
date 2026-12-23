@@ -25,7 +25,7 @@ function member(n: number, name: string, email: string): OrganizationUserView {
     revocationReason: RevocationReasonType.Unknown,
     status: OrganizationUserStatusType.Accepted,
     permissions: new PermissionsApi(),
-    avatarColor: "#175ddc",
+    avatarColor: "#0b3b40",
   });
 }
 

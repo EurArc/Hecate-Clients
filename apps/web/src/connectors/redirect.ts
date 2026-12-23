@@ -2,7 +2,7 @@
 // The fragment contains the information needed to redirect the user to the correct page.
 // This is required because android app links couldn't properly handle the angular hash based route we originally had in the email link.
 window.addEventListener("load", () => {
-  // ex: https://vault.bitwarden.com/redirect-connector.html#finish-signup?token=fakeToken&email=example%40example.com&fromEmail=true
+  // ex: https://hecate.example.com/redirect-connector.html#finish-signup?token=fakeToken&email=example%40example.com&fromEmail=true
   const currentUrl = new URL(window.location.href);
 
   // Get the fragment (everything after the #)

@@ -137,7 +137,7 @@ class MockLockService implements Partial<LockService> {
 }
 
 class MockAvatarService implements Partial<AvatarService> {
-  avatarColor$ = of("#175ddc");
+  avatarColor$ = of("#0b3b40");
 }
 
 class MockBillingAccountProfileStateService implements Partial<BillingAccountProfileStateService> {
@@ -170,7 +170,7 @@ const mockCoachmarkService: Partial<CoachmarkService> = {
 class StoryContentComponent {}
 
 const translations: Record<string, string> = {
-  moreFromBitwarden: "More from Bitwarden",
+  moreFromBitwarden: "More from Hecate",
   getSecretsManager: "Get Secrets Manager",
   secureYourInfrastructure: "Secure your infrastructure",
   switchProducts: "Switch products",
@@ -186,7 +186,7 @@ const translations: Record<string, string> = {
   upgradeYourPlan: "Upgrade your plan",
   upgradeNow: "Upgrade now",
   getAdvancedOnlineSecurityWithBitwardenPremiumCapitalized:
-    "Get advanced online security with Bitwarden Premium.",
+    "Get advanced online security with Hecate Premium.",
   loggedInAs: "Logged in as",
   accountSettings: "Account settings",
   getHelp: "Get help",
@@ -278,7 +278,7 @@ const Template: Story = {
     template: `
       <bit-layout>
         <bit-side-nav>
-          <bit-nav-logo [openIcon]="logo" route="." label="Bitwarden"></bit-nav-logo>
+          <bit-nav-logo [openIcon]="logo" route="." label="Hecate"></bit-nav-logo>
           <bit-nav-item text="Vault" icon="bwi-lock"></bit-nav-item>
           <bit-nav-item text="Send" icon="bwi-send"></bit-nav-item>
           <bit-nav-group text="Tools" icon="bwi-key" [open]="true">
@@ -381,7 +381,7 @@ export const RealisticSideNav: Story = {
     template: `
       <bit-layout>
         <bit-side-nav>
-          <bit-nav-logo [openIcon]="logo" route="." label="Bitwarden"></bit-nav-logo>
+          <bit-nav-logo [openIcon]="logo" route="." label="Hecate"></bit-nav-logo>
           <ng-container slot="product-switcher">
             <navigation-product-switcher [mockOrgs]="mockOrgs" [mockProviders]="mockProviders"></navigation-product-switcher>
           </ng-container>
@@ -454,7 +454,7 @@ export const RealisticSideNavCollapsedAccount: Story = {
     template: `
       <bit-layout>
         <bit-side-nav>
-          <bit-nav-logo [openIcon]="logo" route="." label="Bitwarden"></bit-nav-logo>
+          <bit-nav-logo [openIcon]="logo" route="." label="Hecate"></bit-nav-logo>
           <ng-container slot="product-switcher">
             <navigation-product-switcher [mockOrgs]="mockOrgs" [mockProviders]="mockProviders"></navigation-product-switcher>
           </ng-container>

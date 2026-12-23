@@ -1145,7 +1145,7 @@ describe("MembersV2Component", () => {
         revocationReason: RevocationReasonType.Unknown,
         status,
         permissions: new PermissionsApi(),
-        avatarColor: "#175ddc",
+        avatarColor: "#0b3b40",
         name: "Member",
         claimedByOrganization: claimed,
       });

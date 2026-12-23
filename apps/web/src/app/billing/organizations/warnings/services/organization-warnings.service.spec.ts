@@ -116,13 +116,13 @@ describe("OrganizationWarningsService", () => {
         case "resellerRenewalWarningMsg":
           return `Your subscription will renew soon. To ensure uninterrupted service, contact ${args[0]} to confirm your renewal before ${args[1]}.`;
         case "resellerRenewalWarningMsgV2":
-          return `Your subscription will renew soon. To ensure uninterrupted service, contact your Bitwarden provider to confirm your renewal before ${args[0]}.`;
+          return `Your subscription will renew soon. To ensure uninterrupted service, contact your Hecate provider to confirm your renewal before ${args[0]}.`;
         case "resellerOpenInvoiceWarningMgs":
           return `An invoice for your subscription was issued on ${args[1]}. To ensure uninterrupted service, contact ${args[0]} to confirm your renewal before ${args[2]}.`;
         case "resellerPastDueWarningMsg":
           return `The invoice for your subscription has not been paid. To ensure uninterrupted service, contact ${args[0]} to confirm your renewal before ${args[1]}.`;
         case "resellerPastDueWarningMsgV2":
-          return `The invoice for your subscription has not been paid. To ensure uninterrupted service, contact your Bitwarden provider before ${args[0]}.`;
+          return `The invoice for your subscription has not been paid. To ensure uninterrupted service, contact your Hecate provider before ${args[0]}.`;
         case "suspendedOrganizationTitle":
           return `${args[0]} subscription suspended`;
         case "close":
@@ -331,7 +331,7 @@ describe("OrganizationWarningsService", () => {
 
         expect(result).toEqual({
           type: "info",
-          message: `Your subscription will renew soon. To ensure uninterrupted service, contact your Bitwarden provider to confirm your renewal before ${expectedFormattedDate}.`,
+          message: `Your subscription will renew soon. To ensure uninterrupted service, contact your Hecate provider to confirm your renewal before ${expectedFormattedDate}.`,
         });
         expect(i18nService.t).toHaveBeenCalledWith(
           "resellerRenewalWarningMsgV2",
@@ -373,7 +373,7 @@ describe("OrganizationWarningsService", () => {
 
         expect(result).toEqual({
           type: "info",
-          message: `The invoice for your subscription has not been paid. To ensure uninterrupted service, contact your Bitwarden provider before ${expectedSuspensionDate}.`,
+          message: `The invoice for your subscription has not been paid. To ensure uninterrupted service, contact your Hecate provider before ${expectedSuspensionDate}.`,
         });
         expect(i18nService.t).toHaveBeenCalledWith(
           "resellerPastDueWarningMsgV2",

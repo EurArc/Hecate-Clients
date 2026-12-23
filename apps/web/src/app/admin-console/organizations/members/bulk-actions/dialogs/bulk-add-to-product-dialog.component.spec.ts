@@ -26,7 +26,7 @@ function member(n: number, type = OrganizationUserType.User): OrganizationUserVi
     revocationReason: RevocationReasonType.Unknown,
     status: OrganizationUserStatusType.Confirmed,
     permissions: new PermissionsApi(),
-    avatarColor: "#175ddc",
+    avatarColor: "#0b3b40",
   });
 }
 
