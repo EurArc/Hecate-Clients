@@ -1,3 +1,4 @@
+import { UserId } from "../../../types/guid";
 import { CipherView } from "../../../vault/models/view/cipher.view";
 import { EventType } from "../enums/event-type.enum";
 
@@ -12,5 +13,7 @@ export abstract class EventCollectionService {
     cipherId?: string,
     uploadImmediately?: boolean,
     organizationId?: string,
+    /** The account that owns the cipher, when it is not the active one. */
+    ownerId?: UserId,
   ): Promise<any>;
 }

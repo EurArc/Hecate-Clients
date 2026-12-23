@@ -2,6 +2,7 @@ import { mock, MockProxy } from "jest-mock-extended";
 import { BehaviorSubject, of } from "rxjs";
 
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
+import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
 import { LogoutReason } from "@bitwarden/common/auth/logout";
 import { ExtensionCommand } from "@bitwarden/common/autofill/constants";
 import { DomainSettingsService } from "@bitwarden/common/autofill/services/domain-settings.service";
@@ -245,7 +246,11 @@ describe("RuntimeBackground collection dispatch", () => {
         popupSender,
       );
 
-      expect(autofillOrchestrator.unsafeAutofillTabWithCipher).toHaveBeenCalledWith(tab, cipher);
+      expect(autofillOrchestrator.unsafeAutofillTabWithCipher).toHaveBeenCalledWith(
+        tab,
+        cipher,
+        undefined,
+      );
       expect(result).toEqual({ outcome: AutofillOutcome.Filled, totp: "totp-123" });
     });
 
@@ -260,6 +265,42 @@ describe("RuntimeBackground collection dispatch", () => {
         ["cipher-1"],
         CipherUse.UserFill,
       );
+    });
+
+    describe("for an account that is not the active one", () => {
+      const message = {
+        command: "fillCipherForPopup",
+        tabId: 1,
+        tabUrl: tab.url,
+        cipherId: "cipher-1",
+        userId: "user-2",
+      };
+      const withStatus = (status: AuthenticationStatus) =>
+        ((main as any).authService = { authStatusFor$: () => of(status) });
+
+      it("fills from the owner's vault and passes the owner on", async () => {
+        withStatus(AuthenticationStatus.Unlocked);
+
+        await runtimeBackground.processMessageWithSender(message, popupSender);
+
+        expect(fillCipherPolicy.ciphersForIds).toHaveBeenCalledWith(
+          "user-2",
+          ["cipher-1"],
+          CipherUse.UserFill,
+        );
+        expect(autofillOrchestrator.unsafeAutofillTabWithCipher).toHaveBeenCalledWith(tab, cipher, {
+          cipherOwnerId: "user-2",
+        });
+      });
+
+      it("security: denies the fill when the owner is locked", async () => {
+        withStatus(AuthenticationStatus.Locked);
+
+        const result = await runtimeBackground.processMessageWithSender(message, popupSender);
+
+        expect(fillCipherPolicy.ciphersForIds).not.toHaveBeenCalled();
+        expect(result).toEqual({ outcome: AutofillOutcome.Denied });
+      });
     });
 
     it("security: rejects a content-script sender without fetching or filling", async () => {

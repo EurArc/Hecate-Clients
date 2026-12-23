@@ -7,6 +7,7 @@ import { PolicyType } from "../../admin-console/enums";
 import { AccountService } from "../../auth/abstractions/account.service";
 import { getOptionalUserId } from "../../auth/services/account.service";
 import { uuidAsString } from "../../platform/abstractions/sdk/sdk.service";
+import { UserId } from "../../types/guid";
 import { CipherType } from "../enums";
 import { CipherLike } from "../types/cipher-like";
 import { CipherViewLikeUtils } from "../utils/cipher-view-like-utils";
@@ -26,43 +27,8 @@ export class RestrictedItemTypesService {
   readonly restricted$: Observable<RestrictedCipherType[]> =
     this.accountService.activeAccount$.pipe(
       getOptionalUserId,
-      switchMap((userId) => {
-        if (userId == null) {
-          return of([]); // No user logged in, no restrictions
-        }
-        return combineLatest([
-          this.organizationService.organizations$(userId),
-          this.policyService.policiesByType$(PolicyType.RestrictedItemTypes, userId),
-        ]).pipe(
-          map(([orgs, enabledPolicies]) => {
-            // null (legacy) means [Card]; otherwise `{ restrictedTypes }`
-            const restrictedTypes = (p: (typeof enabledPolicies)[number]) =>
-              getRestrictedItemTypes(p.data);
-
-            // Union across all enabled policies
-            const allRestrictedTypes = Array.from(
-              new Set(enabledPolicies.flatMap(restrictedTypes)),
-            );
-
-            return allRestrictedTypes.map((cipherType) => {
-              // Determine which orgs allow viewing this type
-              const allowViewOrgIds = orgs
-                .filter((org) => {
-                  const orgPolicy = enabledPolicies.find((p) => p.organizationId === org.id);
-                  // no policy for this org => allows everything
-                  if (!orgPolicy) {
-                    return true;
-                  }
-                  // if this type not in their restricted list => they allow it
-                  return !restrictedTypes(orgPolicy).includes(cipherType);
-                })
-                .map((org) => org.id);
-
-              return { cipherType, allowViewOrgIds };
-            });
-          }),
-        );
-      }),
+      // No user logged in, no restrictions
+      switchMap((userId) => (userId == null ? of([]) : this.restrictedFor$(userId))),
       distinctUntilChanged(),
       shareReplay({ bufferSize: 1, refCount: true }),
     );
@@ -72,6 +38,40 @@ export class RestrictedItemTypesService {
     private organizationService: OrganizationService,
     private policyService: PolicyService,
   ) {}
+
+  /** Like {@link restricted$}, for an account that need not be the active one. */
+  restrictedFor$(userId: UserId): Observable<RestrictedCipherType[]> {
+    return combineLatest([
+      this.organizationService.organizations$(userId),
+      this.policyService.policiesByType$(PolicyType.RestrictedItemTypes, userId),
+    ]).pipe(
+      map(([orgs, enabledPolicies]) => {
+        // null (legacy) means [Card]; otherwise `{ restrictedTypes }`
+        const restrictedTypes = (p: (typeof enabledPolicies)[number]) =>
+          getRestrictedItemTypes(p.data);
+
+        // Union across all enabled policies
+        const allRestrictedTypes = Array.from(new Set(enabledPolicies.flatMap(restrictedTypes)));
+
+        return allRestrictedTypes.map((cipherType) => {
+          // Determine which orgs allow viewing this type
+          const allowViewOrgIds = orgs
+            .filter((org) => {
+              const orgPolicy = enabledPolicies.find((p) => p.organizationId === org.id);
+              // no policy for this org => allows everything
+              if (!orgPolicy) {
+                return true;
+              }
+              // if this type not in their restricted list => they allow it
+              return !restrictedTypes(orgPolicy).includes(cipherType);
+            })
+            .map((org) => org.id);
+
+          return { cipherType, allowViewOrgIds };
+        });
+      }),
+    );
+  }
 
   /**
    * Determines if a cipher is restricted from being viewed by the user.

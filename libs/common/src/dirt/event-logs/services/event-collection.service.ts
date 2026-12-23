@@ -81,14 +81,16 @@ export class EventCollectionService implements EventCollectionServiceAbstraction
    *  @param cipherId if provided the id of the cipher involved in the event
    *  @param uploadImmediately in some cases the recorded events should be uploaded right after being added
    *  @param organizationId the organizationId involved in the event. If the cipherId is not provided an organizationId is required
+   *  @param ownerId the account that owns the cipher, if it is not the active user. The event is stored and uploaded for that account
    */
   async collect(
     eventType: EventType,
     cipherId: string = null,
     uploadImmediately = false,
     organizationId: string = null,
+    ownerId: UserId = null,
   ): Promise<any> {
-    const userId = await firstValueFrom(getUserId(this.accountService.activeAccount$));
+    const userId = ownerId ?? (await firstValueFrom(getUserId(this.accountService.activeAccount$)));
     const eventStore = this.stateProvider.getUser(userId, EVENT_COLLECTION);
 
     if (!(await this.shouldUpdate(userId, organizationId, eventType, undefined, cipherId))) {
@@ -108,12 +110,12 @@ export class EventCollectionService implements EventCollectionServiceAbstraction
     });
 
     if (uploadImmediately) {
-      await this.eventUploadService.uploadEvents();
+      await this.eventUploadService.uploadEvents(ownerId ?? undefined);
     }
   }
 
   /** Verifies if the event collection should be updated for the provided information
-   *  @param userId the active user's id
+   *  @param userId the account the event is recorded for
    *  @param cipherId the cipher for the event
    *  @param organizationId the organization for the event
    */
@@ -131,7 +133,7 @@ export class EventCollectionService implements EventCollectionServiceAbstraction
       .pipe(map((orgs) => this.getOrgIds(orgs)));
 
     const [authStatus, orgIds, cipher] = await firstValueFrom(
-      zip(this.authService.activeAccountStatus$, orgIds$, cipher$),
+      zip(this.authService.authStatusFor$(userId), orgIds$, cipher$),
     );
 
     // The user must be authorized

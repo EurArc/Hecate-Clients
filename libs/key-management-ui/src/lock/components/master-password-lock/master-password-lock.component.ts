@@ -23,6 +23,7 @@ import { UnlockService } from "@bitwarden/unlock";
 import { UserId } from "@bitwarden/user-core";
 
 import { UnlockOptions } from "../../services/lock-component.service";
+import { OtherAccountsUnlockService } from "../../services/other-accounts-unlock.service";
 import { UnlockViaPrfComponent } from "../unlock-via-prf.component";
 
 // FIXME(https://bitwarden.atlassian.net/browse/CL-764): Migrate to OnPush
@@ -49,6 +50,7 @@ export class MasterPasswordLockComponent implements OnInit, OnDestroy {
   private readonly messageListener = inject(MessageListener);
   private readonly unlockService = inject(UnlockService);
   private readonly keyService = inject(KeyService);
+  private readonly otherAccountsUnlockService = inject(OtherAccountsUnlockService);
 
   readonly unlockOptions = input.required<UnlockOptions>();
   readonly biometricUnlockBtnText = input.required<string>();
@@ -129,6 +131,8 @@ export class MasterPasswordLockComponent implements OnInit, OnDestroy {
         );
         throw Error("Failed to retrieve user key");
       }
+      // Before the unlock continues: the continuation leaves this page, and may close the popup.
+      await this.otherAccountsUnlockService.unlockOthers(activeUserId, masterPassword);
       this.successfulUnlock.emit({ userKey: userKey, masterPassword });
     } catch (error) {
       this.logService.error(

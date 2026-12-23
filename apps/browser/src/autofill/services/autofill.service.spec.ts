@@ -923,8 +923,25 @@ describe("AutofillService", () => {
       expect(eventCollectionService.collect).toHaveBeenCalledWith(
         EventType.Cipher_ClientAutofilled,
         autofillOptions.cipher.id,
+        false,
+        undefined,
+        undefined,
       );
       expect(autofillResult).toEqual({ outcome: AutofillOutcome.Filled });
+    });
+
+    it("records the event for the account that owns the cipher and uploads it right away", async () => {
+      const cipherOwnerId = "other-user" as UserId;
+
+      await autofillService.doAutoFill({ ...autofillOptions, cipherOwnerId });
+
+      expect(eventCollectionService.collect).toHaveBeenCalledWith(
+        EventType.Cipher_ClientAutofilled,
+        autofillOptions.cipher.id,
+        true,
+        undefined,
+        cipherOwnerId,
+      );
     });
 
     it("sends showAnimations as false when enableAutofillAnimation$ emits false", async () => {
@@ -967,6 +984,9 @@ describe("AutofillService", () => {
       expect(eventCollectionService.collect).toHaveBeenCalledWith(
         EventType.Cipher_ClientAutofilled,
         autofillOptions.cipher.id,
+        false,
+        undefined,
+        undefined,
       );
     });
 
@@ -995,6 +1015,9 @@ describe("AutofillService", () => {
       expect(eventCollectionService.collect).toHaveBeenCalledWith(
         EventType.Cipher_ClientAutofilled,
         autofillOptions.cipher.id,
+        false,
+        undefined,
+        undefined,
       );
     });
 
@@ -1022,6 +1045,9 @@ describe("AutofillService", () => {
       expect(eventCollectionService.collect).toHaveBeenCalledWith(
         EventType.Cipher_ClientAutofilled,
         autofillOptions.cipher.id,
+        false,
+        undefined,
+        undefined,
       );
     });
 

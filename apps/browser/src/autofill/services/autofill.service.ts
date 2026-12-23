@@ -588,6 +588,10 @@ export default class AutofillService implements AutofillServiceInterface {
       await this.eventCollectionService.collect(
         EventType.Cipher_ClientAutofilled,
         options.cipher.id,
+        // The upload interval covers the active account only.
+        options.cipherOwnerId != null,
+        undefined,
+        options.cipherOwnerId,
       );
     }
 

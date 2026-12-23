@@ -152,19 +152,13 @@ export class KeyRotationDialogComponent {
   }
 
   private async displayLegacyAttachmentWarning() {
-    const learnMore = await this.dialogService.openSimpleDialog({
+    await this.dialogService.openSimpleDialog({
       title: { key: "warning" },
       content: { key: "oldAttachmentsNeedFixDesc" },
-      acceptButtonText: { key: "learnMore" },
-      cancelButtonText: { key: "close" },
+      acceptButtonText: { key: "close" },
+      cancelButtonText: null,
       type: "warning",
     });
-
-    if (learnMore) {
-      this.platformUtilsService.launchUri(
-        "https://bitwarden.com/help/attachments/#fixing-old-attachments",
-      );
-    }
   }
 
   /**

@@ -101,6 +101,7 @@ import { IMPORT_CONFIRMATION_ROUTE_PATH } from "../tools/popup/settings/import/i
 import { ImportShellBrowserComponent } from "../tools/popup/settings/import/import-shell-browser.component";
 import { SettingsV2Component } from "../tools/popup/settings/settings-v2.component";
 import { ShareItemComponent } from "../tools/popup/share/share-item.component";
+import { AllAccountsComponent } from "../vault/popup/components/all-accounts/all-accounts.component";
 import { AtRiskPasswordsComponent } from "../vault/popup/components/at-risk-passwords/at-risk-passwords.component";
 import { AddEditComponent } from "../vault/popup/components/vault/add-edit/add-edit.component";
 import { AssignCollections } from "../vault/popup/components/vault/assign-collections/assign-collections.component";
@@ -122,9 +123,7 @@ import { restrictedCipherGuard } from "../vault/popup/guards/restricted-cipher.g
 import { AdminSettingsComponent } from "../vault/popup/settings/admin-settings.component";
 import { AppearanceComponent } from "../vault/popup/settings/appearance.component";
 import { ArchiveComponent } from "../vault/popup/settings/archive.component";
-import { DownloadBitwardenComponent } from "../vault/popup/settings/download-bitwarden.component";
 import { FoldersComponent } from "../vault/popup/settings/folders.component";
-import { MoreFromBitwardenPageComponent } from "../vault/popup/settings/more-from-bitwarden-page.component";
 import { TrashComponent } from "../vault/popup/settings/trash.component";
 import { VaultSettingsComponent } from "../vault/popup/settings/vault-settings.component";
 
@@ -247,6 +246,12 @@ const routes: Routes = [
         } satisfies ExtensionAnonLayoutWrapperData,
       },
     ],
+  },
+  {
+    path: "all-accounts",
+    component: AllAccountsComponent,
+    canActivate: [authGuard],
+    data: { elevation: 1 } satisfies RouteDataProperties,
   },
   {
     path: "view-cipher",
@@ -762,18 +767,6 @@ const routes: Routes = [
     component: AboutPageV2Component,
     canActivate: [authGuard],
     data: { elevation: 1 } satisfies RouteDataProperties,
-  },
-  {
-    path: "more-from-bitwarden",
-    component: MoreFromBitwardenPageComponent,
-    canActivate: [authGuard],
-    data: { elevation: 2 } satisfies RouteDataProperties,
-  },
-  {
-    path: "download-bitwarden",
-    component: DownloadBitwardenComponent,
-    canActivate: [authGuard],
-    data: { elevation: 2 } satisfies RouteDataProperties,
   },
   {
     path: "default-password-manager-prompt",

@@ -107,6 +107,23 @@
               </bit-hint>
             }
           }
+          @if (showChangeMasterPass) {
+            <bit-form-control class="tw-mt-4" disableMargin>
+              <input
+                bitCheckbox
+                id="unlockWithOtherAccounts"
+                type="checkbox"
+                formControlName="unlockWithOtherAccounts"
+                data-testid="account-security-unlock-with-other-accounts-checkbox"
+              />
+              <bit-label for="unlockWithOtherAccounts" class="tw-whitespace-normal">
+                {{ "unlockWithOtherAccounts" | i18n }}
+              </bit-label>
+              <bit-hint class="tw-text-sm">
+                {{ "unlockWithOtherAccountsDesc" | i18n }}
+              </bit-hint>
+            </bit-form-control>
+          }
         </bit-card>
       </bit-section>
 

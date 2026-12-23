@@ -37,6 +37,7 @@ import { PremiumUpgradeNudgeService } from "@bitwarden/common/billing/abstractio
 import { DeviceType } from "@bitwarden/common/enums";
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
 import { PinServiceAbstraction } from "@bitwarden/common/key-management/pin/pin.service.abstraction";
+import { SharedUnlockSettingsService } from "@bitwarden/common/key-management/shared-unlock";
 import { VaultTimeoutSettingsService } from "@bitwarden/common/key-management/vault-timeout";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
@@ -110,6 +111,7 @@ describe("SettingsDialogComponent", () => {
   const desktopAutofillSettingsService = mock<DesktopAutofillSettingsService>();
   const themeStateService = mock<ThemeStateService>();
   const pinServiceAbstraction = mock<PinServiceAbstraction>();
+  const sharedUnlockSettingsService = mock<SharedUnlockSettingsService>();
   const desktopBiometricsService = mock<DesktopBiometricsService>();
   const platformUtilsService = mock<PlatformUtilsService>();
   const logService = mock<LogService>();
@@ -178,6 +180,7 @@ describe("SettingsDialogComponent", () => {
         { provide: KeyService, useValue: keyService },
         { provide: AutoUnlockService, useValue: autoUnlockService },
         { provide: PinServiceAbstraction, useValue: pinServiceAbstraction },
+        { provide: SharedUnlockSettingsService, useValue: sharedUnlockSettingsService },
         { provide: PlatformUtilsService, useValue: platformUtilsService },
         { provide: PolicyService, useValue: policyService },
         { provide: StateService, useValue: mock<StateService>() },
@@ -231,6 +234,7 @@ describe("SettingsDialogComponent", () => {
     themeStateService.selectedTheme$ = of(ThemeType.System);
     i18nService.userSetLocale$ = of("en");
     pinServiceAbstraction.isPinSet.mockResolvedValue(false);
+    sharedUnlockSettingsService.unlockWithOtherAccounts$.mockReturnValue(of(false));
     policyService.policiesByType$.mockReturnValue(of([null]));
     desktopAutotypeMvpService.autotypeEnabledUserSetting$ = of(false);
     desktopAutotypeMvpService.autotypeKeyboardShortcut$ = of(["Control", "Alt", "B"]);
@@ -787,13 +791,7 @@ describe("SettingsDialogComponent", () => {
           expect(autoUnlockService.refreshAutoUnlockKey).not.toHaveBeenCalled();
           expect(messagingService.send).toHaveBeenCalledWith("redrawMenu");
 
-          if (dialogResult) {
-            expect(platformUtilsService.launchUri).toHaveBeenCalledWith(
-              "https://bitwarden.com/help/biometrics/",
-            );
-          } else {
-            expect(platformUtilsService.launchUri).not.toHaveBeenCalled();
-          }
+          expect(platformUtilsService.launchUri).not.toHaveBeenCalled();
         },
       );
 
@@ -1800,7 +1798,7 @@ describe("SettingsDialogComponent", () => {
       await init();
     }
 
-    it("asks to turn on Bitwarden when it is off", async () => {
+    it("asks to turn on Hecate when it is off", async () => {
       await createRegisteredComponent(false);
       desktopAutofillService.requestEnableCredentialProvider.mockResolvedValue(true);
 
@@ -1812,7 +1810,7 @@ describe("SettingsDialogComponent", () => {
       expect(desktopAutofillService.openCredentialProviderSettings).not.toHaveBeenCalled();
     });
 
-    it("opens the system settings when the OS cannot ask to turn on Bitwarden", async () => {
+    it("opens the system settings when the OS cannot ask to turn on Hecate", async () => {
       await createRegisteredComponent(false);
       desktopAutofillService.requestEnableCredentialProvider.mockResolvedValue(undefined);
 
@@ -1834,7 +1832,7 @@ describe("SettingsDialogComponent", () => {
       expect(descriptions).toContainEqual(expect.stringContaining("mayOpenSystemSettings"));
     });
 
-    it("opens the system settings when Bitwarden is on", async () => {
+    it("opens the system settings when Hecate is on", async () => {
       await createRegisteredComponent(true);
 
       manageInSystemSettingsLink().nativeElement.click();

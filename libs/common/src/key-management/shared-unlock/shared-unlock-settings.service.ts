@@ -15,4 +15,12 @@ export abstract class SharedUnlockSettingsService {
    */
   abstract unlockSharingDisabled$(userId: UserId): Observable<boolean>;
   abstract setUnlockSharingDisabled(userId: UserId, value: boolean): Promise<void>;
+
+  /**
+   * Whether this account is unlocked along with another account on this device when the master
+   * password entered for that account is also the master password of this one. Off by default, so
+   * every account opts in on its own.
+   */
+  abstract unlockWithOtherAccounts$(userId: UserId): Observable<boolean>;
+  abstract setUnlockWithOtherAccounts(userId: UserId, value: boolean): Promise<void>;
 }

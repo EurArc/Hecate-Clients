@@ -3,6 +3,7 @@
 import { filter, firstValueFrom, map, mergeMap } from "rxjs";
 
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
+import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
 import { AutofillOverlayVisibility, ExtensionCommand } from "@bitwarden/common/autofill/constants";
 import { AutofillSettingsServiceAbstraction } from "@bitwarden/common/autofill/services/autofill-settings.service";
 import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions/account/billing-account-profile-state.service";
@@ -16,6 +17,7 @@ import {
   isExternalMessage,
 } from "@bitwarden/common/platform/messaging";
 import { Utils } from "@bitwarden/common/platform/misc/utils";
+import { UserId } from "@bitwarden/common/types/guid";
 import { CipherType } from "@bitwarden/common/vault/enums";
 import { VaultMessages } from "@bitwarden/common/vault/enums/vault-messages.enum";
 import { BiometricsCommands } from "@bitwarden/key-management";
@@ -211,8 +213,16 @@ export default class RuntimeBackground {
         if (activeUserId == null) {
           return AUTOFILL_DENIED;
         }
+        // The list of all accounts fills from an account that is not the active one.
+        const ownerId: UserId = msg.userId ?? activeUserId;
+        if (ownerId !== activeUserId) {
+          const status = await firstValueFrom(this.main.authService.authStatusFor$(ownerId));
+          if (status !== AuthenticationStatus.Unlocked) {
+            return AUTOFILL_DENIED;
+          }
+        }
         const [cipher] = await this.main.fillCipherPolicy.ciphersForIds(
-          activeUserId,
+          ownerId,
           [msg.cipherId],
           CipherUse.UserFill,
         );
@@ -223,7 +233,11 @@ export default class RuntimeBackground {
         // `BrowserApi.senderIsInternal(sender)` guard above, so this is never reachable from a
         // content-script-placed message.
         // eslint-disable-next-line no-restricted-syntax
-        return await this.autofillOrchestrator.unsafeAutofillTabWithCipher(targetTab, cipher);
+        return await this.autofillOrchestrator.unsafeAutofillTabWithCipher(
+          targetTab,
+          cipher,
+          ownerId === activeUserId ? undefined : { cipherOwnerId: ownerId },
+        );
       }
       case AutofillMessageCommand.collectPageDetailsResponse: {
         // FIXME (PM-44218): remove this case once `browser-interactions-testing` triggers autofill
@@ -642,8 +656,6 @@ export default class RuntimeBackground {
           await this.main.domainSettingsService.suppressDefaultOnNotificationForFreshInstall();
 
           if (!(await firstValueFrom(this.browserInitialInstallService.extensionInstalled$))) {
-            await this.browserInitialInstallService.displayWelcomePage();
-
             await this.autofillSettingsService.setInlineMenuVisibility(
               AutofillOverlayVisibility.OnFieldFocus,
             );

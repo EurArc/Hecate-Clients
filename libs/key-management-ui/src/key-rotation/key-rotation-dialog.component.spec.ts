@@ -261,23 +261,13 @@ describe("KeyRotationDialogComponent", () => {
           expect(mockDialogService.openSimpleDialog).toHaveBeenCalledWith({
             title: { key: "warning" },
             content: { key: "oldAttachmentsNeedFixDesc" },
-            acceptButtonText: { key: "learnMore" },
-            cancelButtonText: { key: "close" },
+            acceptButtonText: { key: "close" },
+            cancelButtonText: null,
             type: "warning",
           });
         });
 
-        it("launches learn-more URL when user clicks 'Learn more'", async () => {
-          mockDialogService.openSimpleDialog.mockResolvedValue(true);
-
-          await callSubmit();
-
-          expect(mockPlatformUtilsService.launchUri).toHaveBeenCalledWith(
-            "https://bitwarden.com/help/attachments/#fixing-old-attachments",
-          );
-        });
-
-        it("does not launch URL when user clicks 'Close'", async () => {
+        it("does not open a website", async () => {
           await callSubmit();
 
           expect(mockPlatformUtilsService.launchUri).not.toHaveBeenCalled();

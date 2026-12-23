@@ -27,9 +27,19 @@ const UNLOCK_SHARING_DISABLED = new UserKeyDefinition<boolean>(
   },
 );
 
+const UNLOCK_WITH_OTHER_ACCOUNTS = new UserKeyDefinition<boolean>(
+  SHARED_UNLOCK_SETTINGS_DISK,
+  "unlockWithOtherAccounts",
+  {
+    deserializer: (b) => b,
+    clearOn: ["logout"],
+  },
+);
+
 // Default off because of native messaging permission
 const DEFAULT_ALLOW_SHARING_UNLOCK_STATE_WITH_DESKTOP = false;
 const DEFAULT_UNLOCK_SHARING_DISABLED = false;
+const DEFAULT_UNLOCK_WITH_OTHER_ACCOUNTS = false;
 
 export class DefaultSharedUnlockSettingsService extends SharedUnlockSettingsService {
   constructor(private stateProvider: StateProvider) {
@@ -56,5 +66,15 @@ export class DefaultSharedUnlockSettingsService extends SharedUnlockSettingsServ
 
   async setUnlockSharingDisabled(userId: UserId, value: boolean): Promise<void> {
     await this.stateProvider.getUser(userId, UNLOCK_SHARING_DISABLED).update(() => value);
+  }
+
+  unlockWithOtherAccounts$(userId: UserId): Observable<boolean> {
+    return this.stateProvider
+      .getUserState$(UNLOCK_WITH_OTHER_ACCOUNTS, userId)
+      .pipe(map((v) => v ?? DEFAULT_UNLOCK_WITH_OTHER_ACCOUNTS));
+  }
+
+  async setUnlockWithOtherAccounts(userId: UserId, value: boolean): Promise<void> {
+    await this.stateProvider.getUser(userId, UNLOCK_WITH_OTHER_ACCOUNTS).update(() => value);
   }
 }

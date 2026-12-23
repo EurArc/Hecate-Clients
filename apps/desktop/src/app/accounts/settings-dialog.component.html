@@ -28,6 +28,19 @@
           </bit-form-control>
         }
 
+        @if (userHasMasterPassword()) {
+          <bit-form-control>
+            <input
+              type="checkbox"
+              bitCheckbox
+              formControlName="unlockWithOtherAccounts"
+              data-testid="settings-unlock-with-other-accounts-checkbox"
+            />
+            <bit-label>{{ "unlockWithOtherAccounts" | i18n }}</bit-label>
+            <bit-hint>{{ "unlockWithOtherAccountsDesc" | i18n }}</bit-hint>
+          </bit-form-control>
+        }
+
         @if (supportsBiometric()) {
           <bit-form-control>
             <input

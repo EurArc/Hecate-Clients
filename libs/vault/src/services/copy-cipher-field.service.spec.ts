@@ -201,6 +201,7 @@ describe("CopyCipherFieldService", () => {
         cipher.id,
         false,
         cipher.organizationId,
+        undefined,
       );
     });
 
@@ -243,6 +244,7 @@ describe("CopyCipherFieldService", () => {
           cipher.id,
           false,
           cipher.organizationId,
+          undefined,
         );
       });
 
@@ -269,6 +271,7 @@ describe("CopyCipherFieldService", () => {
           cipher.id,
           false,
           cipher.organizationId,
+          undefined,
         );
       });
 
@@ -279,6 +282,7 @@ describe("CopyCipherFieldService", () => {
           cipher.id,
           false,
           cipher.organizationId,
+          undefined,
         );
       });
     });

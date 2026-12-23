@@ -7,6 +7,7 @@ import { EventCollectionService, EventType } from "@bitwarden/common/dirt/event-
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import { uuidAsString } from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
+import { UserId } from "@bitwarden/common/types/guid";
 import { TotpService } from "@bitwarden/common/vault/abstractions/totp.service";
 import { CipherRepromptType } from "@bitwarden/common/vault/enums";
 import {
@@ -157,6 +158,7 @@ export class CopyCipherFieldService {
    * @param actionType The type of field being copied.
    * @param cipher The cipher containing the field to copy.
    * @param skipReprompt Whether to skip password re-prompting.
+   * @param ownerId The account that owns the cipher, when it is not the active one.
    *
    * @returns Whether the field was copied successfully.
    */
@@ -165,6 +167,7 @@ export class CopyCipherFieldService {
     actionType: CopyAction,
     cipher: CipherViewLike,
     skipReprompt: boolean = false,
+    ownerId?: UserId,
   ): Promise<boolean> {
     // Ciphers saved with empty strings can still report the field as copyable,
     // so avoid prompting, copying, and showing a success toast when there is nothing to copy.
@@ -204,8 +207,10 @@ export class CopyCipherFieldService {
       await this.eventCollectionService.collect(
         action.event,
         cipher.id ? uuidAsString(cipher.id) : undefined,
-        false,
+        // The upload interval covers the active account only.
+        ownerId != null,
         cipher.organizationId ? uuidAsString(cipher.organizationId) : undefined,
+        ownerId,
       );
     }
 

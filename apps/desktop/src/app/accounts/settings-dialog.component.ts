@@ -32,6 +32,7 @@ import { autotypeFeatureFlagState$ } from "@bitwarden/common/desktop-native/serv
 import { DeviceType } from "@bitwarden/common/enums";
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
 import { PinServiceAbstraction } from "@bitwarden/common/key-management/pin/pin.service.abstraction";
+import { SharedUnlockSettingsService } from "@bitwarden/common/key-management/shared-unlock";
 import { VaultTimeoutSettingsService } from "@bitwarden/common/key-management/vault-timeout";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
@@ -157,6 +158,7 @@ export class SettingsDialogComponent implements OnInit {
   private readonly desktopAutofillSettingsService = inject(DesktopAutofillSettingsService);
   private readonly desktopAutofillService = inject(DesktopAutofillService);
   private readonly pinService = inject(PinServiceAbstraction);
+  private readonly sharedUnlockSettingsService = inject(SharedUnlockSettingsService);
   private readonly logService = inject(LogService);
   private readonly nativeMessagingManifestService = inject(NativeMessagingManifestService);
   private readonly configService = inject(ConfigService);
@@ -222,6 +224,7 @@ export class SettingsDialogComponent implements OnInit {
     biometric: false,
     requireMasterPasswordOnAppRestart: true,
     autoPromptBiometrics: false,
+    unlockWithOtherAccounts: false,
     // Account Preferences
     clearClipboard: [null],
     minimizeOnCopyToClipboard: false,
@@ -330,6 +333,9 @@ export class SettingsDialogComponent implements OnInit {
       autoPromptBiometrics: await firstValueFrom(
         this.biometricStateService.promptAutomatically$(this.currentUserId()),
       ),
+      unlockWithOtherAccounts: await firstValueFrom(
+        this.sharedUnlockSettingsService.unlockWithOtherAccounts$(this.currentUserId()),
+      ),
       clearClipboard: await firstValueFrom(this.autofillSettingsService.clearClipboardDelay$),
       minimizeOnCopyToClipboard: await firstValueFrom(this.desktopSettingsService.minimizeOnCopy$),
       enableFavicons: await firstValueFrom(this.domainSettingsService.showFavicons$),
@@ -385,6 +391,18 @@ export class SettingsDialogComponent implements OnInit {
           await this.updatePinHandler(value);
           this.refreshTimeoutSettings$.next();
         }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe();
+
+    this.form.controls.unlockWithOtherAccounts.valueChanges
+      .pipe(
+        concatMap((enabled) =>
+          this.sharedUnlockSettingsService.setUnlockWithOtherAccounts(
+            this.currentUserId(),
+            !!enabled,
+          ),
+        ),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe();
@@ -520,14 +538,13 @@ export class SettingsDialogComponent implements OnInit {
     if (status === BiometricsStatus.AutoSetupNeeded) {
       await this.biometricsService.setupBiometrics();
     } else if (status === BiometricsStatus.ManualSetupNeeded) {
-      const confirmed = await this.dialogService.openSimpleDialog({
+      await this.dialogService.openSimpleDialog({
         title: { key: "biometricsManualSetupTitle" },
         content: { key: "biometricsManualSetupDesc" },
         type: "warning",
+        acceptButtonText: { key: "ok" },
+        cancelButtonText: null,
       });
-      if (confirmed) {
-        this.platformUtilsService.launchUri("https://bitwarden.com/help/biometrics/");
-      }
       return;
     }
 

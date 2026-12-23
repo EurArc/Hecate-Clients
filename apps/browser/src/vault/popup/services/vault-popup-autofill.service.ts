@@ -27,6 +27,7 @@ import { LogService } from "@bitwarden/common/platform/abstractions/log.service"
 import { MessagingService } from "@bitwarden/common/platform/abstractions/messaging.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import { Utils } from "@bitwarden/common/platform/misc/utils";
+import { UserId } from "@bitwarden/common/types/guid";
 import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
 import { CipherRepromptType, CipherType } from "@bitwarden/common/vault/enums";
 import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
@@ -42,6 +43,9 @@ import { BrowserApi } from "../../../platform/browser/browser-api";
 import BrowserPopupUtils from "../../../platform/browser/browser-popup-utils";
 import { devFlagEnabled } from "../../../platform/flags";
 import { closeViewVaultItemPopout, VaultPopoutType } from "../utils/vault-popout-window";
+
+/** What a fill needs to know of a cipher; the background looks up the rest by id. */
+type FillableCipher = Pick<CipherView, "id" | "reprompt">;
 
 @Injectable({
   providedIn: "root",
@@ -288,9 +292,10 @@ export class VaultPopupAutofillService {
   }
 
   private async _internalDoAutofill(
-    cipher: CipherView,
+    cipher: FillableCipher,
     tab: chrome.tabs.Tab,
     skipPasswordReprompt = false,
+    ownerId?: UserId,
   ): Promise<boolean> {
     if (
       !skipPasswordReprompt &&
@@ -313,7 +318,12 @@ export class VaultPopupAutofillService {
       // The cipher is sent by id so decrypted vault data stays off the message channel.
       const response = await BrowserApi.sendMessageWithResponse<{
         result?: FillResult;
-      }>("fillCipherForPopup", { tabId: tab.id, tabUrl: tab.url, cipherId: cipher.id });
+      }>("fillCipherForPopup", {
+        tabId: tab.id,
+        tabUrl: tab.url,
+        cipherId: cipher.id,
+        userId: ownerId,
+      });
       const fillResult = response?.result;
       if (!fillResult || !didFillOccur(fillResult)) {
         this._reportAutofillFailure();
@@ -336,7 +346,7 @@ export class VaultPopupAutofillService {
       return false;
     }
 
-    await this.handleAutofillSuggestionUsed({ cipherId: cipher.id });
+    await this.handleAutofillSuggestionUsed({ cipherId: cipher.id, ownerId });
     return true;
   }
 
@@ -352,7 +362,7 @@ export class VaultPopupAutofillService {
     });
   }
 
-  private async _closePopup(cipher: CipherView, tab: chrome.tabs.Tab | null) {
+  private async _closePopup(cipher: FillableCipher, tab: chrome.tabs.Tab | null) {
     if (BrowserPopupUtils.inSingleActionPopout(window, VaultPopoutType.viewVaultItem) && tab.id) {
       this.toastService.showToast({
         variant: "success",
@@ -393,15 +403,17 @@ export class VaultPopupAutofillService {
    * @param cipher
    * @param closePopup If true, will close the popup window after successful autofill. Defaults to true.
    * @param skipPasswordReprompt If true, skips the master password reprompt even if the cipher requires it. Defaults to false.
+   * @param ownerId The account that owns the cipher, when it is not the active one.
    */
   async doAutofill(
-    cipher: CipherView,
+    cipher: FillableCipher,
     closePopup = true,
     skipPasswordReprompt = false,
+    ownerId?: UserId,
   ): Promise<boolean> {
     const tab = await firstValueFrom(this.currentAutofillTab$);
 
-    const filled = await this._internalDoAutofill(cipher, tab, skipPasswordReprompt);
+    const filled = await this._internalDoAutofill(cipher, tab, skipPasswordReprompt, ownerId);
 
     if (filled && closePopup) {
       await this._closePopup(cipher, tab);
@@ -414,14 +426,15 @@ export class VaultPopupAutofillService {
    * When a user autofills with an autofill suggestion outside of the inline menu,
    * update the cipher's last used date.
    *
-   * @param message - The message containing the cipher ID that was used
+   * @param message - The message containing the cipher ID that was used, and the account that owns the
+   *   cipher when it is not the active one
    */
-  async handleAutofillSuggestionUsed(message: { cipherId: string }) {
-    const activeUserId = await firstValueFrom(
-      this.accountService.activeAccount$.pipe(getOptionalUserId),
-    );
-    if (activeUserId) {
-      await this.cipherService.updateLastUsedDate(message.cipherId, activeUserId);
+  async handleAutofillSuggestionUsed(message: { cipherId: string; ownerId?: UserId }) {
+    const userId =
+      message.ownerId ??
+      (await firstValueFrom(this.accountService.activeAccount$.pipe(getOptionalUserId)));
+    if (userId) {
+      await this.cipherService.updateLastUsedDate(message.cipherId, userId);
     }
   }
 

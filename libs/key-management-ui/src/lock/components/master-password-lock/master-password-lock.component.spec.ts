@@ -30,6 +30,7 @@ import { UnlockService } from "@bitwarden/unlock";
 import { UserId } from "@bitwarden/user-core";
 
 import { UnlockOptions } from "../../services/lock-component.service";
+import { OtherAccountsUnlockService } from "../../services/other-accounts-unlock.service";
 import { WebAuthnPrfUnlockService } from "../../services/webauthn-prf-unlock.service";
 
 import { MasterPasswordLockComponent } from "./master-password-lock.component";
@@ -47,6 +48,7 @@ describe("MasterPasswordLockComponent", () => {
   const webAuthnPrfUnlockService = mock<WebAuthnPrfUnlockService>();
   const dialogService = mock<DialogService>();
   const unlockService = mock<UnlockService>();
+  const otherAccountsUnlockService = mock<OtherAccountsUnlockService>();
   const keyService = mock<KeyService>();
 
   const mockMasterPassword = "testExample";
@@ -120,6 +122,7 @@ describe("MasterPasswordLockComponent", () => {
         { provide: WebAuthnPrfUnlockService, useValue: webAuthnPrfUnlockService },
         { provide: DialogService, useValue: dialogService },
         { provide: UnlockService, useValue: unlockService },
+        { provide: OtherAccountsUnlockService, useValue: otherAccountsUnlockService },
         { provide: KeyService, useValue: keyService },
       ],
     }).compileComponents();

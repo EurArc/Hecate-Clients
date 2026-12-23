@@ -33,6 +33,7 @@ import { PinServiceAbstraction } from "@bitwarden/common/key-management/pin/pin.
 import { SharedUnlockSettingsService } from "@bitwarden/common/key-management/shared-unlock";
 import { VaultTimeoutSettingsService } from "@bitwarden/common/key-management/vault-timeout";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
+import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
 import { MessagingService } from "@bitwarden/common/platform/abstractions/messaging.service";
@@ -116,6 +117,7 @@ export class AccountSecurityComponent implements OnInit, OnDestroy {
     enableAutoBiometricsPrompt: true,
     enablePhishingDetection: true,
     allowSharingUnlockStateWithDesktop: false,
+    unlockWithOtherAccounts: false,
   });
 
   protected showAccountSecurityNudge$: Observable<boolean> =
@@ -139,6 +141,7 @@ export class AccountSecurityComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   constructor(
+    private environmentService: EnvironmentService,
     private accountService: AccountService,
     private pinService: PinServiceAbstraction,
     private configService: ConfigService,
@@ -200,6 +203,9 @@ export class AccountSecurityComponent implements OnInit, OnDestroy {
       enablePhishingDetection: await firstValueFrom(this.phishingDetectionSettingsService.enabled$),
       allowSharingUnlockStateWithDesktop: await firstValueFrom(
         this.sharedUnlockSettingsService.allowSharingUnlockStateWithDesktop$(activeAccount.id),
+      ),
+      unlockWithOtherAccounts: await firstValueFrom(
+        this.sharedUnlockSettingsService.unlockWithOtherAccounts$(activeAccount.id),
       ),
     };
     this.form.patchValue(initialValues, { emitEvent: false });
@@ -282,6 +288,15 @@ export class AccountSecurityComponent implements OnInit, OnDestroy {
         concatMap(async (enabled) => {
           await this.updateAllowSharingUnlockStateWithDesktop(enabled);
         }),
+        takeUntil(this.destroy$),
+      )
+      .subscribe();
+
+    this.form.controls.unlockWithOtherAccounts.valueChanges
+      .pipe(
+        concatMap((enabled) =>
+          this.sharedUnlockSettingsService.setUnlockWithOtherAccounts(activeAccount.id, !!enabled),
+        ),
         takeUntil(this.destroy$),
       )
       .subscribe();
@@ -480,9 +495,8 @@ export class AccountSecurityComponent implements OnInit, OnDestroy {
       cancelButtonText: { key: "cancel" },
     });
     if (confirmed) {
-      // FIXME: Verify that this floating promise is intentional. If it is, add an explanatory comment and ensure there is proper error handling.
-      // eslint-disable-next-line @typescript-eslint/no-floating-promises
-      BrowserApi.createNewTab("https://bitwarden.com/help/setup-two-step-login/");
+      const env = await firstValueFrom(this.environmentService.environment$);
+      await BrowserApi.createNewTab(env.getWebVaultUrl() + "/#/settings/security/two-factor");
     }
   }
 
