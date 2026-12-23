@@ -34,9 +34,8 @@ const clients = {
 const shared = { i18n: providePreloadedI18n(sharedMessages), type: ClientType.Web };
 
 function clientFor(fileName: string) {
-  const app = (["browser", "desktop", "web"] as const).find(
-    (a) =>
-      fileName.startsWith(`./apps/${a}/`) || fileName.startsWith(`./bitwarden_license/bit-${a}/`),
+  const app = (["browser", "desktop", "web"] as const).find((a) =>
+    fileName.startsWith(`./apps/${a}/`),
   );
   return app ? clients[app] : shared;
 }

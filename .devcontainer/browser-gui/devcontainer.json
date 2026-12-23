@@ -1,7 +1,7 @@
 {
-  "name": "Bitwarden Clients (macOS / GitHub Codespaces)",
+  "name": "Hecate Clients (macOS / GitHub Codespaces)",
   "dockerComposeFile": "../common/docker-compose.yml",
-  "service": "bitwarden_clients",
+  "service": "hecate_clients",
   "workspaceFolder": "/workspace",
   "features": {
     "ghcr.io/devcontainers/features/rust:1": {},
