@@ -331,7 +331,7 @@ const safeProviders: SafeProvider[] = [
     // circular dependency on Desktop only.
     //
     // For Windows portable builds, we disable secure storage to ensure tokens are
-    // stored on disk (in bitwarden-appdata) rather than in Windows Credential
+    // stored on disk (in hecate-appdata) rather than in Windows Credential
     // Manager, making them portable across machines. This allows users to move the USB drive
     // between computers while maintaining authentication.
     //

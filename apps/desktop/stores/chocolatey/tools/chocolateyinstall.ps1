@@ -4,9 +4,9 @@ $url = 'https://github.com/bitwarden/clients/releases/download/desktop-v__versio
 $checksum = '__checksum__'
 
 $packageArgs = @{
-  packageName   = 'bitwarden'
+  packageName   = 'hecate'
   fileType      = 'EXE'
-  softwareName  = 'Bitwarden'
+  softwareName  = 'Hecate'
   url           = $url
   checksum      = $checksum
   checksumType  = 'sha256'

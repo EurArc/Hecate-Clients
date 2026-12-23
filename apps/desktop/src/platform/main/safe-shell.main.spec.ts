@@ -37,9 +37,9 @@ describe("SafeShell", () => {
     it("opens the url when canLaunch returns true", () => {
       jest.mocked(SafeUrls.canLaunch).mockReturnValue(true);
 
-      safeShell.openExternal("https://bitwarden.com", UrlType.WebUrl);
+      safeShell.openExternal("https://eurarc.invalid/hecate", UrlType.WebUrl);
 
-      expect(shell.openExternal).toHaveBeenCalledWith("https://bitwarden.com", undefined);
+      expect(shell.openExternal).toHaveBeenCalledWith("https://eurarc.invalid/hecate", undefined);
       expect(mockLogService.warning).not.toHaveBeenCalled();
     });
 

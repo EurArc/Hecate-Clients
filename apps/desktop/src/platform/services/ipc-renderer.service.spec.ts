@@ -64,7 +64,7 @@ describe("IpcRendererService", () => {
     ["the main process", "DesktopMain"],
   ])("forwards messages for %s to the main process", async (_, destination) => {
     expect(await sendTo(destination)).toEqual({
-      type: "bitwarden-ipc-message",
+      type: "hecate-ipc-message",
       message: { destination, payload: [1], topic: "topic" },
     });
   });

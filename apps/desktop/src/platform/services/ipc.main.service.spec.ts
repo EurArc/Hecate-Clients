@@ -63,7 +63,7 @@ describe("IpcMainService", () => {
     await sendTo(destination);
 
     expect(nativeMessaging.sendTo).toHaveBeenCalledWith(1, {
-      type: "bitwarden-ipc-message",
+      type: "hecate-ipc-message",
       message: { destination, payload: [1], topic: "topic" },
     });
   });
@@ -72,7 +72,7 @@ describe("IpcMainService", () => {
     await sendTo("DesktopRenderer");
 
     expect(webContentsSend).toHaveBeenCalledWith("ipc.onMessage", {
-      type: "bitwarden-ipc-message",
+      type: "hecate-ipc-message",
       message: { destination: "DesktopRenderer", payload: [1], topic: "topic" },
     });
   });

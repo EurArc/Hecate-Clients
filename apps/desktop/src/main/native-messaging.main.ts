@@ -163,8 +163,8 @@ export class NativeMessagingMain {
 
   private async generateChromeJson(binaryPath: string) {
     return {
-      name: "com.8bit.bitwarden",
-      description: "Bitwarden desktop <-> browser bridge",
+      name: "eu.eurarc.hecate",
+      description: "Hecate desktop <-> browser bridge",
       path: binaryPath,
       type: "stdio",
       allowed_origins: await this.loadChromeIds(),
@@ -173,11 +173,11 @@ export class NativeMessagingMain {
 
   private async generateFirefoxJson(binaryPath: string) {
     return {
-      name: "com.8bit.bitwarden",
-      description: "Bitwarden desktop <-> browser bridge",
+      name: "eu.eurarc.hecate",
+      description: "Hecate desktop <-> browser bridge",
       path: binaryPath,
       type: "stdio",
-      allowed_extensions: ["{446900e4-71c2-419f-a6a7-df9c091e268b}"],
+      allowed_extensions: ["{bcac1d66-8d46-4160-9ac7-bdac12882209}"],
     };
   }
 
@@ -227,7 +227,7 @@ export class NativeMessagingMain {
             )
           ) {
             const nmhsPath = path.join(browserDirectory, "NativeMessagingHosts");
-            const manifestPath = path.join(nmhsPath, "com.8bit.bitwarden.json");
+            const manifestPath = path.join(nmhsPath, "eu.eurarc.hecate.json");
 
             try {
               let manifest: any = await this.generateChromeJson(binaryPath);
@@ -263,7 +263,7 @@ export class NativeMessagingMain {
             if (key === "Firefox") {
               nhmsPath = path.join(browserDirectory, "native-messaging-hosts");
             }
-            const browserBinaryPath = path.join(nhmsPath, ".bitwarden_desktop_proxy");
+            const browserBinaryPath = path.join(nhmsPath, ".hecate_desktop_proxy");
 
             // Only generate the NMHS dir if the browser directory exists
             await fs.mkdir(nhmsPath, { recursive: true });
@@ -275,12 +275,12 @@ export class NativeMessagingMain {
 
             if (key === "Firefox") {
               await this.writeManifest(
-                path.join(nhmsPath, "com.8bit.bitwarden.json"),
+                path.join(nhmsPath, "eu.eurarc.hecate.json"),
                 await this.generateFirefoxJson(browserBinaryPath),
               );
             } else {
               await this.writeManifest(
-                path.join(nhmsPath, "com.8bit.bitwarden.json"),
+                path.join(nhmsPath, "eu.eurarc.hecate.json"),
                 await this.generateChromeJson(browserBinaryPath),
               );
             }
@@ -295,7 +295,7 @@ export class NativeMessagingMain {
         );
         for (const [key, value] of Object.entries(this.getFlatpakNMHS())) {
           if (existsSync(value)) {
-            const sandboxedProxyBinaryPath = path.join(value, ".bitwarden_desktop_proxy");
+            const sandboxedProxyBinaryPath = path.join(value, ".hecate_desktop_proxy");
             await this.linkOrCopy(binaryPath, sandboxedProxyBinaryPath);
             this.logService.info(
               `[Native messaging] Hard-linked ${binaryPath} to ${sandboxedProxyBinaryPath}`,
@@ -303,12 +303,12 @@ export class NativeMessagingMain {
 
             if (key === "Firefox") {
               await this.writeManifest(
-                path.join(value, "com.8bit.bitwarden.json"),
+                path.join(value, "eu.eurarc.hecate.json"),
                 await this.generateFirefoxJson(sandboxedProxyBinaryPath),
               );
             } else if (key === "Chrome" || key === "Chromium" || key === "Microsoft Edge") {
               await this.writeManifest(
-                path.join(value, "com.8bit.bitwarden.json"),
+                path.join(value, "eu.eurarc.hecate.json"),
                 await this.generateChromeJson(sandboxedProxyBinaryPath),
               );
             } else {
@@ -330,7 +330,7 @@ export class NativeMessagingMain {
   // on Windows it discovers hosts through the registry, which is shared with the
   // installed client, so the debug profile is not supported there.
   private debugChromeProfileDir(): string | null {
-    const profileDir = process.env.BITWARDEN_CHROME_PROFILE_DIR;
+    const profileDir = process.env.HECATE_CHROME_PROFILE_DIR;
 
     if (!profileDir) {
       return null;
@@ -338,7 +338,7 @@ export class NativeMessagingMain {
 
     if (process.platform === "win32") {
       this.logService.warning(
-        "[Native messaging] BITWARDEN_CHROME_PROFILE_DIR is not supported on Windows, ignoring it",
+        "[Native messaging] HECATE_CHROME_PROFILE_DIR is not supported on Windows, ignoring it",
       );
       return null;
     }
@@ -358,7 +358,7 @@ export class NativeMessagingMain {
     await fs.mkdir(nmhsPath, { recursive: true });
 
     await this.writeManifest(
-      path.join(nmhsPath, "com.8bit.bitwarden.json"),
+      path.join(nmhsPath, "eu.eurarc.hecate.json"),
       await this.generateChromeJson(binaryPath),
     );
   }
@@ -370,8 +370,8 @@ export class NativeMessagingMain {
    */
   async generateDdgManifests() {
     const manifest = {
-      name: "com.8bit.bitwarden",
-      description: "Bitwarden desktop <-> DuckDuckGo bridge",
+      name: "eu.eurarc.hecate",
+      description: "Hecate desktop <-> DuckDuckGo bridge",
       path: this.binaryPath(),
       type: "stdio",
       allowed_origins: await this.loadChromeIds(),
@@ -393,7 +393,7 @@ export class NativeMessagingMain {
 
           try {
             await fs.mkdir(nmhsPath, { recursive: true });
-            await this.writeManifest(path.join(nmhsPath, "com.8bit.bitwarden.json"), manifest);
+            await this.writeManifest(path.join(nmhsPath, "eu.eurarc.hecate.json"), manifest);
           } catch (e) {
             this.logService.error(`Unable to install the ${variant} manifest in ${nmhsPath}: ${e}`);
           }
@@ -422,7 +422,7 @@ export class NativeMessagingMain {
         const nmhs = this.getDarwinNMHS();
         for (const [, value] of Object.entries(nmhs)) {
           await this.removeIfExists(
-            path.join(value, "NativeMessagingHosts", "com.8bit.bitwarden.json"),
+            path.join(value, "NativeMessagingHosts", "eu.eurarc.hecate.json"),
           );
         }
         break;
@@ -431,18 +431,18 @@ export class NativeMessagingMain {
         for (const [key, value] of Object.entries(this.getLinuxNMHS())) {
           if (key === "Firefox") {
             await this.removeIfExists(
-              path.join(value, "native-messaging-hosts", "com.8bit.bitwarden.json"),
+              path.join(value, "native-messaging-hosts", "eu.eurarc.hecate.json"),
             );
           } else {
             await this.removeIfExists(
-              path.join(value, "NativeMessagingHosts", "com.8bit.bitwarden.json"),
+              path.join(value, "NativeMessagingHosts", "eu.eurarc.hecate.json"),
             );
           }
         }
 
         for (const [, value] of Object.entries(this.getFlatpakNMHS())) {
-          await this.removeIfExists(path.join(value, "com.8bit.bitwarden.json"));
-          await this.removeIfExists(path.join(value, ".bitwarden_desktop_proxy"));
+          await this.removeIfExists(path.join(value, "eu.eurarc.hecate.json"));
+          await this.removeIfExists(path.join(value, ".hecate_desktop_proxy"));
         }
 
         break;
@@ -457,7 +457,7 @@ export class NativeMessagingMain {
       case "darwin": {
         for (const browserDirectory of Object.values(this.getDarwinDdgNMHS())) {
           await this.removeIfExists(
-            path.join(browserDirectory, "NativeMessagingHosts", "com.8bit.bitwarden.json"),
+            path.join(browserDirectory, "NativeMessagingHosts", "eu.eurarc.hecate.json"),
           );
         }
         break;
@@ -482,7 +482,7 @@ export class NativeMessagingMain {
     Each map is split into two groups:
 
       - Officially supported: Edge, Opera, Chrome, Firefox and Brave, including their
-        beta/dev/nightly channels. Bitwarden tests and supports these.
+        beta/dev/nightly channels. Hecate tests and supports these.
       - Community maintained: contributed browsers. Kept on a best-effort basis.
   */
 
@@ -491,18 +491,18 @@ export class NativeMessagingMain {
       // Officially supported
       "Microsoft Edge": [
         "HKCU",
-        "SOFTWARE\\Microsoft\\Edge\\NativeMessagingHosts\\com.8bit.bitwarden",
+        "SOFTWARE\\Microsoft\\Edge\\NativeMessagingHosts\\eu.eurarc.hecate",
       ],
-      Chrome: ["HKCU", "SOFTWARE\\Google\\Chrome\\NativeMessagingHosts\\com.8bit.bitwarden"],
-      Firefox: ["HKCU", "SOFTWARE\\Mozilla\\NativeMessagingHosts\\com.8bit.bitwarden"],
+      Chrome: ["HKCU", "SOFTWARE\\Google\\Chrome\\NativeMessagingHosts\\eu.eurarc.hecate"],
+      Firefox: ["HKCU", "SOFTWARE\\Mozilla\\NativeMessagingHosts\\eu.eurarc.hecate"],
       Brave: [
         "HKCU",
-        "SOFTWARE\\BraveSoftware\\Brave-Browser\\NativeMessagingHosts\\com.8bit.bitwarden",
+        "SOFTWARE\\BraveSoftware\\Brave-Browser\\NativeMessagingHosts\\eu.eurarc.hecate",
       ],
 
       // Community maintained
-      Chromium: ["HKCU", "SOFTWARE\\Chromium\\NativeMessagingHosts\\com.8bit.bitwarden"],
-      Vivaldi: ["HKCU", "SOFTWARE\\Vivaldi\\NativeMessagingHosts\\com.8bit.bitwarden"],
+      Chromium: ["HKCU", "SOFTWARE\\Chromium\\NativeMessagingHosts\\eu.eurarc.hecate"],
+      Vivaldi: ["HKCU", "SOFTWARE\\Vivaldi\\NativeMessagingHosts\\eu.eurarc.hecate"],
     };
   }
 
@@ -601,16 +601,7 @@ export class NativeMessagingMain {
   }
 
   private async loadChromeIds(): Promise<string[]> {
-    const ids: Set<string> = new Set([
-      // Chrome extension
-      "chrome-extension://nngceckbapebfimnlniiiahkandclblb/",
-      // Chrome beta extension
-      "chrome-extension://hccnnhgbibccigepcmlgppchkpfdophk/",
-      // Edge extension
-      "chrome-extension://jbkfoedolllekgbhcbcoahefnbanhhlh/",
-      // Opera extension
-      "chrome-extension://ccnckbpmaceehanjmeomladnmlffdjgn/",
-    ]);
+    const ids: Set<string> = new Set(["chrome-extension://heinjbeglgmamgjlhcflmnfafdfeeome/"]);
 
     if (!isDev()) {
       return Array.from(ids);
@@ -750,9 +741,9 @@ export class NativeMessagingMain {
 
   /** The proxy's execution alias, as declared in custom-appx-extensions.*.xml. */
   private appxProxyAliasPath() {
-    const alias = process.resourcesPath.includes("8bitSolutionsLLC.BitwardenBeta_")
-      ? "bitwarden_beta_desktop_proxy.exe"
-      : "bitwarden_desktop_proxy.exe";
+    const alias = process.resourcesPath.includes("EurArc.HecateBeta_")
+      ? "hecate_beta_desktop_proxy.exe"
+      : "hecate_desktop_proxy.exe";
     return path.join(process.env.LOCALAPPDATA, "Microsoft", "WindowsApps", alias);
   }
 

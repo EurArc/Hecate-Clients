@@ -1,12 +1,12 @@
 {
   "appLogoLabel": {
-    "message": "Bitwarden logo"
+    "message": "EurArc Hecate logo"
   },
   "bitwarden": {
-    "message": "Bitwarden"
+    "message": "EurArc Hecate"
   },
   "bitwardenBeta": {
-    "message": "Bitwarden Beta",
+    "message": "Hecate Beta",
     "description": "Product name for the beta channel; shown in the tray tooltip and About dialog"
   },
   "filters": {
@@ -742,10 +742,10 @@
     "message": "Luba SSH agent"
   },
   "enableSshAgentDesc": {
-    "message": "Luba SSH agent, et allkirjastada SSH päringuid otse oma Bitwardeni hoidlast."
+    "message": "Luba SSH agent, et allkirjastada SSH päringuid otse oma Hecatei hoidlast."
   },
   "enableSshAgentHelp": {
-    "message": "SSH agent on arendajatele suunatud teenus, mis võimaldab allkirjastada SSH päringuid otse teie Bitwardeni hoidlast."
+    "message": "SSH agent on arendajatele suunatud teenus, mis võimaldab allkirjastada SSH päringuid otse teie Hecatei hoidlast."
   },
   "sshAgentPromptBehavior": {
     "message": "Küsi autoriseerimist SSH agendi kasutamisel"
@@ -775,7 +775,7 @@
     "message": "Sünkroniseeri brauseriga"
   },
   "acquireCookieSpeedbumpContent": {
-    "message": "Ühenduse loomiseks saidiga $VAULTURL$ pead sünkroniseerima oma vaikebrauseri Bitwardeni rakendusega. Pärast brauseri sünkroniseerimist suunatakse sind tagasi sellesse rakendusse.",
+    "message": "Ühenduse loomiseks saidiga $VAULTURL$ pead sünkroniseerima oma vaikebrauseri Hecatei rakendusega. Pärast brauseri sünkroniseerimist suunatakse sind tagasi sellesse rakendusse.",
     "description": "A speedbump message (dialog) shown when the user needs to sync with the browser to acquire an SSO cookie.",
     "placeholders": {
       "vaultUrl": {
@@ -797,10 +797,10 @@
     "message": "Viga dekrüpteerimisel"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Bitwarden ei suutnud allpool loetletud hoidla üksust dekrüptida. Võtke ühendust Bitwardeni klienditoega ja esitage allpool olev üksuse ID, et näha, kas seda saab taastada."
+    "message": "Hecate ei suutnud allpool loetletud hoidla üksust dekrüptida. Võtke ühendust Hecatei klienditoega ja esitage allpool olev üksuse ID, et näha, kas seda saab taastada."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Bitwarden ei suutnud allpool loetletud hoidla üksusi dekrüptida. Võtke ühendust Bitwardeni klienditoega ja esitage allpool olevad üksuste ID-d, et näha, kas neid saab taastada."
+    "message": "Hecate ei suutnud allpool loetletud hoidla üksusi dekrüptida. Võtke ühendust Hecatei klienditoega ja esitage allpool olevad üksuste ID-d, et näha, kas neid saab taastada."
   },
   "itemId": {
     "message": "Üksuse ID",
@@ -953,7 +953,7 @@
     "message": "Autentija võti"
   },
   "authenticatorKeyDescription": {
-    "message": "Bitwarden stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
+    "message": "Hecate stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
   },
   "deleteAuthenticatorKey": {
     "message": "Delete authenticator key"
@@ -1521,7 +1521,7 @@
     "message": "Logi sisse"
   },
   "loginPageEmailEntryScreenTitle": {
-    "message": "Logi Bitwardenisse sisse"
+    "message": "Logi Hecateisse sisse"
   },
   "enterTheCodeSentToYourEmail": {
     "message": "Sisesta oma emailile saadetud kood"
@@ -1679,7 +1679,7 @@
     "message": "Ootamatu viga"
   },
   "closeThisBitwardenWindow": {
-    "message": "Sulgege see Bitwardeni aken ja proovige uuesti."
+    "message": "Sulgege see Hecatei aken ja proovige uuesti."
   },
   "itemInformation": {
     "message": "Kirje andmed"
@@ -1753,7 +1753,7 @@
     "message": "Autentimise rakendus"
   },
   "authenticatorAppDescV2": {
-    "message": "Sisesta oma autentikaatori (näiteks Bitwarden Authenticator) genereeritud kood.",
+    "message": "Sisesta oma autentikaatori (näiteks Hecate Authenticator) genereeritud kood.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -1810,7 +1810,7 @@
     "message": "Self-hosted Environment"
   },
   "selfHostedBaseUrlHint": {
-    "message": "Sisesta enda ise-majutatud Bitwardeni serveri nimi (base URL). Näiteks: https://bitwarden.company.com"
+    "message": "Sisesta enda ise-majutatud Hecatei serveri nimi (base URL). Näiteks: https://hecate.example.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "Täpsemaks seadistamiseks võid määrata serveri nime (base URL) igale teenusele eraldi."
@@ -1901,7 +1901,7 @@
     "message": "Kas oled kindel, et soovid oma konto krüptimisvõtit pöörata?"
   },
   "updateEncryptionKeyWarning": {
-    "message": "Pärast krüptimisvõtme uuendamist peate välja ja uuesti sisse logima kõigis Bitwardeni rakendustes, mida parasjagu kasutate (näiteks mobiilirakendus või brauserilaiendid). Välja- ja sisselogimata jätmine (mis laadib alla teie uue krüptimisvõtme) võib põhjustada andmete riknemist. Proovime teid automaatselt välja logida, kuid see võib viibida."
+    "message": "Pärast krüptimisvõtme uuendamist peate välja ja uuesti sisse logima kõigis Hecatei rakendustes, mida parasjagu kasutate (näiteks mobiilirakendus või brauserilaiendid). Välja- ja sisselogimata jätmine (mis laadib alla teie uue krüptimisvõtme) võib põhjustada andmete riknemist. Proovime teid automaatselt välja logida, kuid see võib viibida."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "Kõik salvestatud kontopõhised ekspordid muutuvad kehtetuks."
@@ -2057,7 +2057,7 @@
     }
   },
   "twoStepLoginConfirmation": {
-    "message": "Kaheastmeline kinnitamine aitab konto turvalisust tõsta. Lisaks paroolile pead kontole ligipääsemiseks kinnitama sisselogimise päringu SMS-ga, telefonikõnega, autentimise rakendusega või e-postiga. Kaheastmelist kinnitust saab sisse lülitada bitwarden.com veebihoidlas. Soovid seda kohe avada?"
+    "message": "Kaheastmeline kinnitamine aitab konto turvalisust tõsta. Lisaks paroolile pead kontole ligipääsemiseks kinnitama sisselogimise päringu SMS-ga, telefonikõnega, autentimise rakendusega või e-postiga. Kaheastmelist kinnitust saab sisse lülitada EurArc veebihoidlas. Soovid seda kohe avada?"
   },
   "twoStepLogin": {
     "message": "Kaheastmeline kinnitamine"
@@ -2140,19 +2140,19 @@
     "message": "Kopeeritavaid andmeid pole"
   },
   "runInBackground": {
-    "message": "Hoia Bitwarden taustal töös"
+    "message": "Hoia Hecate taustal töös"
   },
   "runInBackgroundDesc": {
-    "message": "Akna sulgemisel on Bitwarden kättesaadav süsteemisalvest. Soovitatav SSH-agendi või brauseri integreerimise kasutamisel."
+    "message": "Akna sulgemisel on Hecate kättesaadav süsteemisalvest. Soovitatav SSH-agendi või brauseri integreerimise kasutamisel."
   },
   "runInBackgroundDescMac": {
-    "message": "Akna sulgemisel on Bitwarden kättesaadav menüüribalt. Soovitatav SSH-agendi või brauseri integreerimise kasutamisel."
+    "message": "Akna sulgemisel on Hecate kättesaadav menüüribalt. Soovitatav SSH-agendi või brauseri integreerimise kasutamisel."
   },
   "openAtLogin": {
     "message": "Käivita koos arvutiga"
   },
   "openAtLoginDesc": {
-    "message": "Bitwardeni töölaua rakendus käivitatakse automaatselt koos arvutiga."
+    "message": "Hecatei töölaua rakendus käivitatakse automaatselt koos arvutiga."
   },
   "language": {
     "message": "Keel"
@@ -2164,7 +2164,7 @@
     "message": "Passkey provider"
   },
   "passkeyProviderDesc": {
-    "message": "Use Bitwarden to save and sign in with passkeys in other apps."
+    "message": "Use Hecate to save and sign in with passkeys in other apps."
   },
   "turnedOn": {
     "message": "On"
@@ -2213,7 +2213,7 @@
     "message": "Vajalik on rakenduse taaskäivitamine"
   },
   "restartToUpdateDesc": {
-    "message": "Versioon $VERSION_NUM$ on paigaldamiseks valmis. Paigaldamise lõpetamiseks on vajalik Bitwarden taaskäivitada. Soovid seda kohe teha?",
+    "message": "Versioon $VERSION_NUM$ on paigaldamiseks valmis. Paigaldamise lõpetamiseks on vajalik Hecate taaskäivitada. Soovid seda kohe teha?",
     "placeholders": {
       "version_num": {
         "content": "$1",
@@ -2294,7 +2294,7 @@
     "message": "Halda Preemium versiooni"
   },
   "premiumManageAlert": {
-    "message": "Saad Preemium versiooni hallata bitwarden.com veebihoidlas. Soovid seda kohe teha?"
+    "message": "Saad Preemium versiooni hallata EurArc veebihoidlas. Soovid seda kohe teha?"
   },
   "premiumSignUpStorage": {
     "message": "1 GB ulatuses krüpteeritud salvestusruum."
@@ -2559,7 +2559,7 @@
     "message": "Teenused"
   },
   "hideBitwarden": {
-    "message": "Peida Bitwarden"
+    "message": "Peida Hecate"
   },
   "hideOthers": {
     "message": "Peida teised"
@@ -2568,7 +2568,7 @@
     "message": "Näita kõiki"
   },
   "quitBitwarden": {
-    "message": "Välju Bitwardenist"
+    "message": "Välju Hecateist"
   },
   "valueCopied": {
     "message": "$VALUE$ on kopeeritud",
@@ -2720,7 +2720,7 @@
     "message": "Parooliga kaitstud"
   },
   "passwordProtectedOptionDescription": {
-    "message": "Määra faili parool, et see krüpteerida ja importida teise Bitwardeni kontosse kasutates seda parooli dekrüpteerimiseks."
+    "message": "Määra faili parool, et see krüpteerida ja importida teise Hecatei kontosse kasutates seda parooli dekrüpteerimiseks."
   },
   "exportTypeHeading": {
     "message": "Ekspordi tüüp"
@@ -2754,7 +2754,7 @@
     "message": "Eksporditavate andmete krüpteerimiseks kasutatakse kontol olevat krüpteerimisvõtit. Kui sa peaksid seda krüpteerimise võtit roteerima, ei saa sa järgnevalt eksporditavaid andmeid enam dekrüpteerida."
   },
   "encExportAccountWarningDesc": {
-    "message": "Iga Bitwardeni kasutaja krüpteerimisvõti on unikaalne. Eksporditud andmeid ei saa importida teise Bitwardeni kasutajakontosse."
+    "message": "Iga Hecatei kasutaja krüpteerimisvõti on unikaalne. Eksporditud andmeid ei saa importida teise Hecatei kasutajakontosse."
   },
   "noOrganizationsList": {
     "message": "Sa ei kuulu ühessegi organisatsiooni. Organisatsioonid võimaldavad sul kirjeid turvaliselt teiste kasutajatega jagada."
@@ -2784,7 +2784,7 @@
     "message": "Nõrk ülemparool"
   },
   "weakMasterPasswordDesc": {
-    "message": "Valitud ülemparool on nõrk. Oma Bitwardeni konto paremaks kaitsmiseks peaksid kasutama tugevat parooli. Oled kindel, et soovid seda parooli ülemparoolina kasutada?"
+    "message": "Valitud ülemparool on nõrk. Oma Hecatei konto paremaks kaitsmiseks peaksid kasutama tugevat parooli. Oled kindel, et soovid seda parooli ülemparoolina kasutada?"
   },
   "pin": {
     "message": "PIN",
@@ -2794,7 +2794,7 @@
     "message": "Ava PIN-iga"
   },
   "setYourPinCode": {
-    "message": "Määra Bitwardeni lahtilukustamiseks PIN kood. Rakendusest täielikult välja logides nullitakse ka PIN koodi seaded."
+    "message": "Määra Hecatei lahtilukustamiseks PIN kood. Rakendusest täielikult välja logides nullitakse ka PIN koodi seaded."
   },
   "pinRequired": {
     "message": "Nõutakse PIN koodi."
@@ -2812,7 +2812,7 @@
     "message": "Ava arvuti autentimissüsteemiga"
   },
   "windowsHelloConsentMessage": {
-    "message": "Kinnita Bitwardenisse sisselogimine."
+    "message": "Kinnita Hecateisse sisselogimine."
   },
   "unlockWithTouchId": {
     "message": "Lukusta lahti Touch ID-ga"
@@ -2821,7 +2821,7 @@
     "message": "Muud Touch ID seaded"
   },
   "touchIdConsentMessage": {
-    "message": "Kinnita Bitwardenisse sisselogimine."
+    "message": "Kinnita Hecateisse sisselogimine."
   },
   "autoPromptTouchId": {
     "message": "Küsi avamisel Touch ID tuvastust"
@@ -2836,10 +2836,10 @@
     "message": "Nõua rakenduse taaskäivitamisel peaparooli"
   },
   "requireMasterPasswordOnAppRestartDesc": {
-    "message": "This setting provides an additional layer of protection by helping prevent other applications on your computer from unlocking Bitwarden."
+    "message": "This setting provides an additional layer of protection by helping prevent other applications on your computer from unlocking Hecate."
   },
   "requireMasterPasswordOnAppRestartWarning": {
-    "message": "Unchecking this means any application on your computer may unlock Bitwarden, and access all your saved passwords."
+    "message": "Unchecking this means any application on your computer may unlock Hecate, and access all your saved passwords."
   },
   "deleteAccount": {
     "message": "Kustuta konto"
@@ -3033,10 +3033,10 @@
     "message": "Muuda kaheastmeline kinnitamine sujuvaks"
   },
   "totpHelper": {
-    "message": "Bitwarden saab salvestada ja täita kaheastmelise kinnitamise koode. Kopeerige ja kleepige võti sellesse välja."
+    "message": "Hecate saab salvestada ja täita kaheastmelise kinnitamise koode. Kopeerige ja kleepige võti sellesse välja."
   },
   "totpHelperWithCapture": {
-    "message": "Bitwarden saab salvestada ja täita kaheastmelise kinnitamise koode. Valige kaamera ikoon, et teha kuvatõmmis selle veebisaidi autentija QR-koodist, või kopeerige ja kleepige võti sellesse välja."
+    "message": "Hecate saab salvestada ja täita kaheastmelise kinnitamise koode. Valige kaamera ikoon, et teha kuvatõmmis selle veebisaidi autentija QR-koodist, või kopeerige ja kleepige võti sellesse välja."
   },
   "premium": {
     "message": "Premium",
@@ -3122,7 +3122,7 @@
     "message": "Üks või mitu organisatsiooni poliitikat nõuavad, et peaparool vastaks järgmistele nõuetele:"
   },
   "receiveMarketingEmails": {
-    "message": "Saage Bitwardenilt uuendusi oma postkasti."
+    "message": "Saage Hecateilt uuendusi oma postkasti."
   },
   "unsubscribe": {
     "message": "Lõpeta tellimus"
@@ -3146,7 +3146,7 @@
     "message": "Lubage DuckDuckGo brauseri integreerimine"
   },
   "enableDuckDuckGoBrowserIntegrationDesc": {
-    "message": "Kasutage DuckDuckGoga sirvimisel oma Bitwardeni varahoidlat."
+    "message": "Kasutage DuckDuckGoga sirvimisel oma Hecatei varahoidlat."
   },
   "enableHardwareAcceleration": {
     "message": "Kasuta riistvaralist kiirendamist"
@@ -3158,7 +3158,7 @@
     "message": "Kinnita"
   },
   "verifyNativeMessagingConnectionTitle": {
-    "message": "$APPID$ soovib Bitwardeniga ühendust luua",
+    "message": "$APPID$ soovib Hecateiga ühendust luua",
     "placeholders": {
       "appid": {
         "content": "$1",
@@ -3176,7 +3176,7 @@
     "message": "Biomeetria ei ole sisse lülitatud"
   },
   "biometricsNotEnabledDesc": {
-    "message": "Selleks, et kasutada biomeetriat brauseris, peab selle esmalt Bitwardeni töölaua rakenduse seadetes sisse lülitama."
+    "message": "Selleks, et kasutada biomeetriat brauseris, peab selle esmalt Hecatei töölaua rakenduse seadetes sisse lülitama."
   },
   "biometricsManualSetupTitle": {
     "message": "Automaatne seadistamine ei ole saadaval"
@@ -3873,11 +3873,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Genereeritud Bitwardeni poolt.",
+    "message": "Genereeritud Hecatei poolt.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "Veebisait: $WEBSITE$. Genereeritud Bitwardeni poolt.",
+    "message": "Veebisait: $WEBSITE$. Genereeritud Hecatei poolt.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -4073,7 +4073,7 @@
     "message": "Teie seadmesse saadeti teatis"
   },
   "notificationSentDevicePart1": {
-    "message": "Avage Bitwarden oma seadmes või "
+    "message": "Avage Hecate oma seadmes või "
   },
   "notificationSentDeviceAnchor": {
     "message": "veebirakenduses"
@@ -4094,7 +4094,7 @@
     "message": "Teid teavitatakse, kui päring on kinnitatud"
   },
   "needAnotherOption": {
-    "message": "Bitwardeni rakenduse seadistuses peab olema konfigureeritud sisselogimine läbi seadme. Vajad teist valikut?"
+    "message": "Hecatei rakenduse seadistuses peab olema konfigureeritud sisselogimine läbi seadme. Vajad teist valikut?"
   },
   "viewAllLogInOptions": {
     "message": "Vaata kõiki sisselogimisvalikuid"
@@ -4274,7 +4274,7 @@
     }
   },
   "windowsBiometricUpdateWarning": {
-    "message": "Bitwarden soovitab muuta oma biomeetria seadeid, et nõuda esimesel sisselogimisel ülemparooli (või PINi). Kas soovid uuendada oma seadeid kohe?"
+    "message": "Hecate soovitab muuta oma biomeetria seadeid, et nõuda esimesel sisselogimisel ülemparooli (või PINi). Kas soovid uuendada oma seadeid kohe?"
   },
   "windowsBiometricUpdateWarningTitle": {
     "message": "Soovitatud Muudatus Seadetes"
@@ -4359,7 +4359,7 @@
     "message": "Mis on seade?"
   },
   "aDeviceIs": {
-    "message": "Seade on Bitwardeni rakenduse unikaalne installatsioon, kuhu olete sisse logitud. Ümberinstallimine, rakenduse andmete kustutamine või küpsiste kustutamine võib põhjustada seadme mitmekordset kuvamist."
+    "message": "Seade on Hecatei rakenduse unikaalne installatsioon, kuhu olete sisse logitud. Ümberinstallimine, rakenduse andmete kustutamine või küpsiste kustutamine võib põhjustada seadme mitmekordset kuvamist."
   },
   "deviceListDescriptionTemp": {
     "message": "Teie kontole oldi sisse logitud kõigis allpool loetletud seadmetes."
@@ -4579,7 +4579,7 @@
     "message": "Import successful"
   },
   "importConfirmationBody": {
-    "message": "You’ve successfully imported $AMOUNT$ items into Bitwarden.",
+    "message": "You’ve successfully imported $AMOUNT$ items into Hecate.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -4588,7 +4588,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "You’ve successfully imported 1 item into Bitwarden."
+    "message": "You’ve successfully imported 1 item into Hecate."
   },
   "importConfirmationTipLabel": {
     "message": "Tip:"
@@ -5122,7 +5122,7 @@
     "message": "Secure by design"
   },
   "importDataSecureByDesignBody": {
-    "message": "End-to-end encrypted handoff. Bitwarden never sees your $VENDOR$ login details.",
+    "message": "End-to-end encrypted handoff. Hecate never sees your $VENDOR$ login details.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5297,7 +5297,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "fail siia Bitwardenisse.",
+    "message": "fail siia Hecateisse.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -5809,7 +5809,7 @@
     "message": "Log in with SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Switch to the SSO sign-in page to finish importing into Bitwarden."
+    "message": "Switch to the SSO sign-in page to finish importing into Hecate."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Encryption key transfer"
@@ -6023,7 +6023,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "URI vastavuse tuvastus on viis, kuidas Bitwarden tuvastab automaattäite soovitusi.",
+    "message": "URI vastavuse tuvastus on viis, kuidas Hecate tuvastab automaattäite soovitusi.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6062,7 +6062,7 @@
     "message": "Laadige diagnostikaaruanne alla ja jagage seda"
   },
   "bitwardenSupport": {
-    "message": "Bitwardeni tugi",
+    "message": "Hecatei tugi",
     "description": "Link text following the troubleshooting description sentence. 'Bitwarden' should not be translated."
   },
   "download": {
@@ -6165,7 +6165,7 @@
     "message": "Biomeetriline avamine pole saadaval valesti seadistatud süsteemifailide tõttu."
   },
   "biometricsStatusHelptextNotEnabledLocally": {
-    "message": "Biomeetriline avamine pole saadaval, kuna see pole Bitwardeni töölauarakenduses kasutaja $EMAIL$ jaoks lubatud.",
+    "message": "Biomeetriline avamine pole saadaval, kuna see pole Hecatei töölauarakenduses kasutaja $EMAIL$ jaoks lubatud.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -6252,7 +6252,7 @@
     "message": "Seadista kaheastmeline sisselogimine"
   },
   "newDeviceVerificationNoticeContentPage1": {
-    "message": "Bitwarden saadab alates 2025. aasta veebruarist teie konto e-postile koodi, et kinnitada sisselogimisi uutest seadmetest."
+    "message": "Hecate saadab alates 2025. aasta veebruarist teie konto e-postile koodi, et kinnitada sisselogimisi uutest seadmetest."
   },
   "newDeviceVerificationNoticeContentPage2": {
     "message": "Saate seadistada kaheastmelise sisselogimise alternatiivse viisina oma konto kaitsmiseks või muuta oma e-posti aadressi selliseks, millele pääsete ligi."
@@ -6332,7 +6332,7 @@
     "message": "No passkeys found for this application."
   },
   "passkeyNotAllowedForBitwardenVault": {
-    "message": "Passkeys for $DOMAIN$ can't be saved or used in Bitwarden.",
+    "message": "Passkeys for $DOMAIN$ can't be saved or used in Hecate.",
     "placeholders": {
       "domain": {
         "content": "$1",
@@ -6341,7 +6341,7 @@
     }
   },
   "passkeyNotAllowedForBitwardenVaultDesc": {
-    "message": "Storing the passkey for your Bitwarden account in your vault could lock you out of your account."
+    "message": "Storing the passkey for your Hecate account in your vault could lock you out of your account."
   },
   "closeThisWindow": {
     "message": "Sulge see aken"
@@ -6350,7 +6350,7 @@
     "message": "Luba ekraanipüük"
   },
   "allowScreenshotsDesc": {
-    "message": "Lubage Bitwardeni töölauarakendusel olla kuvatõmmistes ja kaugtöölaua sessioonides nähtav. Selle keelamine takistab juurdepääsu mõnedele välistele kuvaritele."
+    "message": "Lubage Hecatei töölauarakendusel olla kuvatõmmistes ja kaugtöölaua sessioonides nähtav. Selle keelamine takistab juurdepääsu mõnedele välistele kuvaritele."
   },
   "confirmWindowStillVisibleTitle": {
     "message": "Kinnita, et aken on endiselt nähtav"
@@ -6511,7 +6511,7 @@
     "message": "Selle sätte kohta"
   },
   "permitCipherDetailsDescription": {
-    "message": "Bitwarden kasutab salvestatud sisselogimise URI-sid, et tuvastada, millist ikooni või parooli muutmise URL-i tuleks kasutada teie kasutuskogemuse parandamiseks. Selle teenuse kasutamisel ei koguta ega salvestata mingit teavet."
+    "message": "Hecate kasutab salvestatud sisselogimise URI-sid, et tuvastada, millist ikooni või parooli muutmise URL-i tuleks kasutada teie kasutuskogemuse parandamiseks. Selle teenuse kasutamisel ei koguta ega salvestata mingit teavet."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "Lisage üksuste kõrvale 3 kiirkopeerimise nuppu, et kopeerida oma kasutajanimi, parool või kinnituskood lõikelauale."
@@ -6721,7 +6721,7 @@
     "message": "Näita vähem"
   },
   "enableAutotypeDescription": {
-    "message": "Bitwarden ei valideeri sisestuskohti, veenduge enne kiirklahvi kasutamist, et olete õiges aknas ja väljal."
+    "message": "Hecate ei valideeri sisestuskohti, veenduge enne kiirklahvi kasutamist, et olete õiges aknas ja väljal."
   },
   "typeShortcut": {
     "message": "Tippimise kiirklahv"
@@ -6883,7 +6883,7 @@
     "message": "Uuenda Premiumile"
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "Teie organisatsioon ei kasuta enam Bitwardenisse sisselogimiseks peaparooli. Jätkamiseks kinnitage organisatsioon ja domeen."
+    "message": "Teie organisatsioon ei kasuta enam Hecateisse sisselogimiseks peaparooli. Jätkamiseks kinnitage organisatsioon ja domeen."
   },
   "continueWithLogIn": {
     "message": "Jätka sisselogimisega"
@@ -7240,10 +7240,10 @@
     "message": "Sisestage mitu e-posti aadressi, eraldades need komaga."
   },
   "emailPlaceholder": {
-    "message": "user@bitwarden.com , user@acme.com"
+    "message": "user@example.com , user@acme.com"
   },
   "emailPlaceholderMultiple": {
-    "message": "user@bitwarden.com, user@acme.com"
+    "message": "user@example.com, user@acme.com"
   },
   "reorderToggleButton": {
     "message": "Muuda $LABEL$ järjekorda. Kasutage üksuse üles või alla liigutamiseks nooleklahvi.",
@@ -7731,15 +7731,15 @@
     "message": "Unable to determine item ID"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden has a new look",
+    "message": "Hecate has a new look",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Better experience, same trusted security. The Bitwarden vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
+    "message": "Better experience, same trusted security. The Hecate vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "A preview of the redesigned Bitwarden vault.",
+    "message": "A preview of the redesigned Hecate vault.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {

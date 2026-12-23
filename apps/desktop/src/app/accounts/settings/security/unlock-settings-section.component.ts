@@ -264,7 +264,7 @@ export class UnlockSettingsSectionComponent implements OnInit {
         type: "warning",
       });
       if (confirmed) {
-        this.platformUtilsService.launchUri("https://bitwarden.com/help/biometrics/");
+        this.platformUtilsService.launchUri("https://eurarc.invalid/hecate/help/biometrics/");
       }
       return;
     }

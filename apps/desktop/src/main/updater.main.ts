@@ -3,14 +3,18 @@ import log from "electron-log";
 import { autoUpdater, UpdateDownloadedEvent, VerifyUpdateSupport } from "electron-updater";
 
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { UrlType } from "@bitwarden/common/platform/misc/safe-urls";
 import { LogService } from "@bitwarden/logging";
 
-import { SafeShell } from "../platform/main/safe-shell.main";
 import { isDev } from "../utils";
 
 import { isMacAppStore, isWindowsPortable, isWindowsStore } from "./platform-utils.main";
 import { WindowMain } from "./window.main";
+
+/**
+ * EurArc has no public update server yet. Set this to true together with the `publish.url` in
+ * electron-builder.json once there is one.
+ */
+const UPDATE_SERVER_AVAILABLE = false;
 
 const UpdaterCheckInitialDelay = 5 * 1000; // 5 seconds
 const UpdaterCheckInterval = 12 * 60 * 60 * 1000; // 12 hours
@@ -38,24 +42,27 @@ export class UpdaterMain {
     private i18nService: I18nService,
     private logService: LogService,
     private windowMain: WindowMain,
-    private shell: SafeShell,
   ) {
     autoUpdater.logger = log;
 
     this.originalRolloutFunction = autoUpdater.isUserWithinRollout;
 
-    // AppImage auto update was recently disabled. There is some infra work
-    // we need to do to properly support this. Due to capacity, we decided to
-    // temporarily disable AppImage auto updates. See PM-41518.
-    const linuxCanUpdate = false;
-    const windowsCanUpdate =
-      process.platform === "win32" && !isWindowsStore() && !isWindowsPortable();
-    const macCanUpdate = process.platform === "darwin" && !isMacAppStore();
-    this.canUpdate =
-      !this.userDisabledUpdates() && (linuxCanUpdate || windowsCanUpdate || macCanUpdate);
+    this.canUpdate = UPDATE_SERVER_AVAILABLE && !this.userDisabledUpdates() && this.isSupported();
+  }
+
+  private isSupported(): boolean {
+    // Linux packages are updated by the package manager
+    return (
+      (process.platform === "win32" && !isWindowsStore() && !isWindowsPortable()) ||
+      (process.platform === "darwin" && !isMacAppStore())
+    );
   }
 
   async init() {
+    if (!UPDATE_SERVER_AVAILABLE) {
+      return;
+    }
+
     global.setTimeout(async () => await this.checkForUpdate(), UpdaterCheckInitialDelay);
     global.setInterval(async () => await this.checkForUpdate(), UpdaterCheckInterval);
 
@@ -140,11 +147,12 @@ export class UpdaterMain {
     }
 
     if (!this.canUpdate) {
-      if (withFeedback) {
-        void this.shell.openExternal(
-          "https://github.com/bitwarden/clients/releases",
-          UrlType.WebUrl,
-        );
+      if (withFeedback && this.windowMain.win != null) {
+        await dialog.showMessageBox(this.windowMain.win, {
+          message: this.i18nService.t("updatesNotAvailableYet"),
+          buttons: [this.i18nService.t("ok")],
+          noLink: true,
+        });
       }
 
       return;
@@ -271,10 +279,10 @@ export class UpdaterMain {
       if (arg != null && arg.toUpperCase().indexOf("--ELECTRON_NO_UPDATER=1") > -1) {
         return true;
       }
-      if (arg != null && arg.toUpperCase().indexOf("--BITWARDEN_NO_UPDATER=1") > -1) {
+      if (arg != null && arg.toUpperCase().indexOf("--HECATE_NO_UPDATER=1") > -1) {
         return true;
       }
     }
-    return process.env.ELECTRON_NO_UPDATER === "1" || process.env.BITWARDEN_NO_UPDATER === "1";
+    return process.env.ELECTRON_NO_UPDATER === "1" || process.env.HECATE_NO_UPDATER === "1";
   }
 }

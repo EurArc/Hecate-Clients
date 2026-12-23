@@ -20,7 +20,7 @@ export function cleanUserAgent(userAgent: string): string {
   // Set system information, remove bitwarden, and electron information
   return userAgent
     .replace(userAgentItem("(", ")"), systemInformation)
-    .replace(userAgentItem("Bitwarden", " "), "")
+    .replace(userAgentItem("Hecate", " "), "")
     .replace(userAgentItem("Electron", " "), "");
 }
 

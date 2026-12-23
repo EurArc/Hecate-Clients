@@ -134,10 +134,10 @@ export class Main {
   constructor() {
     // Set paths for portable builds
     let appDataPath = null;
-    if (process.env.BITWARDEN_APPDATA_DIR != null) {
-      appDataPath = process.env.BITWARDEN_APPDATA_DIR;
+    if (process.env.HECATE_APPDATA_DIR != null) {
+      appDataPath = process.env.HECATE_APPDATA_DIR;
     } else if (process.platform === "win32" && process.env.PORTABLE_EXECUTABLE_DIR != null) {
-      appDataPath = path.join(process.env.PORTABLE_EXECUTABLE_DIR, "bitwarden-appdata");
+      appDataPath = path.join(process.env.PORTABLE_EXECUTABLE_DIR, "hecate-appdata");
     } else if (process.platform === "linux" && process.env.SNAP_USER_DATA != null) {
       appDataPath = path.join(process.env.SNAP_USER_DATA, "appdata");
     }
@@ -308,12 +308,7 @@ export class Main {
     );
 
     this.messagingMain = new MessagingMain(this, this.desktopSettingsService);
-    this.updaterMain = new UpdaterMain(
-      this.i18nService,
-      this.logService,
-      this.windowMain,
-      this.shell,
-    );
+    this.updaterMain = new UpdaterMain(this.i18nService, this.logService, this.windowMain);
 
     const messageSubject = new Subject<Message<Record<string, unknown>>>();
     this.messagingService = MessageSender.combine(
@@ -450,7 +445,7 @@ export class Main {
         // autostart is enabled.
         const showWindow = !isAutostart;
 
-        // Main-process bitwarden-ipc handlers should be registered after `ipcService.init()` and
+        // Main-process hecate-ipc handlers should be registered after `ipcService.init()` and
         // before `windowMain.init()`, so the renderer always finds main's IPC client and handlers ready.
         await this.sdkLoadService.loadAndInit();
         await this.ipcService.init();
@@ -471,7 +466,7 @@ export class Main {
         // eslint-disable-next-line @typescript-eslint/no-floating-promises
         this.menuMain.init();
         const trayName = this.i18nService.t(
-          flagEnabled("prereleaseBuild") ? "bitwardenBeta" : "bitwarden",
+          flagEnabled("prereleaseBuild") ? "hecateBeta" : "hecate",
         );
         await this.trayMain.init(trayName, [
           {
@@ -519,15 +514,15 @@ export class Main {
           this.logService.error("Error while starting the native messaging server:", err);
         }
 
-        app.removeAsDefaultProtocolClient("bitwarden");
+        app.removeAsDefaultProtocolClient("hecate");
         if (process.env.NODE_ENV === "development" && process.platform === "win32") {
           // Fix development build on Windows requiring a different protocol client
-          app.setAsDefaultProtocolClient("bitwarden", process.execPath, [
+          app.setAsDefaultProtocolClient("hecate", process.execPath, [
             process.argv[1],
             path.resolve(process.argv[2]),
           ]);
         } else {
-          app.setAsDefaultProtocolClient("bitwarden");
+          app.setAsDefaultProtocolClient("hecate");
         }
 
         // Process protocol for macOS
@@ -552,7 +547,7 @@ export class Main {
 
   private processDeepLink(argv: string[]): void {
     argv
-      .filter((s) => s.indexOf("bitwarden://") === 0)
+      .filter((s) => s.indexOf("hecate://") === 0)
       .forEach((s) => {
         this.messagingService.send("deepLink", { urlString: s });
       });

@@ -48,7 +48,7 @@ export class IpcRendererService extends IpcService {
           }
 
           ipc.platform.ipcService.send({
-            type: "bitwarden-ipc-message",
+            type: "hecate-ipc-message",
             message: {
               destination: message.destination,
               payload: [...message.payload],

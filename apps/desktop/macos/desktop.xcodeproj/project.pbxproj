@@ -9,7 +9,7 @@
 /* Begin PBXBuildFile section */
 		3368DB392C654B8100896B75 /* BitwardenMacosProviderFFI.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3368DB382C654B8100896B75 /* BitwardenMacosProviderFFI.xcframework */; };
 		3368DB3B2C654F3800896B75 /* BitwardenMacosProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3368DB3A2C654F3800896B75 /* BitwardenMacosProvider.swift */; };
-		9AE299092DF9D82E00AAE454 /* bitwarden-icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9AE299082DF9D82E00AAE454 /* bitwarden-icon.png */; };
+		9AE299092DF9D82E00AAE454 /* hecate-icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9AE299082DF9D82E00AAE454 /* hecate-icon.png */; };
 		9AE299122DFB57A200AAE454 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9AE2990D2DFB57A200AAE454 /* Localizable.strings */; };
 		E1DF713F2B342F6900F29026 /* AuthenticationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E1DF713E2B342F6900F29026 /* AuthenticationServices.framework */; };
 		E1DF71422B342F6900F29026 /* CredentialProviderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1DF71412B342F6900F29026 /* CredentialProviderViewController.swift */; };
@@ -20,7 +20,7 @@
 		3368DB382C654B8100896B75 /* BitwardenMacosProviderFFI.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = BitwardenMacosProviderFFI.xcframework; path = ../desktop_native/autofill_provider/BitwardenMacosProviderFFI.xcframework; sourceTree = "<group>"; };
 		3368DB3A2C654F3800896B75 /* BitwardenMacosProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BitwardenMacosProvider.swift; sourceTree = "<group>"; };
 		968ED08A2C52A47200FFFEE6 /* ReleaseAppStore.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ReleaseAppStore.xcconfig; sourceTree = "<group>"; };
-		9AE299082DF9D82E00AAE454 /* bitwarden-icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bitwarden-icon.png"; sourceTree = "<group>"; };
+		9AE299082DF9D82E00AAE454 /* hecate-icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "hecate-icon.png"; sourceTree = "<group>"; };
 		9AE2990C2DFB57A200AAE454 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = Localizable.strings; sourceTree = "<group>"; };
 		D83832AB2D67B9AE003FB9F8 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		D83832AD2D67B9D0003FB9F8 /* ReleaseDeveloper.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ReleaseDeveloper.xcconfig; sourceTree = "<group>"; };
@@ -86,7 +86,7 @@
 			isa = PBXGroup;
 			children = (
 				9AE2990E2DFB57A200AAE454 /* en.lproj */,
-				9AE299082DF9D82E00AAE454 /* bitwarden-icon.png */,
+				9AE299082DF9D82E00AAE454 /* hecate-icon.png */,
 				3368DB3A2C654F3800896B75 /* BitwardenMacosProvider.swift */,
 				E1DF71412B342F6900F29026 /* CredentialProviderViewController.swift */,
 				E1DF71432B342F6900F29026 /* CredentialProviderViewController.xib */,
@@ -157,7 +157,7 @@
 			files = (
 				E1DF71452B342F6900F29026 /* CredentialProviderViewController.xib in Resources */,
 				9AE299122DFB57A200AAE454 /* Localizable.strings in Resources */,
-				9AE299092DF9D82E00AAE454 /* bitwarden-icon.png in Resources */,
+				9AE299092DF9D82E00AAE454 /* hecate-icon.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -256,20 +256,20 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = D83832AD2D67B9D0003FB9F8 /* ReleaseDeveloper.xcconfig */;
 			buildSettings = {
-				BITWARDEN_APP_ID = "com.bitwarden.desktop";
-				BITWARDEN_APP_GROUP = "LTZ2PFU5D6.$(BITWARDEN_APP_ID)";
-				BITWARDEN_PRODUCT_NAME = Bitwarden;
+				HECATE_APP_ID = "eu.eurarc.hecate.desktop";
+				HECATE_APP_GROUP = "EURARCTEAM.$(HECATE_APP_ID)";
+				HECATE_PRODUCT_NAME = Hecate;
 				CODE_SIGN_ENTITLEMENTS = "autofill-extension/autofill_extension.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = LTZ2PFU5D6;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = EURARCTEAM;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "autofill-extension/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "$(BITWARDEN_PRODUCT_NAME)";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(HECATE_PRODUCT_NAME)";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -277,7 +277,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(BITWARDEN_APP_ID).autofill-extension";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(HECATE_APP_ID).autofill-extension";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "PM Stable Desktop-ExtAutofill Distrib";
 				SKIP_INSTALL = YES;
@@ -412,20 +412,20 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = D83832AB2D67B9AE003FB9F8 /* Debug.xcconfig */;
 			buildSettings = {
-				BITWARDEN_APP_ID = "com.bitwarden.desktop";
-				BITWARDEN_APP_GROUP = "LTZ2PFU5D6.$(BITWARDEN_APP_ID)";
-				BITWARDEN_PRODUCT_NAME = Bitwarden;
+				HECATE_APP_ID = "eu.eurarc.hecate.desktop";
+				HECATE_APP_GROUP = "EURARCTEAM.$(HECATE_APP_ID)";
+				HECATE_PRODUCT_NAME = Hecate;
 				CODE_SIGN_ENTITLEMENTS = "autofill-extension/autofill_extension.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = LTZ2PFU5D6;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = EURARCTEAM;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "autofill-extension/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "$(BITWARDEN_PRODUCT_NAME)";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(HECATE_PRODUCT_NAME)";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -433,7 +433,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(BITWARDEN_APP_ID).autofill-extension";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(HECATE_APP_ID).autofill-extension";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "PM Stable Desktop-ExtAutofill Testing";
 				SKIP_INSTALL = YES;
@@ -446,20 +446,20 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 968ED08A2C52A47200FFFEE6 /* ReleaseAppStore.xcconfig */;
 			buildSettings = {
-				BITWARDEN_APP_ID = "com.bitwarden.desktop";
-				BITWARDEN_APP_GROUP = "LTZ2PFU5D6.$(BITWARDEN_APP_ID)";
-				BITWARDEN_PRODUCT_NAME = Bitwarden;
+				HECATE_APP_ID = "eu.eurarc.hecate.desktop";
+				HECATE_APP_GROUP = "EURARCTEAM.$(HECATE_APP_ID)";
+				HECATE_PRODUCT_NAME = Hecate;
 				CODE_SIGN_ENTITLEMENTS = "autofill-extension/autofill_extension.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = LTZ2PFU5D6;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = EURARCTEAM;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "autofill-extension/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "$(BITWARDEN_PRODUCT_NAME)";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(HECATE_PRODUCT_NAME)";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -467,7 +467,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(BITWARDEN_APP_ID).autofill-extension";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(HECATE_APP_ID).autofill-extension";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "PM Stable Desktop-ExtAutofill AppStore";
 				SKIP_INSTALL = YES;

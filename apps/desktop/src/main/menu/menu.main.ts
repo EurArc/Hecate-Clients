@@ -14,8 +14,6 @@ import { WindowMain } from "../window.main";
 import { MenuUpdateRequest } from "./menu.updater";
 import { Menubar } from "./menubar";
 
-const cloudWebVaultUrl = "https://vault.bitwarden.com";
-
 export class MenuMain {
   constructor(
     private i18nService: I18nService,
@@ -57,7 +55,7 @@ export class MenuMain {
 
   private async getWebVaultUrl() {
     const env = await firstValueFrom(this.environmentService.environment$);
-    return env.getWebVaultUrl() ?? cloudWebVaultUrl;
+    return env.getWebVaultUrl();
   }
 
   private initContextMenu() {

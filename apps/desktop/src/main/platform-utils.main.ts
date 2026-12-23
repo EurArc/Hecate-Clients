@@ -29,7 +29,7 @@ export const SNAP_MOUNT_DIRS = ["/snap", "/var/lib/snapd/snap"];
 // snapd sets SNAP (mount path) and SNAP_NAME for confined snaps. Match our snap name
 // specifically so SNAP_* vars leaking from a parent snap process into a non-snap build
 // (AppImage/deb/rpm launched from within another snap) don't produce a false positive.
-export const SNAP_STORE_NAMES = ["bitwarden", "bitwarden-beta"];
+export const SNAP_STORE_NAMES = ["hecate", "hecate-beta"];
 
 export function isSnapStore() {
   return (
@@ -55,8 +55,8 @@ export function isWindowsStore() {
   if (
     windows &&
     !windowsStore &&
-    (process.resourcesPath?.indexOf("8bitSolutionsLLC.bitwardendesktop_") > -1 ||
-      process.resourcesPath?.indexOf("8bitSolutionsLLC.BitwardenBeta_") > -1)
+    (process.resourcesPath?.indexOf("EurArc.Hecate_") > -1 ||
+      process.resourcesPath?.indexOf("EurArc.HecateBeta_") > -1)
   ) {
     windowsStore = true;
   }

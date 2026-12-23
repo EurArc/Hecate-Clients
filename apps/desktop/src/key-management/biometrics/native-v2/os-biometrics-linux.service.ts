@@ -15,9 +15,9 @@ const polkitPolicy = `<?xml version="1.0" encoding="UTF-8"?>
  "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
 
 <policyconfig>
-    <action id="com.bitwarden.Bitwarden.unlock">
-      <description>Unlock Bitwarden</description>
-      <message>Authenticate to unlock Bitwarden</message>
+    <action id="eu.eurarc.Hecate.unlock">
+      <description>Unlock Hecate</description>
+      <message>Authenticate to unlock Hecate</message>
       <defaults>
         <allow_any>no</allow_any>
         <allow_inactive>no</allow_inactive>
@@ -25,7 +25,7 @@ const polkitPolicy = `<?xml version="1.0" encoding="UTF-8"?>
       </defaults>
     </action>
 </policyconfig>`;
-const policyFileName = "com.bitwarden.Bitwarden.policy";
+const policyFileName = "eu.eurarc.Hecate.policy";
 const policyPath = "/usr/share/polkit-1/actions/";
 
 export default class OsBiometricsServiceLinux implements OsBiometricService {
@@ -58,7 +58,7 @@ export default class OsBiometricsServiceLinux implements OsBiometricService {
 
   async supportsBiometrics(): Promise<boolean> {
     // We assume all linux distros have some polkit implementation
-    // that either has bitwarden set up or not, which is reflected in osBiomtricsNeedsSetup.
+    // that either has hecate set up or not, which is reflected in osBiomtricsNeedsSetup.
     // Snap does not have access at the moment to polkit
     // This could be dynamically detected on dbus in the future.
     // We should check if a libsecret implementation is available on the system

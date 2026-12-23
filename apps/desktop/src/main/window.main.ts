@@ -53,11 +53,11 @@ const WindowEventHandlingDelay = 100;
 
 /**
  * Every path prefix a Bitwarden snap's real binary can sit under — one per snap name per snapd
- * mount root, e.g. `/snap/bitwarden/` and `/var/lib/snapd/snap/bitwarden-beta/`. See
+ * mount root, e.g. `/snap/hecate/` and `/var/lib/snapd/snap/hecate-beta/`. See
  * {@link SNAP_MOUNT_DIRS} for why there is more than one root.
  *
- * The trailing slash matters: without it, `bitwarden` would also match a hypothetical
- * `bitwarden-evil` snap. (The cgroup check below guards the same edge with `(?![\w-])`.)
+ * The trailing slash matters: without it, `hecate` would also match a hypothetical
+ * `hecate-evil` snap. (The cgroup check below guards the same edge with `(?![\w-])`.)
  */
 const SNAP_EXEC_PATH_PREFIXES = SNAP_MOUNT_DIRS.flatMap((dir) =>
   SNAP_STORE_NAMES.map((name) => `${dir}/${name}/`),
@@ -295,7 +295,7 @@ export class WindowMain {
         // Some APIs can only be used after this event occurs.
         // `whenReady()` also covers callers that run after the `ready` event has already fired.
         this.startup = app.whenReady().then(async () => {
-          this.session = session.fromPartition("persist:bitwarden");
+          this.session = session.fromPartition("persist:hecate");
           this.setupAppProtocol();
 
           if (!isDev()) {
@@ -380,7 +380,7 @@ export class WindowMain {
     // TODO(PM-33211): The custom file scheme only works on servers that support it for CORS (>=2026.3.0).
     // We have it disabled by default until self-hosted users are updated to maintain compatibility.
     // When removing this, remember to disable the [FuseV1Options.GrantFileProtocolExtraPrivileges] fuse in after-pack.js.
-    if (process.env.BITWARDEN_USE_CUSTOM_FILE_SCHEME !== "true") {
+    if (process.env.HECATE_USE_CUSTOM_FILE_SCHEME !== "true") {
       return url.format({
         protocol: "file:",
         pathname: path.join(__dirname, "/index.html"),
@@ -677,9 +677,9 @@ export class WindowMain {
 
     switch (theme) {
       case "light":
-        return "#ededed";
+        return "#f8f9fa";
       case "dark":
-        return "#15181e";
+        return "#0b1112";
     }
   }
 

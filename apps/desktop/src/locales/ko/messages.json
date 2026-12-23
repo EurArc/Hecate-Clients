@@ -1,12 +1,12 @@
 {
   "appLogoLabel": {
-    "message": "Bitwarden logo"
+    "message": "EurArc Hecate logo"
   },
   "bitwarden": {
-    "message": "Bitwarden"
+    "message": "EurArc Hecate"
   },
   "bitwardenBeta": {
-    "message": "Bitwarden 베타",
+    "message": "Hecate 베타",
     "description": "Product name for the beta channel; shown in the tray tooltip and About dialog"
   },
   "filters": {
@@ -742,10 +742,10 @@
     "message": "SSH 에이전트 활성화"
   },
   "enableSshAgentDesc": {
-    "message": "Bitwarden 보관함에서 바로 SSH 요청에 서명할 수 있도록 SSH 에이전트를 활성화합니다."
+    "message": "Hecate 보관함에서 바로 SSH 요청에 서명할 수 있도록 SSH 에이전트를 활성화합니다."
   },
   "enableSshAgentHelp": {
-    "message": "SSH 에이전트는 개발자를 대상으로 하는 서비스로, Bitwarden 보관함에서 직접 SSH 요청에 서명할 수 있게 해줍니다."
+    "message": "SSH 에이전트는 개발자를 대상으로 하는 서비스로, Hecate 보관함에서 직접 SSH 요청에 서명할 수 있게 해줍니다."
   },
   "sshAgentPromptBehavior": {
     "message": "SSH 에이전트 사용 시 권한 요청"
@@ -775,7 +775,7 @@
     "message": "브라우저와 동기화"
   },
   "acquireCookieSpeedbumpContent": {
-    "message": "$VAULTURL$에 연결하려면 기본 브라우저를 Bitwarden 앱과 동기화해야 합니다. 브라우저가 동기화되면 이 앱으로 다시 리디렉션됩니다.",
+    "message": "$VAULTURL$에 연결하려면 기본 브라우저를 Hecate 앱과 동기화해야 합니다. 브라우저가 동기화되면 이 앱으로 다시 리디렉션됩니다.",
     "description": "A speedbump message (dialog) shown when the user needs to sync with the browser to acquire an SSO cookie.",
     "placeholders": {
       "vaultUrl": {
@@ -797,10 +797,10 @@
     "message": "복호화 오류"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Bitwarden에서 아래 나열된 보관함 항목의 암호를 해독할 수 없습니다. Bitwarden 고객 지원에 문의하고 아래 항목 ID를 제공하여 복구할 수 있는지 확인하세요."
+    "message": "Hecate에서 아래 나열된 보관함 항목의 암호를 해독할 수 없습니다. Hecate 고객 지원에 문의하고 아래 항목 ID를 제공하여 복구할 수 있는지 확인하세요."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Bitwarden에서 아래 나열된 보관함 항목들의 암호를 해독할 수 없습니다. Bitwarden 고객 지원에 문의하고 아래 항목 ID를 제공하여 복구할 수 있는지 확인하세요."
+    "message": "Hecate에서 아래 나열된 보관함 항목들의 암호를 해독할 수 없습니다. Hecate 고객 지원에 문의하고 아래 항목 ID를 제공하여 복구할 수 있는지 확인하세요."
   },
   "itemId": {
     "message": "항목 ID",
@@ -953,7 +953,7 @@
     "message": "인증 키"
   },
   "authenticatorKeyDescription": {
-    "message": "Bitwarden stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
+    "message": "Hecate stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
   },
   "deleteAuthenticatorKey": {
     "message": "Delete authenticator key"
@@ -1509,7 +1509,7 @@
     "message": "계정 만들기"
   },
   "newToBitwarden": {
-    "message": "Bitwarden이 처음 이신가요?"
+    "message": "Hecate이 처음 이신가요?"
   },
   "setAStrongPassword": {
     "message": "강력한 비밀번호 설정"
@@ -1521,7 +1521,7 @@
     "message": "로그인"
   },
   "loginPageEmailEntryScreenTitle": {
-    "message": "Bitwarden에 로그인"
+    "message": "Hecate에 로그인"
   },
   "enterTheCodeSentToYourEmail": {
     "message": "이메일로 전송된 코드 입력"
@@ -1679,7 +1679,7 @@
     "message": "예기치 못한 오류"
   },
   "closeThisBitwardenWindow": {
-    "message": "이 Bitwarden 창을 닫고 다시 시도하세요."
+    "message": "이 Hecate 창을 닫고 다시 시도하세요."
   },
   "itemInformation": {
     "message": "항목 정보"
@@ -1753,7 +1753,7 @@
     "message": "인증 앱"
   },
   "authenticatorAppDescV2": {
-    "message": "Bitwarden Authenticator와 같은 인증 앱에서 생성된 코드를 입력하세요.",
+    "message": "Hecate Authenticator와 같은 인증 앱에서 생성된 코드를 입력하세요.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -1810,7 +1810,7 @@
     "message": "자체 호스팅 환경"
   },
   "selfHostedBaseUrlHint": {
-    "message": "자체 호스팅 Bitwarden 설치의 기본 URL을 지정하세요. 예: https://bitwarden.company.com"
+    "message": "자체 호스팅 Hecate 설치의 기본 URL을 지정하세요. 예: https://hecate.example.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "고급 구성의 경우 각 서비스의 기본 URL을 개별적으로 지정할 수 있습니다."
@@ -1901,7 +1901,7 @@
     "message": "계정 암호화 키를 교체하시겠습니까?"
   },
   "updateEncryptionKeyWarning": {
-    "message": "암호화 키를 업데이트한 후에는 현재 사용 중인 모든 Bitwarden 애플리케이션(모바일 앱 또는 브라우저 확장 프로그램 등)에서 로그아웃했다가 다시 로그인해야 합니다. 로그아웃 및 재로그인(새 암호화 키를 다운로드함)하지 않으면 데이터 손상이 발생할 수 있습니다. 자동 로그아웃을 시도하지만 지연될 수 있습니다."
+    "message": "암호화 키를 업데이트한 후에는 현재 사용 중인 모든 Hecate 애플리케이션(모바일 앱 또는 브라우저 확장 프로그램 등)에서 로그아웃했다가 다시 로그인해야 합니다. 로그아웃 및 재로그인(새 암호화 키를 다운로드함)하지 않으면 데이터 손상이 발생할 수 있습니다. 자동 로그아웃을 시도하지만 지연될 수 있습니다."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "저장된 계정 제한 내보내기 파일은 유효하지 않게 됩니다."
@@ -2057,7 +2057,7 @@
     }
   },
   "twoStepLoginConfirmation": {
-    "message": "2단계 인증은 보안 키, 인증 앱, SMS, 전화 통화 등의 다른 기기로 사용자의 로그인 시도를 검증하여 사용자의 계정을 더욱 안전하게 만듭니다. 2단계 인증은 bitwarden.com 웹 보관함에서 활성화할 수 있습니다. 지금 웹 사이트를 방문하시겠습니까?"
+    "message": "2단계 인증은 보안 키, 인증 앱, SMS, 전화 통화 등의 다른 기기로 사용자의 로그인 시도를 검증하여 사용자의 계정을 더욱 안전하게 만듭니다. 2단계 인증은 EurArc 웹 보관함에서 활성화할 수 있습니다. 지금 웹 사이트를 방문하시겠습니까?"
   },
   "twoStepLogin": {
     "message": "2단계 인증"
@@ -2140,19 +2140,19 @@
     "message": "복사할 세부 정보 없음"
   },
   "runInBackground": {
-    "message": "Bitwarden을 백그라운드에서 계속 실행"
+    "message": "Hecate을 백그라운드에서 계속 실행"
   },
   "runInBackgroundDesc": {
-    "message": "창을 닫으면 Bitwarden을 트레이에서 액세스할 수 있습니다. SSH 에이전트 또는 브라우저 통합 사용 시 권장됩니다."
+    "message": "창을 닫으면 Hecate을 트레이에서 액세스할 수 있습니다. SSH 에이전트 또는 브라우저 통합 사용 시 권장됩니다."
   },
   "runInBackgroundDescMac": {
-    "message": "창을 닫으면 Bitwarden을 메뉴 막대에서 액세스할 수 있습니다. SSH 에이전트 또는 브라우저 통합 사용 시 권장됩니다."
+    "message": "창을 닫으면 Hecate을 메뉴 막대에서 액세스할 수 있습니다. SSH 에이전트 또는 브라우저 통합 사용 시 권장됩니다."
   },
   "openAtLogin": {
     "message": "로그인할 때 자동으로 실행"
   },
   "openAtLoginDesc": {
-    "message": "로그인할 때 Bitwarden 데스크톱 앱을 자동으로 실행합니다."
+    "message": "로그인할 때 Hecate 데스크톱 앱을 자동으로 실행합니다."
   },
   "language": {
     "message": "언어(Language)"
@@ -2164,7 +2164,7 @@
     "message": "Passkey provider"
   },
   "passkeyProviderDesc": {
-    "message": "Use Bitwarden to save and sign in with passkeys in other apps."
+    "message": "Use Hecate to save and sign in with passkeys in other apps."
   },
   "turnedOn": {
     "message": "On"
@@ -2294,7 +2294,7 @@
     "message": "멤버십 관리"
   },
   "premiumManageAlert": {
-    "message": "bitwarden.com 웹 보관함에서 멤버십을 관리할 수 있습니다. 지금 웹 사이트를 방문하시겠습니까?"
+    "message": "EurArc 웹 보관함에서 멤버십을 관리할 수 있습니다. 지금 웹 사이트를 방문하시겠습니까?"
   },
   "premiumSignUpStorage": {
     "message": "1GB의 암호화된 파일 저장소."
@@ -2303,7 +2303,7 @@
     "message": "프리미엄 멤버십 구입"
   },
   "premiumPurchaseAlertV2": {
-    "message": "Bitwarden 웹 앱의 계정 설정에서 프리미엄을 구매할 수 있습니다."
+    "message": "Hecate 웹 앱의 계정 설정에서 프리미엄을 구매할 수 있습니다."
   },
   "month": {
     "message": "월"
@@ -2553,13 +2553,13 @@
     "description": "Bring all windows to front (foreground)"
   },
   "aboutBitwarden": {
-    "message": "Bitwarden 정보"
+    "message": "Hecate 정보"
   },
   "services": {
     "message": "서비스"
   },
   "hideBitwarden": {
-    "message": "Bitwarden 숨기기"
+    "message": "Hecate 숨기기"
   },
   "hideOthers": {
     "message": "다른 항목 숨기기"
@@ -2568,7 +2568,7 @@
     "message": "모두 보기"
   },
   "quitBitwarden": {
-    "message": "Bitwarden 종료"
+    "message": "Hecate 종료"
   },
   "valueCopied": {
     "message": "$VALUE$를 클립보드에 복사함",
@@ -2714,13 +2714,13 @@
     "message": "이 비밀번호는 파일 내보내기 및 가져오기에 사용됩니다"
   },
   "accountRestrictedOptionDescription": {
-    "message": "계정의 사용자 이름과 마스터 비밀번호에서 파생된 계정 암호화 키를 사용하여 내보내기를 암호화하고 현재 Bitwarden 계정으로만 가져오기를 제한합니다."
+    "message": "계정의 사용자 이름과 마스터 비밀번호에서 파생된 계정 암호화 키를 사용하여 내보내기를 암호화하고 현재 Hecate 계정으로만 가져오기를 제한합니다."
   },
   "passwordProtected": {
     "message": "비밀번호로 보호됨"
   },
   "passwordProtectedOptionDescription": {
-    "message": "파일 비밀번호를 설정하여 내보내기를 암호화하고 해당 비밀번호로 복호화하여 모든 Bitwarden 계정으로 가져올 수 있습니다."
+    "message": "파일 비밀번호를 설정하여 내보내기를 암호화하고 해당 비밀번호로 복호화하여 모든 Hecate 계정으로 가져올 수 있습니다."
   },
   "exportTypeHeading": {
     "message": "내보내기 유형"
@@ -2754,7 +2754,7 @@
     "message": "이 내보내기는 계정의 암호화 키를 사용하여 데이터를 암호화합니다. 추후 계정의 암호화 키를 교체할 경우 다시 내보내기를 진행해야 합니다. 그러지 않을 경우 이 내보내기 파일을 해독할 수 없게 됩니다."
   },
   "encExportAccountWarningDesc": {
-    "message": "모든 Bitwarden 사용자 계정은 고유한 계정 암호화 키를 가지고 있습니다. 따라서, 다른 계정에서는 암호화된 내보내기를 가져올 수 없습니다."
+    "message": "모든 Hecate 사용자 계정은 고유한 계정 암호화 키를 가지고 있습니다. 따라서, 다른 계정에서는 암호화된 내보내기를 가져올 수 없습니다."
   },
   "noOrganizationsList": {
     "message": "속해 있는 조직이 없습니다. 조직에 속하면 다른 사용자들과 항목을 안전하게 공유할 수 있습니다."
@@ -2784,7 +2784,7 @@
     "message": "취약한 마스터 비밀번호"
   },
   "weakMasterPasswordDesc": {
-    "message": "선택한 마스터 비밀번호는 취약합니다. Bitwarden 계정을 확실히 보호하려면 강력한 마스터 비밀번호(혹은 패스프레이즈)를 사용해야 합니다. 정말 이 마스터 비밀번호를 사용하시겠습니까?"
+    "message": "선택한 마스터 비밀번호는 취약합니다. Hecate 계정을 확실히 보호하려면 강력한 마스터 비밀번호(혹은 패스프레이즈)를 사용해야 합니다. 정말 이 마스터 비밀번호를 사용하시겠습니까?"
   },
   "pin": {
     "message": "PIN",
@@ -2794,7 +2794,7 @@
     "message": "PIN 코드를 사용하여 잠금 해제"
   },
   "setYourPinCode": {
-    "message": "Bitwarden 잠금해제에 사용될 PIN 코드를 설정합니다. 이 애플리케이션에서 완전히 로그아웃할 경우 PIN 설정이 초기화됩니다."
+    "message": "Hecate 잠금해제에 사용될 PIN 코드를 설정합니다. 이 애플리케이션에서 완전히 로그아웃할 경우 PIN 설정이 초기화됩니다."
   },
   "pinRequired": {
     "message": "PIN 코드가 필요합니다."
@@ -2812,7 +2812,7 @@
     "message": "시스템 인증으로 잠금 해제"
   },
   "windowsHelloConsentMessage": {
-    "message": "Bitwarden에서 인증을 요청합니다."
+    "message": "Hecate에서 인증을 요청합니다."
   },
   "unlockWithTouchId": {
     "message": "Touch ID를 사용하여 잠금 해제"
@@ -2836,10 +2836,10 @@
     "message": "앱 재시작 시 마스터 비밀번호 필요"
   },
   "requireMasterPasswordOnAppRestartDesc": {
-    "message": "This setting provides an additional layer of protection by helping prevent other applications on your computer from unlocking Bitwarden."
+    "message": "This setting provides an additional layer of protection by helping prevent other applications on your computer from unlocking Hecate."
   },
   "requireMasterPasswordOnAppRestartWarning": {
-    "message": "Unchecking this means any application on your computer may unlock Bitwarden, and access all your saved passwords."
+    "message": "Unchecking this means any application on your computer may unlock Hecate, and access all your saved passwords."
   },
   "deleteAccount": {
     "message": "계정 삭제"
@@ -3033,10 +3033,10 @@
     "message": "2단계 인증을 원활하게"
   },
   "totpHelper": {
-    "message": "Bitwarden은 2단계 인증 코드를 저장하고 입력할 수 있습니다. 키를 복사하여 이 필드에 붙여넣으세요."
+    "message": "Hecate은 2단계 인증 코드를 저장하고 입력할 수 있습니다. 키를 복사하여 이 필드에 붙여넣으세요."
   },
   "totpHelperWithCapture": {
-    "message": "Bitwarden은 2단계 인증 코드를 저장하고 입력할 수 있습니다. 카메라 아이콘을 선택하여 이 웹사이트의 인증자 QR 코드를 캡처하거나, 키를 복사하여 이 필드에 붙여넣으세요."
+    "message": "Hecate은 2단계 인증 코드를 저장하고 입력할 수 있습니다. 카메라 아이콘을 선택하여 이 웹사이트의 인증자 QR 코드를 캡처하거나, 키를 복사하여 이 필드에 붙여넣으세요."
   },
   "premium": {
     "message": "프리미엄",
@@ -3122,7 +3122,7 @@
     "message": "하나 이상의 조직 정책에 따라 마스터 비밀번호가 다음 요구 사항을 충족해야 합니다:"
   },
   "receiveMarketingEmails": {
-    "message": "Bitwarden의 업데이트를 받은 편지함으로 수신합니다."
+    "message": "Hecate의 업데이트를 받은 편지함으로 수신합니다."
   },
   "unsubscribe": {
     "message": "구독 취소"
@@ -3146,7 +3146,7 @@
     "message": "DuckDuckgo 브라우저와 연결 허용"
   },
   "enableDuckDuckGoBrowserIntegrationDesc": {
-    "message": "DuckDuckgo 브라우저에서 Bitwarden 보관함을 사용합니다"
+    "message": "DuckDuckgo 브라우저에서 Hecate 보관함을 사용합니다"
   },
   "enableHardwareAcceleration": {
     "message": "하드웨어 가속 사용"
@@ -3158,7 +3158,7 @@
     "message": "승인"
   },
   "verifyNativeMessagingConnectionTitle": {
-    "message": "$APPID$이(가) Bitwarden에 연결하려고 합니다",
+    "message": "$APPID$이(가) Hecate에 연결하려고 합니다",
     "placeholders": {
       "appid": {
         "content": "$1",
@@ -3873,11 +3873,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Bitwarden에서 생성됨.",
+    "message": "Hecate에서 생성됨.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "웹사이트: $WEBSITE$. Bitwarden에서 생성됨.",
+    "message": "웹사이트: $WEBSITE$. Hecate에서 생성됨.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -4073,7 +4073,7 @@
     "message": "기기로 알림이 전송되었습니다"
   },
   "notificationSentDevicePart1": {
-    "message": "기기에서 Bitwarden을 잠금 해제하거나 "
+    "message": "기기에서 Hecate을 잠금 해제하거나 "
   },
   "notificationSentDeviceAnchor": {
     "message": "웹 앱"
@@ -4094,7 +4094,7 @@
     "message": "요청이 승인되면 알림을 받게 됩니다"
   },
   "needAnotherOption": {
-    "message": "기기로 로그인하려면 Bitwarden 앱 설정에서 설정해야 합니다. 다른 방식이 필요하신가요?"
+    "message": "기기로 로그인하려면 Hecate 앱 설정에서 설정해야 합니다. 다른 방식이 필요하신가요?"
   },
   "viewAllLogInOptions": {
     "message": "모든 로그인 옵션 보기"
@@ -4274,7 +4274,7 @@
     }
   },
   "windowsBiometricUpdateWarning": {
-    "message": "Bitwarden은 첫 번째 잠금 해제 시 마스터 비밀번호(또는 PIN)를 요구하도록 생체 인식 설정을 업데이트할 것을 권장합니다. 지금 설정을 업데이트하시겠습니까?"
+    "message": "Hecate은 첫 번째 잠금 해제 시 마스터 비밀번호(또는 PIN)를 요구하도록 생체 인식 설정을 업데이트할 것을 권장합니다. 지금 설정을 업데이트하시겠습니까?"
   },
   "windowsBiometricUpdateWarningTitle": {
     "message": "권장 설정 업데이트"
@@ -4359,7 +4359,7 @@
     "message": "기기란 무엇인가요?"
   },
   "aDeviceIs": {
-    "message": "기기는 로그인한 Bitwarden 앱의 고유한 설치입니다. 재설치, 앱 데이터 삭제 또는 쿠키 삭제 시 기기가 여러 번 표시될 수 있습니다."
+    "message": "기기는 로그인한 Hecate 앱의 고유한 설치입니다. 재설치, 앱 데이터 삭제 또는 쿠키 삭제 시 기기가 여러 번 표시될 수 있습니다."
   },
   "deviceListDescriptionTemp": {
     "message": "계정이 아래 각 기기에 로그인되어 있었습니다."
@@ -4579,7 +4579,7 @@
     "message": "Import successful"
   },
   "importConfirmationBody": {
-    "message": "You’ve successfully imported $AMOUNT$ items into Bitwarden.",
+    "message": "You’ve successfully imported $AMOUNT$ items into Hecate.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -4588,7 +4588,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "You’ve successfully imported 1 item into Bitwarden."
+    "message": "You’ve successfully imported 1 item into Hecate."
   },
   "importConfirmationTipLabel": {
     "message": "Tip:"
@@ -5122,7 +5122,7 @@
     "message": "Secure by design"
   },
   "importDataSecureByDesignBody": {
-    "message": "End-to-end encrypted handoff. Bitwarden never sees your $VENDOR$ login details.",
+    "message": "End-to-end encrypted handoff. Hecate never sees your $VENDOR$ login details.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5297,7 +5297,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "파일을 여기 Bitwarden에 업로드하세요.",
+    "message": "파일을 여기 Hecate에 업로드하세요.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -5809,7 +5809,7 @@
     "message": "Log in with SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Switch to the SSO sign-in page to finish importing into Bitwarden."
+    "message": "Switch to the SSO sign-in page to finish importing into Hecate."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Encryption key transfer"
@@ -6023,7 +6023,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "URI 일치 감지는 Bitwarden이 자동 채우기 제안을 식별하는 방법입니다.",
+    "message": "URI 일치 감지는 Hecate이 자동 채우기 제안을 식별하는 방법입니다.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6062,7 +6062,7 @@
     "message": "진단 보고서를 다운로드한 후 다음 대상과 공유하세요"
   },
   "bitwardenSupport": {
-    "message": "Bitwarden 지원",
+    "message": "Hecate 지원",
     "description": "Link text following the troubleshooting description sentence. 'Bitwarden' should not be translated."
   },
   "download": {
@@ -6165,7 +6165,7 @@
     "message": "시스템 파일이 잘못 구성되어 생체 인식 잠금 해제를 사용할 수 없습니다."
   },
   "biometricsStatusHelptextNotEnabledLocally": {
-    "message": "Bitwarden 데스크톱 앱에서 $EMAIL$에 대해 생체 인식 잠금 해제가 활성화되지 않아 사용할 수 없습니다.",
+    "message": "Hecate 데스크톱 앱에서 $EMAIL$에 대해 생체 인식 잠금 해제가 활성화되지 않아 사용할 수 없습니다.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -6252,7 +6252,7 @@
     "message": "2단계 로그인 설정"
   },
   "newDeviceVerificationNoticeContentPage1": {
-    "message": "Bitwarden은 2025년 2월부터 새 기기에서의 로그인을 확인하기 위해 계정 이메일로 코드를 전송합니다."
+    "message": "Hecate은 2025년 2월부터 새 기기에서의 로그인을 확인하기 위해 계정 이메일로 코드를 전송합니다."
   },
   "newDeviceVerificationNoticeContentPage2": {
     "message": "계정을 보호하기 위한 대체 방법으로 2단계 로그인을 설정하거나 액세스 가능한 이메일로 변경할 수 있습니다."
@@ -6332,7 +6332,7 @@
     "message": "No passkeys found for this application."
   },
   "passkeyNotAllowedForBitwardenVault": {
-    "message": "Passkeys for $DOMAIN$ can't be saved or used in Bitwarden.",
+    "message": "Passkeys for $DOMAIN$ can't be saved or used in Hecate.",
     "placeholders": {
       "domain": {
         "content": "$1",
@@ -6341,7 +6341,7 @@
     }
   },
   "passkeyNotAllowedForBitwardenVaultDesc": {
-    "message": "Storing the passkey for your Bitwarden account in your vault could lock you out of your account."
+    "message": "Storing the passkey for your Hecate account in your vault could lock you out of your account."
   },
   "closeThisWindow": {
     "message": "이 창 닫기"
@@ -6350,7 +6350,7 @@
     "message": "화면 캡처 허용"
   },
   "allowScreenshotsDesc": {
-    "message": "Bitwarden 데스크톱 애플리케이션이 스크린샷에 캡처되고 원격 데스크톱 세션에서 볼 수 있도록 허용합니다. 비활성화하면 일부 외부 디스플레이에서 액세스가 차단될 수 있습니다."
+    "message": "Hecate 데스크톱 애플리케이션이 스크린샷에 캡처되고 원격 데스크톱 세션에서 볼 수 있도록 허용합니다. 비활성화하면 일부 외부 디스플레이에서 액세스가 차단될 수 있습니다."
   },
   "confirmWindowStillVisibleTitle": {
     "message": "창이 계속 표시되는지 확인"
@@ -6511,7 +6511,7 @@
     "message": "설정 정보"
   },
   "permitCipherDetailsDescription": {
-    "message": "Bitwarden은 저장된 로그인 URI를 사용하여 경험을 개선하기 위해 사용할 아이콘이나 비밀번호 변경 URL을 식별합니다. 이 서비스 사용 시 정보가 수집되거나 저장되지 않습니다."
+    "message": "Hecate은 저장된 로그인 URI를 사용하여 경험을 개선하기 위해 사용할 아이콘이나 비밀번호 변경 URL을 식별합니다. 이 서비스 사용 시 정보가 수집되거나 저장되지 않습니다."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "항목 옆에 3개의 빠른 복사 버튼을 추가하여 사용자 이름, 비밀번호 또는 확인 코드를 클립보드에 복사합니다."
@@ -6721,7 +6721,7 @@
     "message": "간략히 보기"
   },
   "enableAutotypeDescription": {
-    "message": "Bitwarden은 입력 위치를 확인하지 않으므로 바로 가기를 사용하기 전에 올바른 창과 필드에 있는지 확인하세요."
+    "message": "Hecate은 입력 위치를 확인하지 않으므로 바로 가기를 사용하기 전에 올바른 창과 필드에 있는지 확인하세요."
   },
   "typeShortcut": {
     "message": "바로 가기 입력"
@@ -6883,7 +6883,7 @@
     "message": "프리미엄으로 업그레이드"
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "조직에서 더 이상 Bitwarden 로그인에 마스터 비밀번호를 사용하지 않습니다. 계속하려면 조직과 도메인을 확인하세요."
+    "message": "조직에서 더 이상 Hecate 로그인에 마스터 비밀번호를 사용하지 않습니다. 계속하려면 조직과 도메인을 확인하세요."
   },
   "continueWithLogIn": {
     "message": "로그인 계속"
@@ -7240,10 +7240,10 @@
     "message": "여러 이메일을 쉼표로 구분해 입력하세요."
   },
   "emailPlaceholder": {
-    "message": "user@bitwarden.com , user@acme.com"
+    "message": "user@example.com , user@acme.com"
   },
   "emailPlaceholderMultiple": {
-    "message": "user@bitwarden.com, user@acme.com"
+    "message": "user@example.com, user@acme.com"
   },
   "reorderToggleButton": {
     "message": "$LABEL$ 순서 변경. 화살표 키를 사용하여 항목을 위/아래로 이동하세요.",
@@ -7731,15 +7731,15 @@
     "message": "Unable to determine item ID"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden has a new look",
+    "message": "Hecate has a new look",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Better experience, same trusted security. The Bitwarden vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
+    "message": "Better experience, same trusted security. The Hecate vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "A preview of the redesigned Bitwarden vault.",
+    "message": "A preview of the redesigned Hecate vault.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {

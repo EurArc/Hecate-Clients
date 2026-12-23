@@ -58,7 +58,7 @@ describe("TrayMain", () => {
         mock<MessagingService>(),
         mock<BiometricsService>(),
       );
-      await sut.init("Bitwarden");
+      await sut.init("Hecate");
       sut.setupWindowListeners(win as unknown as BrowserWindow);
     });
 

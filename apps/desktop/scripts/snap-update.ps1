@@ -19,7 +19,7 @@ if(Test-Path -Path $distSnapDir) {
 }
 New-Item -ItemType directory -Path $distSnapDir | Out-Null
 
-$snap = "bitwarden_" + $version + "_amd64.snap";
+$snap = "hecate_" + $version + "_amd64.snap";
 $distSnap = $distSnapDir + "/" + $snap;
 $uri = "https://github.com/bitwarden/desktop/releases/download/v" + $version + "/" + $snap;
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12

@@ -21,7 +21,7 @@ type LoginWebPreferences = ReturnType<typeof loginWebPreferences>;
 
 /** Some identity providers refuse to sign in an embedded browser that says what it is. */
 export function withoutAppTokens(userAgent: string): string {
-  return userAgent.replace(/\s(?:Bitwarden[\w-]*|Electron)\/\S+/g, "");
+  return userAgent.replace(/\s(?:Hecate[\w-]*|Electron)\/\S+/g, "");
 }
 
 function parseUrl(address: unknown): URL | null {

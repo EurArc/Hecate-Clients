@@ -1,12 +1,12 @@
 {
   "appLogoLabel": {
-    "message": "Логотип Bitwarden"
+    "message": "Логотип EurArc Hecate"
   },
   "bitwarden": {
-    "message": "Bitwarden"
+    "message": "EurArc Hecate"
   },
   "bitwardenBeta": {
-    "message": "Bitwarden Beta",
+    "message": "Hecate Beta",
     "description": "Product name for the beta channel; shown in the tray tooltip and About dialog"
   },
   "filters": {
@@ -742,10 +742,10 @@
     "message": "Увімкнути агента SSH"
   },
   "enableSshAgentDesc": {
-    "message": "Увімкніть агента SSH, щоб підписувати запити SSH безпосередньо зі сховища Bitwarden."
+    "message": "Увімкніть агента SSH, щоб підписувати запити SSH безпосередньо зі сховища Hecate."
   },
   "enableSshAgentHelp": {
-    "message": "Агент SSH – це служба, призначена для розробників, яка дає можливість підписувати запити SSH безпосередньо зі сховища Bitwarden."
+    "message": "Агент SSH – це служба, призначена для розробників, яка дає можливість підписувати запити SSH безпосередньо зі сховища Hecate."
   },
   "sshAgentPromptBehavior": {
     "message": "Запитувати авторизацію у разі використання SSH-агента"
@@ -775,7 +775,7 @@
     "message": "Синхронізувати з браузером"
   },
   "acquireCookieSpeedbumpContent": {
-    "message": "Щоб під'єднатися до $VAULTURL$, вам потрібно синхронізувати свій типовий браузер з програмою Bitwarden. Після синхронізації вас буде переспрямовано назад до цієї програми.",
+    "message": "Щоб під'єднатися до $VAULTURL$, вам потрібно синхронізувати свій типовий браузер з програмою Hecate. Після синхронізації вас буде переспрямовано назад до цієї програми.",
     "description": "A speedbump message (dialog) shown when the user needs to sync with the browser to acquire an SSO cookie.",
     "placeholders": {
       "vaultUrl": {
@@ -797,10 +797,10 @@
     "message": "Помилка розшифрування"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Bitwarden не зміг розшифрувати наведений нижче запис сховища. Зверніться до служби підтримки Bitwarden і надайте ID цього запису, щоб дізнатися, чи можна його відновити."
+    "message": "Hecate не зміг розшифрувати наведений нижче запис сховища. Зверніться до служби підтримки Hecate і надайте ID цього запису, щоб дізнатися, чи можна його відновити."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Bitwarden не зміг розшифрувати наведені нижче записи сховища. Зверніться до служби підтримки Bitwarden і надайте ID цих записів, щоб дізнатися, чи можна їх відновити."
+    "message": "Hecate не зміг розшифрувати наведені нижче записи сховища. Зверніться до служби підтримки Hecate і надайте ID цих записів, щоб дізнатися, чи можна їх відновити."
   },
   "itemId": {
     "message": "ID запису",
@@ -953,7 +953,7 @@
     "message": "Ключ автентифікації"
   },
   "authenticatorKeyDescription": {
-    "message": "Bitwarden stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
+    "message": "Hecate stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
   },
   "deleteAuthenticatorKey": {
     "message": "Delete authenticator key"
@@ -1509,7 +1509,7 @@
     "message": "Створити обліковий запис"
   },
   "newToBitwarden": {
-    "message": "Вперше у Bitwarden?"
+    "message": "Вперше у Hecate?"
   },
   "setAStrongPassword": {
     "message": "Встановіть надійний пароль"
@@ -1521,7 +1521,7 @@
     "message": "Увійти"
   },
   "loginPageEmailEntryScreenTitle": {
-    "message": "Увійти в Bitwarden"
+    "message": "Увійти в Hecate"
   },
   "enterTheCodeSentToYourEmail": {
     "message": "Введіть код, надісланий вам електронною поштою"
@@ -1679,7 +1679,7 @@
     "message": "Непередбачена помилка"
   },
   "closeThisBitwardenWindow": {
-    "message": "Закрийте це вікно Bitwarden і повторіть спробу."
+    "message": "Закрийте це вікно Hecate і повторіть спробу."
   },
   "itemInformation": {
     "message": "Інформація про запис"
@@ -1753,7 +1753,7 @@
     "message": "Програма автентифікації"
   },
   "authenticatorAppDescV2": {
-    "message": "Введіть код, згенерований програмою для автентифікації, як-от Bitwarden Authenticator.",
+    "message": "Введіть код, згенерований програмою для автентифікації, як-от Hecate Authenticator.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -1810,7 +1810,7 @@
     "message": "Середовище власного хостингу"
   },
   "selfHostedBaseUrlHint": {
-    "message": "Вкажіть основну URL-адресу вашого встановлення Bitwarden на власному хостингу. Зразок: https://bitwarden.company.com"
+    "message": "Вкажіть основну URL-адресу вашого встановлення Hecate на власному хостингу. Зразок: https://hecate.example.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "Для розширеної конфігурації ви можете вказати основну URL-адресу окремо для кожної служби."
@@ -1901,7 +1901,7 @@
     "message": "Ви справді хочете оновити ключ шифрування облікового запису?"
   },
   "updateEncryptionKeyWarning": {
-    "message": "Після оновлення вашого ключа шифрування вам необхідно вийти з системи і потім виконати повторний вхід у всіх програмах Bitwarden, які ви використовуєте. Збій під час виходу й повторного входу (коли завантажується ваш новий ключ шифрування) може призвести до пошкодження даних. Ми спробуємо завершити ваші сеанси автоматично, однак, цей процес може відбутись із затримкою."
+    "message": "Після оновлення вашого ключа шифрування вам необхідно вийти з системи і потім виконати повторний вхід у всіх програмах Hecate, які ви використовуєте. Збій під час виходу й повторного входу (коли завантажується ваш новий ключ шифрування) може призвести до пошкодження даних. Ми спробуємо завершити ваші сеанси автоматично, однак, цей процес може відбутись із затримкою."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "Будь-які збережені експорти, обмежені обліковим записом, стануть недійсними."
@@ -2057,7 +2057,7 @@
     }
   },
   "twoStepLoginConfirmation": {
-    "message": "Двоетапна перевірка дає змогу надійніше захистити ваш обліковий запис, вимагаючи підтвердження входу з використанням іншого пристрою, наприклад, за допомогою ключа безпеки, програми автентифікації, SMS, телефонного виклику, або е-пошти. Ви можете налаштувати двоетапну перевірку в сховищі на bitwarden.com. Хочете перейти на вебсайт зараз?"
+    "message": "Двоетапна перевірка дає змогу надійніше захистити ваш обліковий запис, вимагаючи підтвердження входу з використанням іншого пристрою, наприклад, за допомогою ключа безпеки, програми автентифікації, SMS, телефонного виклику, або е-пошти. Ви можете налаштувати двоетапну перевірку в сховищі на EurArc. Хочете перейти на вебсайт зараз?"
   },
   "twoStepLogin": {
     "message": "Двоетапна перевірка"
@@ -2140,19 +2140,19 @@
     "message": "Немає даних для копіювання"
   },
   "runInBackground": {
-    "message": "Утримувати активність Bitwarden на задньому плані"
+    "message": "Утримувати активність Hecate на задньому плані"
   },
   "runInBackgroundDesc": {
-    "message": "Коли ви закриваєте вікно, Bitwarden доступний із системного лотка. Рекомендовано, якщо ви використовуєте SSH-агент або інтеграцію з браузером."
+    "message": "Коли ви закриваєте вікно, Hecate доступний із системного лотка. Рекомендовано, якщо ви використовуєте SSH-агент або інтеграцію з браузером."
   },
   "runInBackgroundDescMac": {
-    "message": "Коли ви закриваєте вікно, Bitwarden доступний з панелі меню. Рекомендовано, якщо ви використовуєте SSH-агент або інтеграцію з браузером."
+    "message": "Коли ви закриваєте вікно, Hecate доступний з панелі меню. Рекомендовано, якщо ви використовуєте SSH-агент або інтеграцію з браузером."
   },
   "openAtLogin": {
     "message": "Запускати автоматично при вході"
   },
   "openAtLoginDesc": {
-    "message": "Запускати програму Bitwarden для комп'ютера автоматично із входом у систему."
+    "message": "Запускати програму Hecate для комп'ютера автоматично із входом у систему."
   },
   "language": {
     "message": "Мова"
@@ -2164,7 +2164,7 @@
     "message": "Постачальник ключів доступу"
   },
   "passkeyProviderDesc": {
-    "message": "Використовуйте Bitwarden, щоб зберігати ключі доступу та використовувати їх для входу в інших програмах."
+    "message": "Використовуйте Hecate, щоб зберігати ключі доступу та використовувати їх для входу в інших програмах."
   },
   "turnedOn": {
     "message": "Увімк"
@@ -2294,7 +2294,7 @@
     "message": "Керувати передплатою"
   },
   "premiumManageAlert": {
-    "message": "Ви можете керувати передплатою у сховищі на bitwarden.com. Хочете перейти на вебсайт зараз?"
+    "message": "Ви можете керувати передплатою у сховищі на EurArc. Хочете перейти на вебсайт зараз?"
   },
   "premiumSignUpStorage": {
     "message": "1 ГБ зашифрованого сховища для файлів."
@@ -2303,7 +2303,7 @@
     "message": "Придбати Premium"
   },
   "premiumPurchaseAlertV2": {
-    "message": "Ви можете придбати Premium у налаштуваннях облікового запису вебпрограми Bitwarden."
+    "message": "Ви можете придбати Premium у налаштуваннях облікового запису вебпрограми Hecate."
   },
   "month": {
     "message": "місяць"
@@ -2553,13 +2553,13 @@
     "description": "Bring all windows to front (foreground)"
   },
   "aboutBitwarden": {
-    "message": "Про Bitwarden"
+    "message": "Про Hecate"
   },
   "services": {
     "message": "Сервіси"
   },
   "hideBitwarden": {
-    "message": "Приховати Bitwarden"
+    "message": "Приховати Hecate"
   },
   "hideOthers": {
     "message": "Приховати інше"
@@ -2568,7 +2568,7 @@
     "message": "Показати все"
   },
   "quitBitwarden": {
-    "message": "Вийти з Bitwarden"
+    "message": "Вийти з Hecate"
   },
   "valueCopied": {
     "message": "$VALUE$ скопійовано",
@@ -2714,13 +2714,13 @@
     "message": "Цей пароль буде використано для експортування та імпортування цього файлу"
   },
   "accountRestrictedOptionDescription": {
-    "message": "Використовуйте ключ шифрування свого облікового запису, створений на основі імені користувача й головного пароля, щоб зашифрувати експортовані дані та обмежити можливість імпортування лише до поточного облікового запису Bitwarden."
+    "message": "Використовуйте ключ шифрування свого облікового запису, створений на основі імені користувача й головного пароля, щоб зашифрувати експортовані дані та обмежити можливість імпортування лише до поточного облікового запису Hecate."
   },
   "passwordProtected": {
     "message": "Захищено паролем"
   },
   "passwordProtectedOptionDescription": {
-    "message": "Встановіть пароль файлу, щоб зашифрувати експортовані дані та імпортувати до будь-якого облікового запису Bitwarden за допомогою цього пароля."
+    "message": "Встановіть пароль файлу, щоб зашифрувати експортовані дані та імпортувати до будь-якого облікового запису Hecate за допомогою цього пароля."
   },
   "exportTypeHeading": {
     "message": "Тип експорту"
@@ -2754,7 +2754,7 @@
     "message": "Цей експорт шифрує ваші дані за допомогою ключа шифрування облікового запису. Якщо ви коли-небудь оновите ключ шифрування облікового запису, необхідно виконати експорт знову, оскільки не зможете розшифрувати цей файл експорту."
   },
   "encExportAccountWarningDesc": {
-    "message": "Ключі шифрування унікальні для кожного облікового запису користувача Bitwarden, тому ви не можете імпортувати зашифрований експорт до іншого облікового запису."
+    "message": "Ключі шифрування унікальні для кожного облікового запису користувача Hecate, тому ви не можете імпортувати зашифрований експорт до іншого облікового запису."
   },
   "noOrganizationsList": {
     "message": "Ви не входите до жодної організації. Організації дозволяють безпечно обмінюватися записами з іншими користувачами."
@@ -2784,7 +2784,7 @@
     "message": "Ненадійний головний пароль"
   },
   "weakMasterPasswordDesc": {
-    "message": "Ваш головний пароль ненадійний. Для належного захисту свого облікового запису Bitwarden використовуйте надійний головний пароль (або парольну фразу). Ви дійсно хочете використати цей пароль?"
+    "message": "Ваш головний пароль ненадійний. Для належного захисту свого облікового запису Hecate використовуйте надійний головний пароль (або парольну фразу). Ви дійсно хочете використати цей пароль?"
   },
   "pin": {
     "message": "PIN-код",
@@ -2794,7 +2794,7 @@
     "message": "Розблокування з PIN-кодом"
   },
   "setYourPinCode": {
-    "message": "Встановіть PIN-код для розблокування Bitwarden. Налаштування PIN-коду будуть скинуті, якщо ви коли-небудь повністю вийдете з програми."
+    "message": "Встановіть PIN-код для розблокування Hecate. Налаштування PIN-коду будуть скинуті, якщо ви коли-небудь повністю вийдете з програми."
   },
   "pinRequired": {
     "message": "Необхідний PIN-код."
@@ -2812,7 +2812,7 @@
     "message": "Розблокувати за допомогою системної автентифікації"
   },
   "windowsHelloConsentMessage": {
-    "message": "Перевірити на Bitwarden."
+    "message": "Перевірити на Hecate."
   },
   "unlockWithTouchId": {
     "message": "Розблокувати з Touch ID"
@@ -2836,10 +2836,10 @@
     "message": "Вимагати головний пароль після перезапуску програми"
   },
   "requireMasterPasswordOnAppRestartDesc": {
-    "message": "Цей параметр забезпечує додатковий захист завдяки запобіганню іншим програмам на вашому комп'ютері розблоковувати Bitwarden."
+    "message": "Цей параметр забезпечує додатковий захист завдяки запобіганню іншим програмам на вашому комп'ютері розблоковувати Hecate."
   },
   "requireMasterPasswordOnAppRestartWarning": {
-    "message": "Якщо його вимкнути, то будь-яка програма на вашому комп'ютері може розблокувати Bitwarden та отримати доступ до всіх збережених паролів."
+    "message": "Якщо його вимкнути, то будь-яка програма на вашому комп'ютері може розблокувати Hecate та отримати доступ до всіх збережених паролів."
   },
   "deleteAccount": {
     "message": "Видалити обліковий запис"
@@ -3033,10 +3033,10 @@
     "message": "Спростіть двоетапну перевірку"
   },
   "totpHelper": {
-    "message": "Bitwarden може автоматично заповнювати одноразові коди двоетапної перевірки. Скопіюйте і вставте ключ у це поле."
+    "message": "Hecate може автоматично заповнювати одноразові коди двоетапної перевірки. Скопіюйте і вставте ключ у це поле."
   },
   "totpHelperWithCapture": {
-    "message": "Bitwarden може автоматично заповнювати одноразові коди двоетапної перевірки. Відкрийте камеру, щоб сканувати QR-код на цьому вебсайті, або скопіюйте і вставте ключ у це поле."
+    "message": "Hecate може автоматично заповнювати одноразові коди двоетапної перевірки. Відкрийте камеру, щоб сканувати QR-код на цьому вебсайті, або скопіюйте і вставте ключ у це поле."
   },
   "premium": {
     "message": "Premium",
@@ -3122,7 +3122,7 @@
     "message": "Одна або декілька політик організації вимагають дотримання таких вимог для головного пароля:"
   },
   "receiveMarketingEmails": {
-    "message": "Отримувати оновлення від Bitwarden електронною поштою."
+    "message": "Отримувати оновлення від Hecate електронною поштою."
   },
   "unsubscribe": {
     "message": "Відписатися"
@@ -3146,7 +3146,7 @@
     "message": "Дозволити інтеграцію з браузером DuckDuckGo"
   },
   "enableDuckDuckGoBrowserIntegrationDesc": {
-    "message": "Користуйтеся Bitwarden під час роботи з браузером DuckDuckGo."
+    "message": "Користуйтеся Hecate під час роботи з браузером DuckDuckGo."
   },
   "enableHardwareAcceleration": {
     "message": "Використовувати апаратне прискорення"
@@ -3158,7 +3158,7 @@
     "message": "Схвалити"
   },
   "verifyNativeMessagingConnectionTitle": {
-    "message": "$APPID$ хоче з'єднатися з Bitwarden",
+    "message": "$APPID$ хоче з'єднатися з Hecate",
     "placeholders": {
       "appid": {
         "content": "$1",
@@ -3873,11 +3873,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Згенеровано Bitwarden.",
+    "message": "Згенеровано Hecate.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "Вебсайт: $WEBSITE$. Згенеровано Bitwarden.",
+    "message": "Вебсайт: $WEBSITE$. Згенеровано Hecate.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -4073,7 +4073,7 @@
     "message": "Сповіщення надіслано на ваш пристрій"
   },
   "notificationSentDevicePart1": {
-    "message": "Розблокуйте Bitwarden на своєму пристрої або у "
+    "message": "Розблокуйте Hecate на своєму пристрої або у "
   },
   "notificationSentDeviceAnchor": {
     "message": "вебпрограмі"
@@ -4094,7 +4094,7 @@
     "message": "Після схвалення запиту ви отримаєте сповіщення"
   },
   "needAnotherOption": {
-    "message": "Потрібно увімкнути схвалення запитів на вхід у налаштуваннях програми Bitwarden. Потрібен інший варіант?"
+    "message": "Потрібно увімкнути схвалення запитів на вхід у налаштуваннях програми Hecate. Потрібен інший варіант?"
   },
   "viewAllLogInOptions": {
     "message": "Переглянути всі варіанти входу"
@@ -4274,7 +4274,7 @@
     }
   },
   "windowsBiometricUpdateWarning": {
-    "message": "Bitwarden рекомендує оновити ваші біометричні налаштування, щоб вимагати головний пароль (або PIN) під час першого розблокування. Чи бажаєте оновити налаштування зараз?"
+    "message": "Hecate рекомендує оновити ваші біометричні налаштування, щоб вимагати головний пароль (або PIN) під час першого розблокування. Чи бажаєте оновити налаштування зараз?"
   },
   "windowsBiometricUpdateWarningTitle": {
     "message": "Оновлення рекомендованих налаштувань"
@@ -4359,7 +4359,7 @@
     "message": "Що таке пристрій?"
   },
   "aDeviceIs": {
-    "message": "Пристрій – це унікальне встановлення програми Bitwarden, де ви увійшли в систему. Перевстановлення, очищення даних програми або очищення файлів cookie може призвести до того, що пристрій з'являтиметься кілька разів."
+    "message": "Пристрій – це унікальне встановлення програми Hecate, де ви увійшли в систему. Перевстановлення, очищення даних програми або очищення файлів cookie може призвести до того, що пристрій з'являтиметься кілька разів."
   },
   "deviceListDescriptionTemp": {
     "message": "Вхід у ваш обліковий запис виконано на пристроях, зазначених нижче."
@@ -4579,7 +4579,7 @@
     "message": "Успішно імпортовано"
   },
   "importConfirmationBody": {
-    "message": "Ви успішно імпортували $AMOUNT$ записів у Bitwarden.",
+    "message": "Ви успішно імпортували $AMOUNT$ записів у Hecate.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -4588,7 +4588,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "Ви успішно імпортували 1 запис у Bitwarden."
+    "message": "Ви успішно імпортували 1 запис у Hecate."
   },
   "importConfirmationTipLabel": {
     "message": "Порада:"
@@ -5122,7 +5122,7 @@
     "message": "Безпечний за дизайном"
   },
   "importDataSecureByDesignBody": {
-    "message": "Передавання даних із наскрізним шифруванням. Bitwarden ніколи не бачить ваших облікових даних для $VENDOR$.",
+    "message": "Передавання даних із наскрізним шифруванням. Hecate ніколи не бачить ваших облікових даних для $VENDOR$.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5297,7 +5297,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "сюди на Bitwarden.",
+    "message": "сюди на Hecate.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -5809,7 +5809,7 @@
     "message": "Вхід за допомогою SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Перейдіть на сторінку входу через SSO, щоб завершити імпорт у Bitwarden."
+    "message": "Перейдіть на сторінку входу через SSO, щоб завершити імпорт у Hecate."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Передача ключа шифрування"
@@ -6023,7 +6023,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "Виявлення збігів URI – це спосіб ідентифікації пропозицій автозаповнення Bitwarden.",
+    "message": "Виявлення збігів URI – це спосіб ідентифікації пропозицій автозаповнення Hecate.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6062,7 +6062,7 @@
     "message": "Завантажте, а потім поділіться діагностичним звітом"
   },
   "bitwardenSupport": {
-    "message": "Підтримка Bitwarden",
+    "message": "Підтримка Hecate",
     "description": "Link text following the troubleshooting description sentence. 'Bitwarden' should not be translated."
   },
   "download": {
@@ -6165,7 +6165,7 @@
     "message": "Біометричне розблокування недоступне через неправильно налаштовані системні файли."
   },
   "biometricsStatusHelptextNotEnabledLocally": {
-    "message": "Біометричне розблокування недоступне, оскільки воно не увімкнене для $EMAIL$ у програмі Bitwarden для комп'ютера.",
+    "message": "Біометричне розблокування недоступне, оскільки воно не увімкнене для $EMAIL$ у програмі Hecate для комп'ютера.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -6252,7 +6252,7 @@
     "message": "Налаштувати двоетапну перевірку"
   },
   "newDeviceVerificationNoticeContentPage1": {
-    "message": "Bitwarden надсилатиме код підтвердження на електронну пошту вашого облікового запису під час входу з нових пристроїв, починаючи з лютого 2025 року."
+    "message": "Hecate надсилатиме код підтвердження на електронну пошту вашого облікового запису під час входу з нових пристроїв, починаючи з лютого 2025 року."
   },
   "newDeviceVerificationNoticeContentPage2": {
     "message": "Ви можете налаштувати двоетапну перевірку як альтернативний спосіб захисту свого облікового запису, або змінити електронну пошту на таку, до якої ви маєте доступ."
@@ -6332,7 +6332,7 @@
     "message": "Для цієї програми не знайдено ключів доступу."
   },
   "passkeyNotAllowedForBitwardenVault": {
-    "message": "Ключі доступу для $DOMAIN$ не можна зберігати й використовувати в Bitwarden.",
+    "message": "Ключі доступу для $DOMAIN$ не можна зберігати й використовувати в Hecate.",
     "placeholders": {
       "domain": {
         "content": "$1",
@@ -6341,7 +6341,7 @@
     }
   },
   "passkeyNotAllowedForBitwardenVaultDesc": {
-    "message": "Зберігання ключа доступу для вашого облікового запису Bitwarden у сховищі цього ж облікового запису може призвести до втрати вашого доступу."
+    "message": "Зберігання ключа доступу для вашого облікового запису Hecate у сховищі цього ж облікового запису може призвести до втрати вашого доступу."
   },
   "closeThisWindow": {
     "message": "Закрити це вікно"
@@ -6350,7 +6350,7 @@
     "message": "Дозволити захоплення екрана"
   },
   "allowScreenshotsDesc": {
-    "message": "Дозволити захоплення екрана і перегляд у віддаленому доступі комп'ютерної програми Bitwarden. Вимкнення цього параметра запобігає доступу на деяких зовнішніх дисплеях."
+    "message": "Дозволити захоплення екрана і перегляд у віддаленому доступі комп'ютерної програми Hecate. Вимкнення цього параметра запобігає доступу на деяких зовнішніх дисплеях."
   },
   "confirmWindowStillVisibleTitle": {
     "message": "Вікно підтвердження все ще видиме"
@@ -6511,7 +6511,7 @@
     "message": "Про ці налаштування"
   },
   "permitCipherDetailsDescription": {
-    "message": "Bitwarden використовуватиме збережені URI-адреси записів для визначення піктограм вебсайтів або URL-адрес для зміни паролів, щоб вдосконалити вашу роботу. Під час використання цієї послуги ваша інформація не збирається і не зберігається."
+    "message": "Hecate використовуватиме збережені URI-адреси записів для визначення піктограм вебсайтів або URL-адрес для зміни паролів, щоб вдосконалити вашу роботу. Під час використання цієї послуги ваша інформація не збирається і не зберігається."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "Додайте 3 кнопки швидкого копіювання поруч із записами, щоб скопіювати своє ім’я користувача, пароль або код підтвердження в буфер обміну."
@@ -6721,7 +6721,7 @@
     "message": "Згорнути"
   },
   "enableAutotypeDescription": {
-    "message": "Bitwarden не перевіряє місця введення. Переконайтеся, що у вас відкрите правильне вікно і вибрано потрібне поле, перш ніж застосувати комбінацію клавіш."
+    "message": "Hecate не перевіряє місця введення. Переконайтеся, що у вас відкрите правильне вікно і вибрано потрібне поле, перш ніж застосувати комбінацію клавіш."
   },
   "typeShortcut": {
     "message": "Введіть комбінацію клавіш"
@@ -6883,7 +6883,7 @@
     "message": "Покращити до Premium"
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "Ваша організація більше не використовує головні паролі для входу в Bitwarden. Щоб продовжити, підтвердьте організацію та домен."
+    "message": "Ваша організація більше не використовує головні паролі для входу в Hecate. Щоб продовжити, підтвердьте організацію та домен."
   },
   "continueWithLogIn": {
     "message": "Перейти до входу"
@@ -7240,10 +7240,10 @@
     "message": "Введіть декілька адрес е-пошти, розділяючи їх комою."
   },
   "emailPlaceholder": {
-    "message": "user@bitwarden.com , user@acme.com"
+    "message": "user@example.com , user@acme.com"
   },
   "emailPlaceholderMultiple": {
-    "message": "user@bitwarden.com, user@acme.com"
+    "message": "user@example.com, user@acme.com"
   },
   "reorderToggleButton": {
     "message": "Перевпорядкувати $LABEL$. Використовуйте клавіші зі стрілками для переміщення.",
@@ -7731,15 +7731,15 @@
     "message": "Не вдалося визначити ID запису"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden має новий вигляд",
+    "message": "Hecate має новий вигляд",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Краща робота з такою ж довіреною безпекою. Сховище Bitwarden тепер має оновлений дизайн, у якому враховано ваші  побажання, тому працювати з ним стало ще зручніше.",
+    "message": "Краща робота з такою ж довіреною безпекою. Сховище Hecate тепер має оновлений дизайн, у якому враховано ваші  побажання, тому працювати з ним стало ще зручніше.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "Знайомство з оновленим сховищем Bitwarden.",
+    "message": "Знайомство з оновленим сховищем Hecate.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {

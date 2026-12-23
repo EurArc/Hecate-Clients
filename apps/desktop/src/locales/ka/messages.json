@@ -1,12 +1,12 @@
 {
   "appLogoLabel": {
-    "message": "Bitwarden logo"
+    "message": "EurArc Hecate logo"
   },
   "bitwarden": {
-    "message": "Bitwarden"
+    "message": "EurArc Hecate"
   },
   "bitwardenBeta": {
-    "message": "Bitwarden Beta",
+    "message": "Hecate Beta",
     "description": "Product name for the beta channel; shown in the tray tooltip and About dialog"
   },
   "filters": {
@@ -742,10 +742,10 @@
     "message": "SSH აგენტის ჩართვა"
   },
   "enableSshAgentDesc": {
-    "message": "ჩართეთ SSH აგენტი, რათა ხელი მოაწეროთ SSH მოთხოვნებს პირდაპირ თქვენი Bitwarden საცავიდან."
+    "message": "ჩართეთ SSH აგენტი, რათა ხელი მოაწეროთ SSH მოთხოვნებს პირდაპირ თქვენი Hecate საცავიდან."
   },
   "enableSshAgentHelp": {
-    "message": "SSH აგენტი არის სერვისი, რომელიც განკუთვნილია დეველოპერებისთვის და საშუალებას გაძლევთ, ხელი მოაწეროთ SSH მოთხოვნებს პირდაპირ თქვენი Bitwarden საცავიდან."
+    "message": "SSH აგენტი არის სერვისი, რომელიც განკუთვნილია დეველოპერებისთვის და საშუალებას გაძლევთ, ხელი მოაწეროთ SSH მოთხოვნებს პირდაპირ თქვენი Hecate საცავიდან."
   },
   "sshAgentPromptBehavior": {
     "message": "SSH აგენტის გამოყენებისას ავტორიზაციის მოთხოვნა"
@@ -775,7 +775,7 @@
     "message": "ბრაუზერთან სინქრონიზაცია"
   },
   "acquireCookieSpeedbumpContent": {
-    "message": "$VAULTURL$-თან დასაკავშირებლად, თქვენ უნდა დაასინქრონოთ თქვენი ნაგულისხმევი ბრაუზერი Bitwarden აპთან. ბრაუზერის სინქრონიზაციის შემდეგ თქვენ გადამისამართდებით ამ აპზე.",
+    "message": "$VAULTURL$-თან დასაკავშირებლად, თქვენ უნდა დაასინქრონოთ თქვენი ნაგულისხმევი ბრაუზერი Hecate აპთან. ბრაუზერის სინქრონიზაციის შემდეგ თქვენ გადამისამართდებით ამ აპზე.",
     "description": "A speedbump message (dialog) shown when the user needs to sync with the browser to acquire an SSO cookie.",
     "placeholders": {
       "vaultUrl": {
@@ -797,10 +797,10 @@
     "message": "გაშიფვრის შეცდომა"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Bitwarden could not decrypt the vault item listed below. Contact Bitwarden Customer Support and provide the item ID below to see if it can be recovered."
+    "message": "Hecate could not decrypt the vault item listed below. Contact Hecate Customer Support and provide the item ID below to see if it can be recovered."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Bitwarden could not decrypt the vault items listed below. Contact Bitwarden Customer Support and provide the item IDs below to see if they can be recovered."
+    "message": "Hecate could not decrypt the vault items listed below. Contact Hecate Customer Support and provide the item IDs below to see if they can be recovered."
   },
   "itemId": {
     "message": "Item ID",
@@ -953,7 +953,7 @@
     "message": "აუტენტიფიკატორის გასაღები"
   },
   "authenticatorKeyDescription": {
-    "message": "Bitwarden stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
+    "message": "Hecate stores authenticator keys, so they're safe even if your device is lost or stolen. With Premium, you get built-in TOTP code generation."
   },
   "deleteAuthenticatorKey": {
     "message": "Delete authenticator key"
@@ -1509,7 +1509,7 @@
     "message": "ანგარიშის შექმნა"
   },
   "newToBitwarden": {
-    "message": "ახალი ხართ Bitwarden-ში?"
+    "message": "ახალი ხართ Hecate-ში?"
   },
   "setAStrongPassword": {
     "message": "დააყენეთ ძლიერი პაროლი"
@@ -1521,7 +1521,7 @@
     "message": "შესვლა"
   },
   "loginPageEmailEntryScreenTitle": {
-    "message": "Bitwarden-ში შესვლა"
+    "message": "Hecate-ში შესვლა"
   },
   "enterTheCodeSentToYourEmail": {
     "message": "შეიყვანეთ კოდი, რომელიც გამოგზავნილია თქვენს ელფოსტაზე"
@@ -1679,7 +1679,7 @@
     "message": "მოულოდნელი შეცდომა"
   },
   "closeThisBitwardenWindow": {
-    "message": "დახურეთ ეს Bitwarden ფანჯარა და სცადეთ ხელახლა."
+    "message": "დახურეთ ეს Hecate ფანჯარა და სცადეთ ხელახლა."
   },
   "itemInformation": {
     "message": "ელემენტის ინფორმაცია"
@@ -1753,7 +1753,7 @@
     "message": "ავთენტიკატორი აპი"
   },
   "authenticatorAppDescV2": {
-    "message": "შეიყვანეთ კოდი, რომელიც გენერირებულია აუტენტიფიკატორის აპის მიერ, როგორიცაა Bitwarden Authenticator.",
+    "message": "შეიყვანეთ კოდი, რომელიც გენერირებულია აუტენტიფიკატორის აპის მიერ, როგორიცაა Hecate Authenticator.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -1810,7 +1810,7 @@
     "message": "თვითმასპინძლებადი გარემო"
   },
   "selfHostedBaseUrlHint": {
-    "message": "მიუთითეთ თქვენი ლოკალურად მასპინძლებადი Bitwarden ინსტალაციის ძირითადი URL. მაგალითი: https://bitwarden.company.com"
+    "message": "მიუთითეთ თქვენი ლოკალურად მასპინძლებადი Hecate ინსტალაციის ძირითადი URL. მაგალითი: https://hecate.example.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "გაფართოებული კონფიგურაციისთვის, შეგიძლიათ თითოეული სერვისის ძირითადი URL ცალ-ცალკე მიუთითოთ."
@@ -1901,7 +1901,7 @@
     "message": "დარწმუნებული ხართ, რომ გსურთ თქვენი ანგარიშის დაშიფვრის გასაღების შეცვლა?"
   },
   "updateEncryptionKeyWarning": {
-    "message": "დაშიფვრის გასაღების განახლების შემდეგ, თქვენ უნდა გახვიდეთ და ხელახლა შეხვიდეთ ყველა Bitwarden აპლიკაციაში, რომელსაც ამჟამად იყენებთ (მაგალითად, მობილური აპი ან ბრაუზერის გაფართოებები). გამოსვლისა და ხელახლა შესვლის (რაც ჩამოტვირთავს თქვენს ახალ გასაღებს) შეუსრულებლობამ შეიძლება გამოიწვიოს მონაცემების დაზიანება. ჩვენ შევეცდებით ავტომატურად გამოგიყვანოთ, თუმცა შეიძლება იყოს დაგვიანება."
+    "message": "დაშიფვრის გასაღების განახლების შემდეგ, თქვენ უნდა გახვიდეთ და ხელახლა შეხვიდეთ ყველა Hecate აპლიკაციაში, რომელსაც ამჟამად იყენებთ (მაგალითად, მობილური აპი ან ბრაუზერის გაფართოებები). გამოსვლისა და ხელახლა შესვლის (რაც ჩამოტვირთავს თქვენს ახალ გასაღებს) შეუსრულებლობამ შეიძლება გამოიწვიოს მონაცემების დაზიანება. ჩვენ შევეცდებით ავტომატურად გამოგიყვანოთ, თუმცა შეიძლება იყოს დაგვიანება."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "ნებისმიერი შენახული ანგარიშზე შეზღუდული ექსპორტი გახდება არასწორი."
@@ -2057,7 +2057,7 @@
     }
   },
   "twoStepLoginConfirmation": {
-    "message": "ორსაფეხურიანი შესვლა ხდის თქვენს ანგარიშს უფრო უსაფრთხოს, რადგან ის მოითხოვს თქვენი შესვლის დადასტურებას სხვა მოწყობილობით, როგორიცაა უსაფრთხოების გასაღები, აუტენტიფიკატორის აპი, SMS, ტელეფონის ზარი ან ელფოსტა. ორსაფეხურიანი შესვლის დაყენება შესაძლებელია bitwarden.com ვებ საცავში. გსურთ ახლავე ეწვიოთ ვებსაიტს?"
+    "message": "ორსაფეხურიანი შესვლა ხდის თქვენს ანგარიშს უფრო უსაფრთხოს, რადგან ის მოითხოვს თქვენი შესვლის დადასტურებას სხვა მოწყობილობით, როგორიცაა უსაფრთხოების გასაღები, აუტენტიფიკატორის აპი, SMS, ტელეფონის ზარი ან ელფოსტა. ორსაფეხურიანი შესვლის დაყენება შესაძლებელია EurArc ვებ საცავში. გსურთ ახლავე ეწვიოთ ვებსაიტს?"
   },
   "twoStepLogin": {
     "message": "ორსაფეხურიანი შესვლა"
@@ -2140,19 +2140,19 @@
     "message": "კოპირებისთვის დეტალები არ არის"
   },
   "runInBackground": {
-    "message": "Bitwarden-ის ფონზე მუშაობის შენარჩუნება"
+    "message": "Hecate-ის ფონზე მუშაობის შენარჩუნება"
   },
   "runInBackgroundDesc": {
-    "message": "როცა დახურავთ ფანჯარას, Bitwarden ხელმისაწვდომია უჯრიდან. რეკომენდებულია SSH აგენტის ან ბრაუზერის ინტეგრაციის გამოყენებისას."
+    "message": "როცა დახურავთ ფანჯარას, Hecate ხელმისაწვდომია უჯრიდან. რეკომენდებულია SSH აგენტის ან ბრაუზერის ინტეგრაციის გამოყენებისას."
   },
   "runInBackgroundDescMac": {
-    "message": "როცა დახურავთ ფანჯარას, Bitwarden ხელმისაწვდომია მენიუს ზოლიდან. რეკომენდებულია SSH აგენტის ან ბრაუზერის ინტეგრაციის გამოყენებისას."
+    "message": "როცა დახურავთ ფანჯარას, Hecate ხელმისაწვდომია მენიუს ზოლიდან. რეკომენდებულია SSH აგენტის ან ბრაუზერის ინტეგრაციის გამოყენებისას."
   },
   "openAtLogin": {
     "message": "ავტომატურად გაშვება შესვლისას"
   },
   "openAtLoginDesc": {
-    "message": "გაუშვით Bitwarden დესკტოპ აპლიკაცია ავტომატურად შესვლისას."
+    "message": "გაუშვით Hecate დესკტოპ აპლიკაცია ავტომატურად შესვლისას."
   },
   "language": {
     "message": "ენა"
@@ -2164,7 +2164,7 @@
     "message": "Passkey provider"
   },
   "passkeyProviderDesc": {
-    "message": "Use Bitwarden to save and sign in with passkeys in other apps."
+    "message": "Use Hecate to save and sign in with passkeys in other apps."
   },
   "turnedOn": {
     "message": "On"
@@ -2294,7 +2294,7 @@
     "message": "წევრობის მართვა"
   },
   "premiumManageAlert": {
-    "message": "თქვენ შეგიძლიათ მართოთ თქვენი წევრობა bitwarden.com ვებ საცავში. გსურთ ახლავე ეწვიოთ ვებსაიტს?"
+    "message": "თქვენ შეგიძლიათ მართოთ თქვენი წევრობა EurArc ვებ საცავში. გსურთ ახლავე ეწვიოთ ვებსაიტს?"
   },
   "premiumSignUpStorage": {
     "message": "1 GB დაშიფრული მეხსიერება ფაილების მიმაგრებისთვის."
@@ -2303,7 +2303,7 @@
     "message": "Premium-ის შეძენა"
   },
   "premiumPurchaseAlertV2": {
-    "message": "თქვენ შეგიძლიათ შეიძინოთ Premium Bitwarden ვებ აპის ანგარიშის პარამეტრებიდან."
+    "message": "თქვენ შეგიძლიათ შეიძინოთ Premium Hecate ვებ აპის ანგარიშის პარამეტრებიდან."
   },
   "month": {
     "message": "თვე"
@@ -2553,13 +2553,13 @@
     "description": "Bring all windows to front (foreground)"
   },
   "aboutBitwarden": {
-    "message": "Bitwarden-ის შესახებ"
+    "message": "Hecate-ის შესახებ"
   },
   "services": {
     "message": "სერვისები"
   },
   "hideBitwarden": {
-    "message": "Bitwarden-ის დამალვა"
+    "message": "Hecate-ის დამალვა"
   },
   "hideOthers": {
     "message": "სხვების დამალვა"
@@ -2568,7 +2568,7 @@
     "message": "ყველაფრის ჩვენება"
   },
   "quitBitwarden": {
-    "message": "გამოდით Bitwarden-იდან"
+    "message": "გამოდით Hecate-იდან"
   },
   "valueCopied": {
     "message": "$VALUE$ კოპირებულია",
@@ -2714,13 +2714,13 @@
     "message": "ეს პაროლი გამოყენებული იქნება ამ ფაილის ექსპორტისა და იმპორტისთვის"
   },
   "accountRestrictedOptionDescription": {
-    "message": "გამოიყენეთ თქვენი ანგარიშის დაშიფვრის გასაღები, რომელიც მიღებულია ანგარიშის მომხმარებლის სახელიდან და მთავარი პაროლიდან, ექსპორტის დასაშიფრად და იმპორტის შეზღუდვის მხოლოდ მიმდინარე Bitwarden ანგარიშზე."
+    "message": "გამოიყენეთ თქვენი ანგარიშის დაშიფვრის გასაღები, რომელიც მიღებულია ანგარიშის მომხმარებლის სახელიდან და მთავარი პაროლიდან, ექსპორტის დასაშიფრად და იმპორტის შეზღუდვის მხოლოდ მიმდინარე Hecate ანგარიშზე."
   },
   "passwordProtected": {
     "message": "პაროლით დაცული"
   },
   "passwordProtectedOptionDescription": {
-    "message": "დააყენეთ ფაილის პაროლი ექსპორტის დასაშიფრად და მის ნებისმიერ Bitwarden ანგარიშში იმპორტისთვის პაროლის გამოყენებით გასაშიფრად."
+    "message": "დააყენეთ ფაილის პაროლი ექსპორტის დასაშიფრად და მის ნებისმიერ Hecate ანგარიშში იმპორტისთვის პაროლის გამოყენებით გასაშიფრად."
   },
   "exportTypeHeading": {
     "message": "გატანის ტიპი"
@@ -2754,7 +2754,7 @@
     "message": "ეს ექსპორტი შიფრავს თქვენს მონაცემებს თქვენი ანგარიშის დაშიფვრის გასაღების გამოყენებით. თუ ოდესმე შეცვლით თქვენი ანგარიშის დაშიფვრის გასაღებს, ხელახლა უნდა ექსპორტი გააკეთოთ, რადგან ვერ შეძლებთ ამ ექსპორტის ფაილის გაშიფვრას."
   },
   "encExportAccountWarningDesc": {
-    "message": "ანგარიშის დაშიფვრის გასაღებები უნიკალურია თითოეული Bitwarden მომხმარებლის ანგარიშისთვის, ასე რომ, თქვენ არ შეგიძლიათ დაშიფრული ექსპორტის იმპორტი სხვა ანგარიშში."
+    "message": "ანგარიშის დაშიფვრის გასაღებები უნიკალურია თითოეული Hecate მომხმარებლის ანგარიშისთვის, ასე რომ, თქვენ არ შეგიძლიათ დაშიფრული ექსპორტის იმპორტი სხვა ანგარიშში."
   },
   "noOrganizationsList": {
     "message": "თქვენ არ ეკუთვნით არცერთ ორგანიზაციას. ორგანიზაციები საშუალებას გაძლევთ უსაფრთხოდ გააზიაროთ ელემენტები სხვა მომხმარებლებთან."
@@ -2784,7 +2784,7 @@
     "message": "სუსტი მთავარი პაროლი"
   },
   "weakMasterPasswordDesc": {
-    "message": "თქვენ მიერ არჩეული მთავარი პაროლი სუსტია. თქვენ უნდა გამოიყენოთ ძლიერი მთავარი პაროლი (ან პასფრაზი) თქვენი Bitwarden ანგარიშის სათანადოდ დასაცავად. დარწმუნებული ხართ, რომ გსურთ ამ მთავარი პაროლის გამოყენება?"
+    "message": "თქვენ მიერ არჩეული მთავარი პაროლი სუსტია. თქვენ უნდა გამოიყენოთ ძლიერი მთავარი პაროლი (ან პასფრაზი) თქვენი Hecate ანგარიშის სათანადოდ დასაცავად. დარწმუნებული ხართ, რომ გსურთ ამ მთავარი პაროლის გამოყენება?"
   },
   "pin": {
     "message": "PIN კოდი",
@@ -2794,7 +2794,7 @@
     "message": "PIN-ით განბლოკვა"
   },
   "setYourPinCode": {
-    "message": "დააყენეთ თქვენი PIN კოდი Bitwarden-ის განბლოკვისთვის. თუ ოდესმე მთლიანად გახვალთ აპლიკაციიდან, თქვენი PIN პარამეტრები გადატვირთული იქნება."
+    "message": "დააყენეთ თქვენი PIN კოდი Hecate-ის განბლოკვისთვის. თუ ოდესმე მთლიანად გახვალთ აპლიკაციიდან, თქვენი PIN პარამეტრები გადატვირთული იქნება."
   },
   "pinRequired": {
     "message": "PIN კოდი აუცილებელია."
@@ -2812,7 +2812,7 @@
     "message": "სისტემის ავტორიზაციით განბლოკვა"
   },
   "windowsHelloConsentMessage": {
-    "message": "Bitwarden-ისთვის ვერიფიკაცია."
+    "message": "Hecate-ისთვის ვერიფიკაცია."
   },
   "unlockWithTouchId": {
     "message": "Touch ID-ით განბლოკვა"
@@ -2836,10 +2836,10 @@
     "message": "აპლიკაციის გადატვირთვისას მთავარი პაროლის მოთხოვნა"
   },
   "requireMasterPasswordOnAppRestartDesc": {
-    "message": "This setting provides an additional layer of protection by helping prevent other applications on your computer from unlocking Bitwarden."
+    "message": "This setting provides an additional layer of protection by helping prevent other applications on your computer from unlocking Hecate."
   },
   "requireMasterPasswordOnAppRestartWarning": {
-    "message": "Unchecking this means any application on your computer may unlock Bitwarden, and access all your saved passwords."
+    "message": "Unchecking this means any application on your computer may unlock Hecate, and access all your saved passwords."
   },
   "deleteAccount": {
     "message": "ანგარიშის წაშლა"
@@ -3033,10 +3033,10 @@
     "message": "გახადეთ 2-საფეხურიანი ვერიფიკაცია მარტივი"
   },
   "totpHelper": {
-    "message": "Bitwarden-ს შეუძლია შეინახოს და შეავსოს 2-საფეხურიანი ვერიფიკაციის კოდები. დააკოპირეთ და ჩასვით გასაღები ამ ველში."
+    "message": "Hecate-ს შეუძლია შეინახოს და შეავსოს 2-საფეხურიანი ვერიფიკაციის კოდები. დააკოპირეთ და ჩასვით გასაღები ამ ველში."
   },
   "totpHelperWithCapture": {
-    "message": "Bitwarden-ს შეუძლია შეინახოს და შეავსოს 2-საფეხურიანი ვერიფიკაციის კოდები. აირჩიეთ კამერის ხატულა ამ ვებსაიტის აუტენტიფიკატორის QR კოდის სკრინშოტის გადასაღებად, ან დააკოპირეთ და ჩასვით გასაღები ამ ველში."
+    "message": "Hecate-ს შეუძლია შეინახოს და შეავსოს 2-საფეხურიანი ვერიფიკაციის კოდები. აირჩიეთ კამერის ხატულა ამ ვებსაიტის აუტენტიფიკატორის QR კოდის სკრინშოტის გადასაღებად, ან დააკოპირეთ და ჩასვით გასაღები ამ ველში."
   },
   "premium": {
     "message": "Premium",
@@ -3122,7 +3122,7 @@
     "message": "ერთი ან მეტი ორგანიზაციის პოლიტიკა მოითხოვს, რომ მთავარი პაროლი აკმაყოფილებდეს შემდეგ მოთხოვნებს:"
   },
   "receiveMarketingEmails": {
-    "message": "მიიღეთ განახლებები Bitwarden-ისგან თქვენს შემოსულებში."
+    "message": "მიიღეთ განახლებები Hecate-ისგან თქვენს შემოსულებში."
   },
   "unsubscribe": {
     "message": "გამოწერის გაუქმება"
@@ -3146,7 +3146,7 @@
     "message": "DuckDuckGo ბრაუზერის ინტეგრაციის დაშვება"
   },
   "enableDuckDuckGoBrowserIntegrationDesc": {
-    "message": "გამოიყენეთ თქვენი Bitwarden საცავი DuckDuckGo-ით დათვალიერებისას."
+    "message": "გამოიყენეთ თქვენი Hecate საცავი DuckDuckGo-ით დათვალიერებისას."
   },
   "enableHardwareAcceleration": {
     "message": "აპარატურული აჩქარების გამოყენება"
@@ -3158,7 +3158,7 @@
     "message": "დადასტურება"
   },
   "verifyNativeMessagingConnectionTitle": {
-    "message": "$APPID$-ს სურს Bitwarden-თან დაკავშირება",
+    "message": "$APPID$-ს სურს Hecate-თან დაკავშირება",
     "placeholders": {
       "appid": {
         "content": "$1",
@@ -3873,11 +3873,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "გენერირებულია Bitwarden-ის მიერ.",
+    "message": "გენერირებულია Hecate-ის მიერ.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "ვებსაიტი: $WEBSITE$. გენერირებულია Bitwarden-ის მიერ.",
+    "message": "ვებსაიტი: $WEBSITE$. გენერირებულია Hecate-ის მიერ.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -4073,7 +4073,7 @@
     "message": "შეტყობინება გაგზავნილია თქვენს მოწყობილობაზე"
   },
   "notificationSentDevicePart1": {
-    "message": "განბლოკეთ Bitwarden თქვენს მოწყობილობაზე ან "
+    "message": "განბლოკეთ Hecate თქვენს მოწყობილობაზე ან "
   },
   "notificationSentDeviceAnchor": {
     "message": "ვებ აპი"
@@ -4094,7 +4094,7 @@
     "message": "თქვენ მიიღებთ შეტყობინებას, როცა მოთხოვნა დამტკიცდება"
   },
   "needAnotherOption": {
-    "message": "მოწყობილობით შესვლა უნდა იყოს კონფიგურირებული Bitwarden აპის პარამეტრებში. გჭირდებათ სხვა ვარიანტი?"
+    "message": "მოწყობილობით შესვლა უნდა იყოს კონფიგურირებული Hecate აპის პარამეტრებში. გჭირდებათ სხვა ვარიანტი?"
   },
   "viewAllLogInOptions": {
     "message": "ყველა შესვლის ვარიანტის ნახვა"
@@ -4274,7 +4274,7 @@
     }
   },
   "windowsBiometricUpdateWarning": {
-    "message": "Bitwarden გირჩევთ განაახლოთ თქვენი ბიომეტრიული პარამეტრები, რათა პირველ განბლოკვაზე მოითხოვოს მთავარი პაროლი (ან PIN). გსურთ ახლავე განაახლოთ თქვენი პარამეტრები?"
+    "message": "Hecate გირჩევთ განაახლოთ თქვენი ბიომეტრიული პარამეტრები, რათა პირველ განბლოკვაზე მოითხოვოს მთავარი პაროლი (ან PIN). გსურთ ახლავე განაახლოთ თქვენი პარამეტრები?"
   },
   "windowsBiometricUpdateWarningTitle": {
     "message": "რეკომენდებული პარამეტრების განახლება"
@@ -4359,7 +4359,7 @@
     "message": "რა არის მოწყობილობა?"
   },
   "aDeviceIs": {
-    "message": "მოწყობილობა არის Bitwarden აპის უნიკალური ინსტალაცია, სადაც შესული ხართ. ხელახალი ინსტალაცია, აპის მონაცემების გასუფთავება ან ქუქიების გასუფთავება შეიძლება გამოიწვიოს მოწყობილობის რამდენჯერმე გამოჩენა."
+    "message": "მოწყობილობა არის Hecate აპის უნიკალური ინსტალაცია, სადაც შესული ხართ. ხელახალი ინსტალაცია, აპის მონაცემების გასუფთავება ან ქუქიების გასუფთავება შეიძლება გამოიწვიოს მოწყობილობის რამდენჯერმე გამოჩენა."
   },
   "deviceListDescriptionTemp": {
     "message": "თქვენი ანგარიში იყო შესული ქვემოთ ჩამოთვლილ თითოეულ მოწყობილობაზე."
@@ -4579,7 +4579,7 @@
     "message": "Import successful"
   },
   "importConfirmationBody": {
-    "message": "You’ve successfully imported $AMOUNT$ items into Bitwarden.",
+    "message": "You’ve successfully imported $AMOUNT$ items into Hecate.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -4588,7 +4588,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "You’ve successfully imported 1 item into Bitwarden."
+    "message": "You’ve successfully imported 1 item into Hecate."
   },
   "importConfirmationTipLabel": {
     "message": "Tip:"
@@ -5122,7 +5122,7 @@
     "message": "Secure by design"
   },
   "importDataSecureByDesignBody": {
-    "message": "End-to-end encrypted handoff. Bitwarden never sees your $VENDOR$ login details.",
+    "message": "End-to-end encrypted handoff. Hecate never sees your $VENDOR$ login details.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5297,7 +5297,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "file here to Bitwarden.",
+    "message": "file here to Hecate.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -5809,7 +5809,7 @@
     "message": "Log in with SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Switch to the SSO sign-in page to finish importing into Bitwarden."
+    "message": "Switch to the SSO sign-in page to finish importing into Hecate."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Encryption key transfer"
@@ -6023,7 +6023,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "URI-ს შესაბამისობის გამოვლენა არის ის, თუ როგორ ამოიცნობს Bitwarden ავტომატური შევსების შეთავაზებებს.",
+    "message": "URI-ს შესაბამისობის გამოვლენა არის ის, თუ როგორ ამოიცნობს Hecate ავტომატური შევსების შეთავაზებებს.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6062,7 +6062,7 @@
     "message": "ჩამოტვირთეთ და გაუზიარეთ დიაგნოსტიკური ანგარიში"
   },
   "bitwardenSupport": {
-    "message": "Bitwarden მხარდაჭერა",
+    "message": "Hecate მხარდაჭერა",
     "description": "Link text following the troubleshooting description sentence. 'Bitwarden' should not be translated."
   },
   "download": {
@@ -6165,7 +6165,7 @@
     "message": "ბიომეტრიული განბლოკვა მიუწვდომელია სისტემის ფაილების არასწორი კონფიგურაციის გამო."
   },
   "biometricsStatusHelptextNotEnabledLocally": {
-    "message": "ბიომეტრიული განბლოკვა მიუწვდომელია, რადგან ის არ არის ჩართული $EMAIL$-ისთვის Bitwarden დესკტოპ აპში.",
+    "message": "ბიომეტრიული განბლოკვა მიუწვდომელია, რადგან ის არ არის ჩართული $EMAIL$-ისთვის Hecate დესკტოპ აპში.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -6252,7 +6252,7 @@
     "message": "ორსაფეხურიანი შესვლის დაყენება"
   },
   "newDeviceVerificationNoticeContentPage1": {
-    "message": "Bitwarden გამოგიგზავნით კოდს თქვენს ანგარიშის ელფოსტაზე ახალი მოწყობილობებიდან შესვლების დასადასტურებლად 2025 წლის თებერვლიდან."
+    "message": "Hecate გამოგიგზავნით კოდს თქვენს ანგარიშის ელფოსტაზე ახალი მოწყობილობებიდან შესვლების დასადასტურებლად 2025 წლის თებერვლიდან."
   },
   "newDeviceVerificationNoticeContentPage2": {
     "message": "თქვენ შეგიძლიათ დააყენოთ ორსაფეხურიანი შესვლა, როგორც თქვენი ანგარიშის დაცვის ალტერნატიული გზა, ან შეცვალოთ თქვენი ელფოსტა ისეთით, რომელზეც წვდომა გაქვთ."
@@ -6332,7 +6332,7 @@
     "message": "No passkeys found for this application."
   },
   "passkeyNotAllowedForBitwardenVault": {
-    "message": "Passkeys for $DOMAIN$ can't be saved or used in Bitwarden.",
+    "message": "Passkeys for $DOMAIN$ can't be saved or used in Hecate.",
     "placeholders": {
       "domain": {
         "content": "$1",
@@ -6341,7 +6341,7 @@
     }
   },
   "passkeyNotAllowedForBitwardenVaultDesc": {
-    "message": "Storing the passkey for your Bitwarden account in your vault could lock you out of your account."
+    "message": "Storing the passkey for your Hecate account in your vault could lock you out of your account."
   },
   "closeThisWindow": {
     "message": "ამ ფანჯრის დახურვა"
@@ -6350,7 +6350,7 @@
     "message": "ეკრანის გადაღების დაშვება"
   },
   "allowScreenshotsDesc": {
-    "message": "დაუშვით Bitwarden დესკტოპ აპლიკაციის გადაღება სკრინშოტებში და ნახვა დისტანციური დესკტოპის სესიებში. ამის გამორთვა ხელს შეუშლის წვდომას ზოგიერთ გარე დისპლეიზე."
+    "message": "დაუშვით Hecate დესკტოპ აპლიკაციის გადაღება სკრინშოტებში და ნახვა დისტანციური დესკტოპის სესიებში. ამის გამორთვა ხელს შეუშლის წვდომას ზოგიერთ გარე დისპლეიზე."
   },
   "confirmWindowStillVisibleTitle": {
     "message": "დაადასტურეთ, რომ ფანჯარა კვლავ ჩანს"
@@ -6511,7 +6511,7 @@
     "message": "ამ პარამეტრის შესახებ"
   },
   "permitCipherDetailsDescription": {
-    "message": "Bitwarden გამოიყენებს შენახულ შესვლის URI-ებს იმის დასადგენად, თუ რომელი ხატულა ან პაროლის შეცვლის URL უნდა იქნას გამოყენებული თქვენი გამოცდილების გასაუმჯობესებლად. ამ სერვისის გამოყენებისას არ ხდება ინფორმაციის შეგროვება ან შენახვა."
+    "message": "Hecate გამოიყენებს შენახულ შესვლის URI-ებს იმის დასადგენად, თუ რომელი ხატულა ან პაროლის შეცვლის URL უნდა იქნას გამოყენებული თქვენი გამოცდილების გასაუმჯობესებლად. ამ სერვისის გამოყენებისას არ ხდება ინფორმაციის შეგროვება ან შენახვა."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "ელემენტების გვერდით დაამატეთ 3 სწრაფი კოპირების ღილაკი, რათა დააკოპიროთ თქვენი მომხმარებლის სახელი, პაროლი ან ვერიფიკაციის კოდი ბუფერში."
@@ -6721,7 +6721,7 @@
     "message": "ნაკლების ჩვენება"
   },
   "enableAutotypeDescription": {
-    "message": "Bitwarden არ ამოწმებს შეყვანის ადგილებს, დარწმუნდით, რომ ხართ სწორ ფანჯარასა და ველში მალსახმობის გამოყენებამდე."
+    "message": "Hecate არ ამოწმებს შეყვანის ადგილებს, დარწმუნდით, რომ ხართ სწორ ფანჯარასა და ველში მალსახმობის გამოყენებამდე."
   },
   "typeShortcut": {
     "message": "მალსახმობის აკრეფა"
@@ -6883,7 +6883,7 @@
     "message": "Premium-ზე განახლება"
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "თქვენი ორგანიზაცია აღარ იყენებს მთავარ პაროლებს Bitwarden-ში შესასვლელად. გასაგრძელებლად, დაადასტურეთ ორგანიზაცია და დომენი."
+    "message": "თქვენი ორგანიზაცია აღარ იყენებს მთავარ პაროლებს Hecate-ში შესასვლელად. გასაგრძელებლად, დაადასტურეთ ორგანიზაცია და დომენი."
   },
   "continueWithLogIn": {
     "message": "შესვლის გაგრძელება"
@@ -7240,10 +7240,10 @@
     "message": "შეიყვანეთ მრავალი ელფოსტა მძიმით გამოყოფით."
   },
   "emailPlaceholder": {
-    "message": "user@bitwarden.com , user@acme.com"
+    "message": "user@example.com , user@acme.com"
   },
   "emailPlaceholderMultiple": {
-    "message": "user@bitwarden.com, user@acme.com"
+    "message": "user@example.com, user@acme.com"
   },
   "reorderToggleButton": {
     "message": "$LABEL$-ის გადალაგება. გამოიყენეთ ისრის ღილაკები ელემენტის ზევით ან ქვევით გადასაადგილებლად.",
@@ -7731,15 +7731,15 @@
     "message": "Unable to determine item ID"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden has a new look",
+    "message": "Hecate has a new look",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Better experience, same trusted security. The Bitwarden vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
+    "message": "Better experience, same trusted security. The Hecate vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "A preview of the redesigned Bitwarden vault.",
+    "message": "A preview of the redesigned Hecate vault.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {

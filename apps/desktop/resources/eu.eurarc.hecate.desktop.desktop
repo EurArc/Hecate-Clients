@@ -1,11 +1,11 @@
 [Desktop Entry]
-Name=Bitwarden
-Exec=bitwarden %u
+Name=Hecate
+Exec=hecate %u
 Terminal=false
 Type=Application
-Icon=com.bitwarden.desktop
-StartupWMClass=com.bitwarden.desktop
+Icon=eu.eurarc.hecate.desktop
+StartupWMClass=eu.eurarc.hecate.desktop
 GenericName=Password Manager
 Comment=A secure and free password manager for all of your devices.
-MimeType=x-scheme-handler/bitwarden;
+MimeType=x-scheme-handler/hecate;
 Categories=System;Security;

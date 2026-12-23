@@ -1,10 +1,10 @@
-app-id: com.bitwarden.desktop
+app-id: eu.eurarc.hecate.desktop
 runtime: org.freedesktop.Platform
 runtime-version: "24.08"
 sdk: org.freedesktop.Sdk
 base: org.electronjs.Electron2.BaseApp
 base-version: "24.08"
-command: bitwarden.sh
+command: hecate.sh
 finish-args:
   - --share=ipc
   - --share=network
@@ -44,17 +44,17 @@ finish-args:
   # Firefox does not create NMHS directory by default
   - --filesystem=~/.var/app/org.mozilla.firefox/.mozilla/
 modules:
-  - name: bitwarden-desktop
+  - name: hecate-desktop
     buildsystem: simple
     build-commands:
       - mkdir -p /app/bin
-      - mkdir -p /app/bin/Bitwarden/
+      - mkdir -p /app/bin/Hecate/
       - cp -r ./* /app/bin/
       - mkdir -p ${FLATPAK_DEST}/share/applications/
-      - cp com.bitwarden.desktop.desktop ${FLATPAK_DEST}/share/applications/
-      - install bitwarden.sh /app/bin/bitwarden.sh
-      - desktop-file-edit --set-key=Exec --set-value="bitwarden.sh %U" ${FLATPAK_DEST}/share/applications/com.bitwarden.desktop.desktop
-      - for s in 16 32 64 128 256 512; do install -Dm644 icons/${s}x${s}.png ${FLATPAK_DEST}/share/icons/hicolor/${s}x${s}/apps/com.bitwarden.desktop.png; done
+      - cp eu.eurarc.hecate.desktop.desktop ${FLATPAK_DEST}/share/applications/
+      - install hecate.sh /app/bin/hecate.sh
+      - desktop-file-edit --set-key=Exec --set-value="hecate.sh %U" ${FLATPAK_DEST}/share/applications/eu.eurarc.hecate.desktop.desktop
+      - for s in 16 32 64 128 256 512; do install -Dm644 icons/${s}x${s}.png ${FLATPAK_DEST}/share/icons/hicolor/${s}x${s}/apps/eu.eurarc.hecate.desktop.png; done
     sources:
       - type: dir
         only-arches: [x86_64]
@@ -63,10 +63,10 @@ modules:
         only-arches: [aarch64]
         path: ../dist/linux-arm64-unpacked
       - type: file
-        path: ./com.bitwarden.desktop.desktop
+        path: ./eu.eurarc.hecate.desktop.desktop
       - type: dir
         path: ./icons
         dest: icons
       - type: file
         path: ./linux-wrapper.sh
-        dest-filename: bitwarden.sh
+        dest-filename: hecate.sh

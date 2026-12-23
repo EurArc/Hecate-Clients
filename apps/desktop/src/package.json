@@ -1,11 +1,11 @@
 {
   "name": "@bitwarden/desktop",
-  "productName": "Bitwarden",
-  "desktopName": "bitwarden.desktop",
+  "productName": "Hecate",
+  "desktopName": "hecate.desktop",
   "description": "A secure and free password manager for all of your devices.",
   "version": "2026.12.0",
-  "author": "Bitwarden Inc. <hello@bitwarden.com> (https://bitwarden.com)",
-  "homepage": "https://bitwarden.com",
+  "author": "EurArc <hecate@eurarc.invalid> (https://eurarc.invalid/hecate)",
+  "homepage": "https://eurarc.invalid/hecate",
   "license": "GPL-3.0",
   "main": "main.js",
   "repository": {

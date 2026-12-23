@@ -23,8 +23,8 @@ const paths = {
 /// its own copy, which differs only in naming beta's App Group.
 const channels = {
   stable: {
-    appId: "com.bitwarden.desktop",
-    productName: "Bitwarden",
+    appId: "eu.eurarc.hecate.desktop",
+    productName: "Hecate",
     provisioningProfiles: {
       "mas-dev": "PM Stable Desktop-ExtAutofill Testing",
       mas: "PM Stable Desktop-ExtAutofill AppStore",
@@ -32,8 +32,8 @@ const channels = {
     },
   },
   beta: {
-    appId: "com.bitwarden.beta.desktop",
-    productName: "Bitwarden Beta",
+    appId: "eu.eurarc.hecate.beta.desktop",
+    productName: "Hecate Beta",
     provisioningProfiles: {
       "mas-dev": "PM Beta Desktop-ExtAutofill Testing",
       mas: "PM Beta Desktop-ExtAutofill AppStore",
@@ -108,8 +108,8 @@ async function buildMacOs() {
 
     // A setting given on the command line outranks the target's own build settings, which is
     // what retargets the whole extension at the channel's app.
-    `BITWARDEN_APP_ID=${channel.appId}`,
-    `BITWARDEN_PRODUCT_NAME=${channel.productName}`,
+    `HECATE_APP_ID=${channel.appId}`,
+    `HECATE_PRODUCT_NAME=${channel.productName}`,
     ...(channel.entitlements ? [`CODE_SIGN_ENTITLEMENTS=${channel.entitlements}`] : []),
   ]);
   stdOutProc(proc);

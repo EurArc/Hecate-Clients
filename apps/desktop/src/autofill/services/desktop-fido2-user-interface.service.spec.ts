@@ -924,7 +924,7 @@ describe("DesktopFido2UserInterfaceSession", () => {
     });
 
     describe("registration", () => {
-      it("attaches the prompt to the Bitwarden window while our own UI is showing", async () => {
+      it("attaches the prompt to the Hecate window while our own UI is showing", async () => {
         userVerificationService.verify.mockResolvedValue(true);
 
         const result = session.confirmNewCredential(confirmNewCredentialParams);

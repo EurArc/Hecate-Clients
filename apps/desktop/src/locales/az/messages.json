@@ -1,12 +1,12 @@
 {
   "appLogoLabel": {
-    "message": "Bitwarden loqosu"
+    "message": "EurArc Hecate loqosu"
   },
   "bitwarden": {
-    "message": "Bitwarden"
+    "message": "EurArc Hecate"
   },
   "bitwardenBeta": {
-    "message": "Bitwarden Beta",
+    "message": "Hecate Beta",
     "description": "Product name for the beta channel; shown in the tray tooltip and About dialog"
   },
   "filters": {
@@ -742,10 +742,10 @@
     "message": "SSH agenti fəallaşdır"
   },
   "enableSshAgentDesc": {
-    "message": "SSH tələblərini birbaşa Bitwarden seyfinizdən imzalamaq üçün SSH agentini fəallaşdırın."
+    "message": "SSH tələblərini birbaşa Hecate seyfinizdən imzalamaq üçün SSH agentini fəallaşdırın."
   },
   "enableSshAgentHelp": {
-    "message": "SSH agenti, SSH tələblərini birbaşa Bitwarden seyfinizdən imzalamağa imkan verən gəlişdiricilərə yönəlmiş bir xidmətdir."
+    "message": "SSH agenti, SSH tələblərini birbaşa Hecate seyfinizdən imzalamağa imkan verən gəlişdiricilərə yönəlmiş bir xidmətdir."
   },
   "sshAgentPromptBehavior": {
     "message": "SSH agentini istifadə edərkən səlahiyyətləndirmə üçün soruş"
@@ -775,7 +775,7 @@
     "message": "Brauzerlə sinxronlaşdır"
   },
   "acquireCookieSpeedbumpContent": {
-    "message": "$VAULTURL$ ilə bağlantı qurmaq üçün, ilkin brauzerinizi Bitwarden tətbiqi ilə sinxronlaşdırmalısınız. Brauzeriniz sinxronlaşdırıldıqdan sonra bu tətbiqə geri yönləndiriləcəksiniz.",
+    "message": "$VAULTURL$ ilə bağlantı qurmaq üçün, ilkin brauzerinizi Hecate tətbiqi ilə sinxronlaşdırmalısınız. Brauzeriniz sinxronlaşdırıldıqdan sonra bu tətbiqə geri yönləndiriləcəksiniz.",
     "description": "A speedbump message (dialog) shown when the user needs to sync with the browser to acquire an SSO cookie.",
     "placeholders": {
       "vaultUrl": {
@@ -797,10 +797,10 @@
     "message": "Deşifrləmə xətası"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Bitwarden, aşağıda sadalanmış seyf elementini deşifrləyə bilmədi. Bitwarden Müştəri Dəstəyi ilə əlaqə saxlayın və həmin elementin bərpa edilib-edilə bilməyəcəyini öyrənmək üçün aşağıdakı element ID-sini təqdim edin."
+    "message": "Hecate, aşağıda sadalanmış seyf elementini deşifrləyə bilmədi. Hecate Müştəri Dəstəyi ilə əlaqə saxlayın və həmin elementin bərpa edilib-edilə bilməyəcəyini öyrənmək üçün aşağıdakı element ID-sini təqdim edin."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Bitwarden, aşağıda sadalanmış seyf elementlərini deşifrləyə bilmədi. Bitwarden Müştəri Dəstəyi ilə əlaqə saxlayın və həmin elementlərin bərpa edilib-edilə bilməyəcəyini öyrənmək üçün aşağıdakı element ID-lərini təqdim edin."
+    "message": "Hecate, aşağıda sadalanmış seyf elementlərini deşifrləyə bilmədi. Hecate Müştəri Dəstəyi ilə əlaqə saxlayın və həmin elementlərin bərpa edilib-edilə bilməyəcəyini öyrənmək üçün aşağıdakı element ID-lərini təqdim edin."
   },
   "itemId": {
     "message": "Element ID-si",
@@ -953,7 +953,7 @@
     "message": "Kimlik doğrulayıcı açarı"
   },
   "authenticatorKeyDescription": {
-    "message": "Bitwarden, kimlik doğrulayıcı açarlarını saxlayır, beləliklə cihazınız itsə və ya oğurlansa belə, həmin açarlar güvəndə qalır. Premium versiyası ilə daxili TOTP kodu yaratmaq imkanını əldə edirsiniz."
+    "message": "Hecate, kimlik doğrulayıcı açarlarını saxlayır, beləliklə cihazınız itsə və ya oğurlansa belə, həmin açarlar güvəndə qalır. Premium versiyası ilə daxili TOTP kodu yaratmaq imkanını əldə edirsiniz."
   },
   "deleteAuthenticatorKey": {
     "message": "Kimlik doğrulayıcı açarını sil"
@@ -1509,7 +1509,7 @@
     "message": "Hesab yarat"
   },
   "newToBitwarden": {
-    "message": "Bitwarden-də yenisiniz?"
+    "message": "Hecate-də yenisiniz?"
   },
   "setAStrongPassword": {
     "message": "Güclü bir parol təyin et"
@@ -1521,7 +1521,7 @@
     "message": "Giriş et"
   },
   "loginPageEmailEntryScreenTitle": {
-    "message": "Bitwarden-ə giriş et"
+    "message": "Hecate-ə giriş et"
   },
   "enterTheCodeSentToYourEmail": {
     "message": "E-poçtunuza göndərilən kodu daxil edin"
@@ -1679,7 +1679,7 @@
     "message": "Gözlənilməz xəta"
   },
   "closeThisBitwardenWindow": {
-    "message": "Bu Bitwarden pəncərəsini bağlayıb yenidən sınayın."
+    "message": "Bu Hecate pəncərəsini bağlayıb yenidən sınayın."
   },
   "itemInformation": {
     "message": "Element məlumatları"
@@ -1753,7 +1753,7 @@
     "message": "Kimlik doğrulayıcı tətbiqi"
   },
   "authenticatorAppDescV2": {
-    "message": "Bitwarden Authenticator kimi bir kimlik doğrulama tətbiqi tərəfindən yaradılan kodu daxil edin.",
+    "message": "Hecate Authenticator kimi bir kimlik doğrulama tətbiqi tərəfindən yaradılan kodu daxil edin.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -1810,7 +1810,7 @@
     "message": "Self-hosted ortam"
   },
   "selfHostedBaseUrlHint": {
-    "message": "Öz-özünə sahiblik edən Bitwarden quraşdırmasının təməl URL-sini müəyyənləşdirin. Nümunə: https://bitwarden.company.com"
+    "message": "Öz-özünə sahiblik edən Hecate quraşdırmasının təməl URL-sini müəyyənləşdirin. Nümunə: https://hecate.example.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "Qabaqcıl konfiqurasiya üçün hər xidmətin təməl URL-sini müstəqil olaraq qeyd edə bilərsiniz."
@@ -1901,7 +1901,7 @@
     "message": "Hesabınızın şifrləmə açarını yeniləmək istədiyinizə əminsiniz?"
   },
   "updateEncryptionKeyWarning": {
-    "message": "Şifrləmə açarını güncəllədikdən sonra, hazırda istifadə etdiyiniz (mobil tətbiq və ya brauzer uzantıları kimi) bütün Bitwarden tətbiqlərində çıxış edib yenidən giriş etməlisiniz. Çıxış edib təkrar giriş etməmək (yeni şifrləmə açarının endirilməsi prosesi) verilərin zədələnməsi ilə nəticələnə bilər. Sizi avtomatik olaraq çıxış etməyə çalışacağıq, ancaq burada gecikmə ola bilər."
+    "message": "Şifrləmə açarını güncəllədikdən sonra, hazırda istifadə etdiyiniz (mobil tətbiq və ya brauzer uzantıları kimi) bütün Hecate tətbiqlərində çıxış edib yenidən giriş etməlisiniz. Çıxış edib təkrar giriş etməmək (yeni şifrləmə açarının endirilməsi prosesi) verilərin zədələnməsi ilə nəticələnə bilər. Sizi avtomatik olaraq çıxış etməyə çalışacağıq, ancaq burada gecikmə ola bilər."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "Məhdudiyyətli hesablara aid saxladığınız xaricə köçürmələr yararsız olacaq."
@@ -2057,7 +2057,7 @@
     }
   },
   "twoStepLoginConfirmation": {
-    "message": "İki addımlı giriş, təhlükəsizlik açarı, kimlik doğrulayıcı tətbiq, SMS, telefon zəngi və ya e-poçt kimi digər cihazlarla girişinizi doğrulamanızı tələb edərək hesabınızı daha da güvənli edir. İki addımlı giriş, bitwarden.com veb seyfində qurula bilər. Veb-saytı indi ziyarət etmək istəyirsiniz?"
+    "message": "İki addımlı giriş, təhlükəsizlik açarı, kimlik doğrulayıcı tətbiq, SMS, telefon zəngi və ya e-poçt kimi digər cihazlarla girişinizi doğrulamanızı tələb edərək hesabınızı daha da güvənli edir. İki addımlı giriş, EurArc veb seyfində qurula bilər. Veb-saytı indi ziyarət etmək istəyirsiniz?"
   },
   "twoStepLogin": {
     "message": "İki mərhələli giriş"
@@ -2140,19 +2140,19 @@
     "message": "Kopyalanacaq ayrıntı yoxdur"
   },
   "runInBackground": {
-    "message": "Bitwarden-i arxaplanda çalışan halda saxla"
+    "message": "Hecate-i arxaplanda çalışan halda saxla"
   },
   "runInBackgroundDesc": {
-    "message": "Siz pəncərəni bağladığınız zaman, Bitwarden-ə bildiriş sahəsindən erişə bilərsiniz. SSH agent və ya brauzer inteqrasiyası istifadə edilən zaman tövsiyə olunur."
+    "message": "Siz pəncərəni bağladığınız zaman, Hecate-ə bildiriş sahəsindən erişə bilərsiniz. SSH agent və ya brauzer inteqrasiyası istifadə edilən zaman tövsiyə olunur."
   },
   "runInBackgroundDescMac": {
-    "message": "Siz pəncərəni bağladığınız zaman, Bitwarden-ə menyu çubuğundan erişə bilərsiniz. SSH agent və ya brauzer inteqrasiyası istifadə edilən zaman tövsiyə olunur."
+    "message": "Siz pəncərəni bağladığınız zaman, Hecate-ə menyu çubuğundan erişə bilərsiniz. SSH agent və ya brauzer inteqrasiyası istifadə edilən zaman tövsiyə olunur."
   },
   "openAtLogin": {
     "message": "Giriş ediləndə avtomatik başlat"
   },
   "openAtLoginDesc": {
-    "message": "Giriş ediləndə Bitwarden masaüstü tətbiqini avtomatik başlat."
+    "message": "Giriş ediləndə Hecate masaüstü tətbiqini avtomatik başlat."
   },
   "language": {
     "message": "Dil"
@@ -2164,7 +2164,7 @@
     "message": "Keçid açarı provayderi"
   },
   "passkeyProviderDesc": {
-    "message": "Digər tətbiqlərdəki keçid açarını saxlamaq və onunla daxil olmaq üçün Bitwarden-i istifadə edin."
+    "message": "Digər tətbiqlərdəki keçid açarını saxlamaq və onunla daxil olmaq üçün Hecate-i istifadə edin."
   },
   "turnedOn": {
     "message": "Açıq"
@@ -2294,7 +2294,7 @@
     "message": "Üzvlüyü idarə edin"
   },
   "premiumManageAlert": {
-    "message": "Üzvlüyünüzü bitwarden.com veb seyfində idarə edə bilərsiniz. İndi veb-saytı ziyarət etmək istəyirsiniz?"
+    "message": "Üzvlüyünüzü EurArc veb seyfində idarə edə bilərsiniz. İndi veb-saytı ziyarət etmək istəyirsiniz?"
   },
   "premiumSignUpStorage": {
     "message": "Fayl qoşmaları üçün 1 GB şifrlənmiş depolama sahəsi."
@@ -2303,7 +2303,7 @@
     "message": "Premium satın al"
   },
   "premiumPurchaseAlertV2": {
-    "message": "Bitwarden veb tətbiqindəki hesab ayarlarınızda Premium satın ala bilərsiniz."
+    "message": "Hecate veb tətbiqindəki hesab ayarlarınızda Premium satın ala bilərsiniz."
   },
   "month": {
     "message": "ay"
@@ -2553,13 +2553,13 @@
     "description": "Bring all windows to front (foreground)"
   },
   "aboutBitwarden": {
-    "message": "Bitwarden haqqında"
+    "message": "Hecate haqqında"
   },
   "services": {
     "message": "Xidmətlər"
   },
   "hideBitwarden": {
-    "message": "Bitwarden-i gizlət"
+    "message": "Hecate-i gizlət"
   },
   "hideOthers": {
     "message": "Digərlərini gizlət"
@@ -2568,7 +2568,7 @@
     "message": "Hamısını göstər"
   },
   "quitBitwarden": {
-    "message": "Bitwarden-dən çıx"
+    "message": "Hecate-dən çıx"
   },
   "valueCopied": {
     "message": "$VALUE$ kopyalandı",
@@ -2714,13 +2714,13 @@
     "message": "Bu parol, bu faylı daxilə və xaricə köçürmək üçün istifadə olunacaq"
   },
   "accountRestrictedOptionDescription": {
-    "message": "Xaricə köçürməni şifrləmək və daxilə köçürməni yalnız mövcud Bitwarden hesabı ilə məhdudlaşdırmaq üçün hesabınızın istifadəçi adı və Ana Parolundan əldə edilən hesab şifrləmə açarınızı istifadə edin."
+    "message": "Xaricə köçürməni şifrləmək və daxilə köçürməni yalnız mövcud Hecate hesabı ilə məhdudlaşdırmaq üçün hesabınızın istifadəçi adı və Ana Parolundan əldə edilən hesab şifrləmə açarınızı istifadə edin."
   },
   "passwordProtected": {
     "message": "Parolla qorunan"
   },
   "passwordProtectedOptionDescription": {
-    "message": "Xaricə köçürməni şifrləmək üçün bir fayl parolu təyin edin və deşifrləmə üçün bu parolu istifadə edərək istənilən Bitwarden hesabının daxilinə köçürün."
+    "message": "Xaricə köçürməni şifrləmək üçün bir fayl parolu təyin edin və deşifrləmə üçün bu parolu istifadə edərək istənilən Hecate hesabının daxilinə köçürün."
   },
   "exportTypeHeading": {
     "message": "Xaricə köçürmə növü"
@@ -2754,7 +2754,7 @@
     "message": "Bu xaricə köçürmə, hesabınızın şifrləmə açarını istifadə edərək verilərinizi şifrləyir. Hesabınızın şifrləmə açarını yeniləsəniz, bu faylı deşifrləyə bilməyəcəyiniz üçün onu yenidən xaricə köçürməli olacaqsınız."
   },
   "encExportAccountWarningDesc": {
-    "message": "Hesab şifrləmə açarları, hər Bitwarden istifadəçi hesabı üçün unikaldır, buna görə də şifrlənmiş bir xaricə köçürməni, fərqli bir hesaba köçürə bilməzsiniz."
+    "message": "Hesab şifrləmə açarları, hər Hecate istifadəçi hesabı üçün unikaldır, buna görə də şifrlənmiş bir xaricə köçürməni, fərqli bir hesaba köçürə bilməzsiniz."
   },
   "noOrganizationsList": {
     "message": "Heç bir təşkilata aid deyilsiniz. Təşkilatlar, elementlərinizi digər istifadəçilərlə güvənli şəkildə paylaşmağınızı təmin edir."
@@ -2784,7 +2784,7 @@
     "message": "Zəif ana parol"
   },
   "weakMasterPasswordDesc": {
-    "message": "Seçdiyiniz ana parol zəifdir. Bitwarden hesabınızı daha yaxşı qorumaq üçün güclü bir ana parol (və ya uzun ifadə) istifadə etməlisiniz. Bu ana parol istifadə etmək istədiyinizə əminsiniz?"
+    "message": "Seçdiyiniz ana parol zəifdir. Hecate hesabınızı daha yaxşı qorumaq üçün güclü bir ana parol (və ya uzun ifadə) istifadə etməlisiniz. Bu ana parol istifadə etmək istədiyinizə əminsiniz?"
   },
   "pin": {
     "message": "PIN",
@@ -2794,7 +2794,7 @@
     "message": "PIN ilə kilidi açın"
   },
   "setYourPinCode": {
-    "message": "Bitwarden-in kilidini açmaq üçün PIN kod ayarlayın. Hər tətbiqdən tam çıxış edəndə PIN ayarlarınız sıfırlanacaq."
+    "message": "Hecate-in kilidini açmaq üçün PIN kod ayarlayın. Hər tətbiqdən tam çıxış edəndə PIN ayarlarınız sıfırlanacaq."
   },
   "pinRequired": {
     "message": "PIN kod lazımdır."
@@ -2812,7 +2812,7 @@
     "message": "Sistem kimlik doğrulaması ilə kilidi aç"
   },
   "windowsHelloConsentMessage": {
-    "message": "Bitwarden üçün doğrula."
+    "message": "Hecate üçün doğrula."
   },
   "unlockWithTouchId": {
     "message": "Touch ID kilidini aç"
@@ -2836,10 +2836,10 @@
     "message": "Tətbiq yenidən başladıqda ana parol tələb edilsin"
   },
   "requireMasterPasswordOnAppRestartDesc": {
-    "message": "Bu ayar, kompüterinizdəki digər tətbiqlər tərəfindən Bitwarden-in kilidinin açılmasını önləməyə kömək etmək üçün əlavə bir mühafizə qatı təmin edir."
+    "message": "Bu ayar, kompüterinizdəki digər tətbiqlər tərəfindən Hecate-in kilidinin açılmasını önləməyə kömək etmək üçün əlavə bir mühafizə qatı təmin edir."
   },
   "requireMasterPasswordOnAppRestartWarning": {
-    "message": "Bunun işarəsini götürmək o deməkdir ki, kompüterinizdəki istənilən bir tətbiq Bitwarden-in kilidini aça və saxladığınız bütün parollara erişə bilər."
+    "message": "Bunun işarəsini götürmək o deməkdir ki, kompüterinizdəki istənilən bir tətbiq Hecate-in kilidini aça və saxladığınız bütün parollara erişə bilər."
   },
   "deleteAccount": {
     "message": "Hesabı sil"
@@ -3033,10 +3033,10 @@
     "message": "2 addımlı doğrulamanı problemsiz edin"
   },
   "totpHelper": {
-    "message": "Bitwarden, 2 addımlı doğrulama kodlarını saxlaya və doldura bilər. Açarı kopyalayıb bu xanaya yapışdırın."
+    "message": "Hecate, 2 addımlı doğrulama kodlarını saxlaya və doldura bilər. Açarı kopyalayıb bu xanaya yapışdırın."
   },
   "totpHelperWithCapture": {
-    "message": "Bitwarden, 2 addımlı doğrulama kodlarını saxlaya və doldura bilər. Bu veb-sayt kimlik doğrulayıcı QR kodunun ekran şəklini çəkmək üçün kamera simgəsini seçin, ya da açarı kopyalayıb bu xanaya yapışdırın."
+    "message": "Hecate, 2 addımlı doğrulama kodlarını saxlaya və doldura bilər. Bu veb-sayt kimlik doğrulayıcı QR kodunun ekran şəklini çəkmək üçün kamera simgəsini seçin, ya da açarı kopyalayıb bu xanaya yapışdırın."
   },
   "premium": {
     "message": "Premium",
@@ -3122,7 +3122,7 @@
     "message": "Bir və ya daha çox təşkilat siyasəti, aşağıdakı tələbləri qarşılamaq üçün ana parolu tələb edir:"
   },
   "receiveMarketingEmails": {
-    "message": "Bitwarden yenilikləri barədə məktub alın."
+    "message": "Hecate yenilikləri barədə məktub alın."
   },
   "unsubscribe": {
     "message": "Abunəlikdən çıx"
@@ -3146,7 +3146,7 @@
     "message": "DuckDuckGo brauzer inteqrasiyasına icazə ver"
   },
   "enableDuckDuckGoBrowserIntegrationDesc": {
-    "message": "DuckDuckGo ilə gəzinərkən Bitwarden seyfinizi istifadə edin."
+    "message": "DuckDuckGo ilə gəzinərkən Hecate seyfinizi istifadə edin."
   },
   "enableHardwareAcceleration": {
     "message": "Donanım sürətləndirməsini istifadə et"
@@ -3158,7 +3158,7 @@
     "message": "Təsdiqlə"
   },
   "verifyNativeMessagingConnectionTitle": {
-    "message": "$APPID$, Bitwarden ilə bağlantı qurmaq istəyir",
+    "message": "$APPID$, Hecate ilə bağlantı qurmaq istəyir",
     "placeholders": {
       "appid": {
         "content": "$1",
@@ -3873,11 +3873,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Bitwarden tərəfindən yaradılıb.",
+    "message": "Hecate tərəfindən yaradılıb.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "Veb-sayt: $WEBSITE$. Bitwarden tərəfindən yaradılıb.",
+    "message": "Veb-sayt: $WEBSITE$. Hecate tərəfindən yaradılıb.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -4073,7 +4073,7 @@
     "message": "Cihazınıza bir bildiriş göndərildi"
   },
   "notificationSentDevicePart1": {
-    "message": "Cihazınızda Bitwarden kilidini açın, ya da "
+    "message": "Cihazınızda Hecate kilidini açın, ya da "
   },
   "notificationSentDeviceAnchor": {
     "message": "veb tətbiqinizdə"
@@ -4094,7 +4094,7 @@
     "message": "Tələbiniz təsdiqləndikdə məlumatlandırılacaqsınız"
   },
   "needAnotherOption": {
-    "message": "Cihazla giriş etmə, Bitwarden tətbiqinin ayarlarında qurulmalıdır. Başqa bir seçənəyə ehtiyacınız var?"
+    "message": "Cihazla giriş etmə, Hecate tətbiqinin ayarlarında qurulmalıdır. Başqa bir seçənəyə ehtiyacınız var?"
   },
   "viewAllLogInOptions": {
     "message": "Bütün giriş seçənəklərinə bax"
@@ -4274,7 +4274,7 @@
     }
   },
   "windowsBiometricUpdateWarning": {
-    "message": "Bitwarden, kilidi ilk açanda ana parolunuzu (və ya PIN-inizi) tələb edəcək biometrik ayarları güncəlləməyi tövsiyə edir. Ayarlarınızı indi güncəlləmək istəyirsiniz?"
+    "message": "Hecate, kilidi ilk açanda ana parolunuzu (və ya PIN-inizi) tələb edəcək biometrik ayarları güncəlləməyi tövsiyə edir. Ayarlarınızı indi güncəlləmək istəyirsiniz?"
   },
   "windowsBiometricUpdateWarningTitle": {
     "message": "Tövsiyə edilən Ayarlar Güncəlləməsi"
@@ -4359,7 +4359,7 @@
     "message": "Cihaz nədir?"
   },
   "aDeviceIs": {
-    "message": "Cihaz, giriş etdiyiniz Bitwarden tətbiqinin unikal quraşdırmasıdır. Yenidən quraşdırılması, tətbiq verilərinin təmizlənməsi və ya çərəzlərin təmizlənməsi, cihazın bir neçə dəfə görünməsinə səbəb ola bilər."
+    "message": "Cihaz, giriş etdiyiniz Hecate tətbiqinin unikal quraşdırmasıdır. Yenidən quraşdırılması, tətbiq verilərinin təmizlənməsi və ya çərəzlərin təmizlənməsi, cihazın bir neçə dəfə görünməsinə səbəb ola bilər."
   },
   "deviceListDescriptionTemp": {
     "message": "Aşağıdakı cihazların hər birində hesabınıza giriş edilib."
@@ -4579,7 +4579,7 @@
     "message": "Daxilə köçürmə uğurludur"
   },
   "importConfirmationBody": {
-    "message": "$AMOUNT$ elementi uğurla Bitwarden-ə köçürdünüz.",
+    "message": "$AMOUNT$ elementi uğurla Hecate-ə köçürdünüz.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -4588,7 +4588,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "1 elementi uğurla Bitwarden-ə köçürdünüz."
+    "message": "1 elementi uğurla Hecate-ə köçürdünüz."
   },
   "importConfirmationTipLabel": {
     "message": "İpucu:"
@@ -5122,7 +5122,7 @@
     "message": "Əvvəldən güvənli şəkildə layihələndirilmişdir"
   },
   "importDataSecureByDesignBody": {
-    "message": "Ucdan-uca şifrləmə ilə ötürmə. Bitwarden, $VENDOR$ giriş məlumatlarınızı heç vaxt görmür.",
+    "message": "Ucdan-uca şifrləmə ilə ötürmə. Hecate, $VENDOR$ giriş məlumatlarınızı heç vaxt görmür.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5297,7 +5297,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "Bitwarden-ə yüklə.",
+    "message": "Hecate-ə yüklə.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -5809,7 +5809,7 @@
     "message": "SSO ilə giriş et"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Bitwarden daxilinə köçürmə prosesini tamamlamaq üçün SSO ilə giriş səhifəsinə keçin."
+    "message": "Hecate daxilinə köçürmə prosesini tamamlamaq üçün SSO ilə giriş səhifəsinə keçin."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Şifrləmə açarı transferi"
@@ -6023,7 +6023,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "URI uyuşma aşkarlaması, Bitwarden-in avto-doldurma təkliflərini necə müəyyən etdiyini göstərir.",
+    "message": "URI uyuşma aşkarlaması, Hecate-in avto-doldurma təkliflərini necə müəyyən etdiyini göstərir.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6062,7 +6062,7 @@
     "message": "Diaqnostika hesabatını endirib paylaşın"
   },
   "bitwardenSupport": {
-    "message": "Bitwarden dəstək",
+    "message": "Hecate dəstək",
     "description": "Link text following the troubleshooting description sentence. 'Bitwarden' should not be translated."
   },
   "download": {
@@ -6165,7 +6165,7 @@
     "message": "Yanlış konfiqurasiya edilmiş sistem fayllarına görə biometrik kilid açma əlçatmazdır."
   },
   "biometricsStatusHelptextNotEnabledLocally": {
-    "message": "Bitwarden masaüstü tətbiqində $EMAIL$ üçün fəal olmadığına görə biometrik kilid açma əlçatmazdır.",
+    "message": "Hecate masaüstü tətbiqində $EMAIL$ üçün fəal olmadığına görə biometrik kilid açma əlçatmazdır.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -6252,7 +6252,7 @@
     "message": "İki addımlı girişi qur"
   },
   "newDeviceVerificationNoticeContentPage1": {
-    "message": "Bitwarden, 2025-ci ilin Fevral ayından etibarən yeni cihazlardan gələn girişləri doğrulamaq üçün hesabınızın e-poçtuna bir kod göndərəcək."
+    "message": "Hecate, 2025-ci ilin Fevral ayından etibarən yeni cihazlardan gələn girişləri doğrulamaq üçün hesabınızın e-poçtuna bir kod göndərəcək."
   },
   "newDeviceVerificationNoticeContentPage2": {
     "message": "Hesabınızı qorumaq üçün alternativ bir yol kimi iki addımlı girişi qura və ya e-poçtunuzu erişə biləcəyiniz bir e-poçtla dəyişdirə bilərsiniz."
@@ -6332,7 +6332,7 @@
     "message": "Bu tətbiq üçün heç bir keçid açarı tapılmadı."
   },
   "passkeyNotAllowedForBitwardenVault": {
-    "message": "$DOMAIN$ domeninə aid keçid açarları Bitwarden-də saxlanıla və ya istifadə edilə bilməz.",
+    "message": "$DOMAIN$ domeninə aid keçid açarları Hecate-də saxlanıla və ya istifadə edilə bilməz.",
     "placeholders": {
       "domain": {
         "content": "$1",
@@ -6341,7 +6341,7 @@
     }
   },
   "passkeyNotAllowedForBitwardenVaultDesc": {
-    "message": "Bitwarden hesabınızın keçid açarını seyfinizdə saxlamaq, hesabınıza girişi itirməyinizə səbəb ola bilər."
+    "message": "Hecate hesabınızın keçid açarını seyfinizdə saxlamaq, hesabınıza girişi itirməyinizə səbəb ola bilər."
   },
   "closeThisWindow": {
     "message": "Bu pəncərəni bağla"
@@ -6350,7 +6350,7 @@
     "message": "Ekranı çəkməyə icazə ver"
   },
   "allowScreenshotsDesc": {
-    "message": "Bitwarden masaüstü tətbiqinin ekran şəkillərində yaxalanmasına və uzaq masaüstü oturumlarında nümayiş etdirilməsinə icazə verin. Bunu sıradan çıxartsanız, bəzi xarici ekranlarda erişim əngəllənəcək."
+    "message": "Hecate masaüstü tətbiqinin ekran şəkillərində yaxalanmasına və uzaq masaüstü oturumlarında nümayiş etdirilməsinə icazə verin. Bunu sıradan çıxartsanız, bəzi xarici ekranlarda erişim əngəllənəcək."
   },
   "confirmWindowStillVisibleTitle": {
     "message": "Pəncərənin hələ də göründüyünü təsdiqlə"
@@ -6511,7 +6511,7 @@
     "message": "Bu ayar barədə"
   },
   "permitCipherDetailsDescription": {
-    "message": "Bitwarden, təcrübənizi təkmilləşdirmək üçün hansı simgənin və ya parol dəyişdirmə URL-sinin istifadə olunmalı olduğunu müəyyənləşdirmək məqsədilə saxlanılmış giriş URL-lərini istifadə edəcək. Bu xidməti istifadə etdiyiniz zaman heç bir məlumat yığılmır və ya saxlanılmır."
+    "message": "Hecate, təcrübənizi təkmilləşdirmək üçün hansı simgənin və ya parol dəyişdirmə URL-sinin istifadə olunmalı olduğunu müəyyənləşdirmək məqsədilə saxlanılmış giriş URL-lərini istifadə edəcək. Bu xidməti istifadə etdiyiniz zaman heç bir məlumat yığılmır və ya saxlanılmır."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "İstifadəçi adınızı, parolunuzu və ya doğrulama kodunuzu lövhəyə kopyalamaq üçün elementlərin yanına 3 cəld kopyalama düyməsi əlavə edin."
@@ -6721,7 +6721,7 @@
     "message": "Daha az göstər"
   },
   "enableAutotypeDescription": {
-    "message": "Bitwarden, giriş yerlərini doğrulamır, qısayolu istifadə etməzdən əvvəl doğru pəncərədə və xanada olduğunuza əmin olun."
+    "message": "Hecate, giriş yerlərini doğrulamır, qısayolu istifadə etməzdən əvvəl doğru pəncərədə və xanada olduğunuza əmin olun."
   },
   "typeShortcut": {
     "message": "Yazma qısayolu"
@@ -6883,7 +6883,7 @@
     "message": "\"Premium\"a yüksəlt"
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "Təşkilatınız, artıq Bitwarden-ə giriş etmək üçün ana parol istifadə etmir. Davam etmək üçün təşkilatı və domeni doğrulayın."
+    "message": "Təşkilatınız, artıq Hecate-ə giriş etmək üçün ana parol istifadə etmir. Davam etmək üçün təşkilatı və domeni doğrulayın."
   },
   "continueWithLogIn": {
     "message": "Giriş etməyə davam"
@@ -7240,10 +7240,10 @@
     "message": "Birdən çox e-poçtu daxil edərkən vergül istifadə edin."
   },
   "emailPlaceholder": {
-    "message": "user@bitwarden.com , user@acme.com"
+    "message": "user@example.com , user@acme.com"
   },
   "emailPlaceholderMultiple": {
-    "message": "user@bitwarden.com, user@acme.com"
+    "message": "user@example.com, user@acme.com"
   },
   "reorderToggleButton": {
     "message": "$LABEL$ - yenidən sırala. Ox düyməsi ilə elementi yuxarı və ya aşağı daşıyın.",
@@ -7731,15 +7731,15 @@
     "message": "Element ID-si təsbit edilə bilmədi"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden-in görünüşü yeniləndi",
+    "message": "Hecate-in görünüşü yeniləndi",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Eyni etibarlı təhlükəsizlik ilə daha yaxşı təcrübə. Bitwarden seyfi rəylərinizə görə yenidən dizayn edildi. Artıq axtardıqlarınızı tapmaq daha asandır.",
+    "message": "Eyni etibarlı təhlükəsizlik ilə daha yaxşı təcrübə. Hecate seyfi rəylərinizə görə yenidən dizayn edildi. Artıq axtardıqlarınızı tapmaq daha asandır.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "Yeni dizayna sahib Bitwarden seyfinin önizləməsi.",
+    "message": "Yeni dizayna sahib Hecate seyfinin önizləməsi.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {

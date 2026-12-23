@@ -504,7 +504,7 @@ describe("UnlockSettingsSectionComponent", () => {
 
           if (dialogResult) {
             expect(platformUtilsService.launchUri).toHaveBeenCalledWith(
-              "https://bitwarden.com/help/biometrics/",
+              "https://eurarc.invalid/hecate/help/biometrics/",
             );
           } else {
             expect(platformUtilsService.launchUri).not.toHaveBeenCalled();

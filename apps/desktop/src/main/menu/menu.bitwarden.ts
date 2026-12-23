@@ -12,8 +12,8 @@ import { IMenubarMenu } from "./menubar";
 
 // AKA: "FirstMenu" or "MacMenu" - the first menu that shows on all macOs apps
 export class BitwardenMenu extends FirstMenu implements IMenubarMenu {
-  readonly id: string = "bitwarden";
-  readonly label: string = "Bitwarden";
+  readonly id: string = "hecate";
+  readonly label: string = "Hecate";
 
   get items(): MenuItemConstructorOptions[] {
     const items = [this.aboutBitwarden, this.checkForUpdates];

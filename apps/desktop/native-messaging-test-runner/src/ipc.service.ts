@@ -250,7 +250,7 @@ function selectProxyPath(): string {
   }
 
   // On MacOS, try the release build (sandboxed)
-  const macReleaseProxyPath = `/Applications/Bitwarden.app/Contents/MacOS/desktop_proxy${proxyExtension}`;
+  const macReleaseProxyPath = `/Applications/Hecate.app/Contents/MacOS/desktop_proxy${proxyExtension}`;
   if (process.platform === "darwin" && fs.existsSync(macReleaseProxyPath)) {
     return macReleaseProxyPath;
   }

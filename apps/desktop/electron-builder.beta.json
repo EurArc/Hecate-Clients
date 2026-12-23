@@ -1,13 +1,13 @@
 {
   "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
   "extraMetadata": {
-    "name": "bitwarden-beta",
-    "productName": "Bitwarden Beta"
+    "name": "hecate-beta",
+    "productName": "Hecate Beta"
   },
-  "productName": "Bitwarden Beta",
-  "appId": "com.bitwarden.beta.desktop",
+  "productName": "Hecate Beta",
+  "appId": "eu.eurarc.hecate.beta.desktop",
   "buildDependenciesFromSource": true,
-  "copyright": "Copyright © 2015-2026 Bitwarden Inc.",
+  "copyright": "Copyright © 2026 EurArc. Based on software © 2015-2026 Bitwarden Inc.",
   "directories": {
     "buildResources": "resources",
     "output": "dist",
@@ -28,7 +28,7 @@
   "generateUpdatesFilesForAllChannels": true,
   "publish": {
     "provider": "generic",
-    "url": "https://artifacts.bitwarden.com/desktop"
+    "url": "https://eurarc.invalid/hecate/updates/desktop"
   },
   "mac": {
     "electronUpdaterCompatibility": ">=0.0.1",
@@ -39,7 +39,7 @@
     "entitlements": "resources/entitlements.mac.beta.plist",
     "entitlementsInherit": "resources/entitlements.mac.inherit.plist",
     "extendInfo": {
-      "BitwardenAppGroupIdentifier": "LTZ2PFU5D6.com.bitwarden.beta.desktop",
+      "HecateAppGroupIdentifier": "EURARCTEAM.eu.eurarc.hecate.beta.desktop",
       "ITSAppUsesNonExemptEncryption": false,
       "CFBundleLocalizations": [
         "en",
@@ -72,7 +72,7 @@
       ],
       "CFBundleDevelopmentRegion": "en"
     },
-    "provisioningProfile": "bitwarden_beta_desktop_developer_id.provisionprofile",
+    "provisioningProfile": "hecate_beta_desktop_developer_id.provisionprofile",
     "icon": "icon.beta.icns",
     "singleArchFiles": "node_modules/@bitwarden/desktop-napi/desktop_napi.darwin-*.node",
     "x64ArchFiles": "{**/desktop_napi.darwin-*.node,**/bufferutil/**/darwin-*/*.node}",
@@ -93,7 +93,7 @@
       "Frameworks/Electron Framework.framework/(Electron Framework|Libraries|Resources|Versions/Current)/.*"
     ],
     "target": ["dmg", "zip"],
-    "artifactName": "Bitwarden-${version}-${arch}-mac.${ext}"
+    "artifactName": "Hecate-${version}-${arch}-mac.${ext}"
   },
   "dmg": {
     "icon": "dmg.beta.icns",
@@ -116,7 +116,7 @@
       "width": 540,
       "height": 380
     },
-    "artifactName": "Bitwarden-${version}-${arch}.${ext}"
+    "artifactName": "Hecate-${version}-${arch}.${ext}"
   },
   "win": {
     "electronUpdaterCompatibility": ">=0.0.1",
@@ -125,7 +125,7 @@
     "signExts": [".dll", ".node"],
     "signtoolOptions": {
       "sign": "./sign.js",
-      "publisherName": "Bitwarden Inc."
+      "publisherName": "EurArc"
     },
     "extraFiles": [
       {
@@ -133,12 +133,12 @@
         "to": "desktop_proxy.exe"
       },
       {
-        "from": "desktop_native/dist/bitwarden_chromium_import_helper.win32-${arch}.exe",
-        "to": "bitwarden_chromium_import_helper.exe"
+        "from": "desktop_native/dist/hecate_chromium_import_helper.win32-${arch}.exe",
+        "to": "hecate_chromium_import_helper.exe"
       },
       {
         "from": "desktop_native/dist/windows_plugin_authenticator.win32-${arch}.exe",
-        "to": "bitwarden_plugin_authenticator.exe"
+        "to": "hecate_plugin_authenticator.exe"
       }
     ],
     "extraResources": [
@@ -160,24 +160,24 @@
     "oneClick": false,
     "perMachine": false,
     "allowToChangeInstallationDirectory": false,
-    "artifactName": "Bitwarden-Beta-Installer-${version}.${ext}",
+    "artifactName": "Hecate-Beta-Installer-${version}.${ext}",
     "uninstallDisplayName": "${productName}",
     "deleteAppDataOnUninstall": true,
     "include": "installer.nsh"
   },
   "portable": {
-    "artifactName": "Bitwarden-Beta-Portable-${version}.${ext}"
+    "artifactName": "Hecate-Beta-Portable-${version}.${ext}"
   },
   "appx": {
-    "artifactName": "Bitwarden-Beta-${version}-${arch}.${ext}",
-    "backgroundColor": "#175DDC",
+    "artifactName": "Hecate-Beta-${version}-${arch}.${ext}",
+    "backgroundColor": "#0b3b40",
     "customExtensionsPath": "../custom-appx-extensions.beta.xml",
     "minVersion": "10.0.14393.0",
     "maxVersionTested": "10.0.26100.0",
     "applicationId": "BitwardenBeta",
-    "identityName": "8bitSolutionsLLC.BitwardenBeta",
-    "publisher": "CN=14D52771-DE3C-4886-B8BF-825BA7690418",
-    "publisherDisplayName": "Bitwarden Inc",
+    "identityName": "EurArc.HecateBeta",
+    "publisher": "CN=EurArc",
+    "publisherDisplayName": "EurArc",
     "languages": [
       "en-US",
       "af",
@@ -245,8 +245,8 @@
   },
   "protocols": [
     {
-      "name": "Bitwarden",
-      "schemes": ["bitwarden"]
+      "name": "Hecate",
+      "schemes": ["hecate"]
     }
   ]
 }

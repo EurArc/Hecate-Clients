@@ -4,7 +4,7 @@
 //
 // Required environment:
 //   ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY  App Store Connect API key (PEM contents)
-//   BUNDLE_ID     App bundle identifier, e.g. com.bitwarden.desktop
+//   BUNDLE_ID     App bundle identifier, e.g. eu.eurarc.hecate.desktop
 //   APP_VERSION   Marketing version, e.g. 2026.11.1
 //   BUILD_NUMBER  Build number, e.g. 76147 or 76147.1
 //   WHATS_NEW     TestFlight "What to Test" text

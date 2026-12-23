@@ -1,12 +1,12 @@
 {
   "appLogoLabel": {
-    "message": "Logo Bitwarden"
+    "message": "Logo EurArc Hecate"
   },
   "bitwarden": {
-    "message": "Bitwarden"
+    "message": "EurArc Hecate"
   },
   "bitwardenBeta": {
-    "message": "Bitwarden Beta",
+    "message": "Hecate Beta",
     "description": "Product name for the beta channel; shown in the tray tooltip and About dialog"
   },
   "filters": {
@@ -742,10 +742,10 @@
     "message": "Povoliť agenta SSH"
   },
   "enableSshAgentDesc": {
-    "message": "Povolí agentovi SSH podpisovať požiadavky SSH priamo z vášho trezoru Bitwarden."
+    "message": "Povolí agentovi SSH podpisovať požiadavky SSH priamo z vášho trezoru Hecate."
   },
   "enableSshAgentHelp": {
-    "message": "Agent SSH je služba určená pre vývojárov, ktorá vám umožňuje podpisovať požiadavky SSH priamo z vášho trezora Bitwarden."
+    "message": "Agent SSH je služba určená pre vývojárov, ktorá vám umožňuje podpisovať požiadavky SSH priamo z vášho trezora Hecate."
   },
   "sshAgentPromptBehavior": {
     "message": "Pri používaní agenta SSH žiadať o autorizáciu"
@@ -775,7 +775,7 @@
     "message": "Synchronizácia s prehliadačom"
   },
   "acquireCookieSpeedbumpContent": {
-    "message": "Ak sa chcete pripojiť na $VAULTURL$, musíte synchronizovať predvolený prehliadač s aplikáciou Bitwarden. Po synchronizácii prehliadača budete presmerovaní späť do tejto aplikácie.",
+    "message": "Ak sa chcete pripojiť na $VAULTURL$, musíte synchronizovať predvolený prehliadač s aplikáciou Hecate. Po synchronizácii prehliadača budete presmerovaní späť do tejto aplikácie.",
     "description": "A speedbump message (dialog) shown when the user needs to sync with the browser to acquire an SSO cookie.",
     "placeholders": {
       "vaultUrl": {
@@ -797,10 +797,10 @@
     "message": "Chyba dešifrovania"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Bitwarden nedokázal dešifrovať nižšie uvedenú položku v trezore. Obráťte sa na zákaznícku podporu Bitwarden a uveďte nižšie uvedené ID položky, aby sa zistilo, či je možné ju obnoviť."
+    "message": "Hecate nedokázal dešifrovať nižšie uvedenú položku v trezore. Obráťte sa na zákaznícku podporu Hecate a uveďte nižšie uvedené ID položky, aby sa zistilo, či je možné ju obnoviť."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Bitwarden nedokázal dešifrovať nižšie uvedené položky v trezore. Obráťte sa na zákaznícku podporu Bitwarden a uveďte nižšie uvedené ID položiek, aby sa zistilo, či je možné ich obnoviť."
+    "message": "Hecate nedokázal dešifrovať nižšie uvedené položky v trezore. Obráťte sa na zákaznícku podporu Hecate a uveďte nižšie uvedené ID položiek, aby sa zistilo, či je možné ich obnoviť."
   },
   "itemId": {
     "message": "ID položky",
@@ -953,7 +953,7 @@
     "message": "Overovací kľúč"
   },
   "authenticatorKeyDescription": {
-    "message": "Bitwarden ukladá kľúče overovateľa, takže sú v bezpečí aj v prípade straty alebo krádeže vášho zariadenia. S verziou Prémium získate integrovanú funkciu generovania kódov TOTP."
+    "message": "Hecate ukladá kľúče overovateľa, takže sú v bezpečí aj v prípade straty alebo krádeže vášho zariadenia. S verziou Prémium získate integrovanú funkciu generovania kódov TOTP."
   },
   "deleteAuthenticatorKey": {
     "message": "Odstrániť kľúč overovateľa"
@@ -1509,7 +1509,7 @@
     "message": "Vytvoriť účet"
   },
   "newToBitwarden": {
-    "message": "Ste noví na Bitwardene?"
+    "message": "Ste noví na Hecatee?"
   },
   "setAStrongPassword": {
     "message": "Nastavte silné heslo"
@@ -1521,7 +1521,7 @@
     "message": "Prihlásiť sa"
   },
   "loginPageEmailEntryScreenTitle": {
-    "message": "Prihlásenie do Bitwardenu"
+    "message": "Prihlásenie do Hecateu"
   },
   "enterTheCodeSentToYourEmail": {
     "message": "Zadajte kód zaslaný na váš e-mail"
@@ -1679,7 +1679,7 @@
     "message": "Neočakávaná chyba"
   },
   "closeThisBitwardenWindow": {
-    "message": "Zatvorte toto okno Bitwardenu a skúste to znova."
+    "message": "Zatvorte toto okno Hecateu a skúste to znova."
   },
   "itemInformation": {
     "message": "Informácie o položke"
@@ -1753,7 +1753,7 @@
     "message": "Overovacia aplikácia"
   },
   "authenticatorAppDescV2": {
-    "message": "Zadajte kód vygenerovaný overovacou aplikáciou akou je napríklad Bitwarden Authenticator.",
+    "message": "Zadajte kód vygenerovaný overovacou aplikáciou akou je napríklad Hecate Authenticator.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -1810,7 +1810,7 @@
     "message": "Prostredie s vlastným hostingom"
   },
   "selfHostedBaseUrlHint": {
-    "message": "Zadajte základnú URL adresu lokálne hosťovanej inštalácie Bitwarden. Napríklad: https://bitwarden.company.com"
+    "message": "Zadajte základnú URL adresu lokálne hosťovanej inštalácie Hecate. Napríklad: https://hecate.example.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "Pre rozšírenú konfiguráciu môžete zadať základnú adresu URL každej služby nezávisle."
@@ -1901,7 +1901,7 @@
     "message": "Naozaj chcete rotovať šifrovací kľúč k účtu?"
   },
   "updateEncryptionKeyWarning": {
-    "message": "Po aktualizácii šifrovacieho kľúča budete požiadaný o opätovné prihlásenie sa do všetkých aplikácií Bitwardenu, ktoré momentálne používate (napríklad mobilné aplikácie, alebo rozšírenia v prehliadači). Ak sa opätovne neodhlásite (stiahnu sa nové šifrovacie kľúče), mohlo by to viesť k poškodeniu uložených údajov. Pokúsime sa vás odhlásiť automaticky, ale môže to chvíľu trvať."
+    "message": "Po aktualizácii šifrovacieho kľúča budete požiadaný o opätovné prihlásenie sa do všetkých aplikácií Hecateu, ktoré momentálne používate (napríklad mobilné aplikácie, alebo rozšírenia v prehliadači). Ak sa opätovne neodhlásite (stiahnu sa nové šifrovacie kľúče), mohlo by to viesť k poškodeniu uložených údajov. Pokúsime sa vás odhlásiť automaticky, ale môže to chvíľu trvať."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "Všetky exporty s obmedzeným prístupom, ktoré ste uložili, sa stanú neplatnými."
@@ -2057,7 +2057,7 @@
     }
   },
   "twoStepLoginConfirmation": {
-    "message": "Dvojstupňové prihlásenie zvyšuje bezpečnosť vášho účtu tým, že vyžaduje overenie prihlásenia pomocou iného zariadenia, napríklad bezpečnostného kľúča, overovacej aplikácie, SMS, telefonického hovoru alebo e-mailu. Dvojstupňové prihlásenie môžete nastaviť na bitwarden.com. Chcete stránku navštíviť teraz?"
+    "message": "Dvojstupňové prihlásenie zvyšuje bezpečnosť vášho účtu tým, že vyžaduje overenie prihlásenia pomocou iného zariadenia, napríklad bezpečnostného kľúča, overovacej aplikácie, SMS, telefonického hovoru alebo e-mailu. Dvojstupňové prihlásenie môžete nastaviť na EurArc. Chcete stránku navštíviť teraz?"
   },
   "twoStepLogin": {
     "message": "Dvojstupňové prihlásenie"
@@ -2140,19 +2140,19 @@
     "message": "Žiadne podrobnosti na kopírovanie"
   },
   "runInBackground": {
-    "message": "Ponechať Bitwarden bežať na pozadí"
+    "message": "Ponechať Hecate bežať na pozadí"
   },
   "runInBackgroundDesc": {
-    "message": "Po zatvorení okna je Bitwarden dostupný z panela úloh. Odporúča sa pri používaní agenta SSH alebo integrácie s prehliadačom."
+    "message": "Po zatvorení okna je Hecate dostupný z panela úloh. Odporúča sa pri používaní agenta SSH alebo integrácie s prehliadačom."
   },
   "runInBackgroundDescMac": {
-    "message": "Po zatvorení okna je Bitwarden dostupný z lišty. Odporúča sa pri používaní agenta SSH alebo integrácie s prehliadačom."
+    "message": "Po zatvorení okna je Hecate dostupný z lišty. Odporúča sa pri používaní agenta SSH alebo integrácie s prehliadačom."
   },
   "openAtLogin": {
     "message": "Automaticky spustiť po prihlásení"
   },
   "openAtLoginDesc": {
-    "message": "Po prihlásení automaticky spustí aplikáciu Bitwarden Desktop."
+    "message": "Po prihlásení automaticky spustí aplikáciu Hecate Desktop."
   },
   "language": {
     "message": "Jazyk"
@@ -2164,7 +2164,7 @@
     "message": "Poskytovateľ prístupových kľúčov"
   },
   "passkeyProviderDesc": {
-    "message": "Použite Bitwarden na ukladanie a prihlásenie sa pomocou prístupových kľúčov v iných aplikáciách."
+    "message": "Použite Hecate na ukladanie a prihlásenie sa pomocou prístupových kľúčov v iných aplikáciách."
   },
   "turnedOn": {
     "message": "Zapnuté"
@@ -2294,7 +2294,7 @@
     "message": "Spravovať členstvo"
   },
   "premiumManageAlert": {
-    "message": "Svoje členstvo môžete spravovať vo webovom trezore bitwarden.com. Chcete navštíviť túto stránku teraz?"
+    "message": "Svoje členstvo môžete spravovať vo webovom trezore EurArc. Chcete navštíviť túto stránku teraz?"
   },
   "premiumSignUpStorage": {
     "message": "1 GB šifrovaného úložiska."
@@ -2303,7 +2303,7 @@
     "message": "Zakúpiť Prémium"
   },
   "premiumPurchaseAlertV2": {
-    "message": "Prémiové členstvo si môžete zakúpiť v nastaveniach svojho účtu vo webovej aplikácii Bitwarden."
+    "message": "Prémiové členstvo si môžete zakúpiť v nastaveniach svojho účtu vo webovej aplikácii Hecate."
   },
   "month": {
     "message": "mesiac"
@@ -2553,13 +2553,13 @@
     "description": "Bring all windows to front (foreground)"
   },
   "aboutBitwarden": {
-    "message": "O Bitwarden"
+    "message": "O Hecate"
   },
   "services": {
     "message": "Služby"
   },
   "hideBitwarden": {
-    "message": "Skryť Bitwarden"
+    "message": "Skryť Hecate"
   },
   "hideOthers": {
     "message": "Skryť ostatné"
@@ -2568,7 +2568,7 @@
     "message": "Zobraziť všetky"
   },
   "quitBitwarden": {
-    "message": "Ukončiť Bitwarden"
+    "message": "Ukončiť Hecate"
   },
   "valueCopied": {
     "message": "$VALUE$ skopírované",
@@ -2714,13 +2714,13 @@
     "message": "Toto heslo sa použije na export a import tohto súboru"
   },
   "accountRestrictedOptionDescription": {
-    "message": "Na zašifrovanie exportu a obmedzenie importu len na aktuálny účet Bitwarden použite šifrovací kľúč účtu odvodený z používateľského mena a hlavného hesla účtu."
+    "message": "Na zašifrovanie exportu a obmedzenie importu len na aktuálny účet Hecate použite šifrovací kľúč účtu odvodený z používateľského mena a hlavného hesla účtu."
   },
   "passwordProtected": {
     "message": "Chránené heslom"
   },
   "passwordProtectedOptionDescription": {
-    "message": "Nastavte heslo súboru na zašifrovanie exportu a importujte ho do akéhokoľvek účtu Bitwarden pomocou hesla na dešifrovanie."
+    "message": "Nastavte heslo súboru na zašifrovanie exportu a importujte ho do akéhokoľvek účtu Hecate pomocou hesla na dešifrovanie."
   },
   "exportTypeHeading": {
     "message": "Typ exportu"
@@ -2754,7 +2754,7 @@
     "message": "Tento export zašifruje vaše údaje pomocou šifrovacieho kľúča vášho účtu. Ak niekedy budete rotovať šifrovací kľúč svojho účtu, mali by ste exportovať znova, pretože nebudete môcť dešifrovať tento exportovaný súbor."
   },
   "encExportAccountWarningDesc": {
-    "message": "Šifrovacie kľúče účtu sú jedinečné pre každý používateľský účet Bitwarden, takže nemôžete importovať šifrovaný export do iného účtu."
+    "message": "Šifrovacie kľúče účtu sú jedinečné pre každý používateľský účet Hecate, takže nemôžete importovať šifrovaný export do iného účtu."
   },
   "noOrganizationsList": {
     "message": "Nie ste členom žiadnej organizácie. Organizácie umožňujú bezpečne zdieľať položky s ostatnými používateľmi."
@@ -2784,7 +2784,7 @@
     "message": "Slabé hlavné heslo"
   },
   "weakMasterPasswordDesc": {
-    "message": "Hlavné heslo, ktoré ste zadali, je slabé. Mali by ste použiť silné heslo (alebo frázu), aby ste spoľahlivo ochránili váš Bitwarden účet. Naozaj chcete použiť toto heslo?"
+    "message": "Hlavné heslo, ktoré ste zadali, je slabé. Mali by ste použiť silné heslo (alebo frázu), aby ste spoľahlivo ochránili váš Hecate účet. Naozaj chcete použiť toto heslo?"
   },
   "pin": {
     "message": "PIN",
@@ -2794,7 +2794,7 @@
     "message": "Odomknúť pomocou PIN"
   },
   "setYourPinCode": {
-    "message": "Nastaviť PIN kód na odomknutie Bitwarden. Nastavenie PIN sa vynuluje, ak úplne odhlásite z aplikácie."
+    "message": "Nastaviť PIN kód na odomknutie Hecate. Nastavenie PIN sa vynuluje, ak úplne odhlásite z aplikácie."
   },
   "pinRequired": {
     "message": "PIN kód je povinný."
@@ -2812,7 +2812,7 @@
     "message": "Odomknúť systémovým overením"
   },
   "windowsHelloConsentMessage": {
-    "message": "Overiť sa pre Bitwarden."
+    "message": "Overiť sa pre Hecate."
   },
   "unlockWithTouchId": {
     "message": "Odomknúť s Touch ID"
@@ -2836,10 +2836,10 @@
     "message": "Pri reštarte aplikácie vyžadovať hlavné heslo"
   },
   "requireMasterPasswordOnAppRestartDesc": {
-    "message": "Toto nastavenie poskytuje dodatočnú úroveň ochrany tým, že zabraňuje iným aplikáciám vo vašom počítači odomknúť Bitwarden."
+    "message": "Toto nastavenie poskytuje dodatočnú úroveň ochrany tým, že zabraňuje iným aplikáciám vo vašom počítači odomknúť Hecate."
   },
   "requireMasterPasswordOnAppRestartWarning": {
-    "message": "Ak túto možnosť odznačíte, znamená to, že akákoľvek aplikácia vo vašom počítači môže odomknúť Bitwarden a získať prístup ku všetkým vašim uloženým heslám."
+    "message": "Ak túto možnosť odznačíte, znamená to, že akákoľvek aplikácia vo vašom počítači môže odomknúť Hecate a získať prístup ku všetkým vašim uloženým heslám."
   },
   "deleteAccount": {
     "message": "Odstrániť účet"
@@ -3033,10 +3033,10 @@
     "message": "Spravte dvojstupňové overenie bezproblémovým"
   },
   "totpHelper": {
-    "message": "Bitwarden umožňuje uložiť a vyplniť kódy dvojstupňového overenia. Skopírujte a vložte kľúč do tohto poľa."
+    "message": "Hecate umožňuje uložiť a vyplniť kódy dvojstupňového overenia. Skopírujte a vložte kľúč do tohto poľa."
   },
   "totpHelperWithCapture": {
-    "message": "Bitwarden umožňuje uložiť a vyplniť kódy dvojstupňového overenia. Vyberte ikonu fotoaparátu a zosnímajte obrazovku QR kódu overovacej aplikácie tejto webovej stránky alebo skopírujte a vložte kľúč do tohto poľa."
+    "message": "Hecate umožňuje uložiť a vyplniť kódy dvojstupňového overenia. Vyberte ikonu fotoaparátu a zosnímajte obrazovku QR kódu overovacej aplikácie tejto webovej stránky alebo skopírujte a vložte kľúč do tohto poľa."
   },
   "premium": {
     "message": "Prémium",
@@ -3122,7 +3122,7 @@
     "message": "Jedno alebo viac pravidiel organizácie požadujú, aby hlavné heslo spĺňalo nasledujúce požiadavky:"
   },
   "receiveMarketingEmails": {
-    "message": "Dostávať aktualizácie od Bitwardenu do e-mailovej schránky."
+    "message": "Dostávať aktualizácie od Hecateu do e-mailovej schránky."
   },
   "unsubscribe": {
     "message": "Odhlásiť sa z odberu"
@@ -3146,7 +3146,7 @@
     "message": "Povoliť integráciu prehliadača DuckDuckGo"
   },
   "enableDuckDuckGoBrowserIntegrationDesc": {
-    "message": "Používajte svoj trezor v Bitwardene pri prehliadaní pomocou DuckDuckGo."
+    "message": "Používajte svoj trezor v Hecatee pri prehliadaní pomocou DuckDuckGo."
   },
   "enableHardwareAcceleration": {
     "message": "Použiť hardvérové zrýchlenie"
@@ -3158,7 +3158,7 @@
     "message": "Schváliť"
   },
   "verifyNativeMessagingConnectionTitle": {
-    "message": "$APPID$ sa chce pripojiť k Bitwardenu",
+    "message": "$APPID$ sa chce pripojiť k Hecateu",
     "placeholders": {
       "appid": {
         "content": "$1",
@@ -3873,11 +3873,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Vygenerované Bitwardenom.",
+    "message": "Vygenerované Hecateom.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "Webstránka: $WEBSITE$. Vygenerované Bitwardenon.",
+    "message": "Webstránka: $WEBSITE$. Vygenerované Hecateon.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -4073,7 +4073,7 @@
     "message": "Do vášho zariadenia bolo odoslané upozornenie"
   },
   "notificationSentDevicePart1": {
-    "message": "Odomknúť Bitwarden vo svojom zariadení alebo vo "
+    "message": "Odomknúť Hecate vo svojom zariadení alebo vo "
   },
   "notificationSentDeviceAnchor": {
     "message": "webovej aplikácii"
@@ -4094,7 +4094,7 @@
     "message": "Po schválení žiadosti budete informovaní"
   },
   "needAnotherOption": {
-    "message": "Prihlásenie pomocou zariadenia musí byť nastavené v nastaveniach aplikácie Bitwarden. Potrebujete inú možnosť?"
+    "message": "Prihlásenie pomocou zariadenia musí byť nastavené v nastaveniach aplikácie Hecate. Potrebujete inú možnosť?"
   },
   "viewAllLogInOptions": {
     "message": "Zobraziť všetky možnosti prihlásenia"
@@ -4274,7 +4274,7 @@
     }
   },
   "windowsBiometricUpdateWarning": {
-    "message": "Bitwarden odporúča aktualizovať biometrické nastavenia tak, aby sa pri prvom odomknutí vyžadovalo hlavné heslo (alebo PIN). Chcete teraz aktualizovať svoje nastavenia?"
+    "message": "Hecate odporúča aktualizovať biometrické nastavenia tak, aby sa pri prvom odomknutí vyžadovalo hlavné heslo (alebo PIN). Chcete teraz aktualizovať svoje nastavenia?"
   },
   "windowsBiometricUpdateWarningTitle": {
     "message": "Odporúčaná aktualizácia nastavenia"
@@ -4359,7 +4359,7 @@
     "message": "Čo je zariadenie?"
   },
   "aDeviceIs": {
-    "message": "Zariadenie je konkrétna inštalácia aplikácie Bitwarden, do ktorej ste sa prihlásili. Preinštalovanie, vymazanie údajov aplikácie alebo vymazanie súborov cookie môže spôsobiť, že sa zariadenie zobrazí viackrát."
+    "message": "Zariadenie je konkrétna inštalácia aplikácie Hecate, do ktorej ste sa prihlásili. Preinštalovanie, vymazanie údajov aplikácie alebo vymazanie súborov cookie môže spôsobiť, že sa zariadenie zobrazí viackrát."
   },
   "deviceListDescriptionTemp": {
     "message": "Váš účet bol prihlásený do každého zariadenia uvedeného nižšie."
@@ -4579,7 +4579,7 @@
     "message": "Import prebehol úspešne"
   },
   "importConfirmationBody": {
-    "message": "Do Bitwardenu ste úspešne importovali položky: $AMOUNT$.",
+    "message": "Do Hecateu ste úspešne importovali položky: $AMOUNT$.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -4588,7 +4588,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "Do Bitwardenu ste úspešne importovali 1 položku."
+    "message": "Do Hecateu ste úspešne importovali 1 položku."
   },
   "importConfirmationTipLabel": {
     "message": "Tip:"
@@ -5122,7 +5122,7 @@
     "message": "Bezpečnosť už v návrhu"
   },
   "importDataSecureByDesignBody": {
-    "message": "Odovzdávanie údajov je šifrované end-to-end. Bitwarden nikdy nevidí vaše prihlasovacie údaje z $VENDOR$.",
+    "message": "Odovzdávanie údajov je šifrované end-to-end. Hecate nikdy nevidí vaše prihlasovacie údaje z $VENDOR$.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5297,7 +5297,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "sem do Bitwardenu.",
+    "message": "sem do Hecateu.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -5809,7 +5809,7 @@
     "message": "Prihlásiť sa cez SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Prepnite sa na prihlasovaciu stránku SSO a dokončite import do Bitwardenu."
+    "message": "Prepnite sa na prihlasovaciu stránku SSO a dokončite import do Hecateu."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Prenos šifrovacieho kľúča"
@@ -6023,7 +6023,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "Zisťovanie zhody URI je spôsob, akým Bitwarden identifikuje návrhy na automatické vypĺňanie.",
+    "message": "Zisťovanie zhody URI je spôsob, akým Hecate identifikuje návrhy na automatické vypĺňanie.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6062,7 +6062,7 @@
     "message": "Stiahnite si diagnostickú správu, a potom ju zdieľajte s"
   },
   "bitwardenSupport": {
-    "message": "podporou Bitwardenu",
+    "message": "podporou Hecateu",
     "description": "Link text following the troubleshooting description sentence. 'Bitwarden' should not be translated."
   },
   "download": {
@@ -6165,7 +6165,7 @@
     "message": "Odomykanie biometrickými údajmi je nedostupné v dôsledku zle nastavených systémových súborov."
   },
   "biometricsStatusHelptextNotEnabledLocally": {
-    "message": "Odomykanie biometrickými údajmi je nedostupné pretože nie je povolené pre $EMAIL$ v aplikácii Bitwarden pre desktop.",
+    "message": "Odomykanie biometrickými údajmi je nedostupné pretože nie je povolené pre $EMAIL$ v aplikácii Hecate pre desktop.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -6252,7 +6252,7 @@
     "message": "Nastaviť dvojstupňové prihlásenie"
   },
   "newDeviceVerificationNoticeContentPage1": {
-    "message": "Bitwarden vám od februára 2025 pošle na e-mail vášho účtu kód na overenie prihlásenia z nových zariadení."
+    "message": "Hecate vám od februára 2025 pošle na e-mail vášho účtu kód na overenie prihlásenia z nových zariadení."
   },
   "newDeviceVerificationNoticeContentPage2": {
     "message": "Ako alternatívny spôsob ochrany svojho účtu môžete nastaviť dvojstupňové prihlásenie alebo zmeniť e-mail na taký, ku ktorému máte prístup."
@@ -6332,7 +6332,7 @@
     "message": "Pre túto aplikáciu neboli nájdené žiadne prístupové kľúče."
   },
   "passkeyNotAllowedForBitwardenVault": {
-    "message": "Prístupové kľúče pre $DOMAIN$ nie je možné uložiť ani použiť v Bitwardene.",
+    "message": "Prístupové kľúče pre $DOMAIN$ nie je možné uložiť ani použiť v Hecatee.",
     "placeholders": {
       "domain": {
         "content": "$1",
@@ -6341,7 +6341,7 @@
     }
   },
   "passkeyNotAllowedForBitwardenVaultDesc": {
-    "message": "Uloženie prístupového kľúča pre váš účet Bitwarden vo vašom trezore vám môže zablokovať prístup k vášmu účtu."
+    "message": "Uloženie prístupového kľúča pre váš účet Hecate vo vašom trezore vám môže zablokovať prístup k vášmu účtu."
   },
   "closeThisWindow": {
     "message": "Zatvoriť toto okno"
@@ -6350,7 +6350,7 @@
     "message": "Povoliť snímanie obrazovky"
   },
   "allowScreenshotsDesc": {
-    "message": "Umožní zachytenie Bitwardenu na snímkach obrazovky a jej zobrazenie v reláciách vzdialenej plochy. Zakázanie tejto funkcie zabráni prístupu na niektoré externé displeje."
+    "message": "Umožní zachytenie Hecateu na snímkach obrazovky a jej zobrazenie v reláciách vzdialenej plochy. Zakázanie tejto funkcie zabráni prístupu na niektoré externé displeje."
   },
   "confirmWindowStillVisibleTitle": {
     "message": "Potvrdiť viditeľnosť okna"
@@ -6511,7 +6511,7 @@
     "message": "O tomto nastavení"
   },
   "permitCipherDetailsDescription": {
-    "message": "Bitwarden použije uložené prihlasovacie URI na určenie ikony alebo adresy URL na zmenu hesla, ktoré by sa mali použiť na zlepšenie vášho zážitku. Pri používaní tejto služby sa nezbierajú ani neukladajú žiadne informácie."
+    "message": "Hecate použije uložené prihlasovacie URI na určenie ikony alebo adresy URL na zmenu hesla, ktoré by sa mali použiť na zlepšenie vášho zážitku. Pri používaní tejto služby sa nezbierajú ani neukladajú žiadne informácie."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "Vedľa položiek pridá 3 tlačidlá na rýchle kopírovanie, pomocou ktorých môžete skopírovať používateľské meno, heslo alebo overovací kód do schránky."
@@ -6721,7 +6721,7 @@
     "message": "Zobraziť menej"
   },
   "enableAutotypeDescription": {
-    "message": "Bitwarden neoveruje miesto stupu, pred použitím skratky sa uistite, že ste v správnom okne a poli."
+    "message": "Hecate neoveruje miesto stupu, pred použitím skratky sa uistite, že ste v správnom okne a poli."
   },
   "typeShortcut": {
     "message": "Zadajte klávesovú skratku"
@@ -6883,7 +6883,7 @@
     "message": "Upgradovať na Prémium"
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "Vaša organizácia už nepoužíva hlavné heslá na prihlásenie do Bitwardenu. Ak chcete pokračovať, overte organizáciu a doménu."
+    "message": "Vaša organizácia už nepoužíva hlavné heslá na prihlásenie do Hecateu. Ak chcete pokračovať, overte organizáciu a doménu."
   },
   "continueWithLogIn": {
     "message": "Pokračujte prihlásením"
@@ -7240,10 +7240,10 @@
     "message": "Zadajte viacero e-mailových adries oddelených čiarkou."
   },
   "emailPlaceholder": {
-    "message": "pouzivate@bitwarden.com, pouzivatel@acme.com"
+    "message": "pouzivate@EurArc, pouzivatel@acme.com"
   },
   "emailPlaceholderMultiple": {
-    "message": "pouzivatel@bitwarden.com, pouzivatel@acme.com"
+    "message": "pouzivatel@EurArc, pouzivatel@acme.com"
   },
   "reorderToggleButton": {
     "message": "Zmeniť poradie $LABEL$. Na presun položky hore alebo dole použite klávesy so šípkami.",
@@ -7731,15 +7731,15 @@
     "message": "Nepodarilo sa zistiť ID položky"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden má nový vzhľad",
+    "message": "Hecate má nový vzhľad",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Lepší používateľský zážitok, rovnaká spoľahlivá bezpečnosť. Trezor Bitwarden bol na základe vašich pripomienok prepracovaný, takže v ňom ľahšie nájdete, čo hľadáte, a všetko funguje tak, ako by ste očakávali.",
+    "message": "Lepší používateľský zážitok, rovnaká spoľahlivá bezpečnosť. Trezor Hecate bol na základe vašich pripomienok prepracovaný, takže v ňom ľahšie nájdete, čo hľadáte, a všetko funguje tak, ako by ste očakávali.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "Ukážka prepracovaného trezoru Bitwarden.",
+    "message": "Ukážka prepracovaného trezoru Hecate.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {

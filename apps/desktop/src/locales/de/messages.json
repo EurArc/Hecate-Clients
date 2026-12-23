@@ -1,12 +1,12 @@
 {
   "appLogoLabel": {
-    "message": "Bitwarden-Logo"
+    "message": "EurArc Hecate-Logo"
   },
   "bitwarden": {
-    "message": "Bitwarden"
+    "message": "EurArc Hecate"
   },
   "bitwardenBeta": {
-    "message": "Bitwarden-Beta",
+    "message": "Hecate-Beta",
     "description": "Product name for the beta channel; shown in the tray tooltip and About dialog"
   },
   "filters": {
@@ -742,10 +742,10 @@
     "message": "SSH-Agent aktivieren"
   },
   "enableSshAgentDesc": {
-    "message": "Aktiviere den SSH-Agenten, um SSH-Anfragen direkt aus deinem Bitwarden-Tresor aus zu signieren."
+    "message": "Aktiviere den SSH-Agenten, um SSH-Anfragen direkt aus deinem Hecate-Tresor aus zu signieren."
   },
   "enableSshAgentHelp": {
-    "message": "Der SSH-Agent ist ein Dienst, der sich an Entwickler richtet, mit dem du SSH-Anfragen direkt aus deinem Bitwarden-Tresor aus signieren kannst."
+    "message": "Der SSH-Agent ist ein Dienst, der sich an Entwickler richtet, mit dem du SSH-Anfragen direkt aus deinem Hecate-Tresor aus signieren kannst."
   },
   "sshAgentPromptBehavior": {
     "message": "Bei der Verwendung des SSH-Agenten nach einer Autorisierung fragen"
@@ -775,7 +775,7 @@
     "message": "Mit Browser synchronisieren"
   },
   "acquireCookieSpeedbumpContent": {
-    "message": "Um dich mit $VAULTURL$ zu verbinden, musst du deinen Standardbrowser mit der Bitwarden-App synchronisieren. Sobald die Synchronisierung abgeschlossen ist, wirst du zurück zu dieser App geleitet.",
+    "message": "Um dich mit $VAULTURL$ zu verbinden, musst du deinen Standardbrowser mit der Hecate-App synchronisieren. Sobald die Synchronisierung abgeschlossen ist, wirst du zurück zu dieser App geleitet.",
     "description": "A speedbump message (dialog) shown when the user needs to sync with the browser to acquire an SSO cookie.",
     "placeholders": {
       "vaultUrl": {
@@ -797,10 +797,10 @@
     "message": "Entschlüsselungsfehler"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Bitwarden konnte den unten aufgeführten Tresor-Eintrag nicht entschlüsseln. Wende dich an den Bitwarden-Kundensupport und gib die unten aufgeführte Eintrag-ID an, um zu prüfen, ob diese wiederhergestellt werden kann."
+    "message": "Hecate konnte den unten aufgeführten Tresor-Eintrag nicht entschlüsseln. Wende dich an den Hecate-Kundensupport und gib die unten aufgeführte Eintrag-ID an, um zu prüfen, ob diese wiederhergestellt werden kann."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Bitwarden konnte die unten aufgeführten Tresor-Einträge nicht entschlüsseln. Wende dich an den Bitwarden-Kundensupport und gib die unten aufgeführten Eintrags-IDs an, um zu prüfen, ob diese wiederhergestellt werden können."
+    "message": "Hecate konnte die unten aufgeführten Tresor-Einträge nicht entschlüsseln. Wende dich an den Hecate-Kundensupport und gib die unten aufgeführten Eintrags-IDs an, um zu prüfen, ob diese wiederhergestellt werden können."
   },
   "itemId": {
     "message": "Eintrag-ID",
@@ -953,7 +953,7 @@
     "message": "Authenticator-Schlüssel"
   },
   "authenticatorKeyDescription": {
-    "message": "Bitwarden speichert Authenticator-Schlüssel, sodass diese auch bei Verlust oder Diebstahl deines Geräts sicher sind. Mit Premium steht dir eine integrierte TOTP-Code-Generierung zu Verfügung."
+    "message": "Hecate speichert Authenticator-Schlüssel, sodass diese auch bei Verlust oder Diebstahl deines Geräts sicher sind. Mit Premium steht dir eine integrierte TOTP-Code-Generierung zu Verfügung."
   },
   "deleteAuthenticatorKey": {
     "message": "Authenticator-Schlüssel löschen"
@@ -1509,7 +1509,7 @@
     "message": "Konto erstellen"
   },
   "newToBitwarden": {
-    "message": "Neu bei Bitwarden?"
+    "message": "Neu bei Hecate?"
   },
   "setAStrongPassword": {
     "message": "Lege ein starkes Passwort fest"
@@ -1521,7 +1521,7 @@
     "message": "Anmelden"
   },
   "loginPageEmailEntryScreenTitle": {
-    "message": "Bei Bitwarden anmelden"
+    "message": "Bei Hecate anmelden"
   },
   "enterTheCodeSentToYourEmail": {
     "message": "Gib den an deine E-Mail-Adresse gesendeten Code ein"
@@ -1679,7 +1679,7 @@
     "message": "Unerwarteter Fehler"
   },
   "closeThisBitwardenWindow": {
-    "message": "Schließe dieses Bitwarden-Fenster und versuche es erneut."
+    "message": "Schließe dieses Hecate-Fenster und versuche es erneut."
   },
   "itemInformation": {
     "message": "Eintragsinformationen"
@@ -1753,7 +1753,7 @@
     "message": "Authenticator App"
   },
   "authenticatorAppDescV2": {
-    "message": "Gib einen Code ein, der von einer Authentifizierungs-App wie dem Bitwarden Authenticator generiert wurde.",
+    "message": "Gib einen Code ein, der von einer Authentifizierungs-App wie dem Hecate Authenticator generiert wurde.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -1810,7 +1810,7 @@
     "message": "Selbst gehostete Umgebung"
   },
   "selfHostedBaseUrlHint": {
-    "message": "Gib die Basis-URL deiner vor Ort gehosteten Bitwarden-Installation an. Beispiel: https://bitwarden.company.com"
+    "message": "Gib die Basis-URL deiner vor Ort gehosteten Hecate-Installation an. Beispiel: https://hecate.example.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "Für eine erweiterte Konfiguration kannst du die Basis-URL jedes Dienstes unabhängig voneinander angeben."
@@ -1901,7 +1901,7 @@
     "message": "Bist du sicher, dass du deinen Verschlüsselungsschlüssel erneuern möchtest?"
   },
   "updateEncryptionKeyWarning": {
-    "message": "Nach der Aktualisierung deines Verschlüsselungsschlüssels musst du dich bei allen Bitwarden-Anwendungen, die du momentan benutzt, erneut anmelden (wie z.B. die mobile App oder die Browser-Erweiterungen). Fehler bei Ab- und Anmeldung (die deinen neuen Verschlüsselungsschlüssel herunterlädt) könnte zu einer Beschädigung der Daten führen. Wir werden versuchen dich automatisch abzumelden, was jedoch verzögert geschehen kann."
+    "message": "Nach der Aktualisierung deines Verschlüsselungsschlüssels musst du dich bei allen Hecate-Anwendungen, die du momentan benutzt, erneut anmelden (wie z.B. die mobile App oder die Browser-Erweiterungen). Fehler bei Ab- und Anmeldung (die deinen neuen Verschlüsselungsschlüssel herunterlädt) könnte zu einer Beschädigung der Daten führen. Wir werden versuchen dich automatisch abzumelden, was jedoch verzögert geschehen kann."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "Alle von dir gespeicherten Exporte mit Konto-Beschränkungen werden ungültig."
@@ -2057,7 +2057,7 @@
     }
   },
   "twoStepLoginConfirmation": {
-    "message": "Mit der Zwei-Faktor-Authentifizierung wird dein Konto zusätzlich abgesichert, da jede Anmeldung mit einem anderen Gerät wie einem Sicherheitsschlüssel, einer Authentifizierungs-App, einer SMS, einem Anruf oder einer E-Mail verifiziert werden muss. Die Zwei-Faktor-Authentifizierung kann im bitwarden.com Web-Tresor aktiviert werden. Möchtest du die Website jetzt öffnen?"
+    "message": "Mit der Zwei-Faktor-Authentifizierung wird dein Konto zusätzlich abgesichert, da jede Anmeldung mit einem anderen Gerät wie einem Sicherheitsschlüssel, einer Authentifizierungs-App, einer SMS, einem Anruf oder einer E-Mail verifiziert werden muss. Die Zwei-Faktor-Authentifizierung kann im EurArc Web-Tresor aktiviert werden. Möchtest du die Website jetzt öffnen?"
   },
   "twoStepLogin": {
     "message": "Zwei-Faktor-Authentifizierung"
@@ -2140,19 +2140,19 @@
     "message": "Keine Details zum Kopieren"
   },
   "runInBackground": {
-    "message": "Bitwarden im Hintergrund laufen lassen"
+    "message": "Hecate im Hintergrund laufen lassen"
   },
   "runInBackgroundDesc": {
-    "message": "Wenn du das Fenster schließt, kannst du Bitwarden über den Infobereich aufrufen. Dies wird empfohlen, wenn du den SSH-Agenten oder die Browser-Integration verwendest."
+    "message": "Wenn du das Fenster schließt, kannst du Hecate über den Infobereich aufrufen. Dies wird empfohlen, wenn du den SSH-Agenten oder die Browser-Integration verwendest."
   },
   "runInBackgroundDescMac": {
-    "message": "Wenn du das Fenster schließt, kannst du Bitwarden über die Menüleiste aufrufen. Dies wird empfohlen, wenn du den SSH-Agenten oder die Browser-Integration verwendest."
+    "message": "Wenn du das Fenster schließt, kannst du Hecate über die Menüleiste aufrufen. Dies wird empfohlen, wenn du den SSH-Agenten oder die Browser-Integration verwendest."
   },
   "openAtLogin": {
     "message": "Automatisch bei der Anmeldung starten"
   },
   "openAtLoginDesc": {
-    "message": "Die Bitwarden Desktop-Anwendung automatisch bei der Anmeldung starten."
+    "message": "Die Hecate Desktop-Anwendung automatisch bei der Anmeldung starten."
   },
   "language": {
     "message": "Sprache"
@@ -2164,7 +2164,7 @@
     "message": "Passkey-Anbieter"
   },
   "passkeyProviderDesc": {
-    "message": "Verwende Bitwarden, um Passkeys zu speichern und dich damit in anderen Apps anzumelden."
+    "message": "Verwende Hecate, um Passkeys zu speichern und dich damit in anderen Apps anzumelden."
   },
   "turnedOn": {
     "message": "Ein"
@@ -2213,7 +2213,7 @@
     "message": "Neu starten, um zu aktualisieren"
   },
   "restartToUpdateDesc": {
-    "message": "Version $VERSION_NUM$ steht zur Installation bereit. Du musst Bitwarden neustarten, um die Installation abzuschließen. Möchtest du jetzt neustarten und updaten?",
+    "message": "Version $VERSION_NUM$ steht zur Installation bereit. Du musst Hecate neustarten, um die Installation abzuschließen. Möchtest du jetzt neustarten und updaten?",
     "placeholders": {
       "version_num": {
         "content": "$1",
@@ -2294,7 +2294,7 @@
     "message": "Mitgliedschaft verwalten"
   },
   "premiumManageAlert": {
-    "message": "Du kannst deine Mitgliedschaft im bitwarden.com Webtresor verwalten. Möchtest du die Seite jetzt aufrufen?"
+    "message": "Du kannst deine Mitgliedschaft im EurArc Webtresor verwalten. Möchtest du die Seite jetzt aufrufen?"
   },
   "premiumSignUpStorage": {
     "message": "1 GB verschlüsselter Speicherplatz für Dateianhänge."
@@ -2303,7 +2303,7 @@
     "message": "Premium-Mitgliedschaft kaufen"
   },
   "premiumPurchaseAlertV2": {
-    "message": "Du kannst Premium über deine Kontoeinstellungen in der Bitwarden Web-App kaufen."
+    "message": "Du kannst Premium über deine Kontoeinstellungen in der Hecate Web-App kaufen."
   },
   "month": {
     "message": "Monat"
@@ -2553,13 +2553,13 @@
     "description": "Bring all windows to front (foreground)"
   },
   "aboutBitwarden": {
-    "message": "Über Bitwarden"
+    "message": "Über Hecate"
   },
   "services": {
     "message": "Dienste"
   },
   "hideBitwarden": {
-    "message": "Bitwarden ausblenden"
+    "message": "Hecate ausblenden"
   },
   "hideOthers": {
     "message": "Andere ausblenden"
@@ -2568,7 +2568,7 @@
     "message": "Alles anzeigen"
   },
   "quitBitwarden": {
-    "message": "Bitwarden beenden"
+    "message": "Hecate beenden"
   },
   "valueCopied": {
     "message": "$VALUE$ kopiert",
@@ -2714,13 +2714,13 @@
     "message": "Dieses Passwort wird zum Exportieren und Importieren dieser Datei verwendet"
   },
   "accountRestrictedOptionDescription": {
-    "message": "Verwende den Verschlüsselungsschlüssel deines Kontos, abgeleitet vom Benutzernamen und Master-Passwort, um den Export zu verschlüsseln und den Import auf das aktuelle Bitwarden-Konto zu beschränken."
+    "message": "Verwende den Verschlüsselungsschlüssel deines Kontos, abgeleitet vom Benutzernamen und Master-Passwort, um den Export zu verschlüsseln und den Import auf das aktuelle Hecate-Konto zu beschränken."
   },
   "passwordProtected": {
     "message": "Passwortgeschützt"
   },
   "passwordProtectedOptionDescription": {
-    "message": "Lege ein Dateipasswort fest, um den Export zu verschlüsseln und importiere ihn in ein beliebiges Bitwarden-Konto, wobei das Passwort zum Entschlüsseln genutzt wird."
+    "message": "Lege ein Dateipasswort fest, um den Export zu verschlüsseln und importiere ihn in ein beliebiges Hecate-Konto, wobei das Passwort zum Entschlüsseln genutzt wird."
   },
   "exportTypeHeading": {
     "message": "Exporttyp"
@@ -2754,7 +2754,7 @@
     "message": "Dieser Export verschlüsselt deine Daten mit dem Verschlüsselungscode deines Kontos. Falls du deinen Verschlüsselungscode erneuerst, solltest du den Export erneut durchführen, da du die zuvor erstellte Datei ansonsten nicht mehr entschlüsseln kannst."
   },
   "encExportAccountWarningDesc": {
-    "message": "Die Verschlüsselungscodes eines Kontos sind für jedes Bitwarden-Benutzerkonto einzigartig, deshalb kannst du keinen verschlüsselten Export in ein anderes Konto importieren."
+    "message": "Die Verschlüsselungscodes eines Kontos sind für jedes Hecate-Benutzerkonto einzigartig, deshalb kannst du keinen verschlüsselten Export in ein anderes Konto importieren."
   },
   "noOrganizationsList": {
     "message": "Du bist kein Mitglied einer Organisation. Organisationen erlauben es dir Passwörter sicher mit anderen Nutzern zu teilen."
@@ -2784,7 +2784,7 @@
     "message": "Schwaches Master-Passwort"
   },
   "weakMasterPasswordDesc": {
-    "message": "Das Master-Passwort, das du gewählt hast, ist schwach. Du solltest ein starkes Master-Passwort (oder eine Passphrase) auswählen, um dein Bitwarden-Konto richtig zu schützen. Bist du sicher, dass du dieses Master-Passwort verwenden willst?"
+    "message": "Das Master-Passwort, das du gewählt hast, ist schwach. Du solltest ein starkes Master-Passwort (oder eine Passphrase) auswählen, um dein Hecate-Konto richtig zu schützen. Bist du sicher, dass du dieses Master-Passwort verwenden willst?"
   },
   "pin": {
     "message": "PIN",
@@ -2794,7 +2794,7 @@
     "message": "Mit PIN-Code entsperren"
   },
   "setYourPinCode": {
-    "message": "Gebe deinen PIN-Code für das Entsperren von Bitwarden ein. Deine PIN-Einstellungen werden zurückgesetzt, wenn du dich vollständig von der Anwendung abmeldest."
+    "message": "Gebe deinen PIN-Code für das Entsperren von Hecate ein. Deine PIN-Einstellungen werden zurückgesetzt, wenn du dich vollständig von der Anwendung abmeldest."
   },
   "pinRequired": {
     "message": "PIN-Code ist erforderlich."
@@ -2812,7 +2812,7 @@
     "message": "Mit Systemauthentifizierung entsperren"
   },
   "windowsHelloConsentMessage": {
-    "message": "Für Bitwarden verifizieren."
+    "message": "Für Hecate verifizieren."
   },
   "unlockWithTouchId": {
     "message": "Mit Touch ID entsperren"
@@ -2836,10 +2836,10 @@
     "message": "Master-Passwort beim App-Neustart erfordern"
   },
   "requireMasterPasswordOnAppRestartDesc": {
-    "message": "Diese Einstellung bietet einen zusätzlichen Schutz, indem sie verhindert, dass andere Anwendungen auf deinem Computer Bitwarden entsperren können."
+    "message": "Diese Einstellung bietet einen zusätzlichen Schutz, indem sie verhindert, dass andere Anwendungen auf deinem Computer Hecate entsperren können."
   },
   "requireMasterPasswordOnAppRestartWarning": {
-    "message": "Durch das Deaktivieren dieser Option, kann jede beliebige Anwendung auf deinem Computer Bitwarden entsperren und auf alle deine gespeicherten Passwörter zugreifen."
+    "message": "Durch das Deaktivieren dieser Option, kann jede beliebige Anwendung auf deinem Computer Hecate entsperren und auf alle deine gespeicherten Passwörter zugreifen."
   },
   "deleteAccount": {
     "message": "Konto löschen"
@@ -3033,10 +3033,10 @@
     "message": "Zwei-Faktor-Authentifizierung nahtlos gestalten"
   },
   "totpHelper": {
-    "message": "Bitwarden kann Zwei-Faktor-Authentifizierungsscodes speichern und ausfüllen. Kopiere und füge den Schlüssel in dieses Feld ein."
+    "message": "Hecate kann Zwei-Faktor-Authentifizierungsscodes speichern und ausfüllen. Kopiere und füge den Schlüssel in dieses Feld ein."
   },
   "totpHelperWithCapture": {
-    "message": "Bitwarden kann Zwei-Faktor-Authentifizierungsscodes speichern und ausfüllen. Wähle das Kamerasymbol aus, um einen Screenshot des Authenticator-QR-Codes dieser Website zu machen oder kopiere und füge den Schlüssel in dieses Feld ein."
+    "message": "Hecate kann Zwei-Faktor-Authentifizierungsscodes speichern und ausfüllen. Wähle das Kamerasymbol aus, um einen Screenshot des Authenticator-QR-Codes dieser Website zu machen oder kopiere und füge den Schlüssel in dieses Feld ein."
   },
   "premium": {
     "message": "Premium",
@@ -3122,7 +3122,7 @@
     "message": "Eine oder mehrere Organisationsrichtlinien erfordern, dass dein Master-Passwort die folgenden Anforderungen erfüllt:"
   },
   "receiveMarketingEmails": {
-    "message": "Erhalte Neuigkeiten von Bitwarden in deinem Posteingang."
+    "message": "Erhalte Neuigkeiten von Hecate in deinem Posteingang."
   },
   "unsubscribe": {
     "message": "Deabonnieren"
@@ -3146,7 +3146,7 @@
     "message": "DuckDuckGo Browser-Integration erlauben"
   },
   "enableDuckDuckGoBrowserIntegrationDesc": {
-    "message": "Verwende deinen Bitwarden-Tresor, wenn du mit DuckDuckGo surfst."
+    "message": "Verwende deinen Hecate-Tresor, wenn du mit DuckDuckGo surfst."
   },
   "enableHardwareAcceleration": {
     "message": "Hardwarebeschleunigung verwenden"
@@ -3158,7 +3158,7 @@
     "message": "Genehmigen"
   },
   "verifyNativeMessagingConnectionTitle": {
-    "message": "$APPID$ möchte sich mit Bitwarden verbinden",
+    "message": "$APPID$ möchte sich mit Hecate verbinden",
     "placeholders": {
       "appid": {
         "content": "$1",
@@ -3873,11 +3873,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Von Bitwarden generiert.",
+    "message": "Von Hecate generiert.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "Website: $WEBSITE$. Von Bitwarden generiert.",
+    "message": "Website: $WEBSITE$. Von Hecate generiert.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -4073,7 +4073,7 @@
     "message": "Eine Benachrichtigung wurde an dein Gerät gesendet"
   },
   "notificationSentDevicePart1": {
-    "message": "Entsperre Bitwarden auf deinem Gerät oder mit der "
+    "message": "Entsperre Hecate auf deinem Gerät oder mit der "
   },
   "notificationSentDeviceAnchor": {
     "message": "Web-App"
@@ -4094,7 +4094,7 @@
     "message": "Du wirst benachrichtigt, sobald die Anfrage genehmigt wurde"
   },
   "needAnotherOption": {
-    "message": "Die Anmeldung über ein Gerät muss in den Einstellungen der Bitwarden App eingerichtet werden. Benötigst du eine andere Option?"
+    "message": "Die Anmeldung über ein Gerät muss in den Einstellungen der Hecate App eingerichtet werden. Benötigst du eine andere Option?"
   },
   "viewAllLogInOptions": {
     "message": "Alle Anmeldeoptionen anzeigen"
@@ -4274,7 +4274,7 @@
     }
   },
   "windowsBiometricUpdateWarning": {
-    "message": "Bitwarden empfiehlt, die Biometrie-Einstellungen zu aktualisieren, um beim ersten Entsperren dein Master-Passwort (oder deine PIN) zu verlangen. Möchtest du deine Einstellungen jetzt aktualisieren?"
+    "message": "Hecate empfiehlt, die Biometrie-Einstellungen zu aktualisieren, um beim ersten Entsperren dein Master-Passwort (oder deine PIN) zu verlangen. Möchtest du deine Einstellungen jetzt aktualisieren?"
   },
   "windowsBiometricUpdateWarningTitle": {
     "message": "Empfohlene Aktualisierung der Einstellungen"
@@ -4359,7 +4359,7 @@
     "message": "Was ist ein Gerät?"
   },
   "aDeviceIs": {
-    "message": "Ein Gerät ist eine einzigartige Installation der Bitwarden-App, in der du dich angemeldet hast. Eine Neuinstallation, das Löschen von App-Daten oder das Löschen von Cookies könnte dazu führen, dass ein Gerät mehrfach erscheint."
+    "message": "Ein Gerät ist eine einzigartige Installation der Hecate-App, in der du dich angemeldet hast. Eine Neuinstallation, das Löschen von App-Daten oder das Löschen von Cookies könnte dazu führen, dass ein Gerät mehrfach erscheint."
   },
   "deviceListDescriptionTemp": {
     "message": "Dein Konto wurde bei jedem der unten aufgeführten Geräte angemeldet."
@@ -4579,7 +4579,7 @@
     "message": "Import erfolgreich"
   },
   "importConfirmationBody": {
-    "message": "Du hast erfolgreich $AMOUNT$ Einträge in Bitwarden importiert.",
+    "message": "Du hast erfolgreich $AMOUNT$ Einträge in Hecate importiert.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -4588,7 +4588,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "Du hast erfolgreich 1 Eintrag in Bitwarden importiert."
+    "message": "Du hast erfolgreich 1 Eintrag in Hecate importiert."
   },
   "importConfirmationTipLabel": {
     "message": "Tipp:"
@@ -5122,7 +5122,7 @@
     "message": "Von Grund auf sicher"
   },
   "importDataSecureByDesignBody": {
-    "message": "Ende-zu-Ende verschlüsselte Übergabe. Bitwarden sieht zu keinem Zeitpunkt deine $VENDOR$-Zugangsdaten.",
+    "message": "Ende-zu-Ende verschlüsselte Übergabe. Hecate sieht zu keinem Zeitpunkt deine $VENDOR$-Zugangsdaten.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -5297,7 +5297,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "-Datei hier bei Bitwarden hoch.",
+    "message": "-Datei hier bei Hecate hoch.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -5809,7 +5809,7 @@
     "message": "Mit SSO anmelden"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Wechsel zur SSO-Anmeldeseite, um den Import in Bitwarden abzuschließen."
+    "message": "Wechsel zur SSO-Anmeldeseite, um den Import in Hecate abzuschließen."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Übertragung des Verschlüsselungsschlüssels"
@@ -6023,7 +6023,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "Die URI-Übereinstimmungserkennung ist die Methode, mit der Bitwarden Auto-Ausfüllen-Vorschläge erkennt.",
+    "message": "Die URI-Übereinstimmungserkennung ist die Methode, mit der Hecate Auto-Ausfüllen-Vorschläge erkennt.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -6062,7 +6062,7 @@
     "message": "Lade den Diagnosebericht herunter und sende ihn an den"
   },
   "bitwardenSupport": {
-    "message": "Bitwarden Support",
+    "message": "Hecate Support",
     "description": "Link text following the troubleshooting description sentence. 'Bitwarden' should not be translated."
   },
   "download": {
@@ -6165,7 +6165,7 @@
     "message": "Biometrisches Entsperren ist aufgrund falsch konfigurierter Systemdateien nicht verfügbar."
   },
   "biometricsStatusHelptextNotEnabledLocally": {
-    "message": "Biometrisches Entsperren ist nicht verfügbar, da es für $EMAIL$ in der Bitwarden Desktop-App nicht aktiviert ist.",
+    "message": "Biometrisches Entsperren ist nicht verfügbar, da es für $EMAIL$ in der Hecate Desktop-App nicht aktiviert ist.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -6252,7 +6252,7 @@
     "message": "Zwei-Faktor-Authentifizierung einrichten"
   },
   "newDeviceVerificationNoticeContentPage1": {
-    "message": "Ab Februar 2025 wird Bitwarden einen Code an deine Konto-E-Mail-Adresse senden, um Anmeldungen von neuen Geräten zu verifizieren."
+    "message": "Ab Februar 2025 wird Hecate einen Code an deine Konto-E-Mail-Adresse senden, um Anmeldungen von neuen Geräten zu verifizieren."
   },
   "newDeviceVerificationNoticeContentPage2": {
     "message": "Du kannst die Zwei-Faktor-Authentifizierung als eine alternative Methode einrichten, um dein Konto zu schützen, oder deine E-Mail-Adresse zu einer anderen ändern, auf die du zugreifen kannst."
@@ -6332,7 +6332,7 @@
     "message": "Keine Passkeys für diese Anwendung gefunden."
   },
   "passkeyNotAllowedForBitwardenVault": {
-    "message": "Passkeys für $DOMAIN$ können in Bitwarden weder gespeichert noch verwendet werden.",
+    "message": "Passkeys für $DOMAIN$ können in Hecate weder gespeichert noch verwendet werden.",
     "placeholders": {
       "domain": {
         "content": "$1",
@@ -6341,7 +6341,7 @@
     }
   },
   "passkeyNotAllowedForBitwardenVaultDesc": {
-    "message": "Wenn du den Passkey für deinem Bitwarden-Konto in deinem Tresor speicherst, kann dies dazu führen, dass du keinen Zugriff mehr auf dein Konto hast."
+    "message": "Wenn du den Passkey für deinem Hecate-Konto in deinem Tresor speicherst, kann dies dazu führen, dass du keinen Zugriff mehr auf dein Konto hast."
   },
   "closeThisWindow": {
     "message": "Dieses Fenster schließen"
@@ -6350,7 +6350,7 @@
     "message": "Bildschirmaufnahme erlauben"
   },
   "allowScreenshotsDesc": {
-    "message": "Erlaube der Bitwarden Desktop-Anwendung in Screenshots festgehalten und in Remote Desktop-Sitzungen angezeigt zu werden. Das Deaktivieren dieser Option verhindert den Zugriff über einige externe Monitore."
+    "message": "Erlaube der Hecate Desktop-Anwendung in Screenshots festgehalten und in Remote Desktop-Sitzungen angezeigt zu werden. Das Deaktivieren dieser Option verhindert den Zugriff über einige externe Monitore."
   },
   "confirmWindowStillVisibleTitle": {
     "message": "Bestätigungsfenster noch sichtbar"
@@ -6445,17 +6445,17 @@
     "message": "Passwörter schnell erstellen"
   },
   "generatorNudgeBodyOne": {
-    "message": "Generiere ganz einfach starke und einzigartige Passwörter, indem du auf den",
+    "message": "Generiere ganz einfach starke und einzigartige Passwörter mit einem Klick auf",
     "description": "Two part message",
     "example": "Easily create strong and unique passwords by clicking on {icon} to help you keep your logins secure."
   },
   "generatorNudgeBodyTwo": {
-    "message": ", um dir zu helfen, deine Zugangsdaten sicher zu halten.",
+    "message": ". So bleiben deine Zugangsdaten sicher.",
     "description": "Two part message",
     "example": "Easily create strong and unique passwords by clicking on {icon} to help you keep your logins secure."
   },
   "generatorNudgeBodyAria": {
-    "message": "Generiere ganz einfach starke und einzigartige Passwörter, indem du auf den \"Passwort generieren\"-Button klickst, um dir zu helfen, deine Zugangsdaten sicher zu halten.",
+    "message": "Generiere ganz einfach starke und einzigartige Passwörter mit einem Klick auf „Passwort generieren“. So bleiben deine Zugangsdaten sicher.",
     "description": "Aria label for the body content of the generator nudge"
   },
   "newLoginNudgeTitle": {
@@ -6511,7 +6511,7 @@
     "message": "Über diese Einstellung"
   },
   "permitCipherDetailsDescription": {
-    "message": "Bitwarden verwendet gespeicherte URIs für die Anmeldung, um zu bestimmen, welches Symbol oder welche URL zum Ändern des Passworts verwendet werden soll, um dein Erlebnis zu verbessern. Es werden keine Informationen erfasst oder gespeichert, wenn du diesen Dienst nutzt."
+    "message": "Hecate verwendet gespeicherte URIs für die Anmeldung, um zu bestimmen, welches Symbol oder welche URL zum Ändern des Passworts verwendet werden soll, um dein Erlebnis zu verbessern. Es werden keine Informationen erfasst oder gespeichert, wenn du diesen Dienst nutzt."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "Neben Einträgen 3 Schnellkopier-Buttons hinzufügen, um deinen Benutzernamen, Passwort oder Verifizierungscode in die Zwischenablage zu kopieren."
@@ -6721,7 +6721,7 @@
     "message": "Weniger anzeigen"
   },
   "enableAutotypeDescription": {
-    "message": "Bitwarden überprüft die Eingabestellen nicht. Vergewissere dich, dass du dich im richtigen Fenster und Feld befindest, bevor du die Tastenkombination verwendest."
+    "message": "Hecate überprüft die Eingabestellen nicht. Vergewissere dich, dass du dich im richtigen Fenster und Feld befindest, bevor du die Tastenkombination verwendest."
   },
   "typeShortcut": {
     "message": "Autotype-Tastaturkürzel"
@@ -6883,7 +6883,7 @@
     "message": "Auf Premium upgraden"
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "Deine Organisation verwendet keine Master-Passwörter mehr, um sich bei Bitwarden anzumelden. Verifiziere die Organisation und Domain, um fortzufahren."
+    "message": "Deine Organisation verwendet keine Master-Passwörter mehr, um sich bei Hecate anzumelden. Verifiziere die Organisation und Domain, um fortzufahren."
   },
   "continueWithLogIn": {
     "message": "Mit der Anmeldung fortfahren"
@@ -7240,10 +7240,10 @@
     "message": "Gib mehrere E-Mail-Adressen ein, indem du sie mit einem Komma trennst."
   },
   "emailPlaceholder": {
-    "message": "benutzer@bitwarden.com, benutzer@acme.com"
+    "message": "benutzer@EurArc, benutzer@acme.com"
   },
   "emailPlaceholderMultiple": {
-    "message": "benutzer@bitwarden.com, benutzer@acme.com"
+    "message": "benutzer@EurArc, benutzer@acme.com"
   },
   "reorderToggleButton": {
     "message": "$LABEL$ umsortieren. Verwende die Pfeiltasten, um den Eintrag nach oben oder unten zu verschieben.",
@@ -7731,15 +7731,15 @@
     "message": "Eintrags-ID konnte nicht ermittelt werden"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden hat ein neues Design",
+    "message": "Hecate hat ein neues Design",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Bessere Benutzererfahrung, dieselbe bewährte Sicherheit. Der Bitwarden-Tresor wurde auf Grundlage deines Feedbacks neu gestaltet, sodass du Dinge leichter findest und alles so funktioniert, wie du es erwartest.",
+    "message": "Bessere Benutzererfahrung, dieselbe bewährte Sicherheit. Der Hecate-Tresor wurde auf Grundlage deines Feedbacks neu gestaltet, sodass du Dinge leichter findest und alles so funktioniert, wie du es erwartest.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "Eine Vorschau auf den neu gestalteten Bitwarden-Tresor.",
+    "message": "Eine Vorschau auf den neu gestalteten Hecate-Tresor.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {
@@ -7960,5 +7960,149 @@
   "archiveFeatureName": {
     "message": "Archivierung",
     "description": "Feature name inserted mid-sentence after 'Premium features like'"
+  },
+  "chooseServer": {
+    "message": "Server auswählen"
+  },
+  "serverLabel": {
+    "message": "Server"
+  },
+  "serverDialogTitle": {
+    "message": "Dein Hecate-Server"
+  },
+  "updatesNotAvailableYet": {
+    "message": "Automatische Updates sind noch nicht eingerichtet. Neue Versionen bekommst du von deiner Administration."
+  },
+  "basedOnBitwarden": {
+    "message": "Freie Software unter GPL-3.0. Basiert auf Code © 2015-2026 Bitwarden Inc. Keine Verbindung zu Bitwarden."
+  },
+  "legalNotice": {
+    "message": "Basiert auf Code © 2015-2026 Bitwarden Inc. (GPL-3.0)"
+  },
+  "hecateDays": {
+    "message": "$COUNT$ Tage",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "count"
+      }
+    }
+  },
+  "hecateMinutes": {
+    "message": "$COUNT$ Minuten",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "count"
+      }
+    }
+  },
+  "hecateHours": {
+    "message": "$COUNT$ Stunden",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "count"
+      }
+    }
+  },
+  "hecateAccessDuration": {
+    "message": "Dauer"
+  },
+  "hecateAccessStart": {
+    "message": "Beginn (freiwillig)"
+  },
+  "hecateAccessStartHint": {
+    "message": "Leer lassen, um nach der Freigabe sofort zu beginnen."
+  },
+  "hecateReason": {
+    "message": "Begründung"
+  },
+  "hecateReasonOptional": {
+    "message": "Begründung (freiwillig)"
+  },
+  "hecateRequestAccess": {
+    "message": "Zugriff anfragen"
+  },
+  "hecateSendRequest": {
+    "message": "Anfrage senden"
+  },
+  "hecateStartAccess": {
+    "message": "Zugriff starten"
+  },
+  "hecateEndAccess": {
+    "message": "Zugriff beenden"
+  },
+  "hecateExtendAccess": {
+    "message": "Zugriff verlängern"
+  },
+  "hecateWithdrawRequest": {
+    "message": "Anfrage zurückziehen"
+  },
+  "hecateProtectedItem": {
+    "message": "Geschützter Eintrag"
+  },
+  "hecateAccessLoadFailed": {
+    "message": "Der Server hat nicht geantwortet. Geschützte Einträge öffnen sich nur mit Verbindung."
+  },
+  "hecateTryAgain": {
+    "message": "Erneut versuchen"
+  },
+  "hecateLockedNeedsApproval": {
+    "message": "Der Inhalt ist verborgen. Du kannst Zugriff auf Zeit anfragen. Jemand muss ihn freigeben."
+  },
+  "hecateLockedNoApproval": {
+    "message": "Der Inhalt ist verborgen. Du kannst den Eintrag auf Zeit öffnen. Das wird protokolliert."
+  },
+  "hecateWaiting": {
+    "message": "Wartet auf Freigabe"
+  },
+  "hecateWaitingDesc": {
+    "message": "Du bekommst eine E-Mail, sobald entschieden wurde."
+  },
+  "hecateReady": {
+    "message": "Zugriff freigegeben"
+  },
+  "hecateReadyFrom": {
+    "message": "Du kannst ab $DATE$ starten.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "date"
+      }
+    }
+  },
+  "hecateRunning": {
+    "message": "Zugriff läuft"
+  },
+  "hecateRunningUntil": {
+    "message": "Der Inhalt ist bis $DATE$ sichtbar.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "date"
+      }
+    }
+  },
+  "hecateUnavailable": {
+    "message": "Zugriff ist gerade nicht möglich"
+  },
+  "hecateUnavailableDesc": {
+    "message": "Jemand anderes nutzt den Eintrag gerade, oder dein Netz ist nicht zugelassen."
+  },
+  "leakCheckUnavailable": {
+    "message": "Die Prüfung auf bekannte Datendiebstähle ist gerade nicht erreichbar. Das Passwort wurde nicht geprüft."
+  },
+  "hecateDay": {
+    "message": "1 Tag"
+  },
+  "hecateHour": {
+    "message": "1 Stunde"
+  },
+  "unlockWithOtherAccounts": {
+    "message": "Zusammen mit meinen anderen Konten entsperren"
+  },
+  "unlockWithOtherAccountsDesc": {
+    "message": "Wenn du ein anderes Konto auf diesem Gerät mit dem Master-Passwort entsperrst, wird auch dieses Konto entsperrt, sofern es dasselbe Master-Passwort hat."
   }
 }

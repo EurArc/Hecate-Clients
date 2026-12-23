@@ -1,12 +1,12 @@
 {
   "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
   "extraMetadata": {
-    "name": "bitwarden"
+    "name": "hecate"
   },
-  "productName": "Bitwarden",
-  "appId": "com.bitwarden.desktop",
+  "productName": "Hecate",
+  "appId": "eu.eurarc.hecate.desktop",
   "buildDependenciesFromSource": true,
-  "copyright": "Copyright © 2015-2026 Bitwarden Inc.",
+  "copyright": "Copyright © 2026 EurArc. Based on software © 2015-2026 Bitwarden Inc.",
   "directories": {
     "buildResources": "resources",
     "output": "dist",
@@ -27,7 +27,7 @@
   "generateUpdatesFilesForAllChannels": true,
   "publish": {
     "provider": "generic",
-    "url": "https://artifacts.bitwarden.com/desktop"
+    "url": "https://eurarc.invalid/hecate/updates/desktop"
   },
   "mac": {
     "electronUpdaterCompatibility": ">=0.0.1",
@@ -38,7 +38,7 @@
     "entitlements": "resources/entitlements.mac.plist",
     "entitlementsInherit": "resources/entitlements.mac.inherit.plist",
     "extendInfo": {
-      "BitwardenAppGroupIdentifier": "LTZ2PFU5D6.com.bitwarden.desktop",
+      "HecateAppGroupIdentifier": "EURARCTEAM.eu.eurarc.hecate.desktop",
       "ITSAppUsesNonExemptEncryption": false,
       "CFBundleLocalizations": [
         "en",
@@ -71,7 +71,7 @@
       ],
       "CFBundleDevelopmentRegion": "en"
     },
-    "provisioningProfile": "bitwarden_stable_desktop_developer_id.provisionprofile",
+    "provisioningProfile": "hecate_stable_desktop_developer_id.provisionprofile",
     "singleArchFiles": "node_modules/@bitwarden/desktop-napi/desktop_napi.darwin-*.node",
     "x64ArchFiles": "{**/desktop_napi.darwin-*.node,**/bufferutil/**/darwin-*/*.node}",
     "extraFiles": [
@@ -98,7 +98,7 @@
     "signExts": [".dll", ".node"],
     "signtoolOptions": {
       "sign": "./sign.js",
-      "publisherName": "Bitwarden Inc."
+      "publisherName": "EurArc"
     },
     "extraFiles": [
       {
@@ -106,12 +106,12 @@
         "to": "desktop_proxy.exe"
       },
       {
-        "from": "desktop_native/dist/bitwarden_chromium_import_helper.win32-${arch}.exe",
-        "to": "bitwarden_chromium_import_helper.exe"
+        "from": "desktop_native/dist/hecate_chromium_import_helper.win32-${arch}.exe",
+        "to": "hecate_chromium_import_helper.exe"
       },
       {
         "from": "desktop_native/dist/windows_plugin_authenticator.win32-${arch}.exe",
-        "to": "bitwarden_plugin_authenticator.exe"
+        "to": "hecate_plugin_authenticator.exe"
       }
     ],
     "extraResources": [
@@ -145,7 +145,7 @@
     "target": ["deb", "rpm", "AppImage", "snap"],
     "desktop": {
       "entry": {
-        "Name": "Bitwarden",
+        "Name": "Hecate",
         "Type": "Application",
         "GenericName": "Password Manager"
       }
@@ -174,16 +174,16 @@
     }
   },
   "mas": {
-    "identity": "Bitwarden Inc",
+    "identity": "EurArc",
     "entitlements": "resources/entitlements.mas.plist",
     "entitlementsInherit": "resources/entitlements.mas.inherit.plist",
     "entitlementsLoginHelper": "resources/entitlements.mas.loginhelper.plist",
     "hardenedRuntime": true,
     "extendInfo": {
       "LSMinimumSystemVersion": "12",
-      "ElectronTeamID": "LTZ2PFU5D6"
+      "ElectronTeamID": "EURARCTEAM"
     },
-    "provisioningProfile": "bitwarden_stable_desktop_appstore.provisionprofile"
+    "provisioningProfile": "hecate_stable_desktop_appstore.provisionprofile"
   },
   "nsisWeb": {
     "oneClick": false,
@@ -199,15 +199,15 @@
   },
   "appx": {
     "artifactName": "${productName}-${version}-${arch}.${ext}",
-    "backgroundColor": "#175DDC",
-    "applicationId": "bitwardendesktop",
-    "identityName": "8bitSolutionsLLC.bitwardendesktop",
-    "publisher": "CN=14D52771-DE3C-4886-B8BF-825BA7690418",
+    "backgroundColor": "#0b3b40",
+    "applicationId": "hecatedesktop",
+    "identityName": "EurArc.Hecate",
+    "publisher": "CN=EurArc",
     "minVersion": "10.0.14393.0",
     "maxVersionTested": "10.0.26100.0",
     "customExtensionsPath": "../custom-appx-extensions.stable.xml",
-    "displayName": "Bitwarden Password Manager",
-    "publisherDisplayName": "Bitwarden Inc",
+    "displayName": "EurArc Hecate",
+    "publisherDisplayName": "EurArc",
     "languages": [
       "en-US",
       "af",
@@ -285,9 +285,9 @@
     "fpm": ["--rpm-rpmbuild-define", "_build_id_links none"]
   },
   "snap": {
-    "title": "Bitwarden Password Manager",
-    "summary": "Securely store, share, and autofill passwords and passkeys anywhere.",
-    "description": "Bitwarden is the trusted open source password manager used by millions to secure their accounts from hackers and data breaches. Generate, save, and autofill strong passwords for every account on every device.\n\nRecognized by PCMag, WIRED, The Verge, CNET, G2, and more!\n\nAUTOFILL EVERYTHING INSTANTLY  \nNever forget a password again. Autofill logins from anywhere, on any device.\n\nEASILY GENERATE STRONG PASSWORDS  \nProtect all accounts with long, complex, and unique passwords. Generate usernames and email aliases for added security.\n\nA SECURE VAULT FOR SENSITIVE INFORMATION  \nKeep passkeys, payment cards, secure notes, identities, and more in the end-to-end encrypted vault that syncs everywhere.\n\nSYNC PASSKEYS SECURELY  \nCreate and store passkeys for your logins that you can use across your devices, regardless of browser, mobile device, or computer OS.\n\nSHARE PASSWORDS SAFELY  \nShare logins with family or friends in a shared vault or use a secure link to directly share encrypted text, or vault items and files with Premium, with strong security controls.\n\nACCESS FROM ANY DEVICE  \nUse Bitwarden on your phone, tablet, and computer, in every major browser. Store unlimited passwords and sync across unlimited devices.\n\nSECURITY YOU CAN VERIFY  \nBitwarden codebase is open source, meaning it can be viewed by anyone to ensure it functions securely. Third-party security audits are published annually. There’s nothing to hide.\n\nINDIVIDUALS AND FAMILIES  \nBitwarden offers plans for everyone, even a basic free plan. Premium plans have even more features to make security easier, and a Families plan gives six users premium features and a shared vault.\n\nTEAMS AND ENTERPRISE  \nBitwarden secures businesses around the world. Features like Login with SSO, role-based access controls, SCIM provisioning, enterprise policies, reporting, and centralized ownership secure organizations of any size.\n\nMORE FROM BITWARDEN  \nFor developers and DevOps, Bitwarden Secrets Manager secures dev secrets, AI agents, and machine accounts and integrates with Bitwarden Password Manager.\n\nBitwarden requires access to the `password-manager-service` for secure storage. Please enable it through permissions or by running `sudo snap connect bitwarden:password-manager-service`. If you were already logged in, log out and log back in.",
+    "title": "EurArc Hecate",
+    "summary": "Open source password manager for people and organizations.",
+    "description": "EurArc Hecate stores passwords, passkeys and other secrets in an end-to-end encrypted vault on a server of your choice.\n\n**Installation**\nHecate needs access to the `password-manager-service`. Enable it by running `sudo snap connect hecate:password-manager-service` after installation.",
     "autoStart": true,
     "base": "core22",
     "confinement": "strict",
@@ -297,7 +297,7 @@
       "password-manager-service",
       {
         "polkit": {
-          "action-prefix": "com.bitwarden.Bitwarden"
+          "action-prefix": "eu.eurarc.Hecate"
         }
       },
       {
@@ -320,8 +320,8 @@
   },
   "protocols": [
     {
-      "name": "Bitwarden",
-      "schemes": ["bitwarden"]
+      "name": "Hecate",
+      "schemes": ["hecate"]
     }
   ]
 }

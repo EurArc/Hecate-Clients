@@ -70,7 +70,9 @@ export class AboutMenu implements IMenubarMenu {
           "\nNode " +
           process.versions.node +
           "\nArchitecture " +
-          process.arch;
+          process.arch +
+          "\n\n" +
+          this.localize("basedOnBitwarden");
         const productName = this.localize(
           flagEnabled("prereleaseBuild") ? "bitwardenBeta" : "bitwarden",
         );

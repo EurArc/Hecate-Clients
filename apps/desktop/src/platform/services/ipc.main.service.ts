@@ -54,7 +54,7 @@ export class IpcMainService extends IpcService {
           const nativeHost = nativeMessagingHost(message.destination);
           if (nativeHost != null) {
             const ipcMessage = {
-              type: "bitwarden-ipc-message",
+              type: "hecate-ipc-message",
               message: {
                 destination: message.destination,
                 payload: [...message.payload],
@@ -68,7 +68,7 @@ export class IpcMainService extends IpcService {
 
           if (message.destination === "DesktopRenderer") {
             this.windowMain.win?.webContents.send("ipc.onMessage", {
-              type: "bitwarden-ipc-message",
+              type: "hecate-ipc-message",
               message: {
                 destination: message.destination,
                 payload: [...message.payload],
@@ -112,7 +112,7 @@ export class IpcMainService extends IpcService {
           // Forward to renderer process
           if (ipcMessage.message.destination === "DesktopRenderer") {
             this.windowMain.win?.webContents.send("ipc.onMessage", {
-              type: "forwarded-bitwarden-ipc-message",
+              type: "forwarded-hecate-ipc-message",
               message: ipcMessage.message,
               originalSource: this.sourceFor(nativeMessage.clientId),
             } satisfies ForwardedIpcMessage);
@@ -157,7 +157,7 @@ export class IpcMainService extends IpcService {
           const nativeHost = nativeMessagingHost(message.message.destination);
           if (nativeHost != null) {
             const forwardedMessage = {
-              type: "forwarded-bitwarden-ipc-message",
+              type: "forwarded-hecate-ipc-message",
               message: {
                 destination: message.message.destination,
                 payload: [...message.message.payload],

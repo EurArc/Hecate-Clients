@@ -114,7 +114,7 @@ describe("NativeMessagingMain", () => {
     const relayed = jest.fn();
     sut.messages$.subscribe(relayed);
 
-    receive({ type: "bitwarden-ipc-message" });
+    receive({ type: "hecate-ipc-message" });
 
     expect(relayed).toHaveBeenCalled();
   });
@@ -176,7 +176,7 @@ describe("NativeMessagingMain", () => {
   });
 
   describe("generateManifests on linux", () => {
-    const manifestName = "com.8bit.bitwarden.json";
+    const manifestName = "eu.eurarc.hecate.json";
     const platform = process.platform;
 
     let home: string;
@@ -235,7 +235,7 @@ describe("NativeMessagingMain", () => {
   });
 
   describe("on macOS", () => {
-    const manifestName = "com.8bit.bitwarden.json";
+    const manifestName = "eu.eurarc.hecate.json";
     const platform = process.platform;
 
     let home: string;
@@ -278,9 +278,9 @@ describe("NativeMessagingMain", () => {
 
         expect(manifestIn(mozilla)).toEqual(
           expect.objectContaining({
-            name: "com.8bit.bitwarden",
+            name: "eu.eurarc.hecate",
             path: binary,
-            allowed_extensions: ["{446900e4-71c2-419f-a6a7-df9c091e268b}"],
+            allowed_extensions: ["{bcac1d66-8d46-4160-9ac7-bdac12882209}"],
           }),
         );
       });
@@ -310,7 +310,7 @@ describe("NativeMessagingMain", () => {
         expect(manifestIn(chrome)).toEqual(
           expect.objectContaining({
             allowed_origins: expect.arrayContaining([
-              "chrome-extension://nngceckbapebfimnlniiiahkandclblb/",
+              "chrome-extension://heinjbeglgmamgjlhcflmnfafdfeeome/",
             ]),
           }),
         );
@@ -371,10 +371,10 @@ describe("NativeMessagingMain", () => {
 
         expect(manifestIn(ddg)).toEqual(
           expect.objectContaining({
-            name: "com.8bit.bitwarden",
+            name: "eu.eurarc.hecate",
             path: binary,
             allowed_origins: expect.arrayContaining([
-              "chrome-extension://nngceckbapebfimnlniiiahkandclblb/",
+              "chrome-extension://heinjbeglgmamgjlhcflmnfafdfeeome/",
             ]),
           }),
         );
@@ -450,7 +450,7 @@ describe("NativeMessagingMain", () => {
 });
 
 describe("NativeMessagingMain.generateManifests on Windows", () => {
-  const chromeKey = "SOFTWARE\\Google\\Chrome\\NativeMessagingHosts\\com.8bit.bitwarden";
+  const chromeKey = "SOFTWARE\\Google\\Chrome\\NativeMessagingHosts\\eu.eurarc.hecate";
   const originalPlatform = process.platform;
   const originalResourcesPath = process.resourcesPath;
   const originalLocalAppData = process.env.LOCALAPPDATA;
@@ -486,8 +486,8 @@ describe("NativeMessagingMain.generateManifests on Windows", () => {
     Object.defineProperty(process, "platform", { value: "win32" });
 
     // %APPDATA%\Bitwarden is left uncreated: the Appx may be installed without it.
-    root = mkdtempSync(path.join(tmpdir(), "bitwarden-"));
-    userPath = path.join(root, "Roaming", "Bitwarden");
+    root = mkdtempSync(path.join(tmpdir(), "hecate-"));
+    userPath = path.join(root, "Roaming", "Hecate");
     localAppData = path.join(root, "Local");
     installPath = path.join(root, "install");
     process.env.LOCALAPPDATA = localAppData;
@@ -498,7 +498,7 @@ describe("NativeMessagingMain.generateManifests on Windows", () => {
       mock<LogService>(),
       mock<WindowMain>(),
       userPath,
-      path.join(installPath, "Bitwarden.exe"),
+      path.join(installPath, "Hecate.exe"),
       "app",
     );
   });
@@ -528,10 +528,7 @@ describe("NativeMessagingMain.generateManifests on Windows", () => {
   });
 
   it("registers a manifest in the package folder pointing at the proxy's execution alias in the Appx", async () => {
-    await runFromAppx(
-      "8bitSolutionsLLC.bitwardendesktop_1.0.0.0_x64__h4e712dmw3xyy",
-      "8bitSolutionsLLC.bitwardendesktop_h4e712dmw3xyy",
-    );
+    await runFromAppx("EurArc.Hecate_1.0.0.0_x64__h4e712dmw3xyy", "EurArc.Hecate_h4e712dmw3xyy");
 
     await sut.generateManifests();
 
@@ -541,21 +538,21 @@ describe("NativeMessagingMain.generateManifests on Windows", () => {
       path.join(
         localAppData,
         "Packages",
-        "8bitSolutionsLLC.bitwardendesktop_h4e712dmw3xyy",
+        "EurArc.Hecate_h4e712dmw3xyy",
         "LocalState",
         "browsers",
         "chrome.json",
       ),
     );
     expect(readRegisteredChromeManifest().path).toBe(
-      path.join(localAppData, "Microsoft", "WindowsApps", "bitwarden_desktop_proxy.exe"),
+      path.join(localAppData, "Microsoft", "WindowsApps", "hecate_desktop_proxy.exe"),
     );
   });
 
   it("registers a manifest in the package folder pointing at the Beta proxy's execution alias in the Beta Appx", async () => {
     await runFromAppx(
-      "8bitSolutionsLLC.BitwardenBeta_1.0.0.0_x64__h4e712dmw3xyy",
-      "8bitSolutionsLLC.BitwardenBeta_h4e712dmw3xyy",
+      "EurArc.HecateBeta_1.0.0.0_x64__h4e712dmw3xyy",
+      "EurArc.HecateBeta_h4e712dmw3xyy",
     );
 
     await sut.generateManifests();
@@ -566,14 +563,14 @@ describe("NativeMessagingMain.generateManifests on Windows", () => {
       path.join(
         localAppData,
         "Packages",
-        "8bitSolutionsLLC.BitwardenBeta_h4e712dmw3xyy",
+        "EurArc.HecateBeta_h4e712dmw3xyy",
         "LocalState",
         "browsers",
         "chrome.json",
       ),
     );
     expect(readRegisteredChromeManifest().path).toBe(
-      path.join(localAppData, "Microsoft", "WindowsApps", "bitwarden_beta_desktop_proxy.exe"),
+      path.join(localAppData, "Microsoft", "WindowsApps", "hecate_beta_desktop_proxy.exe"),
     );
   });
 });

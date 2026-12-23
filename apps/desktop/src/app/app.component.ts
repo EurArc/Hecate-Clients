@@ -335,17 +335,13 @@ export class AppComponent implements OnInit, OnDestroy {
             break;
           }
           case "emailVerificationRequired": {
-            const emailVerificationConfirmed = await this.dialogService.openSimpleDialog({
+            await this.dialogService.openSimpleDialog({
               title: { key: "emailVerificationRequired" },
               content: { key: "emailVerificationRequiredDesc" },
-              acceptButtonText: { key: "learnMore" },
+              acceptButtonText: { key: "ok" },
+              cancelButtonText: null,
               type: "info",
             });
-            if (emailVerificationConfirmed) {
-              this.platformUtilsService.launchUri(
-                "https://bitwarden.com/help/create-bitwarden-account/",
-              );
-            }
             break;
           }
           case "syncVault":
@@ -888,7 +884,7 @@ export class AppComponent implements OnInit, OnDestroy {
   // Process the sso callback links
   private processDeepLink(urlString: string) {
     // Handle SSO cookie vendor callback
-    if (urlString.indexOf("bitwarden://sso-cookie-vendor") === 0) {
+    if (urlString.indexOf("hecate://sso-cookie-vendor") === 0) {
       this.messagingService.send(SSO_COOKIE_VENDOR_CALLBACK_COMMAND, { urlString });
       return;
     }
@@ -902,13 +898,13 @@ export class AppComponent implements OnInit, OnDestroy {
       return;
     }
 
-    if (urlString.indexOf("bitwarden://duo-callback") === 0) {
+    if (urlString.indexOf("hecate://duo-callback") === 0) {
       message = "duoCallback";
     } else if (receivedState === null) {
       return;
     }
 
-    if (urlString.indexOf("bitwarden://import-callback-lp") === 0) {
+    if (urlString.indexOf("hecate://import-callback-lp") === 0) {
       message = "importCallbackLastPass";
     } else if (urlString.indexOf(DESKTOP_SSO_CALLBACK) === 0) {
       message = "ssoCallback";

@@ -21,7 +21,7 @@ import { OsBiometricService } from "./os-biometrics.service";
 
 jest.mock("electron", () => ({
   app: {
-    getName: jest.fn().mockReturnValue("Bitwarden"),
+    getName: jest.fn().mockReturnValue("Hecate"),
   },
   systemPreferences: {
     canPromptTouchID: jest.fn(),
