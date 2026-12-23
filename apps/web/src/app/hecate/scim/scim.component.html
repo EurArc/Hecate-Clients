@@ -1,0 +1,70 @@
+<app-header [title]="'scim' | i18n"></app-header>
+
+<bit-container>
+  <p bitTypography="body1">{{ "scimDescriptionV2" | i18n }}</p>
+
+  @if (loading()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else if (failed()) {
+    <bit-callout type="danger">{{ "hecateLoadFailed" | i18n }}</bit-callout>
+  } @else {
+    <form [formGroup]="form" [bitSubmit]="submit" class="tw-max-w-3xl">
+      <bit-form-control>
+        <input type="checkbox" bitCheckbox formControlName="enabled" />
+        <bit-label>{{ "hecateScimEnable" | i18n }}</bit-label>
+        <bit-hint>{{ "hecateScimEnableHint" | i18n }}</bit-hint>
+      </bit-form-control>
+
+      <bit-form-control>
+        <input type="checkbox" bitCheckbox formControlName="inviteUsers" />
+        <bit-label>{{ "scimInviteUsersAfterProvisioning" | i18n }}</bit-label>
+        <bit-hint>{{ "scimInviteUsersAfterProvisioningHint" | i18n }}</bit-hint>
+      </bit-form-control>
+
+      <button type="submit" bitButton bitFormButton buttonType="primary">
+        {{ "save" | i18n }}
+      </button>
+    </form>
+
+    @if (active()) {
+      <section class="tw-mt-10 tw-max-w-3xl" aria-labelledby="scim-access">
+        <h2 id="scim-access" bitTypography="h3">{{ "hecateScimAccess" | i18n }}</h2>
+        <bit-form-field>
+          <bit-label>{{ "scimUrl" | i18n }}</bit-label>
+          <input bitInput readonly [value]="scimUrl()" />
+          <button
+            type="button"
+            bitSuffix
+            bitIconButton="bwi-clone"
+            [appCopyClick]="scimUrl()"
+            [label]="'copyValue' | i18n"
+          ></button>
+        </bit-form-field>
+
+        @if (apiKey(); as key) {
+          <bit-form-field>
+            <bit-label>{{ "scimApiKey" | i18n }}</bit-label>
+            <input bitInput readonly type="password" class="tw-font-mono" [value]="key" />
+            <button type="button" bitSuffix bitIconButton bitPasswordInputToggle></button>
+            <button
+              type="button"
+              bitSuffix
+              bitIconButton="bwi-clone"
+              [appCopyClick]="key"
+              [label]="'copyValue' | i18n"
+            ></button>
+            <bit-hint>{{ "scimApiKeyHelperText" | i18n }}</bit-hint>
+          </bit-form-field>
+        } @else {
+          <p bitTypography="body2" class="tw-text-muted">{{ "scimApiKeyHelperText" | i18n }}</p>
+          <button type="button" bitButton buttonType="secondary" [bitAction]="showApiKey">
+            {{ "hecateShowScimKey" | i18n }}
+          </button>
+        }
+        <button type="button" bitButton buttonType="secondary" [bitAction]="rotateApiKey">
+          {{ "rotateScimKey" | i18n }}
+        </button>
+      </section>
+    }
+  }
+</bit-container>

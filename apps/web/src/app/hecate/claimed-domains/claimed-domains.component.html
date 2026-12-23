@@ -1,0 +1,72 @@
+<app-header [title]="'claimedDomains' | i18n">
+  <button type="button" bitButton buttonType="primary" [bitAction]="add">
+    {{ "claimDomain" | i18n }}
+  </button>
+</app-header>
+
+<bit-container>
+  <p bitTypography="body1">{{ "claimedDomainsDescription" | i18n }}</p>
+
+  @if (loading()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else if (failed()) {
+    <bit-callout type="danger">{{ "hecateLoadFailed" | i18n }}</bit-callout>
+  } @else {
+    <bit-table [dataSource]="dataSource">
+      <ng-container header>
+        <tr>
+          <th bitCell bitSortable="domainName" default>{{ "domainNameTh" | i18n }}</th>
+          <th bitCell>{{ "domainStatusTh" | i18n }}</th>
+          <th bitCell bitSortable="lastCheckedDate">{{ "lastChecked" | i18n }}</th>
+          <th bitCell class="tw-w-10">
+            <span class="tw-sr-only">{{ "options" | i18n }}</span>
+          </th>
+        </tr>
+      </ng-container>
+      <ng-template body let-rows$>
+        @for (domain of $any((rows$ | async) ?? []); track domain.id) {
+          <tr bitRow>
+            <td bitCell>
+              <button type="button" bitLink (click)="openDialog(domain)">
+                {{ domain.domainName }}
+              </button>
+            </td>
+            <td bitCell>
+              @if (domain.verifiedDate) {
+                <span bitBadge variant="success">{{ "domainStatusClaimed" | i18n }}</span>
+              } @else {
+                <span bitBadge variant="warning">{{ "domainStatusPending" | i18n }}</span>
+              }
+            </td>
+            <td bitCell class="tw-text-muted">{{ domain.lastCheckedDate | date: "medium" }}</td>
+            <td bitCell>
+              <button
+                type="button"
+                bitIconButton="bwi-ellipsis-v"
+                [bitMenuTriggerFor]="menu"
+                [label]="'options' | i18n"
+              ></button>
+              <bit-menu #menu>
+                @if (!domain.verifiedDate) {
+                  <button type="button" bitMenuItem [appCopyClick]="domain.txt">
+                    {{ "copyDnsTxtRecord" | i18n }}
+                  </button>
+                  <button type="button" bitMenuItem (click)="verify(domain)">
+                    {{ "claimDomain" | i18n }}
+                  </button>
+                }
+                <button type="button" bitMenuItem (click)="remove(domain)">
+                  <span class="tw-text-danger">{{ "removeDomain" | i18n }}</span>
+                </button>
+              </bit-menu>
+            </td>
+          </tr>
+        } @empty {
+          <tr bitRow>
+            <td bitCell colspan="4" class="tw-text-muted">{{ "hecateNoDomains" | i18n }}</td>
+          </tr>
+        }
+      </ng-template>
+    </bit-table>
+  }
+</bit-container>

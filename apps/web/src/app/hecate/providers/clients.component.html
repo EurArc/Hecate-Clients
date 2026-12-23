@@ -1,0 +1,65 @@
+<app-header [title]="'clients' | i18n">
+  @if (mayManage()) {
+    @if (addable().length > 0) {
+      <button type="button" bitButton buttonType="secondary" (click)="open(addable())">
+        {{ "addExistingOrganization" | i18n }}
+      </button>
+    }
+    <button type="button" bitButton buttonType="primary" (click)="open()">
+      {{ "newClientOrganization" | i18n }}
+    </button>
+  }
+</app-header>
+
+<bit-container>
+  @if (loading()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else if (failed()) {
+    <bit-callout type="danger">{{ "hecateLoadFailed" | i18n }}</bit-callout>
+  } @else {
+    <bit-search
+      class="tw-mb-4 tw-block tw-max-w-md"
+      ngModel
+      (ngModelChange)="search($event)"
+      [placeholder]="'search' | i18n"
+    ></bit-search>
+    <bit-table [dataSource]="dataSource">
+      <ng-container header>
+        <tr>
+          <th bitCell bitSortable="organizationName" default>{{ "name" | i18n }}</th>
+          <th bitCell bitSortable="userCount">{{ "members" | i18n }}</th>
+          <th bitCell class="tw-w-10">
+            <span class="tw-sr-only">{{ "options" | i18n }}</span>
+          </th>
+        </tr>
+      </ng-container>
+      <ng-template body let-rows$>
+        @for (client of $any((rows$ | async) ?? []); track client.id) {
+          <tr bitRow>
+            <td bitCell>
+              <a bitLink [routerLink]="['/organizations', client.organizationId]">{{
+                client.organizationName
+              }}</a>
+            </td>
+            <td bitCell>{{ client.userCount }}</td>
+            <td bitCell>
+              @if (mayManage()) {
+                <button
+                  type="button"
+                  size="small"
+                  bitIconButton="bwi-close"
+                  [label]="'hecateDetachClient' | i18n"
+                  (click)="remove(client)"
+                ></button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr bitRow>
+            <td bitCell colspan="3" class="tw-text-muted">{{ "hecateNoClients" | i18n }}</td>
+          </tr>
+        }
+      </ng-template>
+    </bit-table>
+  }
+</bit-container>

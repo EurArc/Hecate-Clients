@@ -1,0 +1,74 @@
+<app-header [title]="'machineAccounts' | i18n">
+  <button type="button" bitButton buttonType="primary" (click)="edit()">
+    {{ "addMachineAccount" | i18n }}
+  </button>
+</app-header>
+
+<bit-container>
+  @if (loading()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else if (failed()) {
+    <bit-callout type="danger">{{ "hecateLoadFailed" | i18n }}</bit-callout>
+  } @else {
+    <bit-search
+      class="tw-mb-4 tw-block tw-max-w-md"
+      ngModel
+      (ngModelChange)="search($event)"
+      [placeholder]="'search' | i18n"
+    ></bit-search>
+    <bit-table [dataSource]="dataSource">
+      <ng-container header>
+        <tr>
+          <th bitCell bitSortable="name" default>{{ "name" | i18n }}</th>
+          <th bitCell bitSortable="accessToSecrets">{{ "secrets" | i18n }}</th>
+          <th bitCell bitSortable="revisionDate">{{ "lastEdited" | i18n }}</th>
+          <th bitCell class="tw-w-10">
+            <span class="tw-sr-only">{{ "options" | i18n }}</span>
+          </th>
+        </tr>
+      </ng-container>
+      <ng-template body let-rows$>
+        @for (row of $any((rows$ | async) ?? []); track row.id) {
+          <tr bitRow>
+            <td bitCell>
+              <button type="button" bitLink (click)="openTokens(row)">{{ row.name }}</button>
+            </td>
+            <td bitCell>{{ row.accessToSecrets }}</td>
+            <td bitCell class="tw-text-muted">{{ row.revisionDate | date: "medium" }}</td>
+            <td bitCell>
+              <button
+                type="button"
+                bitIconButton="bwi-ellipsis-v"
+                [bitMenuTriggerFor]="menu"
+                [label]="'options' | i18n"
+              ></button>
+              <bit-menu #menu>
+                <button type="button" bitMenuItem (click)="openTokens(row)">
+                  {{ "accessTokens" | i18n }}
+                </button>
+                <button type="button" bitMenuItem (click)="openAccess(row, 'machineProjects')">
+                  {{ "projects" | i18n }}
+                </button>
+                <button type="button" bitMenuItem (click)="openAccess(row, 'machinePeople')">
+                  {{ "hecateAccessPeople" | i18n }}
+                </button>
+                <button type="button" bitMenuItem (click)="edit(row)">
+                  {{ "editMachineAccount" | i18n }}
+                </button>
+                <button type="button" bitMenuItem (click)="remove(row)">
+                  <span class="tw-text-danger">{{ "deleteMachineAccount" | i18n }}</span>
+                </button>
+              </bit-menu>
+            </td>
+          </tr>
+        } @empty {
+          <tr bitRow>
+            <td bitCell colspan="4" class="tw-text-muted">
+              {{ "machineAccountsNoItemsMessage" | i18n }}
+            </td>
+          </tr>
+        }
+      </ng-template>
+    </bit-table>
+  }
+</bit-container>

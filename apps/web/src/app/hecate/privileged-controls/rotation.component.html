@@ -1,0 +1,223 @@
+<app-header [title]="'pamRotation' | i18n">
+  <button type="button" bitButton buttonType="primary" [disabled]="loading()" (click)="add()">
+    @switch (tab()) {
+      @case ("credentials") {
+        {{ "pamRotationConfigCreateTitle" | i18n }}
+      }
+      @case ("targets") {
+        {{ "pamTargetSystemCreateTitle" | i18n }}
+      }
+      @default {
+        {{ "pamAccessConnectorRegister" | i18n }}
+      }
+    }
+  </button>
+</app-header>
+
+<bit-container>
+  <p class="tw-max-w-3xl">{{ "hecateRotationIntro" | i18n }}</p>
+  <bit-toggle-group
+    class="tw-mb-4 tw-block"
+    [selected]="tab()"
+    (selectedChange)="tab.set($event)"
+    [attr.aria-label]="'pamRotation' | i18n"
+  >
+    @for (entry of tabs; track entry.id) {
+      <bit-toggle [value]="entry.id">{{ entry.text | i18n }}</bit-toggle>
+    }
+  </bit-toggle-group>
+  @if (loading()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else if (failed()) {
+    <bit-callout type="danger">{{ "hecateLoadFailed" | i18n }}</bit-callout>
+  } @else if (tab() === "credentials") {
+    <bit-table>
+      <ng-container header
+        ><tr>
+          <th bitCell>{{ "pamRotationConfigColumnCredential" | i18n }}</th>
+          <th bitCell>{{ "pamRotationConfigColumnTargetSystem" | i18n }}</th>
+          <th bitCell>{{ "pamRotationConfigColumnLastRotated" | i18n }}</th>
+          <th bitCell>{{ "pamRotationConfigColumnNextRotation" | i18n }}</th>
+          <th bitCell>{{ "status" | i18n }}</th>
+          <th bitCell class="tw-w-10">
+            <span class="tw-sr-only">{{ "options" | i18n }}</span>
+          </th>
+        </tr></ng-container
+      >
+      <ng-template body>
+        @for (credential of credentials(); track credential.id) {
+          <tr bitRow>
+            <td bitCell>
+              <button type="button" bitLink (click)="editCredential(credential)">
+                {{ loginName(credential) }}
+              </button>
+              <span class="tw-block tw-text-sm tw-text-muted">{{ credential.account }}</span>
+            </td>
+            <td bitCell>{{ targetOf(credential)?.name }}</td>
+            <td bitCell>
+              {{
+                credential.lastRotationDate
+                  ? (credential.lastRotationDate | date: "short")
+                  : ("pamRotationConfigNeverRotated" | i18n)
+              }}
+            </td>
+            <td bitCell>
+              {{
+                credential.nextRotationDate
+                  ? (credential.nextRotationDate | date: "short")
+                  : ("pamRotationNextNone" | i18n)
+              }}
+            </td>
+            <td bitCell>
+              <span bitBadge [variant]="states[credential.state].variant">{{
+                states[credential.state].text | i18n
+              }}</span>
+            </td>
+            <td bitCell class="tw-w-10">
+              <button
+                type="button"
+                bitIconButton="bwi-ellipsis-v"
+                [bitMenuTriggerFor]="menu"
+                [label]="'options' | i18n"
+              ></button>
+              <bit-menu #menu>
+                @if (isManual(credential)) {
+                  <button type="button" bitMenuItem (click)="run(credential, 'mark-rotated')">
+                    {{ "pamRotationConfigMarkRotated" | i18n }}
+                  </button>
+                } @else if (
+                  credential.state !== State.Running && credential.state !== State.Paused
+                ) {
+                  <button type="button" bitMenuItem (click)="run(credential, 'rotate')">
+                    {{ "pamRotationConfigRotateNow" | i18n }}
+                  </button>
+                }
+                @if (credential.state === State.Paused) {
+                  <button type="button" bitMenuItem (click)="run(credential, 'resume')">
+                    {{ "pamRotationConfigResumeRotation" | i18n }}
+                  </button>
+                } @else {
+                  <button type="button" bitMenuItem (click)="run(credential, 'pause')">
+                    {{ "pamRotationConfigPauseRotation" | i18n }}
+                  </button>
+                }
+                <button type="button" bitMenuItem (click)="showHistory(credential)">
+                  {{ "pamRotationConfigViewHistory" | i18n }}</button
+                ><button type="button" bitMenuItem (click)="editCredential(credential)">
+                  {{ "edit" | i18n }}</button
+                ><button type="button" bitMenuItem (click)="removeCredential(credential)">
+                  <span class="tw-text-danger">{{
+                    "pamRotationConfigRemoveFromRotation" | i18n
+                  }}</span>
+                </button>
+              </bit-menu>
+            </td>
+          </tr>
+        } @empty {
+          <tr bitRow>
+            <td bitCell colspan="6" class="tw-text-muted">
+              {{ "pamRotationConfigEmptyTitle" | i18n }}
+            </td>
+          </tr>
+        }
+      </ng-template>
+    </bit-table>
+  } @else if (tab() === "targets") {
+    <bit-table>
+      <ng-container header
+        ><tr>
+          <th bitCell>{{ "name" | i18n }}</th>
+          <th bitCell>{{ "pamTargetSystemMethodLabel" | i18n }}</th>
+          <th bitCell>{{ "pamTargetSystemAccessConnectors" | i18n }}</th>
+          <th bitCell class="tw-w-10">
+            <span class="tw-sr-only">{{ "options" | i18n }}</span>
+          </th>
+        </tr></ng-container
+      >
+      <ng-template body>
+        @for (target of targets(); track target.id) {
+          <tr bitRow>
+            <td bitCell>
+              <button type="button" bitLink (click)="editTarget(target)">{{ target.name }}</button>
+            </td>
+            <td bitCell>
+              {{
+                (target.mode === 1
+                  ? "pamTargetSystemMethodManual"
+                  : "pamTargetSystemMethodAutomatic"
+                ) | i18n
+              }}
+            </td>
+            <td bitCell>{{ connectorNames(target) || ("pamTargetSystemNone" | i18n) }}</td>
+            <td bitCell class="tw-w-10">
+              <button
+                type="button"
+                bitIconButton="bwi-ellipsis-v"
+                [bitMenuTriggerFor]="menu"
+                [label]="'options' | i18n"
+              ></button>
+              <bit-menu #menu>
+                <button type="button" bitMenuItem (click)="editTarget(target)">
+                  {{ "edit" | i18n }}</button
+                ><button type="button" bitMenuItem (click)="removeTarget(target)">
+                  <span class="tw-text-danger">{{ "pamTargetSystemDeleteTarget" | i18n }}</span>
+                </button>
+              </bit-menu>
+            </td>
+          </tr>
+        } @empty {
+          <tr bitRow>
+            <td bitCell colspan="6" class="tw-text-muted">
+              {{ "pamNoTargetSystemsYetTitle" | i18n }}
+            </td>
+          </tr>
+        }
+      </ng-template>
+    </bit-table>
+  } @else {
+    <bit-table>
+      <ng-container header
+        ><tr>
+          <th bitCell>{{ "name" | i18n }}</th>
+          <th bitCell>{{ "pamAccessConnectorConnection" | i18n }}</th>
+          <th bitCell class="tw-w-10">
+            <span class="tw-sr-only">{{ "options" | i18n }}</span>
+          </th>
+        </tr></ng-container
+      >
+      <ng-template body>
+        @for (connector of connectors(); track connector.id) {
+          <tr bitRow>
+            <td bitCell>{{ connector.name }}</td>
+            <td bitCell>
+              <span bitBadge [variant]="connectorStates[connector.status].variant">{{
+                connectorStates[connector.status].text | i18n
+              }}</span>
+            </td>
+            <td bitCell class="tw-w-10">
+              <button
+                type="button"
+                bitIconButton="bwi-ellipsis-v"
+                [bitMenuTriggerFor]="menu"
+                [label]="'options' | i18n"
+              ></button>
+              <bit-menu #menu>
+                <button type="button" bitMenuItem (click)="removeConnector(connector)">
+                  <span class="tw-text-danger">{{
+                    "pamAccessConnectorDeleteAccessConnector" | i18n
+                  }}</span>
+                </button>
+              </bit-menu>
+            </td>
+          </tr>
+        } @empty {
+          <tr bitRow>
+            <td bitCell colspan="6" class="tw-text-muted">
+              {{ "pamAccessConnectorsEmptyTitle" | i18n }}
+            </td>
+          </tr>
+        }
+      </ng-template>
+    </bit-table>
+  }
+</bit-container>

@@ -1,0 +1,85 @@
+<app-header [title]="'deviceApprovals' | i18n"></app-header>
+
+<bit-container>
+  <p bitTypography="body1">{{ "deviceApprovalsDesc" | i18n }}</p>
+  <p bitTypography="body1">{{ "hecateCompareFingerprint" | i18n }}</p>
+
+  @if (loading()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else if (failed()) {
+    <bit-callout type="danger">{{ "hecateLoadFailed" | i18n }}</bit-callout>
+  } @else {
+    <bit-table [dataSource]="dataSource">
+      <ng-container header>
+        <tr>
+          <th bitCell bitSortable="email" default>{{ "member" | i18n }}</th>
+          <th bitCell>{{ "device" | i18n }}</th>
+          <th bitCell>{{ "hecateRequested" | i18n }}</th>
+          <th bitCell class="tw-w-10 tw-text-right">
+            <button
+              type="button"
+              bitIconButton="bwi-ellipsis-v"
+              [bitMenuTriggerFor]="allMenu"
+              [disabled]="busy() || count() === 0"
+              [label]="'options' | i18n"
+            ></button>
+            <bit-menu #allMenu>
+              <button type="button" bitMenuItem (click)="approve(dataSource.data)">
+                {{ "approveAllRequests" | i18n }}
+              </button>
+              <button type="button" bitMenuItem (click)="deny(dataSource.data)">
+                <span class="tw-text-danger">{{ "denyAllRequests" | i18n }}</span>
+              </button>
+            </bit-menu>
+          </th>
+        </tr>
+      </ng-container>
+      <ng-template body let-rows$>
+        @for (device of $any((rows$ | async) ?? []); track device.request.id) {
+          <tr bitRow alignContent="top">
+            <td bitCell>
+              <div>{{ device.email }}</div>
+              <code class="tw-text-sm">{{ device.fingerprint }}</code>
+            </td>
+            <td bitCell>
+              <div>{{ device.request.requestDeviceType }}</div>
+              <div class="tw-text-sm tw-text-muted">
+                {{ device.request.requestIpAddress }}
+                @if (device.request.requestCountryName) {
+                  ({{ device.request.requestCountryName }})
+                }
+              </div>
+            </td>
+            <td bitCell class="tw-text-muted">
+              {{ device.request.creationDate | date: "medium" }}
+            </td>
+            <td bitCell class="tw-text-right">
+              <button
+                type="button"
+                bitIconButton="bwi-ellipsis-v"
+                [bitMenuTriggerFor]="menu"
+                [disabled]="busy()"
+                [label]="'options' | i18n"
+              ></button>
+              <bit-menu #menu>
+                <button type="button" bitMenuItem (click)="approve([device])">
+                  {{ "approveRequest" | i18n }}
+                </button>
+                <button type="button" bitMenuItem (click)="deny([device])">
+                  <span class="tw-text-danger">{{ "denyRequest" | i18n }}</span>
+                </button>
+              </bit-menu>
+            </td>
+          </tr>
+        } @empty {
+          <tr bitRow>
+            <td bitCell colspan="4" class="tw-py-8 tw-text-center">
+              <p class="tw-mb-1 tw-font-semibold">{{ "noDeviceRequests" | i18n }}</p>
+              <p class="tw-mb-0 tw-text-muted">{{ "noDeviceRequestsDesc" | i18n }}</p>
+            </td>
+          </tr>
+        }
+      </ng-template>
+    </bit-table>
+  }
+</bit-container>

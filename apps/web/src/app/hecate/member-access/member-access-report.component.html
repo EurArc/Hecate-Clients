@@ -1,0 +1,65 @@
+<app-header>
+  <bit-breadcrumbs slot="breadcrumbs">
+    <bit-breadcrumb route="../" icon="bwi-sliders">{{ "reports" | i18n }}</bit-breadcrumb>
+  </bit-breadcrumbs>
+  <button
+    type="button"
+    bitButton
+    buttonType="primary"
+    [bitAction]="export"
+    [disabled]="loading() || failed()"
+  >
+    {{ "hecateExportCsv" | i18n }}
+  </button>
+</app-header>
+
+<bit-container>
+  <p bitTypography="body1">{{ "memberAccessReportPageDesc" | i18n }}</p>
+
+  @if (loading()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else if (failed()) {
+    <bit-callout type="danger">{{ "reportError" | i18n }}</bit-callout>
+  } @else {
+    <bit-search
+      class="tw-mb-4 tw-block tw-max-w-md"
+      [formControl]="search"
+      [placeholder]="'hecateSearchMembers' | i18n"
+    ></bit-search>
+    <bit-table [dataSource]="dataSource">
+      <ng-container header>
+        <tr>
+          <th bitCell bitSortable="name" default>{{ "member" | i18n }}</th>
+          <th bitCell bitSortable="twoFactorEnabled">{{ "twoStepLogin" | i18n }}</th>
+          <th bitCell bitSortable="groupCount">{{ "groups" | i18n }}</th>
+          <th bitCell bitSortable="collectionCount">{{ "collections" | i18n }}</th>
+          <th bitCell bitSortable="itemCount">{{ "items" | i18n }}</th>
+        </tr>
+      </ng-container>
+      <ng-template body let-rows$>
+        @for (member of $any((rows$ | async) ?? []); track member.id) {
+          <tr bitRow>
+            <td bitCell>
+              <button type="button" bitLink (click)="showDetails(member)">{{ member.name }}</button>
+              @if (member.name !== member.email) {
+                <div class="tw-text-sm tw-text-muted">{{ member.email }}</div>
+              }
+            </td>
+            <td bitCell>
+              <span bitBadge [variant]="member.twoFactorEnabled ? 'success' : 'warning'">
+                {{ (member.twoFactorEnabled ? "on" : "off") | i18n }}
+              </span>
+            </td>
+            <td bitCell>{{ member.groupCount }}</td>
+            <td bitCell>{{ member.collectionCount }}</td>
+            <td bitCell>{{ member.itemCount }}</td>
+          </tr>
+        } @empty {
+          <tr bitRow>
+            <td bitCell colspan="5" class="tw-text-muted">{{ "noItemsInList" | i18n }}</td>
+          </tr>
+        }
+      </ng-template>
+    </bit-table>
+  }
+</bit-container>

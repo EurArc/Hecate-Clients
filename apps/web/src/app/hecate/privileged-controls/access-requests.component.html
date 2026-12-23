@@ -1,0 +1,162 @@
+<app-header></app-header>
+
+<bit-container>
+  <bit-toggle-group
+    class="tw-mb-4 tw-block"
+    [selected]="tab()"
+    (selectedChange)="tab.set($event)"
+    [attr.aria-label]="'pamAccessRequestsTitle' | i18n"
+  >
+    @for (entry of tabs(); track entry.id) {
+      <bit-toggle [value]="entry.id">
+        {{ entry.text | i18n }}
+        @if (entry.count) {
+          ({{ entry.count }})
+        }
+      </bit-toggle>
+    }
+  </bit-toggle-group>
+
+  @if (loading()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else if (failed()) {
+    <bit-callout type="danger">{{ "hecateLoadFailed" | i18n }}</bit-callout>
+  } @else {
+    <bit-table>
+      <ng-container header>
+        <tr>
+          <th bitCell>{{ "pamColumnItem" | i18n }}</th>
+          @if (tab() !== "mine") {
+            <th bitCell>{{ "pamResolverRequester" | i18n }}</th>
+          }
+          <th bitCell>{{ "hecateReason" | i18n }}</th>
+          <th bitCell>{{ "hecateAccessDuration" | i18n }}</th>
+          <th bitCell>{{ "pamColumnStatus" | i18n }}</th>
+          <th bitCell>
+            <span class="tw-sr-only">{{ "options" | i18n }}</span>
+          </th>
+        </tr>
+      </ng-container>
+      <ng-template body>
+        @for (request of requests(); track request.id) {
+          @let duration = durationText(request.durationMinutes);
+          <tr bitRow>
+            <td bitCell>
+              @if (itemName(request); as name) {
+                <a bitLink routerLink="/vault" [queryParams]="{ itemId: request.cipherId }">{{
+                  name
+                }}</a>
+              } @else {
+                <span class="tw-text-muted">{{ "hecateUnknownItem" | i18n }}</span>
+              }
+              <span class="tw-block tw-text-sm tw-text-muted">
+                {{ request.requestedDate | date: "medium" }}
+              </span>
+            </td>
+            @if (tab() !== "mine") {
+              <td bitCell>
+                {{ request.userName || request.userEmail }}
+                @if (request.userName) {
+                  <span class="tw-block tw-text-sm tw-text-muted">{{ request.userEmail }}</span>
+                }
+              </td>
+            }
+            <td bitCell class="tw-max-w-xs tw-break-words">
+              {{ request.reason }}
+              @if (request.comment) {
+                <span class="tw-block tw-text-sm tw-text-muted">{{ request.comment }}</span>
+              }
+            </td>
+            <td bitCell>
+              {{ duration.key | i18n: duration.count }}
+              @if (request.startDate) {
+                <span class="tw-block tw-text-sm tw-text-muted">
+                  {{ "hecateFrom" | i18n: (request.startDate | date: "short") ?? "" }}
+                </span>
+              }
+            </td>
+            <td bitCell>
+              <span bitBadge [variant]="status[request.status].variant">{{
+                status[request.status].text | i18n
+              }}</span>
+            </td>
+            <td bitCell>
+              <div class="tw-flex tw-justify-end tw-gap-2">
+                @if (tab() === "approvals") {
+                  <button
+                    type="button"
+                    bitButton
+                    size="small"
+                    buttonType="primary"
+                    (click)="approve(request)"
+                  >
+                    {{ "pamInboxApprove" | i18n }}
+                  </button>
+                  <button
+                    type="button"
+                    bitButton
+                    size="small"
+                    buttonType="secondary"
+                    (click)="deny(request)"
+                  >
+                    {{ "pamInboxDeny" | i18n }}
+                  </button>
+                } @else if (tab() === "history") {
+                  @if (request.status === Status.Running || request.status === Status.Approved) {
+                    <button
+                      type="button"
+                      bitButton
+                      size="small"
+                      buttonType="danger"
+                      (click)="revoke(request)"
+                    >
+                      {{ "pamApprovalsRevokeAccess" | i18n }}
+                    </button>
+                  }
+                } @else {
+                  @if (request.status === Status.Approved) {
+                    <button
+                      type="button"
+                      bitButton
+                      size="small"
+                      buttonType="primary"
+                      [bitAction]="start.bind(null, request)"
+                    >
+                      {{ "hecateStartAccess" | i18n }}
+                    </button>
+                  }
+                  @if (request.status === Status.Running) {
+                    <button
+                      type="button"
+                      bitButton
+                      size="small"
+                      buttonType="secondary"
+                      [bitAction]="end.bind(null, request)"
+                    >
+                      {{ "hecateEndAccess" | i18n }}
+                    </button>
+                  }
+                  @if (request.status === Status.Pending || request.status === Status.Approved) {
+                    <button
+                      type="button"
+                      bitButton
+                      size="small"
+                      buttonType="secondary"
+                      [bitAction]="cancel.bind(null, request)"
+                    >
+                      {{ "hecateWithdrawRequest" | i18n }}
+                    </button>
+                  }
+                }
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr bitRow>
+            <td bitCell colspan="6" class="tw-text-muted">{{ "hecateNoRequests" | i18n }}</td>
+          </tr>
+        }
+      </ng-template>
+    </bit-table>
+  }
+</bit-container>

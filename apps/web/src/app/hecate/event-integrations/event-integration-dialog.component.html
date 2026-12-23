@@ -1,0 +1,77 @@
+<form bit-dialog [formGroup]="form" [bitSubmit]="submit" [title]="data.name" [loading]="!ready()">
+  <div bitDialogContent>
+    <bit-form-field>
+      <bit-label>{{ "url" | i18n }}</bit-label>
+      <input bitInput type="text" inputmode="url" formControlName="uri" placeholder="https://" />
+    </bit-form-field>
+
+    @if (data.kind === Kind.Hec) {
+      <bit-form-field>
+        <bit-label>{{ "hecateTokenType" | i18n }}</bit-label>
+        <bit-select formControlName="scheme">
+          @for (scheme of schemes; track scheme) {
+            <bit-option [value]="scheme" [label]="scheme"></bit-option>
+          }
+        </bit-select>
+      </bit-form-field>
+    }
+
+    <bit-form-field>
+      <bit-label>
+        {{ (data.kind === Kind.Datadog ? "apiKey" : "hecateAccessToken") | i18n }}
+      </bit-label>
+      <input bitInput type="password" autocomplete="off" formControlName="token" />
+      <button type="button" bitSuffix bitIconButton bitPasswordInputToggle></button>
+      @if (data.integration) {
+        <bit-hint>{{ "hecateTokenAgain" | i18n }}</bit-hint>
+      }
+    </bit-form-field>
+
+    @if (data.kind === Kind.Hec) {
+      <bit-form-field>
+        <bit-label>{{ "hecateServiceName" | i18n }}</bit-label>
+        <input bitInput formControlName="service" />
+      </bit-form-field>
+    }
+
+    <bit-form-control>
+      <input type="checkbox" bitCheckbox formControlName="allEvents" />
+      <bit-label>{{ "hecateAllEvents" | i18n }}</bit-label>
+    </bit-form-control>
+    @if (!form.value.allEvents) {
+      <fieldset formGroupName="groups" class="tw-mb-4 tw-grid tw-border-0 tw-p-0 sm:tw-grid-cols-2">
+        <legend class="tw-sr-only">{{ "eventLogs" | i18n }}</legend>
+        @for (group of eventGroups; track group.id) {
+          <bit-form-control disableMargin>
+            <input type="checkbox" bitCheckbox [formControlName]="group.id" />
+            <bit-label>{{ group.label | i18n }}</bit-label>
+          </bit-form-control>
+        }
+      </fieldset>
+    }
+
+    <bit-form-field>
+      <bit-label>{{ "hecateTemplate" | i18n }}</bit-label>
+      <textarea bitInput rows="4" class="tw-font-mono" formControlName="template"></textarea>
+      <bit-hint>{{ "hecateTemplateHint" | i18n }}</bit-hint>
+    </bit-form-field>
+  </div>
+  <ng-container bitDialogFooter>
+    <button type="submit" bitButton bitFormButton buttonType="primary">
+      {{ "save" | i18n }}
+    </button>
+    <button type="button" bitButton buttonType="secondary" bitDialogClose>
+      {{ "cancel" | i18n }}
+    </button>
+    @if (data.integration) {
+      <button
+        type="button"
+        class="tw-ms-auto"
+        bitIconButton="bwi-trash"
+        buttonType="danger"
+        [label]="'hecateRemoveConnection' | i18n"
+        [bitAction]="remove"
+      ></button>
+    }
+  </ng-container>
+</form>

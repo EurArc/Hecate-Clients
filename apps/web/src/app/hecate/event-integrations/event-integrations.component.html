@@ -1,0 +1,62 @@
+<app-header [title]="'integrations' | i18n"></app-header>
+
+<bit-container>
+  @if (loading()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else if (failed()) {
+    <bit-callout type="danger">{{ "hecateLoadFailed" | i18n }}</bit-callout>
+  } @else {
+    @if (canManageEvents()) {
+      <h2 bitTypography="h3">{{ "hecateSendEvents" | i18n }}</h2>
+      <p bitTypography="body1">{{ "hecateSendEventsDesc" | i18n }}</p>
+      <ul class="tw-mb-10 tw-grid tw-list-none tw-gap-4 tw-p-0 md:tw-grid-cols-3">
+        @for (target of targets(); track target.kind) {
+          <li
+            class="tw-flex tw-flex-col tw-gap-2 tw-rounded-lg tw-border tw-border-solid tw-border-secondary-300 tw-p-4"
+          >
+            <div class="tw-flex tw-items-center tw-justify-between">
+              <h3 bitTypography="h5" class="tw-m-0">{{ target.name }}</h3>
+              @if (target.integration) {
+                <span bitBadge variant="success">{{ "enabled" | i18n }}</span>
+              }
+            </div>
+            <p class="tw-mb-0 tw-flex-1 tw-text-muted">{{ target.description | i18n }}</p>
+            @if (target.uri) {
+              <p class="tw-mb-0 tw-break-all tw-text-sm">{{ target.uri }}</p>
+            }
+            <button
+              type="button"
+              bitButton
+              buttonType="secondary"
+              [attr.aria-label]="
+                (target.integration
+                  ? 'updateIntegrationButtonDesc'
+                  : 'connectIntegrationButtonDesc'
+                ) | i18n: target.name
+              "
+              (click)="open(target)"
+            >
+              {{ (target.integration ? "edit" : "hecateConnect") | i18n }}
+            </button>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (canManageSso() || canManageScim()) {
+      <h2 bitTypography="h3">{{ "hecateIdentityProvider" | i18n }}</h2>
+      <ul>
+        @if (canManageSso()) {
+          <li>
+            <a bitLink [routerLink]="['../settings/sso']">{{ "singleSignOn" | i18n }}</a>
+          </li>
+        }
+        @if (canManageScim()) {
+          <li>
+            <a bitLink [routerLink]="['../settings/scim']">{{ "scim" | i18n }}</a>
+          </li>
+        }
+      </ul>
+    }
+  }
+</bit-container>

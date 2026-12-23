@@ -1,0 +1,282 @@
+<app-header [title]="'singleSignOn' | i18n"></app-header>
+
+<ng-template #copyField let-label="label" let-value="value">
+  <bit-form-field>
+    <bit-label>{{ label | i18n }}</bit-label>
+    <input bitInput readonly [value]="value ?? ''" />
+    <button
+      type="button"
+      bitSuffix
+      bitIconButton="bwi-clone"
+      [appCopyClick]="value ?? ''"
+      [label]="'copyValue' | i18n"
+    ></button>
+  </bit-form-field>
+</ng-template>
+
+<bit-container>
+  @if (loading()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else if (failed()) {
+    <bit-callout type="danger">{{ "hecateLoadFailed" | i18n }}</bit-callout>
+  } @else {
+    <form [formGroup]="form" [bitSubmit]="submit" class="tw-max-w-3xl">
+      <bit-form-control>
+        <input type="checkbox" bitCheckbox formControlName="enabled" />
+        <bit-label>{{ "allowSso" | i18n }}</bit-label>
+        <bit-hint>{{ "allowSsoDesc" | i18n }}</bit-hint>
+      </bit-form-control>
+
+      <bit-form-field>
+        <bit-label>{{ "ssoIdentifier" | i18n }}</bit-label>
+        <input bitInput formControlName="ssoIdentifier" autocomplete="off" />
+        <bit-hint>{{ "ssoIdentifierHint" | i18n }}</bit-hint>
+      </bit-form-field>
+
+      <bit-radio-group formControlName="memberDecryptionType">
+        <bit-label>{{ "memberDecryptionOption" | i18n }}</bit-label>
+        <bit-radio-button [value]="Decryption.MasterPassword">
+          <bit-label>{{ "masterPassword" | i18n }}</bit-label>
+          <bit-hint>{{ "memberDecryptionPassDesc" | i18n }}</bit-hint>
+        </bit-radio-button>
+        <bit-radio-button [value]="Decryption.TrustedDeviceEncryption">
+          <bit-label>{{ "trustedDevices" | i18n }}</bit-label>
+          <bit-hint>{{ "hecateTrustedDevicesHint" | i18n }}</bit-hint>
+        </bit-radio-button>
+        <bit-radio-button [value]="Decryption.KeyConnector">
+          <bit-label>{{ "keyConnector" | i18n }}</bit-label>
+          <bit-hint>{{ "hecateKeyConnectorHint" | i18n }}</bit-hint>
+        </bit-radio-button>
+      </bit-radio-group>
+
+      @if (form.value.memberDecryptionType === Decryption.KeyConnector) {
+        <bit-callout type="warning">{{ "keyConnectorWarning" | i18n }}</bit-callout>
+        <bit-form-field>
+          <bit-label>{{ "keyConnectorUrl" | i18n }}</bit-label>
+          <input bitInput formControlName="keyConnectorUrl" />
+          <button
+            type="button"
+            bitSuffix
+            bitButton
+            buttonType="secondary"
+            [bitAction]="testKeyConnector"
+          >
+            {{ "keyConnectorTest" | i18n }}
+          </button>
+        </bit-form-field>
+        <p aria-live="polite" bitTypography="body2">
+          @if (keyConnectorReached() === true) {
+            <span class="tw-text-success">{{ "keyConnectorTestSuccess" | i18n }}</span>
+          } @else if (keyConnectorReached() === false) {
+            <span class="tw-text-danger">{{ "keyConnectorTestFail" | i18n }}</span>
+          }
+        </p>
+      }
+
+      <bit-form-field>
+        <bit-label>{{ "type" | i18n }}</bit-label>
+        <bit-select formControlName="configType">
+          @for (option of protocols; track option.value) {
+            <bit-option [value]="option.value" [label]="option.label"></bit-option>
+          }
+        </bit-select>
+      </bit-form-field>
+
+      <div [hidden]="form.value.configType !== SsoType.OpenIdConnect" formGroupName="openId">
+        <ng-container
+          *ngTemplateOutlet="
+            copyField;
+            context: { label: 'callbackPath', value: urls()?.callbackPath }
+          "
+        ></ng-container>
+        <ng-container
+          *ngTemplateOutlet="
+            copyField;
+            context: { label: 'signedOutCallbackPath', value: urls()?.signedOutCallbackPath }
+          "
+        ></ng-container>
+        <bit-form-field>
+          <bit-label>{{ "authority" | i18n }}</bit-label>
+          <input bitInput autocomplete="off" formControlName="authority" />
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "clientId" | i18n }}</bit-label>
+          <input bitInput autocomplete="off" formControlName="clientId" />
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "clientSecret" | i18n }}</bit-label>
+          <input bitInput type="password" autocomplete="off" formControlName="clientSecret" />
+          <button type="button" bitSuffix bitIconButton bitPasswordInputToggle></button>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "metadataAddress" | i18n }}</bit-label>
+          <input bitInput autocomplete="off" formControlName="metadataAddress" />
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "oidcRedirectBehavior" | i18n }}</bit-label>
+          <bit-select formControlName="redirectBehavior">
+            @for (option of redirectBehaviors; track option.value) {
+              <bit-option [value]="option.value" [label]="option.label"></bit-option>
+            }
+          </bit-select>
+        </bit-form-field>
+        <bit-form-control>
+          <input type="checkbox" bitCheckbox formControlName="getClaimsFromUserInfoEndpoint" />
+          <bit-label>{{ "getClaimsFromUserInfoEndpoint" | i18n }}</bit-label>
+        </bit-form-control>
+        <h3 bitTypography="h4" class="tw-mt-6">{{ "hecateAdvanced" | i18n }}</h3>
+        <bit-form-field>
+          <bit-label>{{ "additionalScopes" | i18n }}</bit-label>
+          <input bitInput autocomplete="off" formControlName="additionalScopes" />
+          <bit-hint>{{ "hecateCommaSeparated" | i18n }}</bit-hint>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "additionalUserIdClaimTypes" | i18n }}</bit-label>
+          <input bitInput autocomplete="off" formControlName="additionalUserIdClaimTypes" />
+          <bit-hint>{{ "hecateCommaSeparated" | i18n }}</bit-hint>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "additionalEmailClaimTypes" | i18n }}</bit-label>
+          <input bitInput autocomplete="off" formControlName="additionalEmailClaimTypes" />
+          <bit-hint>{{ "hecateCommaSeparated" | i18n }}</bit-hint>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "additionalNameClaimTypes" | i18n }}</bit-label>
+          <input bitInput autocomplete="off" formControlName="additionalNameClaimTypes" />
+          <bit-hint>{{ "hecateCommaSeparated" | i18n }}</bit-hint>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "acrValues" | i18n }}</bit-label>
+          <input bitInput autocomplete="off" formControlName="acrValues" />
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "expectedReturnAcrValue" | i18n }}</bit-label>
+          <input bitInput autocomplete="off" formControlName="expectedReturnAcrValue" />
+        </bit-form-field>
+      </div>
+
+      <div [hidden]="form.value.configType !== SsoType.Saml2" formGroupName="saml">
+        <h3 bitTypography="h4" class="tw-mt-6">{{ "samlSpConfig" | i18n }}</h3>
+        <bit-form-control>
+          <input type="checkbox" bitCheckbox formControlName="spUniqueEntityId" />
+          <bit-label>{{ "spUniqueEntityId" | i18n }}</bit-label>
+          <bit-hint>{{ "spUniqueEntityIdDesc" | i18n }}</bit-hint>
+        </bit-form-control>
+        <ng-container
+          *ngTemplateOutlet="
+            copyField;
+            context: {
+              label: 'spEntityId',
+              value: form.value.saml?.spUniqueEntityId
+                ? urls()?.spEntityId
+                : urls()?.spEntityIdStatic,
+            }
+          "
+        ></ng-container>
+        <ng-container
+          *ngTemplateOutlet="
+            copyField;
+            context: { label: 'spMetadataUrl', value: urls()?.spMetadataUrl }
+          "
+        ></ng-container>
+        <ng-container
+          *ngTemplateOutlet="copyField; context: { label: 'spAcsUrl', value: urls()?.spAcsUrl }"
+        ></ng-container>
+        <bit-form-field>
+          <bit-label>{{ "spNameIdFormat" | i18n }}</bit-label>
+          <bit-select formControlName="spNameIdFormat">
+            @for (option of nameIdFormats; track option.value) {
+              <bit-option [value]="option.value" [label]="option.label"></bit-option>
+            }
+          </bit-select>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "spOutboundSigningAlgorithm" | i18n }}</bit-label>
+          <bit-select formControlName="spOutboundSigningAlgorithm">
+            @for (option of signingAlgorithms; track option.value) {
+              <bit-option [value]="option.value" [label]="option.label"></bit-option>
+            }
+          </bit-select>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "spSigningBehavior" | i18n }}</bit-label>
+          <bit-select formControlName="spSigningBehavior">
+            @for (option of signingBehaviors; track option.value) {
+              <bit-option [value]="option.value" [label]="option.label"></bit-option>
+            }
+          </bit-select>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "spMinIncomingSigningAlgorithm" | i18n }}</bit-label>
+          <bit-select formControlName="spMinIncomingSigningAlgorithm">
+            @for (option of signingAlgorithms; track option.value) {
+              <bit-option [value]="option.value" [label]="option.label"></bit-option>
+            }
+          </bit-select>
+        </bit-form-field>
+        <bit-form-control>
+          <input type="checkbox" bitCheckbox formControlName="spWantAssertionsSigned" />
+          <bit-label>{{ "spWantAssertionsSigned" | i18n }}</bit-label>
+        </bit-form-control>
+        <bit-form-control>
+          <input type="checkbox" bitCheckbox formControlName="spValidateCertificates" />
+          <bit-label>{{ "spValidateCertificates" | i18n }}</bit-label>
+        </bit-form-control>
+        <h3 bitTypography="h4" class="tw-mt-6">{{ "samlIdpConfig" | i18n }}</h3>
+        <bit-form-field>
+          <bit-label>{{ "idpEntityId" | i18n }}</bit-label>
+          <input bitInput autocomplete="off" formControlName="idpEntityId" />
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "idpBindingType" | i18n }}</bit-label>
+          <bit-select formControlName="idpBindingType">
+            @for (option of bindings; track option.value) {
+              <bit-option [value]="option.value" [label]="option.label"></bit-option>
+            }
+          </bit-select>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "idpSingleSignOnServiceUrl" | i18n }}</bit-label>
+          <input bitInput autocomplete="off" formControlName="idpSingleSignOnServiceUrl" />
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "idpSingleLogoutServiceUrl" | i18n }}</bit-label>
+          <input bitInput autocomplete="off" formControlName="idpSingleLogoutServiceUrl" />
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "idpX509PublicCert" | i18n }}</bit-label>
+          <textarea
+            bitInput
+            rows="6"
+            class="tw-font-mono"
+            formControlName="idpX509PublicCert"
+          ></textarea>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "idpOutboundSigningAlgorithm" | i18n }}</bit-label>
+          <bit-select formControlName="idpOutboundSigningAlgorithm">
+            @for (option of signingAlgorithms; track option.value) {
+              <bit-option [value]="option.value" [label]="option.label"></bit-option>
+            }
+          </bit-select>
+        </bit-form-field>
+        <bit-form-control>
+          <input type="checkbox" bitCheckbox formControlName="idpAllowUnsolicitedAuthnResponse" />
+          <bit-label>{{ "idpAllowUnsolicitedAuthnResponse" | i18n }}</bit-label>
+        </bit-form-control>
+        <bit-form-control>
+          <input type="checkbox" bitCheckbox formControlName="idpAllowOutboundLogoutRequests" />
+          <bit-label>{{ "idpAllowOutboundLogoutRequests" | i18n }}</bit-label>
+        </bit-form-control>
+        <bit-form-control>
+          <input type="checkbox" bitCheckbox formControlName="idpWantAuthnRequestsSigned" />
+          <bit-label>{{ "idpSignAuthenticationRequests" | i18n }}</bit-label>
+        </bit-form-control>
+      </div>
+
+      <button type="submit" bitButton bitFormButton buttonType="primary">
+        {{ "save" | i18n }}
+      </button>
+    </form>
+  }
+</bit-container>

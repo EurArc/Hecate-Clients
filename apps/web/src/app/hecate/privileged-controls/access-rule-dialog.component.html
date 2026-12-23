@@ -1,0 +1,98 @@
+<form
+  bit-dialog
+  [formGroup]="form"
+  [bitSubmit]="submit"
+  dialogSize="large"
+  [title]="(data.rule ? 'pamAccessRuleEditTitle' : 'pamAccessRuleCreateTitle') | i18n"
+>
+  <div bitDialogContent>
+    <bit-form-field>
+      <bit-label>{{ "name" | i18n }}</bit-label>
+      <input bitInput autocomplete="off" formControlName="name" />
+    </bit-form-field>
+    <bit-form-field>
+      <bit-label>{{ "description" | i18n }}</bit-label>
+      <textarea bitInput rows="2" formControlName="description"></textarea>
+    </bit-form-field>
+    <bit-form-field>
+      <bit-label>{{ "pamAccessRuleSharedFoldersColumn" | i18n }}</bit-label>
+      <bit-multi-select
+        class="tw-w-full"
+        formControlName="folders"
+        [baseItems]="folders"
+      ></bit-multi-select>
+      <bit-hint>{{ "hecateRuleFoldersHint" | i18n }}</bit-hint>
+    </bit-form-field>
+
+    <div class="tw-grid tw-gap-x-4 sm:tw-grid-cols-2">
+      <bit-form-field>
+        <bit-label>{{ "pamAccessRuleDefaultDurationLabel" | i18n }}</bit-label>
+        <bit-select formControlName="defaultDurationMinutes">
+          @for (duration of durations; track duration.minutes) {
+            <bit-option
+              [value]="duration.minutes"
+              [label]="duration.key | i18n: duration.count"
+            ></bit-option>
+          }
+        </bit-select>
+      </bit-form-field>
+      <bit-form-field>
+        <bit-label>{{ "pamAccessRuleMaxDurationLabel" | i18n }}</bit-label>
+        <bit-select formControlName="maxDurationMinutes">
+          <bit-option [value]="null" [label]="'pamAccessRuleMaxDurationNoCap' | i18n"></bit-option>
+          @for (duration of durations; track duration.minutes) {
+            <bit-option
+              [value]="duration.minutes"
+              [label]="duration.key | i18n: duration.count"
+            ></bit-option>
+          }
+        </bit-select>
+      </bit-form-field>
+    </div>
+    @if (form.errors?.["duration"]) {
+      <bit-callout type="danger">{{ "hecateDurationAboveMaximum" | i18n }}</bit-callout>
+    }
+
+    <bit-form-control>
+      <input type="checkbox" bitCheckbox formControlName="requireApproval" />
+      <bit-label>{{ "pamAccessRuleConditionHumanApproval" | i18n }}</bit-label>
+      <bit-hint>{{ "hecateRuleApprovalHint" | i18n }}</bit-hint>
+    </bit-form-control>
+    <bit-form-control>
+      <input type="checkbox" bitCheckbox formControlName="allowExtension" />
+      <bit-label>{{ "pamAccessRuleAllowAccessExtensions" | i18n }}</bit-label>
+      <bit-hint>{{ "hecateRuleExtensionHint" | i18n }}</bit-hint>
+    </bit-form-control>
+    <bit-form-control>
+      <input type="checkbox" bitCheckbox formControlName="singleActive" />
+      <bit-label>{{ "pamAccessRuleSingleActiveUser" | i18n }}</bit-label>
+    </bit-form-control>
+    <bit-form-field>
+      <bit-label>{{ "pamAccessRuleConditionIpAllowlist" | i18n }}</bit-label>
+      <textarea
+        bitInput
+        rows="3"
+        class="tw-font-mono"
+        [spellcheck]="false"
+        formControlName="allowedNetworks"
+      ></textarea>
+      <bit-hint>{{ "hecateRuleNetworksHint" | i18n }}</bit-hint>
+    </bit-form-field>
+    @if (form.controls.allowedNetworks.touched && form.controls.allowedNetworks.invalid) {
+      <bit-callout type="danger">{{ "hecateRuleNetworksInvalid" | i18n }}</bit-callout>
+    }
+    <bit-form-control disableMargin>
+      <input type="checkbox" bitCheckbox formControlName="enabled" />
+      <bit-label>{{ "hecateRuleEnabled" | i18n }}</bit-label>
+      <bit-hint>{{ "pamAccessRuleActiveHint" | i18n }}</bit-hint>
+    </bit-form-control>
+  </div>
+  <ng-container bitDialogFooter>
+    <button type="submit" bitButton bitFormButton buttonType="primary">
+      {{ "save" | i18n }}
+    </button>
+    <button type="button" bitButton bitFormButton buttonType="secondary" bitDialogClose>
+      {{ "cancel" | i18n }}
+    </button>
+  </ng-container>
+</form>

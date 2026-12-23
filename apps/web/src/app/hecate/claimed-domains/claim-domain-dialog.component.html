@@ -1,0 +1,56 @@
+<form
+  bit-dialog
+  [formGroup]="form"
+  [bitSubmit]="submit"
+  [title]="'claimDomain' | i18n"
+  [subtitle]="domain()?.domainName"
+>
+  <div bitDialogContent>
+    @if (domain(); as added) {
+      @if (added.verifiedDate) {
+        <bit-callout type="success">{{ "domainStatusClaimed" | i18n }}</bit-callout>
+      } @else {
+        @if (notFound()) {
+          <bit-callout type="warning">
+            {{ "domainNotClaimed" | i18n: added.domainName }}
+          </bit-callout>
+        }
+        <p bitTypography="body1">{{ "hecateDnsSteps" | i18n: added.domainName }}</p>
+        <bit-form-field>
+          <bit-label>{{ "dnsTxtRecord" | i18n }}</bit-label>
+          <input bitInput readonly class="tw-font-mono" [value]="added.txt" />
+          <button
+            type="button"
+            bitSuffix
+            bitIconButton="bwi-clone"
+            [appCopyClick]="added.txt"
+            [label]="'copyDnsTxtRecord' | i18n"
+          ></button>
+          <bit-hint>{{ "dnsTxtRecordInputHint" | i18n }}</bit-hint>
+        </bit-form-field>
+      }
+    } @else {
+      <bit-form-field>
+        <bit-label>{{ "domainName" | i18n }}</bit-label>
+        <input
+          bitInput
+          formControlName="domainName"
+          appAutofocus
+          autocapitalize="none"
+          [spellcheck]="false"
+        />
+        <bit-hint>{{ "claimDomainNameInputHint" | i18n }}</bit-hint>
+      </bit-form-field>
+    }
+  </div>
+  <ng-container bitDialogFooter>
+    @if (!domain()?.verifiedDate) {
+      <button type="submit" bitButton bitFormButton buttonType="primary">
+        {{ (domain() ? "hecateCheckDns" : "add") | i18n }}
+      </button>
+    }
+    <button type="button" bitButton bitFormButton buttonType="secondary" bitDialogClose>
+      {{ "close" | i18n }}
+    </button>
+  </ng-container>
+</form>

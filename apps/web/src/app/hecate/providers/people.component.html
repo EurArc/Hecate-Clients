@@ -1,0 +1,72 @@
+<app-header [title]="'people' | i18n">
+  <button type="button" bitButton buttonType="primary" (click)="invite()">
+    {{ "inviteMember" | i18n }}
+  </button>
+</app-header>
+
+<bit-container>
+  @if (loading()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else if (failed()) {
+    <bit-callout type="danger">{{ "hecateLoadFailed" | i18n }}</bit-callout>
+  } @else {
+    <bit-table>
+      <ng-container header>
+        <tr>
+          <th bitCell>{{ "name" | i18n }}</th>
+          <th bitCell>{{ "role" | i18n }}</th>
+          <th bitCell class="tw-w-10">
+            <span class="tw-sr-only">{{ "options" | i18n }}</span>
+          </th>
+        </tr>
+      </ng-container>
+      <ng-template body>
+        @for (person of people(); track person.id) {
+          <tr bitRow>
+            <td bitCell>
+              {{ person.name || person.email }}
+              @if (person.status === Status.Invited) {
+                <span bitBadge variant="secondary" class="tw-ml-2">{{ "invited" | i18n }}</span>
+              } @else if (person.status === Status.Accepted) {
+                <span bitBadge variant="warning" class="tw-ml-2">{{
+                  "needsConfirmation" | i18n
+                }}</span>
+              }
+              @if (person.name) {
+                <span class="tw-block tw-text-sm tw-text-muted">{{ person.email }}</span>
+              }
+            </td>
+            <td bitCell>
+              {{ (person.type === Type.ProviderAdmin ? "providerAdmin" : "serviceUser") | i18n }}
+            </td>
+            <td bitCell>
+              <button
+                type="button"
+                bitIconButton="bwi-ellipsis-v"
+                [bitMenuTriggerFor]="menu"
+                [label]="'options' | i18n"
+              ></button>
+              <bit-menu #menu>
+                @if (person.status === Status.Invited) {
+                  <button type="button" bitMenuItem (click)="reinvite(person)">
+                    {{ "resendInvitation" | i18n }}
+                  </button>
+                } @else if (person.status === Status.Accepted) {
+                  <button type="button" bitMenuItem (click)="confirm(person)">
+                    {{ "hecateConfirmPerson" | i18n }}
+                  </button>
+                }
+                <button type="button" bitMenuItem (click)="edit(person)">
+                  {{ "edit" | i18n }}
+                </button>
+                <button type="button" bitMenuItem (click)="remove(person)">
+                  <span class="tw-text-danger">{{ "remove" | i18n }}</span>
+                </button>
+              </bit-menu>
+            </td>
+          </tr>
+        }
+      </ng-template>
+    </bit-table>
+  }
+</bit-container>

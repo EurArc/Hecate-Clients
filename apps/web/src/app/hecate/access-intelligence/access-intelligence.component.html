@@ -1,0 +1,148 @@
+<app-header [title]="'accessIntelligence' | i18n">
+  <button
+    type="button"
+    bitButton
+    buttonType="primary"
+    [bitAction]="run"
+    [disabled]="state() === 'loading' || state() === 'running'"
+  >
+    {{ "riskInsightsRunReport" | i18n }}
+  </button>
+</app-header>
+
+<bit-container>
+  <p bitTypography="body1">{{ "hecateAccessIntelligenceDesc" | i18n }}</p>
+
+  @switch (state()) {
+    @case ("loading") {
+      <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+    }
+    @case ("running") {
+      <p aria-live="polite">
+        <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" />
+        {{ "generatingYourAccessIntelligence" | i18n }}
+      </p>
+    }
+    @case ("failed") {
+      <bit-callout type="danger">{{ "reportError" | i18n }}</bit-callout>
+    }
+    @default {
+      @if (stored(); as current) {
+        <p bitTypography="body2" class="tw-text-muted">
+          {{ "hecateReportFrom" | i18n: (current.report.date | date: "medium") }}
+        </p>
+        @if (current.report.uncheckedPasswords > 0) {
+          <bit-callout type="warning">
+            {{ "hecateLeaksUnchecked" | i18n: current.report.uncheckedPasswords }}
+          </bit-callout>
+        }
+
+        <bit-toggle-group
+          class="tw-mb-4"
+          [selected]="show.value"
+          (selectedChange)="show.setValue($event)"
+          [attr.aria-label]="'applications' | i18n"
+        >
+          <bit-toggle value="all">{{ "hecateAllApplications" | i18n }}</bit-toggle>
+          <bit-toggle value="critical">{{ "criticalApplications" | i18n }}</bit-toggle>
+        </bit-toggle-group>
+
+        <dl class="tw-mb-6 tw-grid tw-gap-4 md:tw-grid-cols-3">
+          @for (
+            figure of [
+              {
+                label: "atRiskApplications",
+                risk: totals().atRiskApplications,
+                all: totals().applications,
+              },
+              {
+                label: "atRiskPasswords",
+                risk: totals().atRiskPasswords,
+                all: totals().passwords,
+              },
+              { label: "atRiskMembers", risk: totals().atRiskMembers, all: totals().members },
+            ];
+            track figure.label
+          ) {
+            <div class="tw-rounded-lg tw-border tw-border-solid tw-border-secondary-300 tw-p-4">
+              <dt class="tw-text-muted">{{ figure.label | i18n }}</dt>
+              <dd class="tw-m-0">
+                <span class="tw-text-3xl tw-font-semibold tw-text-main">{{ figure.risk }}</span>
+                <span class="tw-ml-1 tw-text-muted">{{ "hecateOfTotal" | i18n: figure.all }}</span>
+              </dd>
+            </div>
+          }
+        </dl>
+
+        <div class="tw-mb-4 tw-flex tw-flex-wrap tw-items-center tw-gap-4">
+          <bit-search
+            class="tw-w-full tw-max-w-md"
+            [formControl]="search"
+            [placeholder]="'hecateSearchApplications' | i18n"
+          ></bit-search>
+          <button
+            type="button"
+            bitButton
+            buttonType="secondary"
+            [bitAction]="requestChangeForAll"
+            [disabled]="totals().atRiskPasswords === 0"
+          >
+            {{ "requestPasswordChange" | i18n }}
+          </button>
+        </div>
+
+        <bit-table [dataSource]="dataSource">
+          <ng-container header>
+            <tr>
+              <th bitCell class="tw-w-10">
+                <span class="tw-sr-only">{{ "criticalApplications" | i18n }}</span>
+              </th>
+              <th bitCell bitSortable="name">{{ "application" | i18n }}</th>
+              <th bitCell bitSortable="atRisk" default="desc">{{ "atRiskPasswords" | i18n }}</th>
+              <th bitCell bitSortable="passwords">{{ "totalPasswords" | i18n }}</th>
+              <th bitCell bitSortable="members">{{ "totalMembers" | i18n }}</th>
+            </tr>
+          </ng-container>
+          <ng-template body let-rows$>
+            @for (row of $any((rows$ | async) ?? []); track row.name) {
+              <tr bitRow>
+                <td bitCell>
+                  <button
+                    type="button"
+                    [bitIconButton]="row.critical ? 'bwi-star-f' : 'bwi-star'"
+                    [label]="(row.critical ? 'unmarkAsCritical' : 'markAppAsCritical') | i18n"
+                    [attr.aria-pressed]="row.critical"
+                    (click)="toggleCritical(row)"
+                  ></button>
+                </td>
+                <td bitCell>
+                  <button type="button" bitLink (click)="open(row)">{{ row.name }}</button>
+                </td>
+                <td bitCell>
+                  @if (row.atRisk > 0) {
+                    <span bitBadge variant="danger">{{ row.atRisk }}</span>
+                  } @else {
+                    0
+                  }
+                </td>
+                <td bitCell>{{ row.passwords }}</td>
+                <td bitCell>{{ row.members }}</td>
+              </tr>
+            } @empty {
+              <tr bitRow>
+                <td bitCell colspan="5" class="tw-text-muted">
+                  {{
+                    (show.value === "critical" ? "noCriticalApplicationsTitle" : "noItemsInList")
+                      | i18n
+                  }}
+                </td>
+              </tr>
+            }
+          </ng-template>
+        </bit-table>
+      } @else {
+        <bit-callout type="info">{{ "hecateNoReportYet" | i18n }}</bit-callout>
+      }
+    }
+  }
+</bit-container>

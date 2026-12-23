@@ -1,0 +1,52 @@
+<bit-form-control>
+  <bit-switch [formControl]="enabled"></bit-switch>
+  <bit-label>{{ "enablePolicy" | i18n }}</bit-label>
+</bit-form-control>
+
+<div [formGroup]="data">
+  <bit-form-field>
+    <bit-label>{{ "maximumAllowedTimeout" | i18n }}</bit-label>
+    <bit-select formControlName="type">
+      @for (option of types; track option.value) {
+        <bit-option [value]="option.value" [label]="option.label"></bit-option>
+      }
+    </bit-select>
+  </bit-form-field>
+
+  @switch (data.value.type) {
+    @case ("custom") {
+      <div class="tw-grid tw-grid-cols-2 tw-gap-4">
+        <bit-form-field>
+          <bit-label>{{ "hours" | i18n }}</bit-label>
+          <input bitInput type="number" min="0" max="9999" formControlName="hours" />
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "minutes" | i18n }}</bit-label>
+          <input bitInput type="number" min="0" max="59" formControlName="minutes" />
+        </bit-form-field>
+      </div>
+      @if (data.hasError("noTime")) {
+        <bit-callout type="danger">{{ "sessionTimeoutPolicyInvalidTime" | i18n }}</bit-callout>
+      }
+    }
+    @case ("never") {
+      <bit-callout type="warning">
+        {{ "sessionTimeoutConfirmationNeverDescription" | i18n }}
+      </bit-callout>
+    }
+    @case ("onSystemLock") {
+      <bit-callout type="info">
+        {{ "sessionTimeoutConfirmationOnSystemLockDescription" | i18n }}
+      </bit-callout>
+    }
+  }
+
+  <bit-form-field>
+    <bit-label>{{ "sessionTimeoutAction" | i18n }}</bit-label>
+    <bit-select formControlName="action">
+      @for (option of actions; track option.value) {
+        <bit-option [value]="option.value" [label]="option.label"></bit-option>
+      }
+    </bit-select>
+  </bit-form-field>
+</div>
