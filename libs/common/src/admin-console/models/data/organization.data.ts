@@ -65,6 +65,7 @@ export class OrganizationData {
   limitCollectionCreation: boolean;
   limitCollectionDeletion: boolean;
   limitItemDeletion: boolean;
+  limitItemTransfer: boolean;
   allowAdminAccessToAllCollectionItems: boolean;
   userIsClaimedByOrganization: boolean;
   useAccessIntelligence: boolean;
@@ -135,6 +136,7 @@ export class OrganizationData {
     this.limitCollectionCreation = response.limitCollectionCreation;
     this.limitCollectionDeletion = response.limitCollectionDeletion;
     this.limitItemDeletion = response.limitItemDeletion;
+    this.limitItemTransfer = response.limitItemTransfer;
     this.allowAdminAccessToAllCollectionItems = response.allowAdminAccessToAllCollectionItems;
     this.userIsClaimedByOrganization = response.userIsClaimedByOrganization;
     this.useAccessIntelligence = response.useAccessIntelligence;

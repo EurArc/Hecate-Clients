@@ -1,16 +1,7 @@
 import { CommonModule, Location } from "@angular/common";
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { Router, RouterLink } from "@angular/router";
-import {
-  Observable,
-  Subject,
-  combineLatest,
-  firstValueFrom,
-  map,
-  of,
-  startWith,
-  switchMap,
-} from "rxjs";
+import { Router } from "@angular/router";
+import { Observable, Subject, firstValueFrom, map, of, startWith, switchMap } from "rxjs";
 
 import { JslibModule } from "@bitwarden/angular/jslib.module";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
@@ -50,7 +41,6 @@ import { AccountSwitcherService } from "./services/account-switcher.service";
   imports: [
     CommonModule,
     JslibModule,
-    RouterLink,
     ButtonModule,
     ItemModule,
     AvatarModule,
@@ -102,19 +92,6 @@ export class AccountSwitcherComponent implements OnInit, OnDestroy {
       a == null
         ? of(null)
         : this.authService.activeAccountStatus$.pipe(map((s) => ({ ...a, status: s }))),
-    ),
-  );
-
-  /** Worth offering once a second account is unlocked, and only from an unlocked active account. */
-  readonly showAllAccounts$ = combineLatest([
-    this.authService.authStatuses$,
-    this.authService.activeAccountStatus$,
-  ]).pipe(
-    map(
-      ([statuses, activeStatus]) =>
-        activeStatus === AuthenticationStatus.Unlocked &&
-        Object.values(statuses).filter((status) => status === AuthenticationStatus.Unlocked)
-          .length > 1,
     ),
   );
 

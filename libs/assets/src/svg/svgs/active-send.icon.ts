@@ -1,19 +1,8 @@
 import { svg } from "../svg";
 
 export const ActiveSendIcon = svg`
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="5 4 87 87">
-    <path class="tw-fill-illustration-fill-primary" d="M90 48c0 23.196-18.804 42-42 42S6 71.196 6 48 24.804 6 48 6s42 18.804 42 42Z"/>
-    <path class="tw-fill-illustration-stroke" fill-rule="evenodd" d="M48 7C25.356 7 7 25.356 7 48s18.356 41 41 41 41-18.356 41-41S70.644 7 48 7ZM5 48C5 24.252 24.252 5 48 5s43 19.252 43 43-19.252 43-43 43S5 71.748 5 48Z" clip-rule="evenodd"/>
-    <path class="tw-fill-illustration-fill-secondary" d="M11 72a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V72Z"/>
-    <path class="tw-fill-illustration-stroke" fill-rule="evenodd" d="M28 71H14a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V72a1 1 0 0 0-1-1Zm-14-2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V72a3 3 0 0 0-3-3H14Z" clip-rule="evenodd"/>
-    <path class="tw-fill-illustration-stroke" d="M20 75a1 1 0 1 1 2 0v4a1 1 0 1 1-2 0v-4Z"/>
-    <path class="tw-fill-illustration-stroke" fill-rule="evenodd" d="M16 68a5 5 0 0 1 10 0v1h-2v-1a3 3 0 1 0-6 0v1h-2v-1Z" clip-rule="evenodd"/>
-    <path class="tw-fill-illustration-fill-accent" d="M92 16c0 6.627-5.373 12-12 12s-12-5.373-12-12S73.373 4 80 4s12 5.373 12 12Z"/>
-    <path class="tw-fill-illustration-stroke" fill-rule="evenodd" d="M80 26c5.523 0 10-4.477 10-10S85.523 6 80 6s-10 4.477-10 10 4.477 10 10 10Zm0 2c6.627 0 12-5.373 12-12S86.627 4 80 4 68 9.373 68 16s5.373 12 12 12Z" clip-rule="evenodd"/>
-    <path class="tw-fill-illustration-stroke" fill-rule="evenodd" d="M85.707 12.293a1 1 0 0 1 0 1.414l-7 7a1 1 0 0 1-1.414 0l-3-3a1 1 0 0 1 1.414-1.414L78 18.586l6.293-6.293a1 1 0 0 1 1.414 0Z" clip-rule="evenodd"/>
-    <path class="tw-fill-illustration-fill-secondary" d="M43 60.883V52l7 4-5.052 5.63A1.117 1.117 0 0 1 43 60.882Z"/>
-    <path class="tw-fill-illustration-stroke" fill-rule="evenodd" d="m42 50.276 9.571 5.47-5.878 6.55A2.117 2.117 0 0 1 42 60.884V50.276Zm2 3.447v7.16a.117.117 0 0 0 .204.078l4.225-4.708L44 53.723Z" clip-rule="evenodd"/>
-    <path class="tw-fill-illustration-fill-tertiary" d="M31.186 44.957 58.6 32.123a1.5 1.5 0 0 1 2.128 1.513l-2.763 26.793a1.5 1.5 0 0 1-2.366 1.066L42.3 51.965l-11.018-4.25c-1.233-.476-1.293-2.198-.096-2.758Z"/>
-    <path class="tw-fill-illustration-stroke" fill-rule="evenodd" d="M59.733 33.533a.5.5 0 0 0-.709-.504L31.61 45.862a.5.5 0 0 0 .032.92l10.42 4.02 8.341-8.106a1 1 0 1 1 1.394 1.434l-7.942 7.719 12.327 8.833a.5.5 0 0 0 .788-.356l2.764-26.793Zm-17.912 19.32-10.899-4.206c-2.054-.793-2.154-3.663-.16-4.596l27.414-12.834c1.76-.824 3.746.588 3.547 2.521L58.96 60.532c-.197 1.909-2.383 2.893-3.943 1.775l-13.196-9.455Z" clip-rule="evenodd"/>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 96 96">
+    <circle class="tw-fill-illustration-fill-secondary" cx="48" cy="48" r="46"/>
+    <path class="tw-fill-illustration-stroke" d="M65.33 25.58Q65.22 25.58 64.87 25.66Q64.52 25.74 45.16 33.71Q25.8 41.67 25.42 41.89Q24.45 42.48 23.86 43.51Q23.26 44.53 23.26 45.69Q23.26 46.86 23.78 47.83Q24.29 48.8 25.26 49.5Q25.64 49.72 32.25 52.15Q38.87 54.58 39.25 54.74Q40.49 55.39 41.19 56.63Q41.35 57.01 43.7 63.43Q46.05 69.86 46.29 70.35Q46.54 70.83 47.08 71.37Q47.62 71.91 48.1 72.18Q49.07 72.67 50.15 72.69Q51.23 72.72 52.15 72.29Q53.56 71.64 54.2 70.29Q54.42 69.91 62.3 50.77Q70.19 31.63 70.32 31.22Q70.46 30.82 70.46 30.03Q70.46 29.25 70.3 28.77Q69.92 27.58 69.03 26.71Q68.14 25.85 66.89 25.63Q66.03 25.47 65.33 25.58ZM51.13 41.62 41.78 51.01 41.3 50.74Q40.76 50.47 39.84 50.15L27.85 45.72Q27.8 45.72 44.11 39.03L60.47 32.28Q60.52 32.28 51.13 41.62ZM63.44 36.22Q63.38 36.27 63.17 36.76L56.69 52.53Q50.26 68.19 50.21 68.13Q50.15 68.08 47.89 61.79Q45.62 55.5 45.29 54.85L45.02 54.2L63.71 35.52Q63.71 35.52 63.44 36.22Z"/>
   </svg>
 `;

@@ -58,6 +58,7 @@ export class ProfileOrganizationResponse extends BaseResponse {
   limitCollectionCreation: boolean;
   limitCollectionDeletion: boolean;
   limitItemDeletion: boolean;
+  limitItemTransfer: boolean;
   allowAdminAccessToAllCollectionItems: boolean;
   userIsClaimedByOrganization: boolean;
   useAccessIntelligence: boolean;
@@ -134,6 +135,7 @@ export class ProfileOrganizationResponse extends BaseResponse {
     this.limitCollectionCreation = this.getResponseProperty("LimitCollectionCreation");
     this.limitCollectionDeletion = this.getResponseProperty("LimitCollectionDeletion");
     this.limitItemDeletion = this.getResponseProperty("LimitItemDeletion");
+    this.limitItemTransfer = this.getResponseProperty("LimitItemTransfer") ?? false;
     this.allowAdminAccessToAllCollectionItems = this.getResponseProperty(
       "AllowAdminAccessToAllCollectionItems",
     );

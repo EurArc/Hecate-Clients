@@ -70,6 +70,7 @@ import { ConsoleLogService, LogService } from "@bitwarden/logging";
 import { StateProvider } from "@bitwarden/state";
 import { enabledFlags } from "@bitwarden/storybook";
 import {
+  AllAccountsItemsService,
   CoachmarkService,
   MY_VAULT,
   PasswordRepromptService,
@@ -683,6 +684,10 @@ const buildProviders = (args: StoryArgs) => {
     {
       provide: VaultPopupTourService,
       useValue: { sharedFoldersRow: signal(null), filterDialogOpen: signal(false) },
+    },
+    {
+      provide: AllAccountsItemsService,
+      useValue: { unlockedAccounts$: of([]), items$: of(null), hasLockedAccounts$: of(false) },
     },
     { provide: PasswordRepromptService, useValue: {} },
     { provide: ToastService, useValue: { showToast: () => {} } },

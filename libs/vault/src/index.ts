@@ -8,6 +8,13 @@ export {
   CipherRowMenuService,
   uniqueContributedActions,
 } from "./services/cipher-row-menu.service";
+export {
+  AccountItem,
+  AllAccountsItemsService,
+  ListedAccount,
+} from "./cross-vault/all-accounts-items.service";
+export { AllAccountsListComponent } from "./cross-vault/all-accounts-list.component";
+export { CrossVaultActionsService } from "./cross-vault/cross-vault-actions.service";
 export { CipherActionService } from "./services/cipher-action.service";
 export { PasswordRepromptService } from "./services/password-reprompt.service";
 export { PinnedSharedFoldersService } from "./services/pinned-shared-folders.service";

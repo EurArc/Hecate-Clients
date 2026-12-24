@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { firstValueFrom } from "rxjs";
 
@@ -8,7 +8,9 @@ import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { MasterPasswordUnlockService } from "@bitwarden/common/key-management/master-password/abstractions/master-password-unlock.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
+import { UserId } from "@bitwarden/common/types/guid";
 import {
+  DIALOG_DATA,
   DialogRef,
   AsyncActionsModule,
   ButtonModule,
@@ -17,6 +19,11 @@ import {
   IconButtonModule,
   ToastService,
 } from "@bitwarden/components";
+
+export type PasswordRepromptDialogData = {
+  /** The account whose master password is asked for. Defaults to the active account. */
+  userId?: UserId;
+};
 
 /**
  * Used to verify the user's Master Password for the "Master Password Re-prompt" feature only.
@@ -38,6 +45,10 @@ import {
   templateUrl: "password-reprompt.component.html",
 })
 export class PasswordRepromptComponent {
+  private readonly data = inject<PasswordRepromptDialogData | null>(DIALOG_DATA, {
+    optional: true,
+  });
+
   formGroup = this.formBuilder.group({
     masterPassword: ["", { validators: [Validators.required], updateOn: "submit" }],
   });
@@ -59,7 +70,8 @@ export class PasswordRepromptComponent {
       return;
     }
 
-    const userId = await firstValueFrom(getUserId(this.accountService.activeAccount$));
+    const userId =
+      this.data?.userId ?? (await firstValueFrom(getUserId(this.accountService.activeAccount$)));
 
     if (userId == null) {
       throw new Error("An active user is expected while doing password reprompt.");

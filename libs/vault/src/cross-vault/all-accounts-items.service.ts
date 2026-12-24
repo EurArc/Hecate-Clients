@@ -15,6 +15,7 @@ import { AvatarService } from "@bitwarden/common/auth/abstractions/avatar.servic
 import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
 import { UserId } from "@bitwarden/common/types/guid";
 import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
+import { FolderService } from "@bitwarden/common/vault/abstractions/folder/folder.service.abstraction";
 import { RestrictedItemTypesService } from "@bitwarden/common/vault/services/restricted-item-types.service";
 import {
   CipherViewLike,
@@ -33,6 +34,8 @@ export type AccountItem = {
   cipher: CipherViewLike;
   /** The account that owns the cipher. */
   account: ListedAccount;
+  /** The name of the folder the account keeps the cipher in. */
+  folderName?: string;
 };
 
 /**
@@ -45,6 +48,7 @@ export class AllAccountsItemsService {
   private readonly authService = inject(AuthService);
   private readonly avatarService = inject(AvatarService);
   private readonly cipherService = inject(CipherService);
+  private readonly folderService = inject(FolderService);
   private readonly restrictedItemTypesService = inject(RestrictedItemTypesService);
 
   /** The unlocked accounts, the active one first. */
@@ -106,9 +110,11 @@ export class AllAccountsItemsService {
     return combineLatest([
       this.cipherService.cipherListViews$(account.id) as Observable<CipherViewLike[] | null>,
       this.restrictedItemTypesService.restrictedFor$(account.id),
+      this.folderService.folderViews$(account.id).pipe(startWith([])),
     ]).pipe(
-      map(
-        ([ciphers, restrictedTypes]) =>
+      map(([ciphers, restrictedTypes, folders]) => {
+        const folderNames = new Map((folders ?? []).map(({ id, name }) => [id, name]));
+        return (
           ciphers
             ?.filter(
               (cipher) =>
@@ -116,8 +122,15 @@ export class AllAccountsItemsService {
                 !CipherViewLikeUtils.isArchived(cipher) &&
                 !this.restrictedItemTypesService.isCipherRestricted(cipher, restrictedTypes),
             )
-            .map((cipher) => ({ cipher, account })) ?? null,
-      ),
+            .map((cipher) => ({
+              cipher,
+              account,
+              folderName: cipher.folderId
+                ? folderNames.get(cipher.folderId as unknown as string)
+                : undefined,
+            })) ?? null
+        );
+      }),
     );
   }
 }

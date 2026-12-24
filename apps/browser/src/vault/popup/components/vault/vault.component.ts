@@ -11,7 +11,7 @@ import {
   OnDestroy,
   OnInit,
 } from "@angular/core";
-import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
+import { takeUntilDestroyed, toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, Router } from "@angular/router";
 import {
   BehaviorSubject,
@@ -62,6 +62,7 @@ import {
 } from "@bitwarden/components";
 import {
   ALL_ITEMS_SCOPE,
+  AllAccountsItemsService,
   DecryptionFailureDialogComponent,
   DefaultVaultItemsTransferService,
   NewExperienceDialogResult,
@@ -91,6 +92,7 @@ import { VaultPopupListTableService } from "../../services/vault-popup-list-tabl
 import { VaultPopupLoadingService } from "../../services/vault-popup-loading.service";
 import { VaultPopupScrollPositionService } from "../../services/vault-popup-scroll-position.service";
 import { VaultPopupTourService } from "../../services/vault-popup-tour.service";
+import { AllAccountsVaultComponent } from "../all-accounts/all-accounts-vault.component";
 import { AtRiskPasswordCalloutComponent } from "../at-risk-callout/at-risk-password-callout.component";
 
 import { BlockedInjectionBanner } from "./blocked-injection-banner/blocked-injection-banner.component";
@@ -109,6 +111,7 @@ const NEW_EXPERIENCE_DARK_IMG = "../../../../images/new-experience/new-experienc
   selector: "app-vault",
   templateUrl: "vault.component.html",
   imports: [
+    AllAccountsVaultComponent,
     BlockedInjectionBanner,
     FillAssistActiveBannerComponent,
     PopupPageComponent,
@@ -185,12 +188,19 @@ export class VaultComponent implements OnInit, OnDestroy {
     }),
   );
 
+  private readonly allAccountsItemsService = inject(AllAccountsItemsService);
   private readonly vaultPopupListTableService = inject(VaultPopupListTableService);
 
   /**
    * The header's item count, off the list table's rows.
    */
-  protected cipherCount$ = this.vaultPopupListTableService.itemCount$;
+  protected cipherCount$ = toObservable(computed(() => this.showsAllAccounts())).pipe(
+    switchMap((all) =>
+      all
+        ? this.allAccountsItemsService.items$.pipe(map((items) => items?.length ?? 0))
+        : this.vaultPopupListTableService.itemCount$,
+    ),
+  );
 
   protected showPremiumSpotlight$ = combineLatest([
     this.activeUserId$.pipe(
@@ -269,6 +279,26 @@ export class VaultComponent implements OnInit, OnDestroy {
       ),
     ]).pipe(map(([params, data, nav]) => resolveVaultScope(routeVaultScope(params, data), nav))),
     { initialValue: ALL_ITEMS_SCOPE as VaultScope | null },
+  );
+
+  /**
+   * Whether the tab lists the items of every unlocked account, which it does unless one vault is
+   * selected. Reads the route, because {@link vaultScope} turns All items into My vault for an
+   * account without organizations.
+   */
+  protected readonly showsAllAccounts = toSignal(
+    combineLatest([
+      this.allAccountsItemsService.unlockedAccounts$,
+      this.activatedRoute.paramMap,
+      this.activatedRoute.data,
+    ]).pipe(
+      map(
+        ([accounts, params, data]) =>
+          accounts.length > 1 &&
+          (routeVaultScope(params, data) ?? ALL_ITEMS_SCOPE).type === ALL_ITEMS_SCOPE.type,
+      ),
+    ),
+    { initialValue: false },
   );
 
   protected readonly pageTitle = computed(() =>

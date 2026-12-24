@@ -23335,7 +23335,7 @@
     "message": "Ich habe den Schlüssel sicher aufbewahrt"
   },
   "hecateBackupTarget": {
-    "message": "Ziel"
+    "message": "Ziel und Zeitplan"
   },
   "hecateBackupTargetKind": {
     "message": "Wohin"
@@ -23534,5 +23534,71 @@
   },
   "hecateEventBackupRestored": {
     "message": "Backup wiederhergestellt"
+  },
+  "move": {
+    "message": "Verschieben"
+  },
+  "crossVaultTarget": {
+    "message": "Zieltresor"
+  },
+  "crossVaultKept": {
+    "message": "Die Organisation erlaubt nicht, ihre Einträge in einen anderen Tresor zu duplizieren oder zu verschieben."
+  },
+  "crossVaultNotAllowed": {
+    "message": "Der Eintrag kann nicht in diesen Tresor gelegt werden."
+  },
+  "crossVaultMoveHint": {
+    "message": "Das Original kommt in den Papierkorb seines bisherigen Tresors."
+  },
+  "crossVaultMoved": {
+    "message": "Eintrag nach $VAULT$ verschoben",
+    "placeholders": {
+      "vault": {
+        "content": "$1",
+        "example": "My organization"
+      }
+    }
+  },
+  "crossVaultCopied": {
+    "message": "Eintrag nach $VAULT$ dupliziert",
+    "placeholders": {
+      "vault": {
+        "content": "$1",
+        "example": "My organization"
+      }
+    }
+  },
+  "crossVaultOriginalKept": {
+    "message": "Der Eintrag wurde kopiert, aber das Original konnte nicht gelöscht werden. Er ist jetzt in beiden Tresoren vorhanden."
+  },
+  "allAccountsDuplicates": {
+    "message": "Dubletten"
+  },
+  "allAccountsShow": {
+    "message": "Anzeigen"
+  },
+  "allAccountsNoMatch": {
+    "message": "Keine Einträge entsprechen deiner Suche"
+  },
+  "allAccountsOptions": {
+    "message": "Weitere Optionen, $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "GitHub"
+      }
+    }
+  },
+  "allAccountsNoDuplicates": {
+    "message": "Keine Dubletten gefunden. Zugangsdaten gelten als Dublette, wenn Website und Benutzername übereinstimmen."
+  },
+  "allAccountsLocked": {
+    "message": "Gesperrte Konten sind nicht enthalten. Entsperre sie, um ihre Einträge zu sehen."
+  },
+  "hecateLimitItemTransfer": {
+    "message": "Mitglieder dürfen Einträge nicht in einen anderen Tresor duplizieren oder verschieben"
+  },
+  "hecateLimitItemTransferHint": {
+    "message": "Besitzer und Administratoren sind ausgenommen. Die Hecate-Apps setzen das durch. Wer ein Passwort sehen kann, kann es trotzdem von Hand abschreiben."
   }
 }

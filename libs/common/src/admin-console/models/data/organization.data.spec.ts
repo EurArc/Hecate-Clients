@@ -57,6 +57,7 @@ describe("ORGANIZATIONS state", () => {
         limitCollectionCreation: false,
         limitCollectionDeletion: false,
         limitItemDeletion: false,
+        limitItemTransfer: false,
         allowAdminAccessToAllCollectionItems: false,
         familySponsorshipLastSyncDate: new Date(),
         userIsClaimedByOrganization: false,

@@ -106,6 +106,13 @@
       </bit-label>
       <input type="checkbox" bitCheckbox formControlName="limitItemDeletion" />
     </bit-form-control>
+    <bit-form-control>
+      <bit-label>
+        {{ "hecateLimitItemTransfer" | i18n }}
+      </bit-label>
+      <input type="checkbox" bitCheckbox formControlName="limitItemTransfer" />
+      <bit-hint>{{ "hecateLimitItemTransferHint" | i18n }}</bit-hint>
+    </bit-form-control>
     <button
       type="submit"
       bitButton

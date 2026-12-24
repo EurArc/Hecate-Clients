@@ -412,15 +412,16 @@ export class ApiService implements ApiServiceAbstraction {
     attachmentId: string,
     data: FormData,
     options?: UploadOptions,
+    userId?: UserId,
   ): Promise<any> {
     if (typeof XMLHttpRequest !== "undefined" && options?.onProgress) {
-      const userId = await this.getActiveUser();
+      userId ??= await this.getActiveUser();
       const environment = await firstValueFrom(this.environmentService.getEnvironment$(userId));
       const apiUrl = environment.getApiUrl();
       if (!apiUrl.startsWith("https://") && !this.platformUtilsService.isDev()) {
         throw new InsecureUrlNotAllowedError();
       }
-      const headers = await this.buildRequestHeaders();
+      const headers = await this.buildRequestHeaders(userId);
       const request = new Request(`${apiUrl}/ciphers/${id}/attachment/${attachmentId}`, {
         method: "POST",
         body: data,
@@ -433,7 +434,10 @@ export class ApiService implements ApiServiceAbstraction {
       return response;
     }
 
-    return this.send("POST", "/ciphers/" + id + "/attachment/" + attachmentId, data, true, false);
+    const path = "/ciphers/" + id + "/attachment/" + attachmentId;
+    return userId == null
+      ? this.send("POST", path, data, true, false)
+      : this.send("POST", path, data, userId, false);
   }
 
   // Collections APIs
@@ -1191,8 +1195,8 @@ export class ApiService implements ApiServiceAbstraction {
     }
   }
 
-  protected async buildRequestHeaders(): Promise<Headers> {
-    const userId = await this.getActiveUser();
+  protected async buildRequestHeaders(userId?: UserId): Promise<Headers> {
+    userId ??= await this.getActiveUser();
     const accessToken = await this.getActiveBearerToken(userId);
     const headers = new Headers({
       "Device-Type": this.deviceType,

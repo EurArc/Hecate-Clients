@@ -1,0 +1,46 @@
+<form [formGroup]="form" [bitSubmit]="submit" bit-dialog dialogSize="small">
+  <span bitDialogTitle>
+    {{ (data.action === TransferAction.Move ? "move" : "clone") | i18n }}
+  </span>
+  <div bitDialogContent>
+    <p bitTypography="body2" class="tw-truncate tw-font-medium">{{ data.cipher.name }}</p>
+    @if (keptInOrganization) {
+      <bit-callout type="info" [title]="null">{{ "crossVaultKept" | i18n }}</bit-callout>
+    }
+    <bit-form-field [disableMargin]="!hasCollections()">
+      <bit-label>{{ "crossVaultTarget" | i18n }}</bit-label>
+      <bit-select formControlName="vault">
+        @for (option of options; track option.key) {
+          <bit-option
+            [value]="option.key"
+            [label]="option.label"
+            [iconTile]="option.iconTile"
+          ></bit-option>
+        }
+      </bit-select>
+    </bit-form-field>
+    @if (hasCollections()) {
+      <bit-form-field disableMargin>
+        <bit-label>{{ "sharedFolders" | i18n }}</bit-label>
+        <bit-multi-select
+          class="tw-w-full"
+          formControlName="collections"
+          [baseItems]="collections()"
+        ></bit-multi-select>
+      </bit-form-field>
+    }
+    @if (leavesOriginalInTrash()) {
+      <p bitTypography="helper" class="tw-mb-0 tw-mt-4 tw-text-muted">
+        {{ "crossVaultMoveHint" | i18n }}
+      </p>
+    }
+  </div>
+  <ng-container bitDialogFooter>
+    <button type="submit" bitButton bitFormButton buttonType="primary">
+      {{ (data.action === TransferAction.Move ? "move" : "clone") | i18n }}
+    </button>
+    <button type="button" bitButton bitDialogClose buttonType="secondary">
+      {{ "cancel" | i18n }}
+    </button>
+  </ng-container>
+</form>

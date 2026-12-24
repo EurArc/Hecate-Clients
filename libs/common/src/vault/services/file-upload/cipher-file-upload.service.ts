@@ -40,7 +40,7 @@ export class CipherFileUploadService implements CipherFileUploadServiceAbstracti
         encData,
         {
           postDirect: (data: FormData) =>
-            this.apiService.postAttachmentFile(cipherId, attachmentId, data, options),
+            this.apiService.postAttachmentFile(cipherId, attachmentId, data, options, userId),
           renewFileUploadUrl: async () =>
             await this.cipherSdkService.renewAttachmentUploadUrl(
               cipherId as CipherId,

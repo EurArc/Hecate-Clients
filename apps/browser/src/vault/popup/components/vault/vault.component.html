@@ -100,6 +100,10 @@
     produced the state.
   -->
   <div class="tw-flex tw-flex-col tw-justify-center tw-h-full">
-    <app-vault-popup-list-table></app-vault-popup-list-table>
+    @if (showsAllAccounts()) {
+      <app-all-accounts-vault></app-all-accounts-vault>
+    } @else {
+      <app-vault-popup-list-table></app-vault-popup-list-table>
+    }
   </div>
 </popup-page>

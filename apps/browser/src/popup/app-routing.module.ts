@@ -101,7 +101,6 @@ import { IMPORT_CONFIRMATION_ROUTE_PATH } from "../tools/popup/settings/import/i
 import { ImportShellBrowserComponent } from "../tools/popup/settings/import/import-shell-browser.component";
 import { SettingsV2Component } from "../tools/popup/settings/settings-v2.component";
 import { ShareItemComponent } from "../tools/popup/share/share-item.component";
-import { AllAccountsComponent } from "../vault/popup/components/all-accounts/all-accounts.component";
 import { AtRiskPasswordsComponent } from "../vault/popup/components/at-risk-passwords/at-risk-passwords.component";
 import { AddEditComponent } from "../vault/popup/components/vault/add-edit/add-edit.component";
 import { AssignCollections } from "../vault/popup/components/vault/assign-collections/assign-collections.component";
@@ -246,12 +245,6 @@ const routes: Routes = [
         } satisfies ExtensionAnonLayoutWrapperData,
       },
     ],
-  },
-  {
-    path: "all-accounts",
-    component: AllAccountsComponent,
-    canActivate: [authGuard],
-    data: { elevation: 1 } satisfies RouteDataProperties,
   },
   {
     path: "view-cipher",

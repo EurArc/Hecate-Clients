@@ -85,6 +85,7 @@ export class AccountComponent implements OnInit, OnDestroy {
     limitCollectionCreation: this.formBuilder.control({ value: false, disabled: false }),
     limitCollectionDeletion: this.formBuilder.control({ value: false, disabled: false }),
     limitItemDeletion: this.formBuilder.control({ value: false, disabled: false }),
+    limitItemTransfer: this.formBuilder.control({ value: false, disabled: false }),
     allowAdminAccessToAllCollectionItems: this.formBuilder.control({
       value: false,
       disabled: false,
@@ -174,6 +175,7 @@ export class AccountComponent implements OnInit, OnDestroy {
           limitCollectionCreation: this.org.limitCollectionCreation,
           limitCollectionDeletion: this.org.limitCollectionDeletion,
           limitItemDeletion: this.org.limitItemDeletion,
+          limitItemTransfer: this.org.limitItemTransfer,
           allowAdminAccessToAllCollectionItems: this.org.allowAdminAccessToAllCollectionItems,
         });
 
@@ -230,6 +232,7 @@ export class AccountComponent implements OnInit, OnDestroy {
       allowAdminAccessToAllCollectionItems:
         this.collectionManagementFormGroup.value.allowAdminAccessToAllCollectionItems ?? false,
       limitItemDeletion: this.collectionManagementFormGroup.value.limitItemDeletion ?? false,
+      limitItemTransfer: this.collectionManagementFormGroup.value.limitItemTransfer ?? false,
     });
 
     await this.organizationApiService.updateCollectionManagement(this.organizationId, request);

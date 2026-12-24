@@ -175,11 +175,13 @@ export abstract class ApiService {
     data: FormData,
     organizationId: string,
   ): Promise<any>;
+  /** @param userId The account that owns the cipher. Defaults to the active account. */
   abstract postAttachmentFile(
     id: string,
     attachmentId: string,
     data: FormData,
     options?: UploadOptions,
+    userId?: UserId,
   ): Promise<any>;
 
   abstract getUserCollections(): Promise<ListResponse<CollectionResponse>>;

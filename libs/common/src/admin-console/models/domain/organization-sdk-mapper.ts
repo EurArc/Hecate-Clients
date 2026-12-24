@@ -200,6 +200,8 @@ export class OrganizationRecordMapper implements SdkRecordMapper<
       limitCollectionCreation: collectionManagement.limitCollectionCreation,
       limitCollectionDeletion: collectionManagement.limitCollectionDeletion,
       limitItemDeletion: collectionManagement.limitItemDeletion,
+      // The SDK does not know this setting. The next sync stores the value again.
+      limitItemTransfer: false,
       allowAdminAccessToAllCollectionItems:
         collectionManagement.allowAdminAccessToAllCollectionItems,
 

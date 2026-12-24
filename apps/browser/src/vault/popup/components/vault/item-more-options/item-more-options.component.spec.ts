@@ -32,6 +32,7 @@ import { RestrictedCipherAction } from "@bitwarden/common/vault/utils/restricted
 import { DialogService, ToastService } from "@bitwarden/components";
 import { ShareLinkService } from "@bitwarden/tools-share";
 import {
+  CrossVaultActionsService,
   PasswordRepromptService,
   VAULT_ROW_ACTIONS,
   type VaultItemsTableRowAction,
@@ -68,6 +69,8 @@ describe("ItemMoreOptionsComponent", () => {
     currentAutofillTab$: new BehaviorSubject<{ url?: string | null } | null>(null),
     autofillAllowed$: new BehaviorSubject(true),
   };
+
+  const crossVaultActions = mock<CrossVaultActionsService>();
 
   const passwordRepromptService = {
     passwordRepromptCheck: jest.fn().mockResolvedValue(true),
@@ -144,6 +147,7 @@ describe("ItemMoreOptionsComponent", () => {
         { provide: ToastService, useValue: { showToast: () => {} } },
         { provide: Router, useValue: { navigate: () => Promise.resolve(true) } },
         { provide: PasswordRepromptService, useValue: passwordRepromptService },
+        { provide: CrossVaultActionsService, useValue: crossVaultActions },
         {
           provide: DomainSettingsService,
           useValue: domainSettingsService,
@@ -654,6 +658,36 @@ describe("ItemMoreOptionsComponent", () => {
 
       expect(navigateSpy).toHaveBeenCalledWith(["/archive"]);
       expect(promptSpy).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("clone and move", () => {
+    it("asks for the vault when there are several", async () => {
+      crossVaultActions.canCopyElsewhere.mockReturnValue(true);
+      const navigate = jest.spyOn(TestBed.inject(Router), "navigate");
+
+      await component.clone();
+
+      expect(crossVaultActions.copy).toHaveBeenCalledWith(component.cipher, "UserId");
+      expect(navigate).not.toHaveBeenCalled();
+    });
+
+    it("opens the clone form when there is only one vault", async () => {
+      crossVaultActions.canCopyElsewhere.mockReturnValue(false);
+      const navigate = jest.spyOn(TestBed.inject(Router), "navigate");
+
+      await component.clone();
+
+      expect(crossVaultActions.copy).not.toHaveBeenCalled();
+      expect(navigate).toHaveBeenCalled();
+    });
+
+    it("offers to move only when there is a vault to move to", () => {
+      crossVaultActions.canMove.mockReturnValue(false);
+      expect(component["canMove"]).toBe(false);
+
+      crossVaultActions.canMove.mockReturnValue(true);
+      expect(component["canMove"]).toBe(true);
     });
   });
 

@@ -7,18 +7,6 @@
   </popup-header>
 
   <ng-container *ngIf="availableAccounts$ | async as availableAccounts">
-    @if (showAllAccounts$ | async) {
-      <bit-section>
-        <bit-item>
-          <a bit-item-content routerLink="/all-accounts" data-testid="all-accounts-link">
-            <bit-icon slot="start" name="bwi-users" class="tw-text-lg tw-text-main"></bit-icon>
-            {{ "allAccountsItems" | i18n }}
-            <span slot="secondary">{{ "allAccountsItemsDesc" | i18n }}</span>
-            <bit-icon slot="end" name="bwi-angle-right"></bit-icon>
-          </a>
-        </bit-item>
-      </bit-section>
-    }
     <bit-section [disableMargin]="!(enableAccountSwitching$ | async)">
       <ng-container *ngFor="let availableAccount of availableAccounts; first as isFirst">
         <div

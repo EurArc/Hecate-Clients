@@ -45,6 +45,13 @@
             {{ "clone" | i18n }}
           </a>
         }
+      }
+      @if (canMove) {
+        <button type="button" bitMenuItem (click)="move()">
+          {{ "move" | i18n }}
+        </button>
+      }
+      @if (canEdit && canViewPassword) {
         @if ((canAssignCollections$ | async) && allows(RestrictedCipherAction.AssignCollections)) {
           <a bitMenuItem (click)="conditionallyNavigateToAssignCollections()">
             {{ "addToSharedFolder" | i18n }}

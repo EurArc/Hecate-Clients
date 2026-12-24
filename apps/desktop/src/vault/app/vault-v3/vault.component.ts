@@ -72,11 +72,14 @@ import {
 import { isGuid } from "@bitwarden/guid";
 import { importQueryParamsForVault } from "@bitwarden/importer-ui";
 import {
+  AccountItem,
   AddEditFolderDialogComponent,
   AddEditFolderDialogResult,
   AddItemDialogCloseResult,
   AddItemDialogComponent,
   AddItemDialogResult,
+  AllAccountsItemsService,
+  AllAccountsListComponent,
   CipherActionService,
   CipherFormConfig,
   CipherFormConfigService,
@@ -84,6 +87,7 @@ import {
   DecryptionFailureDialogComponent,
   DefaultCipherFormConfigService,
   DefaultVaultItemsTransferService,
+  NewCipherMenuComponent,
   NewExperienceDialogService,
   PasswordRepromptService,
   VaultItemDialogComponent,
@@ -135,6 +139,7 @@ import { AssignCollectionsDesktopComponent } from "../vault/assign-collections";
 
 import { AssignCollectionsDesktopDialogAdapter } from "./bulk-action-dialogs/assign-collections-desktop-dialog.adapter";
 import { BulkDeleteDialogDesktopAdapter } from "./bulk-action-dialogs/bulk-delete-dialog-desktop.adapter";
+import { PendingItemService } from "./pending-item.service";
 import { VaultItemEvent } from "./vault-items/vault-item-event";
 import { vaultListCiphers$ } from "./vault-list-ciphers";
 import { VaultListTableComponent } from "./vault-list-table/vault-list-table.component";
@@ -155,6 +160,8 @@ const NEW_EXPERIENCE_DARK_IMG = "images/new-experience/new-experience.dark.png";
   templateUrl: "vault.component.html",
   imports: [
     CommonModule,
+    AllAccountsListComponent,
+    NewCipherMenuComponent,
     VaultListTableComponent,
     DesktopHeaderComponent,
     VaultBatchActionComponent,
@@ -211,6 +218,8 @@ export class VaultComponent<C extends CipherViewLike> implements OnInit, OnDestr
   private newExperienceDialogService = inject(NewExperienceDialogService);
   private sideNavService = inject(SideNavService);
   private vaultBatchBarService = inject(VaultBatchBarService);
+  private readonly allAccountsItemsService = inject(AllAccountsItemsService);
+  private readonly pendingItemService = inject(PendingItemService);
   private activeDrawerRef?: DialogRef<VaultItemDialogResult>;
 
   protected cipherRepromptId: string | null = null;
@@ -269,6 +278,24 @@ export class VaultComponent<C extends CipherViewLike> implements OnInit, OnDestr
     ),
     shareReplay({ refCount: true, bufferSize: 1 }),
   );
+
+  /** Whether the page lists every unlocked account, which it does unless one vault is selected. */
+  protected readonly showsAllAccounts = toSignal(
+    combineLatest([
+      this.allAccountsItemsService.unlockedAccounts$,
+      this.route.paramMap,
+      this.route.data,
+    ]).pipe(
+      map(
+        ([accounts, params, data]) =>
+          accounts.length > 1 &&
+          (routeVaultScope(params, data) ?? ALL_ITEMS_SCOPE).type === VaultScopeType.AllItems,
+      ),
+    ),
+    { initialValue: false },
+  );
+
+  protected readonly switchingAccount = signal(false);
 
   /** {@link vaultScope$} for the template — the card grid renders the folder it has drilled into. */
   protected readonly vaultScope = toSignal(this.vaultScope$, { initialValue: ALL_ITEMS_SCOPE });
@@ -669,6 +696,10 @@ export class VaultComponent<C extends CipherViewLike> implements OnInit, OnDestr
       const userId = await firstValueFrom(this.userId$);
       await this.openDeepLinkedCipher(userId, id);
     }
+    const pendingItemId = this.pendingItemService.take(activeUserId);
+    if (pendingItemId != null) {
+      await this.openDeepLinkedCipher(activeUserId, pendingItemId);
+    }
     if (newExperienceResult != null) {
       this.sideNavService.open.set(true);
     }
@@ -723,6 +754,18 @@ export class VaultComponent<C extends CipherViewLike> implements OnInit, OnDestr
         break;
       }
     }
+  }
+
+  /** Shows the item in the account that owns it, which becomes the active account. */
+  protected async openAccountItem({ cipher, account }: AccountItem) {
+    if (account.isActive) {
+      await this.viewCipher(cipher);
+      return;
+    }
+    // Switching accounts creates this page again, which then opens the item.
+    this.switchingAccount.set(true);
+    this.pendingItemService.set(account.id, CipherViewLikeUtils.getId(cipher));
+    this.messagingService.send("switchAccount", { userId: account.id });
   }
 
   async viewCipher(c: CipherViewLike) {

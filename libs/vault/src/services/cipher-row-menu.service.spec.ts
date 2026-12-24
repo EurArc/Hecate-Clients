@@ -21,6 +21,7 @@ import {
 import { CipherViewLike } from "@bitwarden/common/vault/utils/cipher-view-like-utils";
 
 import { VaultItemsTableRowAction } from "../components/vault-items-table/vault-items-table-row-action";
+import { CrossVaultActionsService } from "../cross-vault/cross-vault-actions.service";
 import { CIPHER_SHARE_ACCESS, CipherShareAccess } from "../tokens/cipher-share-access.token";
 import { REVEALABLE_CIPHERS, RevealableCiphers } from "../tokens/revealable-ciphers.token";
 import { VAULT_ROW_ACTIONS } from "../tokens/vault-row-actions.token";
@@ -76,6 +77,7 @@ describe("CipherRowMenuService", () => {
   let revealableSubject: BehaviorSubject<ReadonlySet<CipherId>>;
   let revealableCiphers: MockProxy<RevealableCiphers>;
   let cipherShareAccess: MockProxy<CipherShareAccess>;
+  let crossVaultActions: MockProxy<CrossVaultActionsService>;
   let providers: Provider[];
 
   beforeEach(() => {
@@ -104,8 +106,12 @@ describe("CipherRowMenuService", () => {
       value: restrictedTypesSubject.asObservable(),
     });
 
+    crossVaultActions = mock<CrossVaultActionsService>();
+    crossVaultActions.canMove.mockReturnValue(true);
+
     providers = [
       CipherRowMenuService,
+      { provide: CrossVaultActionsService, useValue: crossVaultActions },
       { provide: CipherArchiveService, useValue: cipherArchiveService },
       { provide: OrganizationService, useValue: organizationService },
       { provide: RestrictedItemTypesService, useValue: restrictedItemTypesService },
@@ -277,6 +283,46 @@ describe("CipherRowMenuService", () => {
     it("shows when archived and user can archive", () => {
       userCanArchiveSubject.next(true);
       expect(show("clone", makeCipher({ isArchived: true }))).toBe(true);
+    });
+
+    it.each([
+      ["asks for the vault when there are several", true],
+      ["opens the clone form when there is only one vault", false],
+    ])("%s", (_, several) => {
+      crossVaultActions.canCopyElsewhere.mockReturnValue(several);
+      const clone = jest.fn();
+      const cipher = makeCipher();
+
+      void service
+        .getRowActions([], { edit: () => {}, clone, assignToCollections: () => {} })
+        .find(({ id }) => id === "clone")!
+        .run(cipher);
+
+      expect(clone).toHaveBeenCalledTimes(several ? 0 : 1);
+      expect(crossVaultActions.copy).toHaveBeenCalledTimes(several ? 1 : 0);
+    });
+  });
+
+  describe("move", () => {
+    it("shows when there is a vault to move to", () => {
+      expect(show("move", makeCipher())).toBe(true);
+
+      crossVaultActions.canMove.mockReturnValue(false);
+      expect(show("move", makeCipher())).toBe(false);
+    });
+
+    it("hides for an archived item when the user cannot archive", () => {
+      expect(show("move", makeCipher({ isArchived: true }))).toBe(false);
+    });
+
+    it("moves the active user's item", () => {
+      const cipher = makeCipher();
+      void service
+        .getRowActions([], { edit: () => {}, clone: () => {}, assignToCollections: () => {} })
+        .find(({ id }) => id === "move")!
+        .run(cipher);
+
+      expect(crossVaultActions.move).toHaveBeenCalledWith(cipher, userId);
     });
   });
 
@@ -659,6 +705,7 @@ describe("CipherRowMenuService", () => {
         "edit",
         "attachments",
         "clone",
+        "move",
         "addToSharedFolder",
         "shareViaLink",
         "archive",

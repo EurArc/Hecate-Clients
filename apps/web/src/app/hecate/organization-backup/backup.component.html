@@ -58,7 +58,7 @@
           @if (kind() !== Kind.Folder) {
             <bit-form-field>
               <bit-label>{{ "hecateBackupAddress" | i18n }}</bit-label>
-              <input bitInput autocomplete="off" spellcheck="false" formControlName="address" />
+              <input bitInput autocomplete="off" [spellcheck]="false" formControlName="address" />
               <bit-hint>
                 {{
                   "hecateExample"
@@ -92,7 +92,7 @@
                 bitInput
                 class="tw-font-mono"
                 autocomplete="off"
-                spellcheck="false"
+                [spellcheck]="false"
                 formControlName="hostKey"
               />
               <bit-hint>{{ "hecateBackupHostKeyHint" | i18n }}</bit-hint>
@@ -102,7 +102,7 @@
           @if (kind() === Kind.S3) {
             <bit-form-field>
               <bit-label>{{ "hecateBackupAccessKey" | i18n }}</bit-label>
-              <input bitInput autocomplete="off" spellcheck="false" formControlName="accessKey" />
+              <input bitInput autocomplete="off" [spellcheck]="false" formControlName="accessKey" />
             </bit-form-field>
           }
 

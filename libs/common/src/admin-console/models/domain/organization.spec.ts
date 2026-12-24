@@ -81,6 +81,7 @@ describe("Organization", () => {
       limitCollectionCreation: false,
       limitCollectionDeletion: false,
       limitItemDeletion: false,
+      limitItemTransfer: false,
       allowAdminAccessToAllCollectionItems: true,
       userIsClaimedByOrganization: false,
       useAccessIntelligence: false,
@@ -438,6 +439,26 @@ describe("Organization", () => {
       const organization = new Organization(data);
 
       expect(organization.canUseAccessIntelligence).toBe(false);
+    });
+  });
+
+  describe("canTransferItemsOut", () => {
+    it.each([
+      [OrganizationUserType.User, false, true],
+      [OrganizationUserType.User, true, false],
+      [OrganizationUserType.Custom, true, false],
+      [OrganizationUserType.Admin, true, true],
+      [OrganizationUserType.Owner, true, true],
+    ])("for user type %s with limitItemTransfer %s is %s", (type, limitItemTransfer, expected) => {
+      Object.assign(data, { type, limitItemTransfer });
+
+      expect(new Organization(data).canTransferItemsOut).toBe(expected);
+    });
+
+    it("is allowed when the server doesn't know the setting", () => {
+      Object.assign(data, { type: OrganizationUserType.User, limitItemTransfer: undefined });
+
+      expect(new Organization(data).canTransferItemsOut).toBe(true);
     });
   });
 });

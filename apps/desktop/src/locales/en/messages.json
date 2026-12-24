@@ -8240,5 +8240,62 @@
   },
   "unlockWithOtherAccountsDesc": {
     "message": "When you unlock another account on this device with its master password, this account is unlocked too if it has the same master password."
+  },
+  "crossVaultTarget": {
+    "message": "Target vault"
+  },
+  "crossVaultKept": {
+    "message": "The organization doesn't allow its items to be duplicated or moved into another vault."
+  },
+  "crossVaultNotAllowed": {
+    "message": "The item can't be put into this vault."
+  },
+  "crossVaultMoveHint": {
+    "message": "The original goes to the trash of its current vault."
+  },
+  "crossVaultMoved": {
+    "message": "Item moved to $VAULT$",
+    "placeholders": {
+      "vault": {
+        "content": "$1",
+        "example": "My organization"
+      }
+    }
+  },
+  "crossVaultCopied": {
+    "message": "Item duplicated to $VAULT$",
+    "placeholders": {
+      "vault": {
+        "content": "$1",
+        "example": "My organization"
+      }
+    }
+  },
+  "crossVaultOriginalKept": {
+    "message": "The item was copied, but the original couldn't be deleted. It now exists in both vaults."
+  },
+  "allAccountsDuplicates": {
+    "message": "Duplicates"
+  },
+  "allAccountsShow": {
+    "message": "Show"
+  },
+  "allAccountsNoMatch": {
+    "message": "No items match your search"
+  },
+  "allAccountsOptions": {
+    "message": "More options, $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "GitHub"
+      }
+    }
+  },
+  "allAccountsNoDuplicates": {
+    "message": "No duplicates found. Logins count as duplicates when website and username match."
+  },
+  "allAccountsLocked": {
+    "message": "Locked accounts are not included. Unlock them to see their items."
   }
 }

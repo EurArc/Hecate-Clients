@@ -86,6 +86,7 @@ describe("OrganizationRecordMapper", () => {
       limitCollectionCreation: true,
       limitCollectionDeletion: true,
       limitItemDeletion: false,
+      limitItemTransfer: false,
       allowAdminAccessToAllCollectionItems: true,
       userIsClaimedByOrganization: true,
       useAccessIntelligence: false,

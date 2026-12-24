@@ -26,6 +26,7 @@ import {
 } from "@bitwarden/common/vault/utils/restricted-cipher-policy";
 
 import { VaultItemsTableRowAction } from "../components/vault-items-table/vault-items-table-row-action";
+import { CrossVaultActionsService } from "../cross-vault/cross-vault-actions.service";
 import { CIPHER_SHARE_ACCESS, CipherShareAccess } from "../tokens/cipher-share-access.token";
 import { REVEALABLE_CIPHERS, RevealableCiphers } from "../tokens/revealable-ciphers.token";
 import { VAULT_ROW_ACTIONS } from "../tokens/vault-row-actions.token";
@@ -48,6 +49,7 @@ const BUILT_IN_ACTION_IDS: ReadonlySet<string> = new Set([
   "edit",
   "attachments",
   "clone",
+  "move",
   "addToSharedFolder",
   "shareViaLink",
   "archive",
@@ -96,6 +98,7 @@ export class CipherRowMenuService {
   private readonly restrictedItemTypesService = inject(RestrictedItemTypesService);
   private readonly cipherActionService = inject(CipherActionService);
   private readonly revealedCipherService = inject(RevealedCipherService);
+  private readonly crossVaultActions = inject(CrossVaultActionsService);
   private readonly cipherShareAccess = inject<CipherShareAccess>(CIPHER_SHARE_ACCESS, {
     optional: true,
   });
@@ -112,6 +115,8 @@ export class CipherRowMenuService {
     filterOutNullish(),
     shareReplay({ bufferSize: 1, refCount: true }),
   );
+
+  private readonly userId = toSignal(this.userId$);
 
   /** Whether the active user has premium and can archive ciphers. */
   readonly userCanArchive = toSignal(
@@ -187,8 +192,15 @@ export class CipherRowMenuService {
         id: "clone",
         label: this.i18nService.t("clone"),
         icon: "bwi-copy",
-        run: (item) => void handlers.clone(item),
+        run: (item) => this.clone(item, handlers),
         show: (item) => this.showClone(item, collections),
+      },
+      {
+        id: "move",
+        label: this.i18nService.t("move"),
+        icon: "bwi-arrow-right",
+        run: (item) => void this.crossVaultActions.move(item, this.userId()!),
+        show: (item) => this.showMove(item),
       },
       {
         id: "addToSharedFolder",
@@ -311,6 +323,25 @@ export class CipherRowMenuService {
       return false;
     }
     return this.canClone(cipher, collections) && !CipherViewLikeUtils.isDeleted(cipher);
+  }
+
+  /** Asks for the vault when there is more than one to choose from. */
+  private clone<C extends CipherViewLike>(cipher: C, handlers: CipherRowMenuHandlers<C>): void {
+    const userId = this.userId();
+    if (userId != null && this.crossVaultActions.canCopyElsewhere(cipher, userId)) {
+      void this.crossVaultActions.copy(cipher, userId);
+    } else {
+      void handlers.clone(cipher);
+    }
+  }
+
+  private showMove(cipher: CipherViewLike): boolean {
+    const userId = this.userId();
+    return (
+      userId != null &&
+      (!CipherViewLikeUtils.isArchived(cipher) || this.userCanArchive()) &&
+      this.crossVaultActions.canMove(cipher, userId)
+    );
   }
 
   /**

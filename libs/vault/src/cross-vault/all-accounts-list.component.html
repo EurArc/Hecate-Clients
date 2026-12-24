@@ -1,0 +1,185 @@
+<div class="tw-flex tw-flex-col tw-gap-2 tw-pb-2">
+  <bit-search
+    autocomplete="off"
+    [placeholder]="'search' | i18n"
+    [ngModel]="searchText()"
+    (ngModelChange)="searchText.set($event ?? '')"
+  ></bit-search>
+  <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-2">
+    <ng-content select="[slot=toolbar]"></ng-content>
+    <bit-filter-menu
+      #vaultMenu
+      key="vault"
+      icon="bwi-vault"
+      multiple
+      [placeholderText]="'vault' | i18n"
+    >
+      @for (option of vaultOptions(); track option.key) {
+        <bit-filter-option [value]="option.key" [iconTile]="option.iconTile">{{
+          option.label
+        }}</bit-filter-option>
+      }
+    </bit-filter-menu>
+    <bit-filter-menu
+      #typeMenu
+      key="type"
+      icon="bwi-list"
+      [placeholderText]="'type' | i18n"
+      [unsetLabel]="'all' | i18n"
+    >
+      @for (option of typeOptions(); track option.type) {
+        <bit-filter-option [value]="option.type">{{ option.labelKey | i18n }}</bit-filter-option>
+      }
+    </bit-filter-menu>
+    @if (folderOptions().length > 0) {
+      <bit-filter-menu
+        #folderMenu
+        key="folder"
+        icon="bwi-folder"
+        multiple
+        [placeholderText]="'folder' | i18n"
+      >
+        @for (name of folderOptions(); track name) {
+          <bit-filter-option [value]="name">{{ name }}</bit-filter-option>
+        }
+      </bit-filter-menu>
+    }
+    <bit-filter-menu
+      #showMenu
+      key="show"
+      icon="bwi-filter"
+      [placeholderText]="'allAccountsShow' | i18n"
+      [unsetLabel]="'all' | i18n"
+    >
+      <bit-filter-option value="duplicates">{{ "allAccountsDuplicates" | i18n }}</bit-filter-option>
+    </bit-filter-menu>
+  </div>
+</div>
+
+<div bitScrollLayoutHost class="tw-min-h-0 tw-flex-1 tw-overflow-y-auto tw-overflow-x-hidden">
+  @if (items() == null) {
+    <div class="tw-flex tw-flex-col tw-gap-2" aria-busy="true">
+      <span class="tw-sr-only">{{ "loading" | i18n }}</span>
+      @for (row of [1, 2, 3, 4]; track row) {
+        <bit-skeleton class="tw-h-14 tw-w-full"></bit-skeleton>
+      }
+    </div>
+  } @else if (rows().length === 0) {
+    <p bitTypography="body2" class="tw-py-6 tw-text-center tw-text-muted" role="status">
+      {{ emptyKey() | i18n }}
+    </p>
+  } @else {
+    @for (group of groups(); track group.key) {
+      <h2 bitTypography="h6" class="tw-mb-1 tw-mt-2">{{ group.key | i18n }}</h2>
+      @for (row of group.rows; track trackItem(0, row)) {
+        <ng-container *ngTemplateOutlet="item; context: { $implicit: row }"></ng-container>
+      }
+    }
+    @if (groups().length > 0) {
+      <h2 bitTypography="h6" class="tw-mb-1 tw-mt-4">{{ "allItems" | i18n }}</h2>
+    }
+    <cdk-virtual-scroll-viewport [itemSize]="rowSize()" bitScrollLayout>
+      <ng-container *cdkVirtualFor="let row of rows(); trackBy: trackItem">
+        <ng-container *ngTemplateOutlet="item; context: { $implicit: row }"></ng-container>
+      </ng-container>
+    </cdk-virtual-scroll-viewport>
+  }
+
+  @if (hasLockedAccounts()) {
+    <p bitTypography="helper" class="tw-pt-3 tw-text-muted">{{ "allAccountsLocked" | i18n }}</p>
+  }
+</div>
+
+<ng-template #item let-row>
+  <bit-item>
+    <button
+      bit-item-content
+      type="button"
+      [disabled]="busy()"
+      (click)="openItem.emit(row)"
+      data-testid="all-accounts-item"
+    >
+      <div slot="start" class="tw-flex tw-w-7 tw-justify-start">
+        <app-vault-icon [cipher]="row.cipher"></app-vault-icon>
+      </div>
+      <span>{{ row.cipher.name }}</span>
+      <span slot="secondary">{{ subtitle(row.cipher) }}</span>
+      <span slot="default-trailing" class="tw-sr-only">{{ origin(row) }}</span>
+      <span
+        slot="default-trailing"
+        class="tw-flex tw-items-center tw-gap-1"
+        [title]="origin(row)"
+        aria-hidden="true"
+      >
+        <span class="tw-hidden tw-text-xs tw-text-muted lg:tw-inline">{{ origin(row) }}</span>
+        @if (organizationTile(row); as tile) {
+          <bit-icon [name]="tile.icon" class="tw-text-muted"></bit-icon>
+        }
+        <bit-avatar
+          size="sm"
+          [id]="row.account.id"
+          [text]="row.account.name"
+          [color]="row.account.avatarColor"
+        ></bit-avatar>
+      </span>
+    </button>
+    <ng-container slot="end">
+      @if (isFillable(row.cipher)) {
+        <bit-item-action>
+          <button
+            type="button"
+            bitButton
+            buttonType="primary"
+            size="small"
+            [attr.aria-label]="'autofillTitle' | i18n: row.cipher.name"
+            [disabled]="busy()"
+            (click)="fill(row)"
+            data-testid="all-accounts-fill"
+          >
+            {{ "fill" | i18n }}
+          </button>
+        </bit-item-action>
+      }
+      <bit-item-action>
+        <button
+          type="button"
+          bitIconButton="bwi-ellipsis-v"
+          size="small"
+          [label]="'allAccountsOptions' | i18n: row.cipher.name"
+          [bitMenuTriggerFor]="rowMenu"
+          data-testid="all-accounts-menu"
+        ></button>
+        <bit-menu #rowMenu>
+          <button type="button" bitMenuItem (click)="openItem.emit(row)">
+            {{ "view" | i18n }}
+          </button>
+          @if (canCopyField(row.cipher, "username")) {
+            <button type="button" bitMenuItem (click)="copyField(row, 'username')">
+              {{ "copyUsername" | i18n }}
+            </button>
+          }
+          @if (canCopyField(row.cipher, "password")) {
+            <button type="button" bitMenuItem (click)="copyField(row, 'password')">
+              {{ "copyPassword" | i18n }}
+            </button>
+          }
+          @if (canCopyField(row.cipher, "totp")) {
+            <button type="button" bitMenuItem (click)="copyField(row, 'totp')">
+              {{ "copyVerificationCode" | i18n }}
+            </button>
+          }
+          @if (canDuplicate(row)) {
+            <button type="button" bitMenuItem (click)="duplicate(row)" data-testid="duplicate">
+              {{ "clone" | i18n }}
+            </button>
+          }
+          @if (canMove(row)) {
+            <button type="button" bitMenuItem (click)="move(row)" data-testid="move">
+              {{ "move" | i18n }}
+            </button>
+          }
+        </bit-menu>
+      </bit-item-action>
+    </ng-container>
+  </bit-item>
+</ng-template>

@@ -37,17 +37,19 @@ apps.
 - Encrypted sharing with Send, file attachments, import from other password managers
 - Password health and check for leaked passwords
 
-**Several accounts at once** (browser extension)
+**Several accounts at once** (browser extension and desktop app)
 
-- One list with the items of all unlocked accounts, with search and a filter by account
-- Fill and copy from any unlocked account without switching to it
+- One list with the items of all unlocked accounts by default, with search and filters by vault, type
+  and folder
+- Duplicate or move items, also into another vault or account, including their attachments
+- Copy from any unlocked account without switching to it; the extension also fills from it
 - Find duplicate logins across accounts
-- Unlock accounts that share a master password together. Every account opts in on its own; this also
-  works in the desktop app
+- Unlock accounts that share a master password together. Every account opts in on its own
 
 **Organizations**
 
 - Shared folders, groups, roles, policies and event logs
+- Owners can forbid members to duplicate or move items out of the organization
 - Single sign-on (OIDC, SAML 2.0), trusted devices, user provisioning (SCIM), claimed domains
 - Secrets Manager for machine accounts and provider portal for several organizations
 - Privileged Controls: approval and timed access for sensitive items, rotation and audit

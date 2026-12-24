@@ -9,7 +9,9 @@ import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authenticatio
 import { mockAccountServiceWith } from "@bitwarden/common/spec";
 import { UserId } from "@bitwarden/common/types/guid";
 import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
+import { FolderService } from "@bitwarden/common/vault/abstractions/folder/folder.service.abstraction";
 import { CipherType } from "@bitwarden/common/vault/enums";
+import { FolderView } from "@bitwarden/common/vault/models/view/folder.view";
 import { RestrictedItemTypesService } from "@bitwarden/common/vault/services/restricted-item-types.service";
 import { CipherListView } from "@bitwarden/sdk-internal";
 
@@ -32,6 +34,7 @@ describe("AllAccountsItemsService", () => {
   let statuses$: BehaviorSubject<Record<UserId, AuthenticationStatus>>;
   let vaults: Record<UserId, BehaviorSubject<CipherListView[] | null>>;
   const cipherService = mock<CipherService>();
+  const folderService = mock<FolderService>();
   const restrictedItemTypesService = mock<RestrictedItemTypesService>();
 
   const items = () => firstValueFrom(service.items$.pipe(skipWhile((value) => value == null)));
@@ -43,6 +46,7 @@ describe("AllAccountsItemsService", () => {
     };
     cipherService.cipherListViews$.mockReset();
     cipherService.cipherListViews$.mockImplementation((id) => vaults[id]);
+    folderService.folderViews$.mockReturnValue(of([]));
     restrictedItemTypesService.restrictedFor$.mockReturnValue(of([]));
     restrictedItemTypesService.isCipherRestricted.mockReturnValue(false);
 
@@ -68,6 +72,7 @@ describe("AllAccountsItemsService", () => {
         { provide: AuthService, useValue: authService },
         { provide: AvatarService, useValue: avatarService },
         { provide: CipherService, useValue: cipherService },
+        { provide: FolderService, useValue: folderService },
         { provide: RestrictedItemTypesService, useValue: restrictedItemTypesService },
       ],
     });
@@ -134,5 +139,15 @@ describe("AllAccountsItemsService", () => {
     );
 
     expect((await items())?.map(({ cipher }) => cipher.name)).toEqual(["kept"]);
+  });
+
+  it("names the folder an item is in", async () => {
+    vaults[work].next([item("b", { folderId: "f" as CipherListView["folderId"] })]);
+    vaults[home].next([]);
+    folderService.folderViews$.mockImplementation((id) =>
+      of(id === work ? [Object.assign(new FolderView(), { id: "f", name: "Servers" })] : []),
+    );
+
+    expect((await items())![0].folderName).toBe("Servers");
   });
 });

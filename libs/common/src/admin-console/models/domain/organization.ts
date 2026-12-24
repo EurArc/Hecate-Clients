@@ -89,6 +89,11 @@ export class Organization {
    */
   limitItemDeletion: boolean;
   /**
+   * If set to true, members can't duplicate or move the organization's items into another vault.
+   * Only the clients can enforce it. See {@link canTransferItemsOut}.
+   */
+  limitItemTransfer: boolean;
+  /**
    * Refers to the ability for an owner/admin to access all collection items, regardless of assigned collections
    */
   allowAdminAccessToAllCollectionItems: boolean;
@@ -162,6 +167,8 @@ export class Organization {
     this.limitCollectionCreation = obj.limitCollectionCreation;
     this.limitCollectionDeletion = obj.limitCollectionDeletion;
     this.limitItemDeletion = obj.limitItemDeletion;
+    // Absent on servers that do not know the setting
+    this.limitItemTransfer = obj.limitItemTransfer;
     this.allowAdminAccessToAllCollectionItems = obj.allowAdminAccessToAllCollectionItems;
     this.userIsClaimedByOrganization = obj.userIsClaimedByOrganization;
     this.useAccessIntelligence = obj.useAccessIntelligence;
@@ -187,6 +194,11 @@ export class Organization {
    */
   get isAdmin() {
     return this.type === OrganizationUserType.Admin || this.isOwner;
+  }
+
+  /** Whether the user may duplicate or move the organization's items into another vault. */
+  get canTransferItemsOut(): boolean {
+    return !this.limitItemTransfer || this.isAdmin;
   }
 
   /**

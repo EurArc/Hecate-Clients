@@ -65,6 +65,7 @@ import { ConsoleLogService, LogService } from "@bitwarden/logging";
 import { StateProvider } from "@bitwarden/state";
 import { ShareLinkService } from "@bitwarden/tools-share";
 import {
+  AllAccountsItemsService,
   CoachmarkService,
   MY_VAULT,
   orgIconTile,
@@ -711,6 +712,10 @@ const buildProviders = (args: StoryArgs) => {
       useValue: { restricted$: of([]) },
     },
     { provide: CipherService, useValue: {} },
+    {
+      provide: AllAccountsItemsService,
+      useValue: { unlockedAccounts$: of([]), items$: of(null), hasLockedAccounts$: of(false) },
+    },
     { provide: PasswordRepromptService, useValue: { passwordRepromptCheck: async () => true } },
     { provide: ToastService, useValue: {} },
     { provide: DialogService, useValue: {} },

@@ -19,7 +19,7 @@ import { JslibModule } from "@bitwarden/angular/jslib.module";
 import { BrowserPremiumUpgradePromptService } from "@bitwarden/browser/billing/popup/services/browser-premium-upgrade-prompt.service";
 import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
+import { getOptionalUserId, getUserId } from "@bitwarden/common/auth/services/account.service";
 import { DomainSettingsService } from "@bitwarden/common/autofill/services/domain-settings.service";
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
@@ -52,6 +52,7 @@ import {
 import { ShareLinkMenuItemDirective } from "@bitwarden/tools-share";
 import {
   PasswordRepromptService,
+  CrossVaultActionsService,
   uniqueContributedActions,
   VAULT_ROW_ACTIONS,
 } from "@bitwarden/vault";
@@ -71,6 +72,7 @@ const BUILT_IN_ACTION_IDS: ReadonlySet<string> = new Set([
   "removeFavorite",
   "edit",
   "clone",
+  "move",
   "addToSharedFolder",
   "shareViaLink",
   "archive",
@@ -131,6 +133,8 @@ export class ItemMoreOptionsComponent {
   protected readonly RestrictedCipherAction = RestrictedCipherAction;
   private readonly revealedCipherService = inject(RevealedCipherService);
   private readonly configService = inject(ConfigService);
+  private readonly crossVaultActions = inject(CrossVaultActionsService);
+  private readonly userId = toSignal(this.accountService.activeAccount$.pipe(getOptionalUserId));
 
   protected readonly featureBasedUpgradePaths = toSignal(
     this.configService.getFeatureFlag$(FeatureFlag.PM42214_FeatureBasedUpgradePaths),
@@ -382,11 +386,18 @@ export class ItemMoreOptionsComponent {
   }
 
   /**
-   * Navigate to the clone cipher page with the current cipher as the source.
+   * Asks for the target when there is more than one vault to choose from. Otherwise navigates to
+   * the clone cipher page with the current cipher as the source.
    * A password reprompt is attempted if the cipher requires it.
    * A confirmation dialog is shown if the cipher has FIDO2 credentials.
    */
   async clone() {
+    const userId = this.userId();
+    if (userId != null && this.crossVaultActions.canCopyElsewhere(this.cipher, userId)) {
+      await this.crossVaultActions.copy(this.cipher, userId);
+      return;
+    }
+
     if (
       this.cipher.reprompt === CipherRepromptType.Password &&
       !(await this.passwordRepromptService.showPasswordPrompt())
@@ -413,6 +424,15 @@ export class ItemMoreOptionsComponent {
         type: CipherViewLikeUtils.getType(this.cipher).toString(),
       } as AddEditQueryParams,
     });
+  }
+
+  protected get canMove(): boolean {
+    const userId = this.userId();
+    return userId != null && this.crossVaultActions.canMove(this.cipher, userId);
+  }
+
+  protected async move() {
+    await this.crossVaultActions.move(this.cipher, this.userId()!);
   }
 
   /** Prompts for password when necessary then navigates to the assign collections route */

@@ -49,6 +49,7 @@ import { ShareLinkService } from "@bitwarden/tools-share";
 import {
   CoachmarkService,
   NO_FOLDER,
+  CrossVaultActionsService,
   PasswordRepromptService,
   VAULT_ITEM_FILTER,
   VaultCopyButtonsService,
@@ -317,6 +318,7 @@ describe("VaultPopupListTableComponent", () => {
         { provide: RevealedCipherService, useClass: NoopRevealedCipherService },
         { provide: CipherService, useValue: mock<CipherService>() },
         { provide: AccountService, useValue: { activeAccount$: of({ id: "test-user-id" }) } },
+        { provide: CrossVaultActionsService, useValue: mock<CrossVaultActionsService>() },
         { provide: PasswordRepromptService, useValue: mock<PasswordRepromptService>() },
         { provide: DialogService, useValue: mock<DialogService>() },
         // Providers for the child components rendered in each row (vault-icon, copy actions,

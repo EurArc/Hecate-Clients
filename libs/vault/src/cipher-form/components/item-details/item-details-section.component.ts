@@ -121,7 +121,18 @@ export class ItemDetailsSectionComponent implements OnInit {
   }
 
   get allowPersonalOwnership() {
-    return this.config.organizationDataOwnershipDisabled;
+    return this.config.organizationDataOwnershipDisabled && this.organizationToStayIn() == null;
+  }
+
+  /** The organization that a clone may not leave, if any. */
+  private organizationToStayIn(): Organization | undefined {
+    const organizationId = this.config.originalCipher?.organizationId;
+    if (this.config.mode !== "clone" || !organizationId) {
+      return undefined;
+    }
+    return this.config.organizations.find(
+      ({ id, canTransferItemsOut }) => id === organizationId && !canTransferItemsOut,
+    );
   }
 
   get collections(): CollectionView[] {
@@ -249,9 +260,11 @@ export class ItemDetailsSectionComponent implements OnInit {
   }
 
   async ngOnInit() {
-    this.organizations = this.config.organizations.sort(
-      Utils.getSortFunction(this.i18nService, "name"),
-    );
+    const organizationToStayIn = this.organizationToStayIn();
+    this.organizations =
+      organizationToStayIn != null
+        ? [organizationToStayIn]
+        : this.config.organizations.sort(Utils.getSortFunction(this.i18nService, "name"));
     this.orgIconTiles = new Map(
       this.organizations.map((org) => [org.id, orgIconTile(org.productTierType)]),
     );

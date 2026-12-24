@@ -42,6 +42,7 @@ import {
   ALL_ITEMS_SCOPE,
   DecryptionFailureDialogComponent,
   DefaultVaultItemsTransferService,
+  AllAccountsItemsService,
   NewExperienceDialogComponent,
   NewExperienceDialogResult,
   VaultCopyButtonsService,
@@ -64,6 +65,7 @@ import { VaultPopupListTableService } from "../../services/vault-popup-list-tabl
 import { VaultPopupLoadingService } from "../../services/vault-popup-loading.service";
 import { VaultPopupScrollPositionService } from "../../services/vault-popup-scroll-position.service";
 import { VaultPopupTourService } from "../../services/vault-popup-tour.service";
+import { AllAccountsVaultComponent } from "../all-accounts/all-accounts-vault.component";
 import { AtRiskPasswordCalloutComponent } from "../at-risk-callout/at-risk-password-callout.component";
 
 import { BlockedInjectionBanner } from "./blocked-injection-banner/blocked-injection-banner.component";
@@ -141,6 +143,13 @@ class VaultAtRiskCalloutStubComponent {}
 class VaultOrganizationUserNotificationsStubComponent {}
 
 @Component({
+  selector: "app-all-accounts-vault",
+  template: "",
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class AllAccountsVaultStubComponent {}
+
+@Component({
   selector: "app-vault-popup-list-table",
   standalone: true,
   template: "",
@@ -196,6 +205,8 @@ describe("VaultComponent", () => {
   } as Partial<VaultPopupItemsService>;
 
   /** Rows as the list table service builds them; the header counts the `allItems` section. */
+  const unlockedAccounts$ = new BehaviorSubject<{ id: string }[]>([{ id: "a" }]);
+  const allItems$ = new BehaviorSubject<unknown[] | null>(null);
   const itemCount$ = new BehaviorSubject<number>(0);
   /** Whether the vault in view is suspended, which gates the FAB. */
   const suspendedVault$ = new BehaviorSubject<boolean>(false);
@@ -314,6 +325,10 @@ describe("VaultComponent", () => {
           useValue: { organizations$: new BehaviorSubject<any[]>([]) },
         },
         {
+          provide: AllAccountsItemsService,
+          useValue: { unlockedAccounts$, items$: allItems$ },
+        },
+        {
           // The page pushes its resolved scope here; the service narrows the rows with it.
           provide: VaultPopupListTableService,
           useValue: listTableSvc,
@@ -412,6 +427,7 @@ describe("VaultComponent", () => {
           VaultOrganizationUserNotificationsComponent,
           VaultPopupListTableComponent,
           VaultSwitcherComponent,
+          AllAccountsVaultComponent,
         ],
         providers: [
           { provide: VaultItemsTransferService, useValue: DefaultVaultItemsTransferService },
@@ -429,6 +445,7 @@ describe("VaultComponent", () => {
           VaultOrganizationUserNotificationsStubComponent,
           VaultPopupListTableStubComponent,
           VaultSwitcherStubComponent,
+          AllAccountsVaultStubComponent,
         ],
         providers: [
           { provide: VaultItemsTransferService, useValue: vaultItemsTransferSvc },
@@ -560,6 +577,44 @@ describe("VaultComponent", () => {
       flush();
       fixture.destroy();
     }));
+
+    describe("with several unlocked accounts", () => {
+      const shown = (fixture: ComponentFixture<VaultComponent>) => ({
+        all: fixture.debugElement.query(By.css("app-all-accounts-vault")) != null,
+        table: fixture.debugElement.query(By.css("app-vault-popup-list-table")) != null,
+      });
+
+      beforeEach(() => {
+        unlockedAccounts$.next([{ id: "a" }, { id: "b" }]);
+        allItems$.next([{}, {}, {}]);
+      });
+
+      afterEach(() => unlockedAccounts$.next([{ id: "a" }]));
+
+      it("lists the items of all of them and counts them", fakeAsync(() => {
+        const fixture = createSettled();
+
+        expect(shown(fixture)).toEqual({ all: true, table: false });
+        let count: number | undefined;
+        fixture.componentInstance["cipherCount$"].subscribe((c: number) => (count = c));
+        expect(count).toBe(3);
+
+        flush();
+        fixture.destroy();
+      }));
+
+      it("returns to the account's own list when the other one gets locked", fakeAsync(() => {
+        const fixture = createSettled();
+        unlockedAccounts$.next([{ id: "a" }]);
+        tick();
+        fixture.detectChanges();
+
+        expect(shown(fixture)).toEqual({ all: false, table: true });
+
+        flush();
+        fixture.destroy();
+      }));
+    });
 
     /** The count tracks the rows, so narrowing to a vault moves it too. */
     it("tracks the count as the rows narrow", fakeAsync(() => {

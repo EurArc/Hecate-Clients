@@ -70,6 +70,7 @@ const mockOrganizationResponse = new OrganizationResponse({
   limitCollectionCreation: false,
   limitCollectionDeletion: false,
   limitItemDeletion: false,
+  limitItemTransfer: false,
   allowAdminAccessToAllCollectionItems: true,
 });
 
