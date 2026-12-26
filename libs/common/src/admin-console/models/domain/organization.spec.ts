@@ -92,6 +92,16 @@ describe("Organization", () => {
     } as OrganizationData;
   });
 
+  it("ignores plans and their limits", () => {
+    data.productTierType = ProductTierType.Free;
+    data.maxCollections = 2;
+
+    const organization = new Organization(data);
+
+    expect(organization.productTierType).toBe(ProductTierType.Enterprise);
+    expect(organization.maxCollections).toBeUndefined();
+  });
+
   describe("canManageDeviceApprovals", () => {
     it("should return false when user is not admin and has no manageResetPassword permission", () => {
       data.type = OrganizationUserType.User;

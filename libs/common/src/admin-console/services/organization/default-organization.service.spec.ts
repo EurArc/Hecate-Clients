@@ -1,6 +1,7 @@
 import { firstValueFrom } from "rxjs";
 
 import { FakeStateProvider, mockAccountServiceWith } from "../../../../spec";
+import { ProductTierType } from "../../../billing/enums";
 import { Utils } from "../../../platform/misc/utils";
 import { OrganizationId, UserId } from "../../../types/guid";
 import { OrganizationUserStatusType } from "../../enums";
@@ -67,6 +68,7 @@ describe("OrganizationService", () => {
       data.id = id;
       data.name = name;
       data.identifier = identifier;
+      data.productTierType = ProductTierType.Enterprise;
       data.status = status;
 
       return data;

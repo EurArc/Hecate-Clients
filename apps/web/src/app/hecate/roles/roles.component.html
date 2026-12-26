@@ -1,16 +1,11 @@
 <app-header>
-  @if (licensed()) {
-    <button type="button" bitButton buttonType="primary" [bitAction]="add">
-      {{ "hecateNewRole" | i18n }}
-    </button>
-  }
+  <button type="button" bitButton buttonType="primary" [bitAction]="add">
+    {{ "hecateNewRole" | i18n }}
+  </button>
 </app-header>
 
 <bit-container>
   <p bitTypography="body1" class="tw-max-w-3xl">{{ "hecateRolesDesc" | i18n }}</p>
-  @if (!licensed()) {
-    <bit-callout type="info">{{ "hecateCustomRolesNeedLicense" | i18n }}</bit-callout>
-  }
 
   @if (roles.error()) {
     <bit-callout type="danger">{{ "hecateLoadFailed" | i18n }}</bit-callout>

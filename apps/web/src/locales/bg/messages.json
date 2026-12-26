@@ -5575,14 +5575,8 @@
   "discountExpiredOnPurchase": {
     "message": "Отстъпката е изтекла. Моля, прегледайте крайната цена в количката си и опитайте отново."
   },
-  "downloadLicense": {
-    "message": "Изтегляне на лиценз"
-  },
   "viewBillingToken": {
     "message": "Преглед на идентификатора за плащанията"
-  },
-  "updateLicense": {
-    "message": "Обновяване на лиценз"
   },
   "manageSubscription": {
     "message": "Управление на абонамента"
@@ -5703,24 +5697,6 @@
   },
   "purchasePremium": {
     "message": "Закупуване на абонамент"
-  },
-  "licenseFile": {
-    "message": "Файл с лиценза"
-  },
-  "licenseFileDesc": {
-    "message": "Файлът с лиценза се казва „$FILE_NAME$“ или нещо подобно",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "За да преминете към платен абонамент, трябва да качите файл с валиден лиценз."
-  },
-  "uploadLicenseFileOrg": {
-    "message": "За да създадете организация в собствените сървъри, ще трябва да качите файл с валиден лиценз."
   },
   "accountEmailMustBeVerified": {
     "message": "Трябва да покажете, че имате достъп до адреса на електронната си поща."
@@ -8529,9 +8505,6 @@
   "serviceAccountsCannotCreate": {
     "message": "В изключени организации не могат да се създават сервизни акаунти. Свържете се със собственика на организацията си за помощ."
   },
-  "licenseIsExpired": {
-    "message": "Изтекъл лиценз."
-  },
   "updatedUsers": {
     "message": "Обновени потребители"
   },
@@ -9920,21 +9893,6 @@
   },
   "customDesc": {
     "message": "По-специфичен контрол на правата на потребителите при по-сложни варианти."
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "Фукционалността „Персонализирани роли“ е ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "за големи организации",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": ". Свържете се с нашия екип по поддръжката, за да надградите абонамента си.",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "To enable custom permissions the organization must be on an Enterprise 2020 plan."
   },
   "permissions": {
     "message": "Права"
@@ -11362,9 +11320,6 @@
   "selfHostingTitle": {
     "message": "Self-hosting"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "За да настроите организацията си на собствен сървър, трябва да качите своя файл с лиценз. Ако искате да поддържате безплатни Семейни планове и разширени опции за таксуване в своята организация със собствен хостинг, ще трябва да настроите синхронизиране на плащанията."
-  },
   "billingSyncApiKeyRotated": {
     "message": "Идентификаторът е пресъздаден."
   },
@@ -11373,9 +11328,6 @@
   },
   "billingSyncKey": {
     "message": "Идентификатор за синхронизиране на плащанията"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "Автоматичното синхронизиране отключва спонсорирането на Семейния план и позволява да синхронизирате лиценза си без да качвате файл. След като направите промени по облачния сървър на Битуорден, изберете „Синхронизиране на лиценза“, за да приложите промените."
   },
   "active": {
     "message": "Активно"
@@ -13121,47 +13073,14 @@
   "unlockWithMasterPassword": {
     "message": "Отключване с главната парола"
   },
-  "licenseAndBillingManagement": {
-    "message": "Управление на лицензи и таксуване"
-  },
   "automaticSync": {
     "message": "Автоматично синхронизиране"
   },
   "manualUpload": {
     "message": "Ръчно качване"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "Ако не искате да се възползвате от синхронизирането на плащанията, качете лиценза си тук. Това няма да отключи автоматично спонсорирането на Семейния план."
-  },
-  "syncLicense": {
-    "message": "Синхронизиране на лиценза"
-  },
-  "licenseSyncSuccess": {
-    "message": "Успешна синхронизация на лиценза"
-  },
-  "licenseUploadSuccess": {
-    "message": "Успешно качване на лиценза"
-  },
-  "lastLicenseSync": {
-    "message": "Последно синхронизиране на лиценза"
-  },
   "billingSyncHelp": {
     "message": "Помощ относно синхронизирането на лицензи"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "Помощ относно платените функционалности в лиценза"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "След като изтече абонаментът Ви, имате 60 дни да приложите актуализиран лицензионен файл към организацията си. Този период приключва на $GRACE_PERIOD_END_DATE$.",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "Качване на лиценз"
   },
   "projectPeopleDescription": {
     "message": "Дайте права на групи и хора до този проект."
@@ -15504,9 +15423,6 @@
     "message": "свържете се с поддръжката на Битуорден.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "След като направите промени в облачния сървър на Битуорден, качете файла с лиценза си, за да приложите последните промени."
-  },
   "addToFolder": {
     "message": "Добавяне в папка"
   },
@@ -15849,9 +15765,6 @@
   "manageSubscriptionFromThe": {
     "message": "Управлявайте абонамента от тук:",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "За да използвате Битуорден на собствен сървър, трябва да качите своя файл с лиценз. Ако искате да поддържате безплатни Семейни планове и разширени опции за таксуване в своята организация със собствен хостинг, ще трябва да настроите автоматичното синхронизиране в организацията си."
   },
   "selfHostingTitleProper": {
     "message": "Собствен хостинг"
@@ -17416,44 +17329,8 @@
   "viewAndManagePremiumSubscription": {
     "message": "Прегледайте и управлявайте своя платен абонамент"
   },
-  "youNeedToUpdateLicenseFile": {
-    "message": "Ще трябва да обновите лицензния си файл"
-  },
-  "youNeedToUpdateLicenseFileDate": {
-    "message": "$DATE$.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "June 12, 2026"
-      }
-    }
-  },
-  "uploadLicenseFile": {
-    "message": "Качване на лицензен файл"
-  },
-  "uploadYourLicenseFile": {
-    "message": "Качете своя лицензен файл"
-  },
-  "uploadYourPremiumLicenseFile": {
-    "message": "Качете своя лицензен файл за платения абонамент"
-  },
-  "uploadLicenseFileDesc": {
-    "message": "Името на Вашия лицензен файл ще бъде подобно на: $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "hecate_license.json"
-      }
-    }
-  },
   "alreadyHaveSubscriptionQuestion": {
     "message": "Имате ли вече абонамент?"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "Отворете страницата за абонаменти в акаунта си за Битуорден и свалете лицензния си файл. След това се върнете на този екран и го качете по-долу."
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "В своята облачна среда, се впишете в акаунта си в Битуорден, отворете страницата за абонамента и свалете файла с лиценза. След това се върнете на този екран и го качете."
   },
   "viewAllPlans": {
     "message": "Преглед на всички планове"
@@ -19085,10 +18962,6 @@
   "pamPrivilegedCredentialsHeading": {
     "message": "Привилегировани удостоверителни данни"
   },
-  "pamLicenseNeededTooltip": {
-    "message": "Необходим е лиценз за Разширено управление",
-    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamRequestToUse": {
     "message": "Подайте заявка за ползване"
   },
@@ -19148,18 +19021,6 @@
   "pamRequestAccessBannerHeading": {
     "message": "Можете да поискате достъп"
   },
-  "pamUnlicensedBannerHeadingV2": {
-    "message": "Необходим е лиценз за Разширено управление, за да можете да ползвате този елемент",
-    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
-  "pamUnlicensedBannerRequestUnavailable": {
-    "message": "Заявяването на достъп не е възможно, когато нямате лиценз.",
-    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
-  },
-  "pamUnlicensedBannerBodyV2": {
-    "message": "Помолете администратора си да активира лиценза Ви.",
-    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamStartLeaseErrorWindowNotStarted": {
     "message": "Одобреният период на достъп все още не е започнал."
   },
@@ -19186,10 +19047,6 @@
   },
   "pamStartLeaseErrorNotPermitted": {
     "message": "Достъпът до този елемент не е разрешен точно сега."
-  },
-  "pamLeaseErrorUnlicensed": {
-    "message": "Изисква се лиценз за Разширено управление. Помолете администратора си да активира лиценза Ви.",
-    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
   },
   "pamRequestAccessBannerMaxDuration": {
     "message": "Време на достъп до $DURATION$",

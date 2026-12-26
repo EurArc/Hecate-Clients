@@ -5,7 +5,6 @@ import { ProductTierType } from "../../../billing/enums";
 import { ProviderType } from "../../../provider/enums";
 import { OrganizationId } from "../../../types/guid";
 import { OrganizationUserStatusType, OrganizationUserType } from "../../enums";
-import { EnterpriseFeatures } from "../api/enterprise-features";
 import { PermissionsApi } from "../api/permissions.api";
 import { OrganizationData } from "../data/organization.data";
 
@@ -113,8 +112,6 @@ export class Organization {
   usePhishingBlocker: boolean;
   useMyItems: boolean;
   useInviteLinks: boolean;
-  /** The state of every feature that needs an Enterprise license. Missing on other servers. */
-  enterpriseFeatures?: EnterpriseFeatures;
   /** The named role of the user, `null` without one. {@link permissions} always holds what counts. */
   roleId?: string | null;
   roleName?: string | null;
@@ -147,7 +144,6 @@ export class Organization {
     this.selfHost = obj.selfHost;
     this.usersGetPremium = obj.usersGetPremium;
     this.seats = obj.seats ?? undefined;
-    this.maxCollections = obj.maxCollections ?? undefined;
     this.maxStorageGb = obj.maxStorageGb;
     this.ssoBound = obj.ssoBound;
     this.identifier = obj.identifier ?? undefined;
@@ -163,7 +159,8 @@ export class Organization {
     this.isMember = obj.isMember;
     this.familySponsorshipFriendlyName = obj.familySponsorshipFriendlyName ?? undefined;
     this.familySponsorshipAvailable = obj.familySponsorshipAvailable;
-    this.productTierType = obj.productTierType;
+    // Hecate has no plans: whatever the server reports, nothing is locked behind an upgrade.
+    this.productTierType = ProductTierType.Enterprise;
     this.keyConnectorEnabled = obj.keyConnectorEnabled;
     this.keyConnectorUrl = obj.keyConnectorUrl ?? undefined;
     this.familySponsorshipLastSyncDate = obj.familySponsorshipLastSyncDate;
@@ -186,7 +183,6 @@ export class Organization {
     this.usePhishingBlocker = obj.usePhishingBlocker;
     this.useMyItems = obj.useMyItems;
     this.useInviteLinks = obj.useInviteLinks;
-    this.enterpriseFeatures = obj.enterpriseFeatures;
     this.roleId = obj.roleId;
     this.roleName = obj.roleName;
   }
@@ -361,14 +357,6 @@ export class Organization {
     return this.isOwner || this.permissions.editRoles;
   }
 
-  /**
-   * Whether the organization can set up and change a licensed feature. `false` for a frozen
-   * feature, which runs on as it was set up.
-   */
-  hasEnterpriseFeature(feature: string): boolean {
-    return this.enterpriseFeatures?.[feature] === "on";
-  }
-
   get canManageUsersPassword() {
     return this.isAdmin || this.permissions.manageResetPassword;
   }
@@ -394,24 +382,8 @@ export class Organization {
     return this.canManagePolicies;
   }
 
-  get canViewSubscription() {
-    if (this.canEditSubscription) {
-      return true;
-    }
-
-    return this.hasBillableProvider ? this.isProviderUser : this.isOwner;
-  }
-
   get canEditSubscription() {
     return this.hasProvider ? this.isProviderUser : this.isOwner;
-  }
-
-  get canEditPaymentMethods() {
-    return this.canEditSubscription;
-  }
-
-  get canViewBillingHistory() {
-    return this.canEditSubscription;
   }
 
   get hasProvider() {

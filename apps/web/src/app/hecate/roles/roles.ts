@@ -70,13 +70,6 @@ export function heldPermissions(organization: Organization): ReadonlySet<Permiss
     : new Set();
 }
 
-/** Whether custom roles can be created and extended. With a frozen license they only run on. */
-export function customRolesLicensed(organization: Organization): boolean {
-  return (
-    organization.useCustomPermissions && organization.enterpriseFeatures?.["roles"] !== "frozen"
-  );
-}
-
 /** Whether the user holds everything an admin may do, and so can make somebody an admin. */
 export function canMakeAdmin(organization: Organization): boolean {
   const held = heldPermissions(organization);

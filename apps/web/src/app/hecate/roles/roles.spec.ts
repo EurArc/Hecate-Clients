@@ -3,7 +3,6 @@ import { Organization } from "@bitwarden/common/admin-console/models/domain/orga
 
 import {
   canMakeAdmin,
-  customRolesLicensed,
   grantedPermissions,
   heldPermissions,
   holdsAll,
@@ -24,8 +23,6 @@ function organization(type: OrganizationUserType, ...granted: Permission[]) {
     isMember: true,
     isProviderUser: false,
     permissions: permissions(...granted),
-    useCustomPermissions: true,
-    enterpriseFeatures: { roles: "on" },
   });
 }
 
@@ -72,19 +69,6 @@ describe("roles", () => {
     expect(holdsAll(admin, permissions("manageUsers"))).toBe(true);
     expect(holdsAll(admin, permissions("manageUsers", "assignRoles"))).toBe(false);
     expect(holdsAll(user, permissions())).toBe(true);
-  });
-
-  it.each([
-    ["on", true, true],
-    ["frozen", true, false],
-    ["off", false, false],
-  ])("treats a license that is %s", (roles, useCustomPermissions, expected) => {
-    const licensed = Object.assign(organization(OrganizationUserType.Owner), {
-      useCustomPermissions,
-      enterpriseFeatures: { roles },
-    });
-
-    expect(customRolesLicensed(licensed)).toBe(expected);
   });
 
   it("reads a role and fails closed when rights are missing", () => {

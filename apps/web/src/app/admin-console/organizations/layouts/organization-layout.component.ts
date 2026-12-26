@@ -16,7 +16,6 @@ import { JslibModule } from "@bitwarden/angular/jslib.module";
 import { AdminConsoleLogo } from "@bitwarden/assets/svg";
 import {
   canAccessAccessIntelligence,
-  canAccessBillingTab,
   canAccessGroupsTab,
   canAccessMembersTab,
   canAccessOrgAdmin,
@@ -33,9 +32,7 @@ import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import { getById } from "@bitwarden/common/platform/misc";
-import { ProviderService, ProviderStatusType, Provider } from "@bitwarden/common/provider";
 import { BannerModule, BerryComponent, SvgModule, TooltipDirective } from "@bitwarden/components";
 import { OrganizationWarningsService } from "@bitwarden/web-vault/app/billing/organizations/warnings/services";
 import { NonIndividualSubscriber } from "@bitwarden/web-vault/app/billing/types";
@@ -72,9 +69,7 @@ type NeedsConfirmation = { count: number; tooltip: string; ariaLabel: string };
 export class OrganizationLayoutComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly organizationService = inject(OrganizationService);
-  private readonly platformUtilsService = inject(PlatformUtilsService);
   private readonly policyService = inject(PolicyService);
-  private readonly providerService = inject(ProviderService);
   private readonly accountService = inject(AccountService);
   private readonly freeFamiliesPolicyService = inject(FreeFamiliesPolicyService);
   private readonly organizationWarningsService = inject(OrganizationWarningsService);
@@ -101,40 +96,8 @@ export class OrganizationLayoutComponent {
     map((org) => org.canAccessExport),
   );
 
-  readonly showPaymentAndHistory$: Observable<boolean> = this.organization$.pipe(
-    map(
-      (org) =>
-        !this.platformUtilsService.isSelfHost() &&
-        org.canViewBillingHistory &&
-        org.canEditPaymentMethods,
-    ),
-  );
-
   readonly hideNewOrgButton$: Observable<boolean> = this.userId$.pipe(
     switchMap((userId) => singleOrganizationPolicyApplies$(userId, this.policyService)),
-  );
-
-  private readonly provider$: Observable<Provider | undefined> = combineLatest([
-    this.organization$,
-    this.userId$,
-  ]).pipe(
-    switchMap(([organization, userId]) =>
-      organization.providerId == null
-        ? of(undefined)
-        : this.providerService.get$(organization.providerId, userId),
-    ),
-  );
-
-  readonly organizationIsUnmanaged$: Observable<boolean> = combineLatest([
-    this.organization$,
-    this.provider$,
-  ]).pipe(
-    map(
-      ([organization, provider]) =>
-        !organization.hasProvider ||
-        !provider ||
-        provider.providerStatus !== ProviderStatusType.Billable,
-    ),
   );
 
   protected readonly integrationPageEnabled$: Observable<boolean> = this.organization$.pipe(
@@ -197,10 +160,6 @@ export class OrganizationLayoutComponent {
 
   canShowReportsTab(organization: Organization): boolean {
     return canAccessReportingTab(organization);
-  }
-
-  canShowBillingTab(organization: Organization): boolean {
-    return canAccessBillingTab(organization);
   }
 
   canShowAccessIntelligenceTab(organization: Organization): boolean {

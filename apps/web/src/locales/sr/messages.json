@@ -2877,14 +2877,8 @@
   "details": {
     "message": "Детаљи"
   },
-  "downloadLicense": {
-    "message": "Преузимање лиценце"
-  },
   "viewBillingToken": {
     "message": "Види токен наплате"
-  },
-  "updateLicense": {
-    "message": "Ажурирање лиценце"
   },
   "manageSubscription": {
     "message": "Управљај претплатама"
@@ -2999,24 +2993,6 @@
   },
   "purchasePremium": {
     "message": "Купити премијум"
-  },
-  "licenseFile": {
-    "message": "Датотека лиценце"
-  },
-  "licenseFileDesc": {
-    "message": "Датотека ваше лиценце назваће се отприлике тако $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "Да бисте свој рачун надоградили на премијум чланство, морате да унесете важећу датотеку лиценце."
-  },
-  "uploadLicenseFileOrg": {
-    "message": "Да бисте креирали локалну организацију која је домаћин, потребно је да увезете важећу лиценцу."
   },
   "accountEmailMustBeVerified": {
     "message": "Имејл вашег налога мора бити верификован."
@@ -4656,9 +4632,6 @@
   "disabledOrganizationFilterError": {
     "message": "Није могуће приступити ставкама у онемогућене организације. Обратите се власнику организације за помоћ."
   },
-  "licenseIsExpired": {
-    "message": "Лиценца је истекла."
-  },
   "updatedUsers": {
     "message": "Ажурирани корисници"
   },
@@ -5434,21 +5407,6 @@
   },
   "customDesc": {
     "message": "Омогућава детаљнију контролу корисничких дозвола за напредне конфигурације."
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "Прилагођене улоге су ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "enterprise способност",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": ". Контактирајте наш тим за подршку да бисте надоградили своју претплату",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "Да бисте омогућили прилагођене дозволе, организација мора бити на Enterprise 2020."
   },
   "permissions": {
     "message": "Дозволе"
@@ -6632,9 +6590,6 @@
   "selfHostingTitle": {
     "message": "Ауто-хстинг"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "To set-up your organization on your own server, you will need to upload your license file. To support Free Families plans and advanced billing capabilities for your self-hosted organization, you will need to set up billing sync."
-  },
   "billingSyncApiKeyRotated": {
     "message": "Токен је обрнут."
   },
@@ -6643,9 +6598,6 @@
   },
   "billingSyncKey": {
     "message": "Синхронизација токена наплате"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "Аутоматска синхронизација откључава Families спонзорства и омогућава вам да синхронизујете лиценцу без отпремања датотеке. Након ажурирања на Hecate клауд серверу, изаберите Синх Лиценсе да бисте применили промене."
   },
   "active": {
     "message": "Активан"
@@ -8079,47 +8031,14 @@
   "unlockWithMasterPassword": {
     "message": "Откључај са главном лозинком"
   },
-  "licenseAndBillingManagement": {
-    "message": "Управљање лиценцама и наплатом"
-  },
   "automaticSync": {
     "message": "Аутоматска синхронизација"
   },
   "manualUpload": {
     "message": "Ручно отпремање"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "Ако не желите да омогућите синхронизацију обрачуна, ручно отпремите своју лиценцу овде. Ово неће аутоматски откључати Families спонзорства."
-  },
-  "syncLicense": {
-    "message": "Синхронизација лиценце"
-  },
-  "licenseSyncSuccess": {
-    "message": "Успешна синхронизација лиценце"
-  },
-  "licenseUploadSuccess": {
-    "message": "Успешан унос лиценце"
-  },
-  "lastLicenseSync": {
-    "message": "Последња синх лиценце"
-  },
   "billingSyncHelp": {
     "message": "Помоћ синх наплате"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "Помоћ функције које се плаћају лиценцом"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "Након што ваша претплата истекне, имате 60 дана да примените ажурирану лиценцу на Вашу организацију. Грациозни период се завршава $GRACE_PERIOD_END_DATE$.",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "Унос лиценце"
   },
   "projectPeopleDescription": {
     "message": "Одобрите групама или људима приступ овом пројекту."
@@ -9720,9 +9639,6 @@
   "sponsored": {
     "message": "Спонзорисано"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "Након ажурирања на Hecate клауду серверу, отпремите датотеку лиценце да бисте применили најновије промене."
-  },
   "addToFolder": {
     "message": "Додај фасцикли"
   },
@@ -10083,9 +9999,6 @@
   "manageSubscriptionFromThe": {
     "message": "Manage subscription from the",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "To host Hecate on your own server, you will need to upload your license file. To support Free Families plans and advanced billing capabilities for your self-hosted organization, you will need to set up automatic sync in your self-hosted organization."
   },
   "selfHostingTitleProper": {
     "message": "Селф-Хостинг"

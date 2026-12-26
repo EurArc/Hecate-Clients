@@ -21,7 +21,6 @@ import { ReusedPasswordsReportComponent } from "../../../dirt/reports/pages/orga
 import { UnsecuredWebsitesReportComponent } from "../../../dirt/reports/pages/organizations/unsecured-websites-report.component";
 // eslint-disable-next-line no-restricted-imports
 import { WeakPasswordsReportComponent } from "../../../dirt/reports/pages/organizations/weak-passwords-report.component";
-import { isPaidOrgGuard } from "../guards/is-paid-org.guard";
 import { organizationPermissionsGuard } from "../guards/org-permissions.guard";
 import { organizationRedirectGuard } from "../guards/org-redirect.guard";
 
@@ -52,7 +51,6 @@ export const organizationReportingRoutes: Routes = [
             data: {
               titleId: "exposedPasswordsReport",
             },
-            canActivate: [isPaidOrgGuard()],
           },
           {
             path: "inactive-two-factor-report",
@@ -60,7 +58,6 @@ export const organizationReportingRoutes: Routes = [
             data: {
               titleId: "inactive2faReport",
             },
-            canActivate: [isPaidOrgGuard()],
           },
           {
             path: "reused-passwords-report",
@@ -68,7 +65,6 @@ export const organizationReportingRoutes: Routes = [
             data: {
               titleId: "reusedPasswordsReport",
             },
-            canActivate: [isPaidOrgGuard()],
           },
           {
             path: "unsecured-websites-report",
@@ -76,7 +72,6 @@ export const organizationReportingRoutes: Routes = [
             data: {
               titleId: "unsecuredWebsitesReport",
             },
-            canActivate: [isPaidOrgGuard()],
           },
           {
             path: "weak-passwords-report",
@@ -84,7 +79,6 @@ export const organizationReportingRoutes: Routes = [
             data: {
               titleId: "weakPasswordsReport",
             },
-            canActivate: [isPaidOrgGuard()],
           },
           {
             path: "member-access-report",
@@ -104,7 +98,6 @@ export const organizationReportingRoutes: Routes = [
               titleId: "passkeyLoginReport",
             },
             canActivate: [
-              isPaidOrgGuard(),
               organizationPermissionsGuard((org) => {
                 const configService = inject(ConfigService);
                 return combineLatest([

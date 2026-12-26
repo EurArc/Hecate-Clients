@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, resource } from "@angular/core";
+import { ChangeDetectionStrategy, Component, inject, resource } from "@angular/core";
 import { firstValueFrom } from "rxjs";
 
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
@@ -9,7 +9,7 @@ import { SharedModule } from "../../shared";
 import { injectOrganization } from "../shared/route-organization";
 
 import { RoleDialogComponent } from "./role-dialog.component";
-import { customRolesLicensed, grantedPermissions, RoleResponse } from "./roles";
+import { grantedPermissions, RoleResponse } from "./roles";
 import { RolesApiService } from "./roles-api.service";
 
 @Component({
@@ -28,10 +28,6 @@ export class RolesComponent {
   protected readonly roles = resource({
     params: () => this.organization(),
     loader: ({ params }) => this.rolesApi.list(params),
-  });
-  protected readonly licensed = computed(() => {
-    const organization = this.organization();
-    return organization != null && customRolesLicensed(organization);
   });
 
   protected countPermissions(role: RoleResponse): number {

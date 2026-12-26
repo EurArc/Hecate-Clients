@@ -57,8 +57,7 @@ apps.
 - Provider portal for several organizations
 - Reports on member access and at-risk applications, event forwarding to a SIEM or webhook
 
-The features for organizations need a Hecate server that supports them. Some also need an Enterprise
-license, for example own roles, single sign-on and most policies.
+The features for organizations need a Hecate server that supports them.
 
 ## Get started
 

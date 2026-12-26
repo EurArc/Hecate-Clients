@@ -134,7 +134,6 @@ export abstract class ApiService {
   abstract getAccountRevisionDate(userId?: UserId): Promise<number>;
   abstract postPasswordHint(request: PasswordHintRequest): Promise<any>;
   abstract postPremium(data: FormData): Promise<PaymentResponse>;
-  abstract postAccountLicense(data: FormData): Promise<any>;
   abstract postAccountVerifyEmail(): Promise<any>;
   abstract postAccountVerifyEmailToken(request: VerifyEmailRequest): Promise<any>;
   abstract postAccountRecoverDelete(request: DeleteRecoverRequest): Promise<any>;

@@ -20,7 +20,7 @@ const support = new RoleResponse({
 });
 const security = new RoleResponse({ id: "security", name: "Security", canAssign: false });
 
-function organization(type: OrganizationUserType, granted: Permission[] = [], roles = "on") {
+function organization(type: OrganizationUserType, granted: Permission[] = []) {
   return Object.assign(Object.create(Organization.prototype) as Organization, {
     id: "org",
     type,
@@ -28,8 +28,6 @@ function organization(type: OrganizationUserType, granted: Permission[] = [], ro
     isMember: true,
     isProviderUser: false,
     permissions: toPermissions(new Set(granted)),
-    useCustomPermissions: roles !== "off",
-    enterpriseFeatures: { roles },
   });
 }
 
@@ -112,20 +110,5 @@ describe("MemberRoleComponent", () => {
     const component = await setup(organization(Custom, ["assignRoles", "manageSso"]));
 
     expect(component["changeable"]()).toEqual(new Set(["assignRoles", "manageSso"]));
-  });
-
-  it("only allows taking permissions away without a license", async () => {
-    const permissions = toPermissions(new Set<Permission>(["manageSso"]));
-    const component = await setup(organization(Owner, [], "frozen"), role(Custom, { permissions }));
-
-    expect(component["changeable"]()).toEqual(new Set(["manageSso"]));
-    expect(component["customDisabled"]()).toBe(false);
-    expect(fixture.nativeElement.textContent).toContain("hecateCustomRolesNeedLicense");
-  });
-
-  it("disables single permissions for new members without a license", async () => {
-    const component = await setup(organization(Owner, [], "off"));
-
-    expect(component["customDisabled"]()).toBe(true);
   });
 });

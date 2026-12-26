@@ -11,8 +11,6 @@ import { AccountService } from "@bitwarden/common/auth/abstractions/account.serv
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
-import { ProviderService, ProviderStatusType, Provider } from "@bitwarden/common/provider";
 import { mockAccountServiceWith } from "@bitwarden/common/spec";
 import { OrganizationId, UserId } from "@bitwarden/common/types/guid";
 
@@ -27,9 +25,7 @@ describe("OrganizationLayoutComponent", () => {
   let component: OrganizationLayoutComponent;
 
   let mockOrganizationService: MockProxy<OrganizationService>;
-  let mockPlatformUtilsService: MockProxy<PlatformUtilsService>;
   let mockPolicyService: MockProxy<PolicyService>;
-  let mockProviderService: MockProxy<ProviderService>;
   let mockFreeFamiliesPolicyService: MockProxy<FreeFamiliesPolicyService>;
   let mockOrganizationWarningsService: MockProxy<OrganizationWarningsService>;
   let mockAccountService: ReturnType<typeof mockAccountServiceWith>;
@@ -54,8 +50,6 @@ describe("OrganizationLayoutComponent", () => {
       canAccessReports: true,
       canAccessEventLogs: true,
       canAccessExport: true,
-      canViewBillingHistory: true,
-      canEditPaymentMethods: true,
       canManagePolicies: false,
       canManageSso: false,
       canManageScim: false,
@@ -71,21 +65,11 @@ describe("OrganizationLayoutComponent", () => {
     } as unknown as Organization;
   }
 
-  function makeProvider(overrides: Partial<Provider> = {}): Provider {
-    return {
-      id: "provider-1",
-      providerStatus: ProviderStatusType.Billable,
-      ...overrides,
-    } as Provider;
-  }
-
   beforeEach(async () => {
     routeParamsSubject = new BehaviorSubject({ organizationId: orgId });
 
     mockOrganizationService = mock<OrganizationService>();
-    mockPlatformUtilsService = mock<PlatformUtilsService>();
     mockPolicyService = mock<PolicyService>();
-    mockProviderService = mock<ProviderService>();
     mockFreeFamiliesPolicyService = mock<FreeFamiliesPolicyService>();
     mockOrganizationWarningsService = mock<OrganizationWarningsService>();
     mockAccountService = mockAccountServiceWith(userId);
@@ -98,9 +82,7 @@ describe("OrganizationLayoutComponent", () => {
     );
 
     mockOrganizationService.organizations$.mockReturnValue(of([makeOrg()]));
-    mockPlatformUtilsService.isSelfHost.mockReturnValue(false);
     mockPolicyService.policyAppliesToUser$.mockReturnValue(of(false));
-    mockProviderService.get$.mockReturnValue(of(undefined));
     mockFreeFamiliesPolicyService.showSponsoredFamiliesDropdown$.mockReturnValue(of(false));
     mockOrganizationWarningsService.getTaxIdWarning$.mockReturnValue(of(null));
 
@@ -109,9 +91,7 @@ describe("OrganizationLayoutComponent", () => {
       providers: [
         { provide: ActivatedRoute, useValue: { params: routeParamsSubject.asObservable() } },
         { provide: OrganizationService, useValue: mockOrganizationService },
-        { provide: PlatformUtilsService, useValue: mockPlatformUtilsService },
         { provide: PolicyService, useValue: mockPolicyService },
-        { provide: ProviderService, useValue: mockProviderService },
         { provide: AccountService, useValue: mockAccountService },
         { provide: FreeFamiliesPolicyService, useValue: mockFreeFamiliesPolicyService },
         { provide: OrganizationWarningsService, useValue: mockOrganizationWarningsService },
@@ -220,58 +200,7 @@ describe("OrganizationLayoutComponent", () => {
     });
   });
 
-  describe("showPaymentAndHistory$", () => {
-    it("is true when not self-host, canViewBillingHistory, and canEditPaymentMethods", async () => {
-      mockPlatformUtilsService.isSelfHost.mockReturnValue(false);
-      mockOrganizationService.organizations$.mockReturnValue(
-        of([makeOrg({ canViewBillingHistory: true, canEditPaymentMethods: true })]),
-      );
-      const result = await firstValueFrom(component.showPaymentAndHistory$);
-      expect(result).toBe(true);
-    });
-
-    describe("organizationIsUnmanaged$", () => {
-      it("is true when org has no provider", async () => {
-        mockOrganizationService.organizations$.mockReturnValue(
-          of([makeOrg({ hasProvider: false, providerId: undefined })]),
-        );
-        mockProviderService.get$.mockReturnValue(of(undefined));
-        const result = await firstValueFrom(component.organizationIsUnmanaged$);
-        expect(result).toBe(true);
-      });
-
-      it("is true when provider is undefined", async () => {
-        mockOrganizationService.organizations$.mockReturnValue(
-          of([makeOrg({ hasProvider: true, providerId: "p-1" })]),
-        );
-        mockProviderService.get$.mockReturnValue(of(undefined));
-        const result = await firstValueFrom(component.organizationIsUnmanaged$);
-        expect(result).toBe(true);
-      });
-
-      it("is true when provider status is not Billable", async () => {
-        mockOrganizationService.organizations$.mockReturnValue(
-          of([makeOrg({ hasProvider: true, providerId: "p-1" })]),
-        );
-        mockProviderService.get$.mockReturnValue(
-          of(makeProvider({ providerStatus: ProviderStatusType.Pending })),
-        );
-        const result = await firstValueFrom(component.organizationIsUnmanaged$);
-        expect(result).toBe(true);
-      });
-
-      it("is false when org has a Billable provider", async () => {
-        mockOrganizationService.organizations$.mockReturnValue(
-          of([makeOrg({ hasProvider: true, providerId: "p-1" })]),
-        );
-        mockProviderService.get$.mockReturnValue(
-          of(makeProvider({ providerStatus: ProviderStatusType.Billable })),
-        );
-        const result = await firstValueFrom(component.organizationIsUnmanaged$);
-        expect(result).toBe(false);
-      });
-    });
-
+  describe("navigation", () => {
     describe("canShowVaultTab", () => {
       it("returns true when canViewAllCollections", () => {
         expect(component.canShowVaultTab(makeOrg({ canViewAllCollections: true }))).toBe(true);
@@ -339,16 +268,6 @@ describe("OrganizationLayoutComponent", () => {
       it("returns false when neither canAccessReports nor canAccessEventLogs", () => {
         const org = makeOrg({ canAccessReports: false, canAccessEventLogs: false });
         expect(component.canShowReportsTab(org)).toBe(false);
-      });
-    });
-
-    describe("canShowBillingTab", () => {
-      it("returns true when isOwner", () => {
-        expect(component.canShowBillingTab(makeOrg({ isOwner: true }))).toBe(true);
-      });
-
-      it("returns false when not owner", () => {
-        expect(component.canShowBillingTab(makeOrg({ isOwner: false }))).toBe(false);
       });
     });
 

@@ -6,13 +6,9 @@ import { BaseResponse } from "@bitwarden/common/models/response/base.response";
 
 import { isWebUrl } from "../sso/sso-form";
 
-/** Same people as for single sign-on. A frozen directory can still be seen and turned off. */
+/** Same people as for single sign-on. */
 export function canManageLdap(organization: Organization): boolean {
-  const state = organization.enterpriseFeatures?.["ldap"];
-  return (
-    (organization.isAdmin || organization.permissions.manageSso) &&
-    (state === "on" || state === "frozen")
-  );
+  return organization.isAdmin || organization.permissions.manageSso;
 }
 
 export class LdapDirectoryResponse extends BaseResponse {

@@ -5575,14 +5575,8 @@
   "discountExpiredOnPurchase": {
     "message": "Rabatten har upphört att gälla. Kontrollera summan i varukorgen och försök igen."
   },
-  "downloadLicense": {
-    "message": "Hämta licens"
-  },
   "viewBillingToken": {
     "message": "Visa faktureringstoken"
-  },
-  "updateLicense": {
-    "message": "Uppdatera licens"
   },
   "manageSubscription": {
     "message": "Hantera prenumeration"
@@ -5703,24 +5697,6 @@
   },
   "purchasePremium": {
     "message": "Köp Premium"
-  },
-  "licenseFile": {
-    "message": "Licensfil"
-  },
-  "licenseFileDesc": {
-    "message": "Din licensfil kommer namnges i stil med $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "För att uppgradera ditt konto till ett premium-medlemskap måste du ladda upp en giltig licensfil."
-  },
-  "uploadLicenseFileOrg": {
-    "message": "För att skapa en \"on-premise\"-hostad organisation måste du ladda upp en giltig licensfil."
   },
   "accountEmailMustBeVerified": {
     "message": "Ditt kontos e-postadress måste verifieras."
@@ -8529,9 +8505,6 @@
   "serviceAccountsCannotCreate": {
     "message": "Servicekonton kan inte skapas i avstängda organisationer. Kontakta din organisationsägare för att få hjälp."
   },
-  "licenseIsExpired": {
-    "message": "Licensen har upphört att gälla."
-  },
   "updatedUsers": {
     "message": "Uppdaterade användare"
   },
@@ -9920,21 +9893,6 @@
   },
   "customDesc": {
     "message": "Bevilja anpassade behörigheter till medlemmar"
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "Anpassade roller är en ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "företagsfunktion",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": ". Kontakta vårt supportteam för att uppgradera ditt abonnemang",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "För att aktivera anpassade behörigheter måste organisationen vara med på en Företag 2020-plan."
   },
   "permissions": {
     "message": "Behörigheter"
@@ -11362,9 +11320,6 @@
   "selfHostingTitle": {
     "message": "Självhanterande"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "Om du vill konfigurera din organisation på din egen server måste du ladda upp din licensfil. För att stödja Free Families-planer och avancerade faktureringsfunktioner för din egenhostade organisation måste du ställa in faktureringssynkronisering."
-  },
   "billingSyncApiKeyRotated": {
     "message": "Token roterad"
   },
@@ -11373,9 +11328,6 @@
   },
   "billingSyncKey": {
     "message": "Token för fakturasynkronisering"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "Automatisk synkronisering låser upp Familiesponsring och låter dig synkronisera din licens utan att ladda upp en fil. När du har gjort uppdateringar i Hecates molnserver väljer du Synkronisera licens för att tillämpa ändringarna."
   },
   "active": {
     "message": "Aktiv"
@@ -13121,47 +13073,14 @@
   "unlockWithMasterPassword": {
     "message": "Lås upp med huvudlösenord"
   },
-  "licenseAndBillingManagement": {
-    "message": "Licens- och faktureringshantering"
-  },
   "automaticSync": {
     "message": "Automatisk synkronisering"
   },
   "manualUpload": {
     "message": "Manuell uppladdning"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "Om du inte vill välja fakturasynkronisering ska du ladda upp din licens manuellt här. Detta kommer inte automatiskt att låsa upp Families sponsring."
-  },
-  "syncLicense": {
-    "message": "Synkronisera licens"
-  },
-  "licenseSyncSuccess": {
-    "message": "Framgångsrik synkronisering av licens"
-  },
-  "licenseUploadSuccess": {
-    "message": "Lyckades ladda upp licens"
-  },
-  "lastLicenseSync": {
-    "message": "Senaste synkronisering av licens"
-  },
   "billingSyncHelp": {
     "message": "Hjälp med faktureringssynkronisering"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "Licensbetalda funktioner hjälp"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "Efter att din prenumeration har löpt ut har du 60 dagar på dig att tillämpa en uppdaterad licensfil på din organisation. Anståndsperioden slutar $GRACE_PERIOD_END_DATE$.",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "Ladda upp licens"
   },
   "projectPeopleDescription": {
     "message": "Ge grupper eller personer tillgång till detta projekt."
@@ -15504,9 +15423,6 @@
     "message": "kontakt Hecate support.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "När du har gjort uppdateringar i Hecates molnserver laddar du upp din licensfil för att tillämpa de senaste ändringarna."
-  },
   "addToFolder": {
     "message": "Lägg till i mapp"
   },
@@ -15849,9 +15765,6 @@
   "manageSubscriptionFromThe": {
     "message": "Hantera prenumeration från",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "Om du vill vara värd för Hecate på din egen server måste du ladda upp din licensfil. För att stödja Free Families-planer och avancerade faktureringsfunktioner för din egenhostade organisation måste du ställa in automatisk synkronisering i din egenhostade organisation."
   },
   "selfHostingTitleProper": {
     "message": "Självhosting"
@@ -17416,44 +17329,8 @@
   "viewAndManagePremiumSubscription": {
     "message": "Visa och hantera ditt Premium-abonnemang"
   },
-  "youNeedToUpdateLicenseFile": {
-    "message": "Du måste uppdatera din licensfil"
-  },
-  "youNeedToUpdateLicenseFileDate": {
-    "message": "$DATE$.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "June 12, 2026"
-      }
-    }
-  },
-  "uploadLicenseFile": {
-    "message": "Ladda upp licensfil"
-  },
-  "uploadYourLicenseFile": {
-    "message": "Ladda upp din licensfil"
-  },
-  "uploadYourPremiumLicenseFile": {
-    "message": "Ladda upp din Premium-licensfil"
-  },
-  "uploadLicenseFileDesc": {
-    "message": "Ditt licensfilnamn kommer att likna $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "hecate_license.json"
-      }
-    }
-  },
   "alreadyHaveSubscriptionQuestion": {
     "message": "Har du redan ett abonnemang?"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "Öppna prenumerationssidan i Hecate-kontot och hämta licensfilen. Gå sedan tillbaka till den här skärmen och ladda upp den nedan."
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "Logga in på Hecate-kontot i molnmiljön, öppna prenumerationssidan och hämta licensfilen. Gå sedan tillbaka till den här skärmen och ladda upp den."
   },
   "viewAllPlans": {
     "message": "Visa alla planer"
@@ -19085,10 +18962,6 @@
   "pamPrivilegedCredentialsHeading": {
     "message": "Privilegierade autentiseringsuppgifter"
   },
-  "pamLicenseNeededTooltip": {
-    "message": "Privileged Controls-licens krävs",
-    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamRequestToUse": {
     "message": "Begär att få använda"
   },
@@ -19148,18 +19021,6 @@
   "pamRequestAccessBannerHeading": {
     "message": "Du kan begära åtkomst"
   },
-  "pamUnlicensedBannerHeadingV2": {
-    "message": "Du behöver en Privileged Controls-licens för att använda den här posten",
-    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
-  "pamUnlicensedBannerRequestUnavailable": {
-    "message": "Det går inte att begära åtkomst utan licens.",
-    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
-  },
-  "pamUnlicensedBannerBodyV2": {
-    "message": "Be din administratör att aktivera licensen.",
-    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamStartLeaseErrorWindowNotStarted": {
     "message": "Det godkända åtkomstfönstret har inte börjat ännu."
   },
@@ -19186,10 +19047,6 @@
   },
   "pamStartLeaseErrorNotPermitted": {
     "message": "Åtkomst till detta objekt tillåts inte just nu."
-  },
-  "pamLeaseErrorUnlicensed": {
-    "message": "En Privileged Controls-licens krävs. Be administratören att aktivera din licens.",
-    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
   },
   "pamRequestAccessBannerMaxDuration": {
     "message": "Åtkomst i högst $DURATION$",

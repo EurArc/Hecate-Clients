@@ -52,14 +52,11 @@
         [value]="Type.Custom"
         [description]="'customDesc' | i18n"
         [label]="'custom' | i18n"
-        [disabled]="customDisabled()"
       ></bit-option>
     }
   </bit-select>
   @if (rolesFailed()) {
     <bit-hint>{{ "hecateRolesNotLoaded" | i18n }}</bit-hint>
-  } @else if (showCustom() && !licensed()) {
-    <bit-hint>{{ "hecateCustomRolesNeedLicense" | i18n }}</bit-hint>
   } @else if (!organization().canAssignRoles) {
     <bit-hint>{{ "hecateRolesOnlyOwners" | i18n }}</bit-hint>
   }

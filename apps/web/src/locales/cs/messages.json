@@ -5575,14 +5575,8 @@
   "discountExpiredOnPurchase": {
     "message": "Sleva vypršela. Zkontrolujte celý košík a zkuste to znovu."
   },
-  "downloadLicense": {
-    "message": "Stáhnout licenci"
-  },
   "viewBillingToken": {
     "message": "Zobrazit fakturační token"
-  },
-  "updateLicense": {
-    "message": "Aktualizovat licenci"
   },
   "manageSubscription": {
     "message": "Spravovat předplatné"
@@ -5703,24 +5697,6 @@
   },
   "purchasePremium": {
     "message": "Zakoupit Premium"
-  },
-  "licenseFile": {
-    "message": "Soubor s licencí"
-  },
-  "licenseFileDesc": {
-    "message": "Váš licenční soubor bude pojmenován jako $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "Pro aktualizaci Vašeho účtu na Premium musíte nahrát platný licenční soubor."
-  },
-  "uploadLicenseFileOrg": {
-    "message": "Pro vytvoření organizace hostované na vlastní doméně musíte nahrát platný licenční soubor."
   },
   "accountEmailMustBeVerified": {
     "message": "E-mailová adresa Vašeho účtu musí být ověřena."
@@ -8529,9 +8505,6 @@
   "serviceAccountsCannotCreate": {
     "message": "Servisní účty nelze vytvořit v pozastavených organizacích. Požádejte o pomoc vlastníka organizace."
   },
-  "licenseIsExpired": {
-    "message": "Licence vypršela."
-  },
   "updatedUsers": {
     "message": "Uživatelé byli aktualizováni"
   },
@@ -9920,21 +9893,6 @@
   },
   "customDesc": {
     "message": "Uděluje vlastní oprávnění členům"
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "Vlastní role v ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "podnikových funkcích",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": ". Pro aktualizaci Vašeho předplatného kontaktujte náš tým podpory.",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "Pro povolení vlastního oprávnění musí mít organizace plán Enterprise 2020."
   },
   "permissions": {
     "message": "Oprávnění"
@@ -11362,9 +11320,6 @@
   "selfHostingTitle": {
     "message": "Vlastní server"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "Pro nastavení organizace na vlastním serveru musíte nahrát licenční soubor. Chcete-li podporovat plány Rodina zdarma a pokročilé možnosti fakturace pro Vaši organizaci na vlastním serveru, budete muset nastavit synchronizaci fakturace."
-  },
   "billingSyncApiKeyRotated": {
     "message": "Token byl vyměněn"
   },
@@ -11373,9 +11328,6 @@
   },
   "billingSyncKey": {
     "message": "Fakturační synchronizační token"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "Automatická synchronizace odemkne sponzorství Families a automatickou synchronizaci licencí na serveru bez nutnosti nahrát soubor. Po provedení aktualizací na cloudovém serveru Hecateu použijte pro použití změn funkci \"Synchronizovat licenci\"."
   },
   "active": {
     "message": "Aktivní"
@@ -13121,47 +13073,14 @@
   "unlockWithMasterPassword": {
     "message": "Odemknout pomocí hlavního hesla"
   },
-  "licenseAndBillingManagement": {
-    "message": "Správa licencí a fakturace"
-  },
   "automaticSync": {
     "message": "Automatická synchronizace"
   },
   "manualUpload": {
     "message": "Ruční nahrání"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "Pokud se nechcete rozhodnout pro synchronizaci fakturace, nahrajte licenci ručně zde. Tím se automaticky neodemkne sponzorství Families."
-  },
-  "syncLicense": {
-    "message": "Synchronizovat licenci"
-  },
-  "licenseSyncSuccess": {
-    "message": "Licence byla úspěšně synchronizována"
-  },
-  "licenseUploadSuccess": {
-    "message": "Licence byla úspěšně nahrána"
-  },
-  "lastLicenseSync": {
-    "message": "Poslední synchronizace licence"
-  },
   "billingSyncHelp": {
     "message": "Nápověda pro synchronizaci fakturací"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "Nápověda k placeným funkcím v licenci"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "Po vypršení předplatného máte 60 dní na použití aktualizovaného licenčního souboru pro Vaši organizaci. Lhůta k odkladu končí $GRACE_PERIOD_END_DATE$.",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "Nahrát licenci"
   },
   "projectPeopleDescription": {
     "message": "Udělí skupinám nebo lidem přístup k tomuto projektu."
@@ -15504,9 +15423,6 @@
     "message": "obraťte na podporu společnosti Hecate.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "Po provedení aktualizací na cloudovém serveru Hecateu nahrajte Váš licenční soubor pro použití nejnovějších změn."
-  },
   "addToFolder": {
     "message": "Přidat do složky"
   },
@@ -15849,9 +15765,6 @@
   "manageSubscriptionFromThe": {
     "message": "Spravovat předplatné z",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "Chcete-li hostovat Hecate na vlastním serveru, musíte nahrát licenční soubor. Chcete-li podporovat plány Free Families a pokročilé možnosti účtování pro Vaši vlastní hostovanou organizaci, budete muset nastavit automatickou synchronizaci ve Vaší vlastní hostované organizaci."
   },
   "selfHostingTitleProper": {
     "message": "Vlastní server"
@@ -17416,44 +17329,8 @@
   "viewAndManagePremiumSubscription": {
     "message": "Zobrazit a spravovat předplatné Premium"
   },
-  "youNeedToUpdateLicenseFile": {
-    "message": "Budete muset aktualizovat svůj licenční soubor"
-  },
-  "youNeedToUpdateLicenseFileDate": {
-    "message": "$DATE$.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "June 12, 2026"
-      }
-    }
-  },
-  "uploadLicenseFile": {
-    "message": "Nahrát licenční soubor"
-  },
-  "uploadYourLicenseFile": {
-    "message": "Nahrajte Váš licenční soubor"
-  },
-  "uploadYourPremiumLicenseFile": {
-    "message": "Nahrajte Váš licenční soubor Premium"
-  },
-  "uploadLicenseFileDesc": {
-    "message": "Název Vašeho licenčního souboru bude podobný názvu $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "hecate_license.json"
-      }
-    }
-  },
   "alreadyHaveSubscriptionQuestion": {
     "message": "Již máte předplatné?"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "Otevřete stránku s předplatným na Vašem účtu Hecate a stáhněte si licenční soubor. Poté se vraťte na tuto obrazovku a nahrajte jej níže."
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "Ve svém cloudovém prostředí se přihlaste ke svému účtu Hecate, otevřete stránku předplatného a stáhněte si licenční soubor. Poté se vraťte na tuto obrazovku a soubor nahrajte."
   },
   "viewAllPlans": {
     "message": "Zobraz všechny plány"
@@ -19085,10 +18962,6 @@
   "pamPrivilegedCredentialsHeading": {
     "message": "Oprávněná pověření"
   },
-  "pamLicenseNeededTooltip": {
-    "message": "Je nutná licence pro Privileged Controls",
-    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamRequestToUse": {
     "message": "Žádost o použití"
   },
@@ -19148,18 +19021,6 @@
   "pamRequestAccessBannerHeading": {
     "message": "Můžete požádat o přístup"
   },
-  "pamUnlicensedBannerHeadingV2": {
-    "message": "Pro použití této položky potřebujete licenci Privileged Controls",
-    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
-  "pamUnlicensedBannerRequestUnavailable": {
-    "message": "Žádost o přístup není dostupná, pokud není licence.",
-    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
-  },
-  "pamUnlicensedBannerBodyV2": {
-    "message": "Požádejte správce, aby aktivoval licenci.",
-    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamStartLeaseErrorWindowNotStarted": {
     "message": "Schválené přístupové okno ještě nezačalo."
   },
@@ -19186,10 +19047,6 @@
   },
   "pamStartLeaseErrorNotPermitted": {
     "message": "Přístup k této položce není aktuálně povolen."
-  },
-  "pamLeaseErrorUnlicensed": {
-    "message": "Je vyžadována licence Privileged Controls. Požádejte svého správce, aby aktivoval licenci.",
-    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
   },
   "pamRequestAccessBannerMaxDuration": {
     "message": "Přístup až na $DURATION$",

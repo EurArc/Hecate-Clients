@@ -5575,14 +5575,8 @@
   "discountExpiredOnPurchase": {
     "message": "தள்ளுபடி காலாவதியானது. உங்கள் கார்ட்டின் மொத்தத் தொகையை மதிப்பாய்வு செய்து மீண்டும் முயற்சிக்கவும்."
   },
-  "downloadLicense": {
-    "message": "லைசன்ஸ் கோப்பைப் பதிவிறக்கவும்"
-  },
   "viewBillingToken": {
     "message": "பில்லிங் டோக்கனைக் காண்க"
-  },
-  "updateLicense": {
-    "message": "லைசன்ஸைப் புதுப்பிக்கவும்"
   },
   "manageSubscription": {
     "message": "சந்தாவை நிர்வகிக்கவும்"
@@ -5703,24 +5697,6 @@
   },
   "purchasePremium": {
     "message": "பிரீமியத்தை வாங்கவும்"
-  },
-  "licenseFile": {
-    "message": "லைசன்ஸ் கோப்பு"
-  },
-  "licenseFileDesc": {
-    "message": "உங்கள் லைசன்ஸ் கோப்பின் பெயர் $FILE_NAME$ போன்றதாக இருக்கும்",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "உங்கள் கணக்கை ஒரு பிரீமியம் மெம்பர்ஷிப்பிற்கு மேம்படுத்த, நீங்கள் ஒரு செல்லுபடியாகும் லைசன்ஸ் கோப்பை பதிவேற்ற வேண்டும்."
-  },
-  "uploadLicenseFileOrg": {
-    "message": "ஒரு வளாகத்தில் ஹோஸ்ட் செய்யப்பட்ட நிறுவனத்தை உருவாக்க, நீங்கள் ஒரு செல்லுபடியாகும் லைசன்ஸ் கோப்பை பதிவேற்ற வேண்டும்."
   },
   "accountEmailMustBeVerified": {
     "message": "உங்கள் கணக்கின் மின்னஞ்சல் முகவரி சரிபார்க்கப்பட வேண்டும்."
@@ -8529,9 +8505,6 @@
   "serviceAccountsCannotCreate": {
     "message": "இடைநிறுத்தப்பட்ட நிறுவனங்களில் சேவை கணக்குகளை உருவாக்க முடியாது. உதவிக்கு உங்கள் நிறுவன உரிமையாளரைத் தொடர்புகொள்ளவும்."
   },
-  "licenseIsExpired": {
-    "message": "உரிமம் காலாவதியாகிவிட்டது."
-  },
   "updatedUsers": {
     "message": "புதுப்பிக்கப்பட்ட பயனர்கள்"
   },
@@ -9920,21 +9893,6 @@
   },
   "customDesc": {
     "message": "உறுப்பினர்களுக்கு தனிப்பயனாக்கப்பட்ட அனுமதிகளை வழங்கவும்"
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "தனிப்பயன் பாத்திரங்கள் ஒரு ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "எண்டர்பிரைஸ் அம்சம்",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": ". உங்கள் சந்தாவை மேம்படுத்த எங்கள் ஆதரவுக் குழுவைத் தொடர்பு கொள்ளவும்",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "தனிப்பயன் அனுமதிகளை இயக்க, நிறுவனம் எண்டர்பிரைஸ் 2020 திட்டத்தில் இருக்க வேண்டும்."
   },
   "permissions": {
     "message": "அனுமதிகள்"
@@ -11362,9 +11320,6 @@
   "selfHostingTitle": {
     "message": "சுய-ஹோஸ்டிங்"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "உங்கள் சொந்த சேவையகத்தில் உங்கள் நிறுவனத்தை அமைக்க, உங்கள் உரிமக் கோப்பைப் பதிவேற்ற வேண்டும். உங்கள் சுய-ஹோஸ்ட் செய்யப்பட்ட நிறுவனத்திற்கு இலவச குடும்பங்கள் திட்டங்கள் மற்றும் மேம்பட்ட பில்லிங் திறன்களை ஆதரிக்க, நீங்கள் பில்லிங் ஒத்திசைவை அமைக்க வேண்டும்."
-  },
   "billingSyncApiKeyRotated": {
     "message": "டோக்கன் சுழற்றப்பட்டது"
   },
@@ -11373,9 +11328,6 @@
   },
   "billingSyncKey": {
     "message": "பில்லிங் ஒத்திசைவு டோக்கன்"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "தானியங்கி ஒத்திசைவு குடும்பங்கள் sponsorships-ஐத் திறக்கிறது மற்றும் ஒரு கோப்பைப் பதிவேற்றாமல் உங்கள் உரிமத்தை ஒத்திசைக்க உங்களை அனுமதிக்கிறது. Hecate கிளவுட் சேவையகத்தில் புதுப்பிப்புகளைச் செய்த பிறகு, மாற்றங்களைப் பயன்படுத்த உரிமத்தை ஒத்திசை என்பதைத் தேர்ந்தெடுக்கவும்."
   },
   "active": {
     "message": "செயலில்"
@@ -13121,47 +13073,14 @@
   "unlockWithMasterPassword": {
     "message": "முதன்மை கடவுச்சொல் மூலம் திற"
   },
-  "licenseAndBillingManagement": {
-    "message": "உரிமம் மற்றும் பில்லிங் மேலாண்மை"
-  },
   "automaticSync": {
     "message": "தானியங்கி ஒத்திசைவு"
   },
   "manualUpload": {
     "message": "கைமுறை பதிவேற்றம்"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "பில்லிங் ஒத்திசைவைத் தேர்ந்தெடுக்க விரும்பவில்லை என்றால், உங்கள் உரிமத்தை இங்கு கைமுறையாகப் பதிவேற்றவும். இது குடும்பங்கள் விளம்பர ஆதரவுகளை தானாகத் திறக்காது."
-  },
-  "syncLicense": {
-    "message": "ஒத்திசைவு உரிமம்"
-  },
-  "licenseSyncSuccess": {
-    "message": "உரிமம் வெற்றிகரமாக ஒத்திசைக்கப்பட்டது"
-  },
-  "licenseUploadSuccess": {
-    "message": "உரிமம் வெற்றிகரமாக பதிவேற்றப்பட்டது"
-  },
-  "lastLicenseSync": {
-    "message": "கடைசி உரிம ஒத்திசைவு"
-  },
   "billingSyncHelp": {
     "message": "பில்லிங் ஒத்திசைவு உதவி"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "உரிமம் கட்டண அம்சங்கள் உதவி"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "உங்கள் சந்தா காலாவதியான பிறகு, உங்கள் நிறுவனத்திற்கு புதுப்பிக்கப்பட்ட உரிம கோப்பை விண்ணப்பிக்க உங்களுக்கு 60 நாட்கள் உள்ளன. சலுகை காலம் $GRACE_PERIOD_END_DATE$ அன்று முடிவடைகிறது.",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "உரிமத்தைப் பதிவேற்றவும்"
   },
   "projectPeopleDescription": {
     "message": "இந்தத் திட்டத்திற்கு குழுக்களுக்கும் அல்லது மக்களுக்கும் அணுகலை வழங்கவும்."
@@ -15504,9 +15423,6 @@
     "message": "Hecate ஆதரவைத் தொடர்பு கொள்ளவும்.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "Hecate கிளவுட் சர்வரில் புதுப்பித்தல்களைச் செய்த பிறகு, மிகச் சமீபத்திய மாற்றங்களைப் பயன்படுத்த, உங்கள் உரிமக் கோப்பைப் பதிவேற்றவும்."
-  },
   "addToFolder": {
     "message": "கோப்புறையில் சேர்க்கவும்"
   },
@@ -15849,9 +15765,6 @@
   "manageSubscriptionFromThe": {
     "message": "சந்தாவை நிர்வகிக்கவும்",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "உங்கள் சொந்த சேவையகத்தில் Hecate-ஐ ஹோஸ்ட் செய்ய, உங்கள் உரிமக் கோப்பை பதிவேற்ற வேண்டும். இலவச குடும்பத் திட்டங்கள் மற்றும் உங்களது சுயமாக ஹோஸ்ட் செய்யப்பட்ட அமைப்பிற்கான மேம்பட்ட பில்லிங் திறன்களை ஆதரிக்க, நீங்கள் உங்களது சுயமாக ஹோஸ்ட் செய்யப்பட்ட அமைப்பில் தானியங்கி ஒத்திசைவை அமைக்க வேண்டும்."
   },
   "selfHostingTitleProper": {
     "message": "சுய-ஹோஸ்டிங்"
@@ -17416,44 +17329,8 @@
   "viewAndManagePremiumSubscription": {
     "message": "உங்கள் Premium சந்தாவைப் பார்க்கவும் நிர்வகிக்கவும்"
   },
-  "youNeedToUpdateLicenseFile": {
-    "message": "உங்கள் உரிமக் கோப்பைப் புதுப்பிக்க வேண்டும்"
-  },
-  "youNeedToUpdateLicenseFileDate": {
-    "message": "$DATE$.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "June 12, 2026"
-      }
-    }
-  },
-  "uploadLicenseFile": {
-    "message": "உரிமக் கோப்பைப் பதிவேற்றவும்"
-  },
-  "uploadYourLicenseFile": {
-    "message": "உங்கள் உரிமக் கோப்பைப் பதிவேற்றவும்"
-  },
-  "uploadYourPremiumLicenseFile": {
-    "message": "உங்கள் Premium உரிமக் கோப்பைப் பதிவேற்றவும்"
-  },
-  "uploadLicenseFileDesc": {
-    "message": "உங்கள் உரிமக் கோப்பின் பெயர் இதைப் போன்றிருக்கும்: $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "hecate_license.json"
-      }
-    }
-  },
   "alreadyHaveSubscriptionQuestion": {
     "message": "ஏற்கனவே சந்தா உள்ளதா?"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "உங்கள் Hecate கணக்கில் சந்தா பக்கத்தைத் திறந்து உங்கள் உரிமக் கோப்பைப் பதிவிறக்கவும். பின்னர் இந்தத் திரைக்குத் திரும்பி கீழே அதைப் பதிவேற்றவும்."
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "உங்கள் கிளவுட் சூழலில், உங்கள் Hecate கணக்கில் உள்நுழைந்து, சந்தா பக்கத்தைத் திறந்து, உங்கள் உரிமக் கோப்பைப் பதிவிறக்கவும். பின்னர், இந்தத் திரைக்குத் திரும்பி அதைப் பதிவேற்றவும்."
   },
   "viewAllPlans": {
     "message": "அனைத்து திட்டங்களையும் பார்க்கவும்"
@@ -19085,10 +18962,6 @@
   "pamPrivilegedCredentialsHeading": {
     "message": "Privileged credentials"
   },
-  "pamLicenseNeededTooltip": {
-    "message": "Privileged Controls license needed",
-    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamRequestToUse": {
     "message": "Request to use"
   },
@@ -19148,18 +19021,6 @@
   "pamRequestAccessBannerHeading": {
     "message": "You can request access"
   },
-  "pamUnlicensedBannerHeadingV2": {
-    "message": "You need a Privileged Controls license to use this item",
-    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
-  "pamUnlicensedBannerRequestUnavailable": {
-    "message": "Requesting access is not available while unlicensed.",
-    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
-  },
-  "pamUnlicensedBannerBodyV2": {
-    "message": "Ask your admin to activate your license.",
-    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamStartLeaseErrorWindowNotStarted": {
     "message": "The approved access window has not started yet."
   },
@@ -19186,10 +19047,6 @@
   },
   "pamStartLeaseErrorNotPermitted": {
     "message": "Access to this item is not permitted right now."
-  },
-  "pamLeaseErrorUnlicensed": {
-    "message": "A Privileged Controls license is required. Ask your admin to activate your license.",
-    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
   },
   "pamRequestAccessBannerMaxDuration": {
     "message": "Access up to $DURATION$",

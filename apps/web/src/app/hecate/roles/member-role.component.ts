@@ -22,13 +22,7 @@ import {
 import { I18nPipe } from "@bitwarden/ui-common";
 
 import { RolePermissionsComponent } from "./role-permissions.component";
-import {
-  canMakeAdmin,
-  customRolesLicensed,
-  grantedPermissions,
-  heldPermissions,
-  MemberRole,
-} from "./roles";
+import { canMakeAdmin, heldPermissions, MemberRole, Permission } from "./roles";
 import { RolesApiService } from "./roles-api.service";
 
 /**
@@ -77,7 +71,6 @@ export class MemberRoleComponent {
     return current == null ? undefined : optionOf(current);
   });
 
-  protected readonly licensed = computed(() => customRolesLicensed(this.organization()));
   protected readonly showAdmin = computed(
     () => canMakeAdmin(this.organization()) || this.currentOption() === this.Type.Admin,
   );
@@ -87,9 +80,6 @@ export class MemberRoleComponent {
   protected readonly showCustom = computed(
     () => this.organization().canAssignRoles || this.currentOption() === this.Type.Custom,
   );
-  protected readonly customDisabled = computed(
-    () => !this.licensed() && this.currentOption() !== this.Type.Custom,
-  );
   /** The named role of the member is not in the list, for example because loading it failed. */
   protected readonly unknownRoleId = computed(() => {
     const id = this.current()?.roleId;
@@ -97,19 +87,12 @@ export class MemberRoleComponent {
   });
   protected readonly singlePermissions = computed(() => this.selected() === this.Type.Custom);
 
-  /** What the user holds themself, and without a license only what the member has already. */
+  /** Only what the user holds themself. */
   protected readonly changeable = computed(() => {
     const organization = this.organization();
-    if (this.disabled() || !organization.canAssignRoles) {
-      return new Set<never>();
-    }
-    const held = heldPermissions(organization);
-    if (this.licensed()) {
-      return held;
-    }
-    const current = this.current();
-    const granted = current == null ? undefined : grantedPermissions(current.permissions);
-    return new Set([...held].filter((permission) => granted?.has(permission)));
+    return this.disabled() || !organization.canAssignRoles
+      ? new Set<Permission>()
+      : heldPermissions(organization);
   });
 
   protected select(option: OrganizationUserType | string | null) {

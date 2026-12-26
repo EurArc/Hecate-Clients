@@ -5575,14 +5575,8 @@
   "discountExpiredOnPurchase": {
     "message": "Zľava vypršala. Overte prosím súhrn vášho nákupného košíka a skúste to znova."
   },
-  "downloadLicense": {
-    "message": "Stiahnuť licenciu"
-  },
   "viewBillingToken": {
     "message": "View Billing Token"
-  },
-  "updateLicense": {
-    "message": "Aktualizovať licenciu"
   },
   "manageSubscription": {
     "message": "Spravovať predplatné"
@@ -5703,24 +5697,6 @@
   },
   "purchasePremium": {
     "message": "Zakúpiť Prémium"
-  },
-  "licenseFile": {
-    "message": "Licenčný súbor"
-  },
-  "licenseFileDesc": {
-    "message": "Váš licenčný súbor bude mať názov $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "Aby ste povýšili svoj účet na prémium, musíte nahrať licenčný súbor."
-  },
-  "uploadLicenseFileOrg": {
-    "message": "Aby ste vytvorili organizáciu v systéme prevádzkovanom na vlastnom hardvéri, musíte nahrať licenčný súbor."
   },
   "accountEmailMustBeVerified": {
     "message": "Emailová adresa vášho účtu musí byť overená."
@@ -8529,9 +8505,6 @@
   "serviceAccountsCannotCreate": {
     "message": "V pozastavených organizáciám nie je možné vytvárať služobné kontá. Požiadajte o pomoc vlastníka organizácie."
   },
-  "licenseIsExpired": {
-    "message": "Licencia vypršala."
-  },
   "updatedUsers": {
     "message": "Používatelia aktualizovaní"
   },
@@ -9920,21 +9893,6 @@
   },
   "customDesc": {
     "message": "Umožňuje podrobnejšiu kontrolu nad povoleniami používateľov pre pokročilé konfigurácie."
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "Custom roles is an ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "enterprise feature",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": ". Contact our support team to upgrade your subscription",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "To enable custom permissions the organization must be on an Enterprise 2020 plan."
   },
   "permissions": {
     "message": "Povolenia"
@@ -11362,9 +11320,6 @@
   "selfHostingTitle": {
     "message": "Vlastný hosting"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "To set-up your organization on your own server, you will need to upload your license file. To support Free Families plans and advanced billing capabilities for your self-hosted organization, you will need to set up billing sync."
-  },
   "billingSyncApiKeyRotated": {
     "message": "Token rotated"
   },
@@ -11373,9 +11328,6 @@
   },
   "billingSyncKey": {
     "message": "Billing sync token"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "Automatic sync unlocks Families sponsorships and allows you to sync your license without uploading a file. After making updates in the Hecate cloud server, select Sync License to apply changes."
   },
   "active": {
     "message": "Aktívny"
@@ -13121,47 +13073,14 @@
   "unlockWithMasterPassword": {
     "message": "Odomknúť pomocou hlavného hesla"
   },
-  "licenseAndBillingManagement": {
-    "message": "License and billing management"
-  },
   "automaticSync": {
     "message": "Automatic sync"
   },
   "manualUpload": {
     "message": "Manual upload"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "If you do not want to opt into billing sync, manually upload your license here. This will not automatically unlock Families sponsorships."
-  },
-  "syncLicense": {
-    "message": "Sync License"
-  },
-  "licenseSyncSuccess": {
-    "message": "Successfully synced license"
-  },
-  "licenseUploadSuccess": {
-    "message": "Successfully uploaded license"
-  },
-  "lastLicenseSync": {
-    "message": "Last license sync"
-  },
   "billingSyncHelp": {
     "message": "Billing Sync help"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "License paid features help"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "After your subscription expires, you have 60 days to apply an updated license file to your organization. Grace period ends $GRACE_PERIOD_END_DATE$.",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "Upload license"
   },
   "projectPeopleDescription": {
     "message": "Povoľte skupinám, alebo jednotlivcom prístup k tomuto projektu."
@@ -15504,9 +15423,6 @@
     "message": "kontaktujte podporu spoločnosti Hecate.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "Po vykonaní aktualizácií na cloudovom serveri Hecate nahrajte svoj licenčný súbor, aby ste aplikovali najnovšie zmeny."
-  },
   "addToFolder": {
     "message": "Pridať do priečinka"
   },
@@ -15849,9 +15765,6 @@
   "manageSubscriptionFromThe": {
     "message": "Spravovať predplatné z",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "Ak chcete prevádzkovať Hecate na vlastnom serveri, musíte nahrať licenčný súbor. Pre podporu Free Families plánu a pokročilé možnosti fakturácie pre vašu organizáciu s vlastným hostingom, budete musieť nastaviť automatickú synchronizáciu v organizácii vo vlastnom hostingu."
   },
   "selfHostingTitleProper": {
     "message": "Vlastný hosting"
@@ -17416,44 +17329,8 @@
   "viewAndManagePremiumSubscription": {
     "message": "Zobraziť a spravovať vaše Premium predplatné"
   },
-  "youNeedToUpdateLicenseFile": {
-    "message": "Musíte aktualizovať licenčný súbor"
-  },
-  "youNeedToUpdateLicenseFileDate": {
-    "message": "$DATE$.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "June 12, 2026"
-      }
-    }
-  },
-  "uploadLicenseFile": {
-    "message": "Nahrať licenčný súbor"
-  },
-  "uploadYourLicenseFile": {
-    "message": "Nahrajte váš licenčný súbor"
-  },
-  "uploadYourPremiumLicenseFile": {
-    "message": "Nahrajte váš Premium licenčný súbor"
-  },
-  "uploadLicenseFileDesc": {
-    "message": "Váš licenčný súbor sa bude volať podobne ako: $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "hecate_license.json"
-      }
-    }
-  },
   "alreadyHaveSubscriptionQuestion": {
     "message": "Už máte predplatné?"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "Otvorte stránku predplatného vo vašom Hecate konte a stiahnite váš licenčný súbor. Potom sa vráťte na tuto obrazovku a nahrajte ho nižšie."
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "Prihláste sa do vášho cloud Hecate účtu, prejdite na stránku predplatného a stiahnite licenčný súbor. Potom sa vráťte na tuto stránku a súbor nahrajte."
   },
   "viewAllPlans": {
     "message": "Zobraziť všetky druhy predplatného"
@@ -19085,10 +18962,6 @@
   "pamPrivilegedCredentialsHeading": {
     "message": "Privilegované poverenia"
   },
-  "pamLicenseNeededTooltip": {
-    "message": "Vyžaduje sa licencia Privileged Controls",
-    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamRequestToUse": {
     "message": "Žiadosť o použitie"
   },
@@ -19148,18 +19021,6 @@
   "pamRequestAccessBannerHeading": {
     "message": "Môžete požiadať o prístup"
   },
-  "pamUnlicensedBannerHeadingV2": {
-    "message": "Na používanie tejto položky potrebujete licenciu Privileged Controls",
-    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
-  "pamUnlicensedBannerRequestUnavailable": {
-    "message": "Žiadanie o prístup nie je bez licencie možné.",
-    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
-  },
-  "pamUnlicensedBannerBodyV2": {
-    "message": "Požiadajte svojho správcu, aby vám aktivoval licenciu.",
-    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamStartLeaseErrorWindowNotStarted": {
     "message": "Povolené okno prístupu ešte nezačalo."
   },
@@ -19186,10 +19047,6 @@
   },
   "pamStartLeaseErrorNotPermitted": {
     "message": "Prístup k tejto položke práve nie je povolený."
-  },
-  "pamLeaseErrorUnlicensed": {
-    "message": "Požaduje sa licencia Privilegované Nastavenia. Požiadajte správcu aby vám licenciu aktivoval.",
-    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
   },
   "pamRequestAccessBannerMaxDuration": {
     "message": "Prístup až po dobu $DURATION$",

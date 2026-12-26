@@ -5575,14 +5575,8 @@
   "discountExpiredOnPurchase": {
     "message": "Ppoust je istekao. Provjeri ukupni iznos svoje košarice i pokušaj ponovno."
   },
-  "downloadLicense": {
-    "message": "Preuzmi licencu"
-  },
   "viewBillingToken": {
     "message": "Pogledaj token za plaćanje"
-  },
-  "updateLicense": {
-    "message": "Ažuriraj licencu"
   },
   "manageSubscription": {
     "message": "Upravljaj pretplatom"
@@ -5703,24 +5697,6 @@
   },
   "purchasePremium": {
     "message": "Kupi Premium članstvo"
-  },
-  "licenseFile": {
-    "message": "Licencna datoteka"
-  },
-  "licenseFileDesc": {
-    "message": "Tvoja licencna datoteka zvati će se nekako ovako $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "Za nadogradnju svojeg računa na Premium članstvo, trebaš prenijeti valjanu datoteku licence."
-  },
-  "uploadLicenseFileOrg": {
-    "message": "Za stvaranje svoje vlastite lokalno smještene organizacije, potrrebno je prenijeti valjanu datoteku licence."
   },
   "accountEmailMustBeVerified": {
     "message": "Adresa e-pošte tvog računa mora biti verificirana."
@@ -8529,9 +8505,6 @@
   "serviceAccountsCannotCreate": {
     "message": "Nije moguće stvoriti Servisne račune u suspendiranim organizacijama. Kontaktiraj vlasnika tvoje organizacije za pomoć."
   },
-  "licenseIsExpired": {
-    "message": "Licenca je istekla."
-  },
   "updatedUsers": {
     "message": "Ažurirani korisnici"
   },
@@ -9920,21 +9893,6 @@
   },
   "customDesc": {
     "message": "Dodijeli prilagođena dopuštenja članovima"
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "Prilagođena uloga je ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "enterprise značajka",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": "Kontaktiraj našu podršku za nadogradnju svoje pretplate",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "Za uključivanje prilagođenih uloga organizacija mora biti na paketu Enterprise 2020."
   },
   "permissions": {
     "message": "Dozvole"
@@ -11362,9 +11320,6 @@
   "selfHostingTitle": {
     "message": "Vlastiti poslužitelj"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "Za postavljanje svoje organizacije na vlastitom poslužitelju, morat ćeš prenijeti datoteku licence. Kako bi besplatni Families paketi i napredne mogućnosti naplate bili podržani u tvojoj samostalnoj organizaciji, morat ćeš postaviti sinkronizaciju naplate."
-  },
   "billingSyncApiKeyRotated": {
     "message": "Token rotiran"
   },
@@ -11373,9 +11328,6 @@
   },
   "billingSyncKey": {
     "message": "Token za sinkronizaciju naplate"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "Automatska sinkronizacija otključava Families sponzorstva i omogućuje sinkronizaciju licence bez učitavanja datoteke. Nakon ažuriranja Hecate poslužitelja u oblaku, odaberi Sinkronizacija Licence za primjenu promjena."
   },
   "active": {
     "message": "Aktivno"
@@ -13121,47 +13073,14 @@
   "unlockWithMasterPassword": {
     "message": "Otključaj glavnom lozinkom"
   },
-  "licenseAndBillingManagement": {
-    "message": "Upravljanje licencama i naplatom"
-  },
   "automaticSync": {
     "message": "Automatska sinkronizacija"
   },
   "manualUpload": {
     "message": "Ručni prijenos"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "Ako ne želiš uključiti sinkronizaciju naplate, ovdje ručno prenesi svoju licencu. Time se neće automatski otključati Families sponzorstva."
-  },
-  "syncLicense": {
-    "message": "Sinkroniziraj licencu"
-  },
-  "licenseSyncSuccess": {
-    "message": "Licenca sinkronizirana"
-  },
-  "licenseUploadSuccess": {
-    "message": "Licenca uspješno prenesena"
-  },
-  "lastLicenseSync": {
-    "message": "Posljednja sinkronizracija licence"
-  },
   "billingSyncHelp": {
     "message": "Pomoć za sinkronizaciju naplate"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "Pomoć za značajke koje se plaćaju licencom"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "Nakon što tvoja pretplata istekne, imaš 60 dana za primjenu ažurirane licencne datoteke na svoju organizaciju. Razdoblje odgode završava $GRACE_PERIOD_END_DATE$.",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "Prenesi licencu"
   },
   "projectPeopleDescription": {
     "message": "Odobri grupama ili osobama pristup ovom projektu."
@@ -15504,9 +15423,6 @@
     "message": "kontaktiraj Hecate podršku.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "Nakon ažuriranja Hecate poslužitelja u oblaku, prenesite datoteku licence za primjenu najnovijih izmjena."
-  },
   "addToFolder": {
     "message": "Dodaj u mapu"
   },
@@ -15849,9 +15765,6 @@
   "manageSubscriptionFromThe": {
     "message": "Upravljaj pretplatom iz datoteke",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "Za smještanje Hecatea na vlastiti poslužitelj, morat ćeš prenijeti datoteku licence. Kako bi podržali besplatne Families pakete i napredne mogućnosti naplate za svoj poslužitelj, morat ćeš postaviti automatsku sinkronizaciju."
   },
   "selfHostingTitleProper": {
     "message": "Vlastiti poslužitelj"
@@ -17416,44 +17329,8 @@
   "viewAndManagePremiumSubscription": {
     "message": "Pogledaj i upravljaj svojom Premium pretplatom"
   },
-  "youNeedToUpdateLicenseFile": {
-    "message": "Moraš nadograditi svoju datoteku licence"
-  },
-  "youNeedToUpdateLicenseFileDate": {
-    "message": "$DATE$.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "June 12, 2026"
-      }
-    }
-  },
-  "uploadLicenseFile": {
-    "message": "Prenesi datoteku licence"
-  },
-  "uploadYourLicenseFile": {
-    "message": "Prenesi svoju datoteku licence"
-  },
-  "uploadYourPremiumLicenseFile": {
-    "message": "Prenesi svoju datoteku licence Premium"
-  },
-  "uploadLicenseFileDesc": {
-    "message": "Ime datoteke licence biti će slično kao: $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "hecate_license.json"
-      }
-    }
-  },
   "alreadyHaveSubscriptionQuestion": {
     "message": "Već imaš pretplatu?"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "Open the subscription page on your Hecate account and download your license file. Then return to this screen and upload it below."
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "On your cloud environment, log in to your Hecate account, open the subscription page, and download your license file. Then, return to this screen and upload it."
   },
   "viewAllPlans": {
     "message": "Prikaži sve pakete"
@@ -19085,10 +18962,6 @@
   "pamPrivilegedCredentialsHeading": {
     "message": "Privileged credentials"
   },
-  "pamLicenseNeededTooltip": {
-    "message": "Privileged Controls license needed",
-    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamRequestToUse": {
     "message": "Request to use"
   },
@@ -19148,18 +19021,6 @@
   "pamRequestAccessBannerHeading": {
     "message": "You can request access"
   },
-  "pamUnlicensedBannerHeadingV2": {
-    "message": "You need a Privileged Controls license to use this item",
-    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
-  "pamUnlicensedBannerRequestUnavailable": {
-    "message": "Requesting access is not available while unlicensed.",
-    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
-  },
-  "pamUnlicensedBannerBodyV2": {
-    "message": "Ask your admin to activate your license.",
-    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamStartLeaseErrorWindowNotStarted": {
     "message": "The approved access window has not started yet."
   },
@@ -19186,10 +19047,6 @@
   },
   "pamStartLeaseErrorNotPermitted": {
     "message": "Access to this item is not permitted right now."
-  },
-  "pamLeaseErrorUnlicensed": {
-    "message": "A Privileged Controls license is required. Ask your admin to activate your license.",
-    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
   },
   "pamRequestAccessBannerMaxDuration": {
     "message": "Access up to $DURATION$",

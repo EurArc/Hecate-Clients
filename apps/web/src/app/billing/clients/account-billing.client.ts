@@ -31,11 +31,6 @@ export class AccountBillingClient {
 
   constructor(private apiService: ApiService) {}
 
-  getLicense = async (): Promise<string> => {
-    const path = `${this.endpoint}/license`;
-    return this.apiService.send("GET", path, null, true, true);
-  };
-
   purchaseSubscription = async (
     paymentMethod: TokenizedPaymentMethod | NonTokenizedPaymentMethod,
     billingAddress: Pick<BillingAddress, "country" | "postalCode">,

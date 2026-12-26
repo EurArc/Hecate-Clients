@@ -86,21 +86,19 @@ describe("isLdapUrl", () => {
 });
 
 describe("canManageLdap", () => {
-  const organization = (type: OrganizationUserType, ldap?: string, manageSso = false) =>
+  const organization = (type: OrganizationUserType, manageSso: boolean) =>
     Object.assign(Object.create(Organization.prototype) as Organization, {
       type,
       permissions: Object.assign(new PermissionsApi(), { manageSso }),
-      enterpriseFeatures: ldap == null ? undefined : { ldap },
     });
 
   it.each([
-    [OrganizationUserType.Owner, "on", false, true],
-    [OrganizationUserType.Admin, "frozen", false, true],
-    [OrganizationUserType.Custom, "on", true, true],
-    [OrganizationUserType.Custom, "on", false, false],
-    [OrganizationUserType.Owner, "off", false, false],
-    [OrganizationUserType.Owner, undefined, false, false],
-  ])("for type %s, license %s, manage SSO %s", (type, ldap, manageSso, expected) => {
-    expect(canManageLdap(organization(type, ldap, manageSso))).toBe(expected);
+    [OrganizationUserType.Owner, false, true],
+    [OrganizationUserType.Admin, false, true],
+    [OrganizationUserType.Custom, true, true],
+    [OrganizationUserType.Custom, false, false],
+    [OrganizationUserType.User, false, false],
+  ])("for type %s, manage SSO %s", (type, manageSso, expected) => {
+    expect(canManageLdap(organization(type, manageSso))).toBe(expected);
   });
 });

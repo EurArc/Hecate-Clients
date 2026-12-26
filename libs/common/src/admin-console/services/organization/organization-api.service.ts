@@ -73,16 +73,6 @@ export class OrganizationApiService implements OrganizationApiServiceAbstraction
     return new OrganizationSubscriptionResponse(r);
   }
 
-  async getLicense(id: string, installationId: string): Promise<unknown> {
-    return this.apiService.send(
-      "GET",
-      "/organizations/" + id + "/license?installationId=" + installationId,
-      null,
-      true,
-      true,
-    );
-  }
-
   async getAutoEnrollStatus(identifier: string): Promise<OrganizationAutoEnrollStatusResponse> {
     const r = await this.apiService.send(
       "GET",
@@ -113,17 +103,6 @@ export class OrganizationApiService implements OrganizationApiServiceAbstraction
     );
     // Forcing a sync will notify organization service that they need to repull
     await this.syncService.fullSync(true);
-    return new OrganizationResponse(r);
-  }
-
-  async createLicense(data: FormData): Promise<OrganizationResponse> {
-    const r = await this.apiService.send(
-      "POST",
-      "/organizations/licenses/self-hosted",
-      data,
-      true,
-      true,
-    );
     return new OrganizationResponse(r);
   }
 
@@ -208,16 +187,6 @@ export class OrganizationApiService implements OrganizationApiServiceAbstraction
     );
   }
 
-  async updateLicense(id: string, data: FormData): Promise<void> {
-    await this.apiService.send(
-      "POST",
-      "/organizations/licenses/self-hosted/" + id,
-      data,
-      true,
-      false,
-    );
-  }
-
   async importDirectory(organizationId: string, request: ImportDirectoryRequest): Promise<void> {
     return this.apiService.send(
       "POST",
@@ -297,16 +266,6 @@ export class OrganizationApiService implements OrganizationApiServiceAbstraction
     );
     // Not broadcasting anything because data on this response doesn't correspond to `Organization`
     return new OrganizationSsoResponse(r);
-  }
-
-  async selfHostedSyncLicense(id: string) {
-    await this.apiService.send(
-      "POST",
-      "/organizations/licenses/self-hosted/" + id + "/sync/",
-      null,
-      true,
-      false,
-    );
   }
 
   async updateCollectionManagement(

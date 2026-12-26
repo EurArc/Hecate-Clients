@@ -5575,14 +5575,8 @@
   "discountExpiredOnPurchase": {
     "message": "Endirimin müddəti bitdi. Lütfən səbətin cəmini yoxlayıb yenidən sınayın."
   },
-  "downloadLicense": {
-    "message": "Sür. vəsiqəsini endir"
-  },
   "viewBillingToken": {
     "message": "Faktura tokeninə bax"
-  },
-  "updateLicense": {
-    "message": "Sür. vəsiqəsini güncəllə"
   },
   "manageSubscription": {
     "message": "Abunəliyi idarə et"
@@ -5703,24 +5697,6 @@
   },
   "purchasePremium": {
     "message": "Premium satın al"
-  },
-  "licenseFile": {
-    "message": "Sür. vəsiqəsi faylı"
-  },
-  "licenseFileDesc": {
-    "message": "Lisenziya faylınız $FILE_NAME$ adına bənzər adlandırılacaq",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "Hesabınızın premium üzvlüyünü yüksəltmək üçün etibarlı bir lisenziya faylı yükləməlisiniz."
-  },
-  "uploadLicenseFileOrg": {
-    "message": "Öz-özünə sahiblik edən təşkilat yaratmaq üçün etibarlı bir lisenziya faylı yükləməlisiniz."
   },
   "accountEmailMustBeVerified": {
     "message": "Hesabınızın e-poçt ünvanı doğrulanmalıdır."
@@ -8529,9 +8505,6 @@
   "serviceAccountsCannotCreate": {
     "message": "Xidmət hesabları dayandırılmış təşkilatlarda yaradıla bilməz. Lütfən kömək üçün təşkilatınızın sahibi ilə əlaqə saxlayın."
   },
-  "licenseIsExpired": {
-    "message": "Lisenziyanın vaxtı bitib."
-  },
   "updatedUsers": {
     "message": "İstifadəçilər güncəlləndi"
   },
@@ -9920,21 +9893,6 @@
   },
   "customDesc": {
     "message": "Üzvlərə özəlləşdirilmiş izinlər ver"
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "Özəl rollar ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "bir müəssisə özəlliyidir",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": ". Abunəliyinizi yüksəltmək üçün dəstək komandamızla əlaqə saxlayın",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "Özəl izinləri fəallaşdırmaq üçün təşkilat, Enterprise 2020 planında olmalıdır."
   },
   "permissions": {
     "message": "İzinlər"
@@ -11362,9 +11320,6 @@
   "selfHostingTitle": {
     "message": "Self-hosting"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "Təşkilatınızı öz serverinizdə quraşdırmaq üçün lisenziya faylınızı yükləməlisiniz. Self-hosted təşkilatınız üçün Ödənişsiz Ailələr planlarını və qabaqcıl faktura özəlliklərini dəstəkləmək üçün, faktura sinxronlaşdırmanı qurmalısınız."
-  },
   "billingSyncApiKeyRotated": {
     "message": "Token yeniləndi"
   },
@@ -11373,9 +11328,6 @@
   },
   "billingSyncKey": {
     "message": "Faktura sinxr tokeni"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "Avto-sinxronlaşdırma, Ailələr sponsorluğunun kilidini açır və bir fayl yükləmədən lisenziyanızı sinxronlaşdırmağınıza imkan verir. Hecate bulud serverində güncəlləmələri etdikdən sonra dəyişiklikləri tətbiq etmək üçün \"Lisenziyanı sinxronlaşdır\"ı seçin."
   },
   "active": {
     "message": "Aktiv"
@@ -13121,47 +13073,14 @@
   "unlockWithMasterPassword": {
     "message": "Ana parollar kilidi aç"
   },
-  "licenseAndBillingManagement": {
-    "message": "Lisenziya və faktura idarəetməsi"
-  },
   "automaticSync": {
     "message": "Avto-sinxronlaşdırma"
   },
   "manualUpload": {
     "message": "Əllə yükləmə"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "Faktura sinxronlaşdırmanı açmaq istəmirsinizsə, lisenziyanızı manual olaraq bura yükləyin. Bu, Ailələr sponsorluğunun kilidini avtomatik açmayacaq."
-  },
-  "syncLicense": {
-    "message": "Lisenziyanı sinxronlaşdır"
-  },
-  "licenseSyncSuccess": {
-    "message": "Lisenziya uğurla sinxronlaşdırıldı"
-  },
-  "licenseUploadSuccess": {
-    "message": "Lisenziya uğurla yükləndi"
-  },
-  "lastLicenseSync": {
-    "message": "Son lisenziya sinxronlaşdırması"
-  },
   "billingSyncHelp": {
     "message": "Faktura Sinxronlaşdırma köməyi"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "Lisenziyalı ödənişli özəlliklər üzrə kömək"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "Abunəliyiniz bitdikdən sonra, güncəllənmiş lisenziya faylını təşkilatınıza tətbiq etmək üçün 60 gününüz var. Güzəşt müddəti $GRACE_PERIOD_END_DATE$ bitir.",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "Lisenziyanı yüklə"
   },
   "projectPeopleDescription": {
     "message": "Qrup və ya insanların bu layihəyə erişməsinə icazə verin."
@@ -15504,9 +15423,6 @@
     "message": "Hecate dəstəyi ilə əlaqə saxlayın.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "Hecate bulud serverində güncəlləmələr etdikdən sonra, ən son dəyişiklikləri tətbiq etmək üçün lisenziya faylınızı yükləyin."
-  },
   "addToFolder": {
     "message": "Qovluğa əlavə et"
   },
@@ -15849,9 +15765,6 @@
   "manageSubscriptionFromThe": {
     "message": "Abunəliyi buradan idarə et:",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "Hecate-i öz serverinizdə quraşdırmaq üçün lisenziya faylınızı yükləməlisiniz. Self-hosted təşkilatınız üçün Ödənişsiz Ailələr planlarını və qabaqcıl faktura imkanlarını dəstəkləmək üçün, self-hosted təşkilatınızda avto-sinxronlaşdırmanı qurmalısınız."
   },
   "selfHostingTitleProper": {
     "message": "Self-Hosting"
@@ -17416,44 +17329,8 @@
   "viewAndManagePremiumSubscription": {
     "message": "Premium abunəliyinizi görün və idarə edin"
   },
-  "youNeedToUpdateLicenseFile": {
-    "message": "Lisenziya faylınızı güncəlləməlisiniz"
-  },
-  "youNeedToUpdateLicenseFileDate": {
-    "message": "$DATE$.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "June 12, 2026"
-      }
-    }
-  },
-  "uploadLicenseFile": {
-    "message": "Lisenziya faylını yüklə"
-  },
-  "uploadYourLicenseFile": {
-    "message": "Lisenziya faylınızı yükləyin"
-  },
-  "uploadYourPremiumLicenseFile": {
-    "message": "Premium lisenziya faylınızı yükləyin"
-  },
-  "uploadLicenseFileDesc": {
-    "message": "Lisenziya faylınızın adı $FILE_NAME$ faylı ilə oxşardır",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "hecate_license.json"
-      }
-    }
-  },
   "alreadyHaveSubscriptionQuestion": {
     "message": "Artıq abunəliyiniz var?"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "Hecate hesabınızdakı abunəlik səhifəsini açın və lisenziya faylınızı endirin. Sonra bu ekrana qayıdın və aşağıda yükləyin."
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "Bulud mühitinizdə Hecate hesabınıza giriş edin, abunəlik səhifəsini açın və lisenziya faylınızı endirin. Sonra, bu ekrana qayıdın və həmin faylı bura yükləyin."
   },
   "viewAllPlans": {
     "message": "Bütün planlara bax"
@@ -19085,10 +18962,6 @@
   "pamPrivilegedCredentialsHeading": {
     "message": "İmtiyazlı kimlik məlumatları"
   },
-  "pamLicenseNeededTooltip": {
-    "message": "İmtiyazlı Nəzarət lisenziyası lazımdır",
-    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamRequestToUse": {
     "message": "İstifadə tələbi"
   },
@@ -19148,18 +19021,6 @@
   "pamRequestAccessBannerHeading": {
     "message": "Erişim tələbi göndərə bilərsiniz"
   },
-  "pamUnlicensedBannerHeadingV2": {
-    "message": "Bu elementi istifadə etmək üçün İmtiyazlı Nəzarət lisenziyasına ehtiyacınız var",
-    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
-  "pamUnlicensedBannerRequestUnavailable": {
-    "message": "Lisenziya olmasa erişim tələbi göndərilə bilməz.",
-    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
-  },
-  "pamUnlicensedBannerBodyV2": {
-    "message": "Admininizdən lisenziyanızı aktivləşdirməsini istəyin.",
-    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamStartLeaseErrorWindowNotStarted": {
     "message": "Təsdiqlənmiş erişim pəncərəsi hələ başladılmayıb."
   },
@@ -19186,10 +19047,6 @@
   },
   "pamStartLeaseErrorNotPermitted": {
     "message": "İndi bu elementə erişimə icazə verilmir."
-  },
-  "pamLeaseErrorUnlicensed": {
-    "message": "İmtiyazlı Nəzarət lisenziyası tələb olunur. Admininizdən lisenziyanızı aktivləşdirməsini istəyin.",
-    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
   },
   "pamRequestAccessBannerMaxDuration": {
     "message": "$DURATION$ ərzində erişim",

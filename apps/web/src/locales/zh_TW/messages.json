@@ -5575,14 +5575,8 @@
   "discountExpiredOnPurchase": {
     "message": "折扣已過期。請檢查您的購物車總金額並再試一次。"
   },
-  "downloadLicense": {
-    "message": "下載授權證"
-  },
   "viewBillingToken": {
     "message": "檢視帳單權杖"
-  },
-  "updateLicense": {
-    "message": "更新授權"
   },
   "manageSubscription": {
     "message": "管理訂閱"
@@ -5703,24 +5697,6 @@
   },
   "purchasePremium": {
     "message": "購買進階版"
-  },
-  "licenseFile": {
-    "message": "授權檔案"
-  },
-  "licenseFileDesc": {
-    "message": "您的授權檔案將被命名為類似 $FILE_NAME$ 的名稱",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "要升級您的帳戶為進階版會員，您需要上傳有效的授權檔案。"
-  },
-  "uploadLicenseFileOrg": {
-    "message": "要建立基於內部部署的組織，您需要上傳有效的授權檔案。"
   },
   "accountEmailMustBeVerified": {
     "message": "必須驗證您帳戶的電子郵件地址。"
@@ -8529,9 +8505,6 @@
   "serviceAccountsCannotCreate": {
     "message": "無法在已停用組織中新增服務帳戶。請聯絡您組織的擁有者以獲取協助。"
   },
-  "licenseIsExpired": {
-    "message": "授權已逾期。"
-  },
   "updatedUsers": {
     "message": "已更新使用者"
   },
@@ -9920,21 +9893,6 @@
   },
   "customDesc": {
     "message": "為成員授予自訂權限"
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "自訂角色是一項 ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "企業功能",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": "。請聯絡我們的支援團隊升級您的訂閱",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "要啟用自訂權限，該組織必須處於 2020 企業計劃中。"
   },
   "permissions": {
     "message": "權限"
@@ -11362,9 +11320,6 @@
   "selfHostingTitle": {
     "message": "自架"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "若要在您自己的伺服器上設定組織，您需要上傳授權檔案。若要使您的自架組織支援「免費家庭」方案及進階計費功能，您需要設定計費同步。"
-  },
   "billingSyncApiKeyRotated": {
     "message": "權杖已輪換"
   },
@@ -11373,9 +11328,6 @@
   },
   "billingSyncKey": {
     "message": "計費同步權杖"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "自動同步可解鎖家庭贊助，並允許您在不上傳檔案的情況下同步授權。在 Hecate 雲端伺服器更新後，請選擇「同步授權」以套用更改。"
   },
   "active": {
     "message": "生效中"
@@ -13121,47 +13073,14 @@
   "unlockWithMasterPassword": {
     "message": "使用主密碼解鎖"
   },
-  "licenseAndBillingManagement": {
-    "message": "授權和計費管理"
-  },
   "automaticSync": {
     "message": "自動同步"
   },
   "manualUpload": {
     "message": "手動上傳"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "如果您不想選擇帳單同步，請在此手動上傳授權。這將不會自動解鎖家庭贊助。"
-  },
-  "syncLicense": {
-    "message": "同步授權"
-  },
-  "licenseSyncSuccess": {
-    "message": "授權成功同步"
-  },
-  "licenseUploadSuccess": {
-    "message": "授權上傳成功"
-  },
-  "lastLicenseSync": {
-    "message": "最近授權同步"
-  },
   "billingSyncHelp": {
     "message": "計費同步幫助"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "授權付費功能說明"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "訂閱逾期後，您有 60 天的時間將已更新的授權檔案套用到您的組織。寬限期結束於 $GRACE_PERIOD_END_DATE$。",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "上傳授權證"
   },
   "projectPeopleDescription": {
     "message": "授予群組或人員對此專案的存取權限。"
@@ -15504,9 +15423,6 @@
     "message": "請聯絡 Hecate 支援。",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "在 Hecate 雲端伺服器完成更新後，請上傳你的授權檔以套用最新變更。"
-  },
   "addToFolder": {
     "message": "新增到資料夾"
   },
@@ -15849,9 +15765,6 @@
   "manageSubscriptionFromThe": {
     "message": "從",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "若要在自己的伺服器上託管 Hecate，你需要上傳授權檔。為支援自建組織的免費家庭方案與進階計費功能，你需要在自建組織中設定自動同步。"
   },
   "selfHostingTitleProper": {
     "message": "自架"
@@ -17416,44 +17329,8 @@
   "viewAndManagePremiumSubscription": {
     "message": "檢視並管理您的進階版訂閱"
   },
-  "youNeedToUpdateLicenseFile": {
-    "message": "您需要更新您的授權檔案"
-  },
-  "youNeedToUpdateLicenseFileDate": {
-    "message": "$DATE$。",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "June 12, 2026"
-      }
-    }
-  },
-  "uploadLicenseFile": {
-    "message": "上傳授權檔案"
-  },
-  "uploadYourLicenseFile": {
-    "message": "上傳您的授權檔案"
-  },
-  "uploadYourPremiumLicenseFile": {
-    "message": "上傳您的進階版授權檔案"
-  },
-  "uploadLicenseFileDesc": {
-    "message": "您的授權檔案名稱將類似於：$FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "hecate_license.json"
-      }
-    }
-  },
   "alreadyHaveSubscriptionQuestion": {
     "message": "已經有訂閱了嗎？"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "請在您的 Hecate 帳號中開啟訂閱頁面並下載授權檔案，接著返回此畫面並於下方上傳。"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "在您的雲端環境中登入 Hecate 帳戶，開啟訂閱頁面並下載授權檔案。接著返回此畫面並上傳該檔案。"
   },
   "viewAllPlans": {
     "message": "查看所有方案"
@@ -19085,10 +18962,6 @@
   "pamPrivilegedCredentialsHeading": {
     "message": "Privileged credentials"
   },
-  "pamLicenseNeededTooltip": {
-    "message": "Privileged Controls license needed",
-    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamRequestToUse": {
     "message": "請求使用"
   },
@@ -19148,18 +19021,6 @@
   "pamRequestAccessBannerHeading": {
     "message": "您可以要求存取權限"
   },
-  "pamUnlicensedBannerHeadingV2": {
-    "message": "You need a Privileged Controls license to use this item",
-    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
-  "pamUnlicensedBannerRequestUnavailable": {
-    "message": "尚未取得授權，無法提出存取要求。",
-    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
-  },
-  "pamUnlicensedBannerBodyV2": {
-    "message": "Ask your admin to activate your license.",
-    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamStartLeaseErrorWindowNotStarted": {
     "message": "已核准的存取時段尚未開始。"
   },
@@ -19186,10 +19047,6 @@
   },
   "pamStartLeaseErrorNotPermitted": {
     "message": "目前不允許存取此項目。"
-  },
-  "pamLeaseErrorUnlicensed": {
-    "message": "需要 Privileged Controls 授權。請要求管理員啟用您的授權。",
-    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
   },
   "pamRequestAccessBannerMaxDuration": {
     "message": "最長可存取 $DURATION$",

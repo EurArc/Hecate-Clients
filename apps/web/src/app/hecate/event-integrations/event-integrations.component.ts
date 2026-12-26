@@ -12,6 +12,7 @@ import { ApiService } from "@bitwarden/common/abstractions/api.service";
 import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
+import { ErrorResponse } from "@bitwarden/common/models/response/error.response";
 import { getById } from "@bitwarden/common/platform/misc";
 import { DialogService } from "@bitwarden/components";
 
@@ -21,9 +22,6 @@ import { injectOrganizationId } from "../shared/route-organization";
 
 import { EventIntegrationResponse, IntegrationKind, readDestination } from "./event-integration";
 import { EventIntegrationDialogComponent } from "./event-integration-dialog.component";
-
-/** The name of the feature in {@link Organization.enterpriseFeatures}. */
-const EVENT_FORWARDING = "eventForwarding";
 
 @Component({
   selector: "hecate-event-integrations",
@@ -80,9 +78,7 @@ export class EventIntegrationsComponent implements OnInit {
         getById(this.organizationId()),
       ),
     );
-    this.canManageEvents.set(
-      (organization?.isAdmin && organization.hasEnterpriseFeature(EVENT_FORWARDING)) ?? false,
-    );
+    this.canManageEvents.set(organization?.isAdmin ?? false);
     this.canManageScim.set(organization?.canManageScim ?? false);
     this.canManageSso.set(organization?.canManageSso ?? false);
     await this.load();
@@ -113,6 +109,11 @@ export class EventIntegrationsComponent implements OnInit {
         this.integrations.set(response.map((data) => new EventIntegrationResponse(data)));
       }
     } catch (error) {
+      if (error instanceof ErrorResponse && error.statusCode === 404) {
+        // This server can't forward events.
+        this.canManageEvents.set(false);
+        return;
+      }
       this.failed.set(true);
       throw error;
     } finally {

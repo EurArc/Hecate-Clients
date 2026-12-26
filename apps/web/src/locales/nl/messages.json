@@ -5575,14 +5575,8 @@
   "discountExpiredOnPurchase": {
     "message": "Korting verlopen. Controleer je winkelwagentotaal en probeer het opnieuw."
   },
-  "downloadLicense": {
-    "message": "Licentie downloaden"
-  },
   "viewBillingToken": {
     "message": "Factureringstoken bekijken"
-  },
-  "updateLicense": {
-    "message": "Licentie bijwerken"
   },
   "manageSubscription": {
     "message": "Abonnement beheren"
@@ -5703,24 +5697,6 @@
   },
   "purchasePremium": {
     "message": "Premium aanschaffen"
-  },
-  "licenseFile": {
-    "message": "Licentiebestand"
-  },
-  "licenseFileDesc": {
-    "message": "Je licentiebestand heeft een naam als $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "Om je account te upgraden naar een Premium-abonnement, moet je een geldig licentiebestand uploaden."
-  },
-  "uploadLicenseFileOrg": {
-    "message": "Voor het aanmaken van een zelfgehoste organisatie moet je een geldig licentiebestand uploaden."
   },
   "accountEmailMustBeVerified": {
     "message": "Het e-mailadres van je account moet geverifieerd zijn."
@@ -8529,9 +8505,6 @@
   "serviceAccountsCannotCreate": {
     "message": "Je kunt geen service accounts aanmaken in opgeschorte organisaties. Neem contact op met de eigenaar van je organisatie voor hulp."
   },
-  "licenseIsExpired": {
-    "message": "Licentie verlopen."
-  },
   "updatedUsers": {
     "message": "Gebruikers bijgewerkt"
   },
@@ -9920,21 +9893,6 @@
   },
   "customDesc": {
     "message": "Verleen aangepaste rechten aan leden"
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "Aangepaste rollen is een ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "enterprise functie",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": ". Neem contact op met ons ondersteuningsteam voor het aanpassen van je abonnement",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "Om aangepaste rechten in te schakelen moet de organisatie een Enterprise 2020 abonnement hebben."
   },
   "permissions": {
     "message": "Rechten"
@@ -11362,9 +11320,6 @@
   "selfHostingTitle": {
     "message": "Zelfgehost"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "Voor het instellen van je organisatie op je eigen server, moet je je licentiebestand uploaden. Om gratis Families-plannen en geavanceerde factureringsmogelijkheden voor je zelfgehoste organisatie te ondersteunen, moet je factureringssynchronisatie instellen."
-  },
   "billingSyncApiKeyRotated": {
     "message": "Token geroteerd"
   },
@@ -11373,9 +11328,6 @@
   },
   "billingSyncKey": {
     "message": "Factureringssynchronisatietoken"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "Automatisch synchroniseren ontgrendelt Families-sponsorships en zodat je je licentie kunt synchroniseren zonder een bestand te uploaden. Kies na wijzigingen op de Hecate-cloud-server voor Licentie synchroniseren om wijzigingen toe te passen."
   },
   "active": {
     "message": "Actief"
@@ -13121,47 +13073,14 @@
   "unlockWithMasterPassword": {
     "message": "Ontgrendelen met hoofdwachtwoord"
   },
-  "licenseAndBillingManagement": {
-    "message": "Licentie- en facturatiebeheer"
-  },
   "automaticSync": {
     "message": "Automatisch synchroniseren"
   },
   "manualUpload": {
     "message": "Handmatig uploaden"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "Als je geen gebruik wilt maken van factureringssync, upload dan hier je licentie. Dit ontgrendelt Families-sponsorships niet automatisch."
-  },
-  "syncLicense": {
-    "message": "Licentie synchroniseren"
-  },
-  "licenseSyncSuccess": {
-    "message": "Licentie gesynchroniseerd"
-  },
-  "licenseUploadSuccess": {
-    "message": "Licentie geüpload"
-  },
-  "lastLicenseSync": {
-    "message": "Laatste licentie-synchronisatie"
-  },
   "billingSyncHelp": {
     "message": "Hulp bij facturatiesynchronisatie"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "Licentiehulp betaalde functionaliteit"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "Als je abonnement is verlopen, heb je 60 dagen voor het toepassen van een bijgewerkt licentiebestand op je organisatie. De gratieperiode eindigt $GRACE_PERIOD_END_DATE$.",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "Licentie uploaden"
   },
   "projectPeopleDescription": {
     "message": "Groepen of mensen toegang tot dit project geven."
@@ -15504,9 +15423,6 @@
     "message": "contact op Hecate support.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "Na het bijwerken in de Hecate-cloud-server, upload je je licentiebestand voor het toepassen van de meest recente wijzigingen."
-  },
   "addToFolder": {
     "message": "Aan map toevoegen"
   },
@@ -15849,9 +15765,6 @@
   "manageSubscriptionFromThe": {
     "message": "Abonnement beheren vanuit het",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "Om Hecate op je eigen server te hosten, moet je je licentiebestand uploaden. Om gratis familie-abonnementen en geavanceerde factureringsmogelijkheden voor je zelfgehoste organisatie te ondersteunen, moet je automatische synchronisatie instellen in je zelfgehoste organisatie."
   },
   "selfHostingTitleProper": {
     "message": "Zelf hosten"
@@ -17416,44 +17329,8 @@
   "viewAndManagePremiumSubscription": {
     "message": "Premium-abonnement bekijken en beheren"
   },
-  "youNeedToUpdateLicenseFile": {
-    "message": "Je moet je licentiebestand bijwerken"
-  },
-  "youNeedToUpdateLicenseFileDate": {
-    "message": "$DATE$.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "June 12, 2026"
-      }
-    }
-  },
-  "uploadLicenseFile": {
-    "message": "Licentiebestand uploaden"
-  },
-  "uploadYourLicenseFile": {
-    "message": "Uploadt je licentiebestand"
-  },
-  "uploadYourPremiumLicenseFile": {
-    "message": "Uploadt je Premium-licentiebestand"
-  },
-  "uploadLicenseFileDesc": {
-    "message": "De naam van je licensiebestand lijkt op: $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "hecate_license.json"
-      }
-    }
-  },
   "alreadyHaveSubscriptionQuestion": {
     "message": "Heb je al een abonnement?"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "Open de abonnementspagina op je Hecate-account en download je licentiebestand. Ga daarna terug naar dit scherm en upload het hieronder."
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "Log in op je Hecate-account in je cloudomgeving, open de abonnementspagina en download je licentiebestand. Ga vervolgens terug naar dit scherm en upload het."
   },
   "viewAllPlans": {
     "message": "Alle abonnementen bekijken"
@@ -19085,10 +18962,6 @@
   "pamPrivilegedCredentialsHeading": {
     "message": "Privileged credentials"
   },
-  "pamLicenseNeededTooltip": {
-    "message": "Privileged Controls license needed",
-    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamRequestToUse": {
     "message": "Request to use"
   },
@@ -19148,18 +19021,6 @@
   "pamRequestAccessBannerHeading": {
     "message": "Je kunt toegang vragen"
   },
-  "pamUnlicensedBannerHeadingV2": {
-    "message": "You need a Privileged Controls license to use this item",
-    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
-  "pamUnlicensedBannerRequestUnavailable": {
-    "message": "Toegang aanvragen is niet beschikbaar zonder licentie.",
-    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
-  },
-  "pamUnlicensedBannerBodyV2": {
-    "message": "Ask your admin to activate your license.",
-    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamStartLeaseErrorWindowNotStarted": {
     "message": "Het goedgekeurde tijdsvenster is nog niet gestart."
   },
@@ -19186,10 +19047,6 @@
   },
   "pamStartLeaseErrorNotPermitted": {
     "message": "Toegang tot dit item is nu niet toegestaan."
-  },
-  "pamLeaseErrorUnlicensed": {
-    "message": "Een Privileged Controls licentie is vereist. Vraag je beheerder om je licentie te activeren.",
-    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
   },
   "pamRequestAccessBannerMaxDuration": {
     "message": "Toegang tot $DURATION$",

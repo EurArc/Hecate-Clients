@@ -8,7 +8,6 @@ import {
   ProviderType,
 } from "@bitwarden/sdk-internal";
 
-import { EnterpriseFeatures } from "../api/enterprise-features";
 import { PermissionsApi } from "../api/permissions.api";
 import { ProfileOrganizationResponse } from "../response/profile-organization.response";
 
@@ -78,8 +77,6 @@ export class OrganizationData {
   usePhishingBlocker: boolean;
   useMyItems: boolean;
   useInviteLinks: boolean;
-  /** The state of every feature that needs an Enterprise license. Missing on other servers. */
-  enterpriseFeatures?: EnterpriseFeatures;
   /** The named role of the user, `null` without one. {@link permissions} always holds what counts. */
   roleId?: string | null;
   roleName?: string | null;
@@ -154,7 +151,6 @@ export class OrganizationData {
     this.usePhishingBlocker = response.usePhishingBlocker;
     this.useMyItems = response.useMyItems;
     this.useInviteLinks = response.useInviteLinks;
-    this.enterpriseFeatures = response.enterpriseFeatures;
     this.roleId = response.roleId;
     this.roleName = response.roleName;
 

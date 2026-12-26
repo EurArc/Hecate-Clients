@@ -186,7 +186,7 @@ describe("PolicyEditDrawerComponent", () => {
   });
 
   it("keeps Save disabled when the server says the policy cannot be toggled", async () => {
-    const { saveDisabled, policyComponent } = await setup(
+    const { fixture, saveDisabled, policyComponent } = await setup(
       new ResetPasswordPolicy(),
       new PolicyResponse({ Enabled: false, CanToggleState: false }),
     );
@@ -194,18 +194,6 @@ describe("PolicyEditDrawerComponent", () => {
     policyComponent().enabled.setValue(true);
 
     expect(saveDisabled()).toBe(true);
-  });
-
-  it("only allows switching an active policy off when it cannot be toggled", async () => {
-    const { saveDisabled, policyComponent } = await setup(
-      new ResetPasswordPolicy(),
-      new PolicyResponse({ Enabled: true, CanToggleState: false }),
-    );
-
-    policyComponent().data.controls.autoEnrollEnabled.setValue(true);
-    expect(saveDisabled()).toBe(true);
-
-    policyComponent().enabled.setValue(false);
-    expect(saveDisabled()).toBe(false);
+    expect(fixture.nativeElement.textContent).toContain("hecatePolicyBlocked");
   });
 });

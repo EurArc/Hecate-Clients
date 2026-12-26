@@ -5575,14 +5575,8 @@
   "discountExpiredOnPurchase": {
     "message": "Giảm giá đã hết hạn. Vui lòng kiểm tra lại tổng số tiền trong giỏ hàng của bạn và thử lại."
   },
-  "downloadLicense": {
-    "message": "Tải về tệp giấy phép"
-  },
   "viewBillingToken": {
     "message": "Xem mã thanh toán"
-  },
-  "updateLicense": {
-    "message": "Cập nhập giấy phép sử dụng"
   },
   "manageSubscription": {
     "message": "Quản lý gói"
@@ -5703,24 +5697,6 @@
   },
   "purchasePremium": {
     "message": "Mua bản Cao Cấp"
-  },
-  "licenseFile": {
-    "message": "Tệp bản quyền"
-  },
-  "licenseFileDesc": {
-    "message": "Tệp giấy phép của bạn sẽ có tên tương tự như $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "Để nâng cấp tài khoản của bạn lên gói thành viên Premium, bạn cần tải lên tệp giấy phép hợp lệ."
-  },
-  "uploadLicenseFileOrg": {
-    "message": "Để tạo một tổ chức được lưu trữ tại chỗ, bạn cần tải lên tệp giấy phép hợp lệ."
   },
   "accountEmailMustBeVerified": {
     "message": "Địa chỉ email của tài khoản của bạn phải được xác minh."
@@ -8529,9 +8505,6 @@
   "serviceAccountsCannotCreate": {
     "message": "Không thể tạo tài khoản dịch vụ trong các tổ chức đã bị tạm ngưng. Vui lòng liên hệ với chủ sở hữu tổ chức của bạn để được hỗ trợ."
   },
-  "licenseIsExpired": {
-    "message": "Giấy phép đã hết hạn."
-  },
   "updatedUsers": {
     "message": "Người dùng đã được cập nhật"
   },
@@ -9920,21 +9893,6 @@
   },
   "customDesc": {
     "message": "Cấp quyền truy cập tùy chỉnh cho các thành viên"
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "Vai trò tùy chỉnh là một ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "tính năng cho doanh nghiệp",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": ". Hãy liên lạc với đội ngũ hỗ trợ của chúng tôi để nâng cấp gói của bạn",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "Để kích hoạt quyền truy cập tùy chỉnh, tổ chức phải sử dụng gói Enterprise 2020."
   },
   "permissions": {
     "message": "Quyền truy cập"
@@ -11362,9 +11320,6 @@
   "selfHostingTitle": {
     "message": "Tự lưu trữ"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "Để thiết lập tổ chĐể thiết lập tổ chức của bạn trên máy chủ riêng, bạn sẽ cần tải lên tệp giấy phép. Để hỗ trợ gói Gia đình miễn phí và các tính năng thanh toán nâng cao cho tổ chức tự lưu trữ của bạn, bạn sẽ cần thiết lập đồng bộ thanh toán.ức của bạn trên máy chủ riêng, bạn sẽ cần tải lên tệp giấy phép. Để hỗ trợ gói Gia đình miễn phí và các tính năng thanh toán nâng cao cho tổ chức tự lưu trữ của bạn, bạn sẽ cần thiết lập đồng bộ thanh toán."
-  },
   "billingSyncApiKeyRotated": {
     "message": "Token đã được xoay"
   },
@@ -11373,9 +11328,6 @@
   },
   "billingSyncKey": {
     "message": "Mã thông báo đồng bộ thanh toán"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "Đồng bộ tự động sẽ mở khóa tài trợ Gói Gia đình và cho phép bạn đồng bộ giấy phép mà không cần tải tệp lên. Sau khi thực hiện các cập nhật trên máy chủ đám mây Hecate, hãy chọn Đồng bộ giấy phép để áp dụng thay đổi."
   },
   "active": {
     "message": "Đang hoạt động"
@@ -13121,47 +13073,14 @@
   "unlockWithMasterPassword": {
     "message": "Mở khóa bằng mật khẩu chính"
   },
-  "licenseAndBillingManagement": {
-    "message": "Quản lý giấy phép và thanh toán"
-  },
   "automaticSync": {
     "message": "Tự động đồng bộ"
   },
   "manualUpload": {
     "message": "Tải lên thủ công"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "Nếu bạn không muốn tham gia đồng bộ thanh toán, hãy tải lên giấy phép của bạn theo cách thủ công tại đây. Điều này sẽ không tự động mở khóa tài trợ Gói Gia đình."
-  },
-  "syncLicense": {
-    "message": "Đồng bộ hóa giấy phép"
-  },
-  "licenseSyncSuccess": {
-    "message": "Đồng bộ hóa giấy phép thành công"
-  },
-  "licenseUploadSuccess": {
-    "message": "Tải lên giấy phép thành công"
-  },
-  "lastLicenseSync": {
-    "message": "Đồng bộ hóa giấy phép lần cuối"
-  },
   "billingSyncHelp": {
     "message": "Trợ giúp về Đồng Bộ Thanh Toán"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "Trợ giúp tính năng trả phí theo giấy phép"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "Sau khi đăng ký của bạn hết hạn, bạn có 60 ngày để áp dụng tệp giấy phép đã cập nhật cho tổ chức của mình. Thời gian gia hạn kết thúc vào $GRACE_PERIOD_END_DATE$.",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "Tải lên giấy phép"
   },
   "projectPeopleDescription": {
     "message": "Cấp quyền truy cập dự án này cho nhóm hoặc cá nhân."
@@ -15504,9 +15423,6 @@
     "message": "liên hệ với bộ phận hỗ trợ Hecate.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "Sau khi thực hiện các cập nhật trên máy chủ đám mây Hecate, hãy tải lên tệp giấy phép của bạn để áp dụng các thay đổi mới nhất."
-  },
   "addToFolder": {
     "message": "Thêm vào thư mục"
   },
@@ -15849,9 +15765,6 @@
   "manageSubscriptionFromThe": {
     "message": "Quản lý đăng ký từ",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "Để tự lưu trữ Hecate trên máy chủ của bạn, bạn sẽ cần tải tệp giấy phép lên. Để hỗ trợ các gói Gia đình Miễn phí và các tính năng thanh toán nâng cao cho tổ chức tự lưu trữ của bạn, bạn sẽ cần thiết lập đồng bộ tự động trong tổ chức tự lưu trữ."
   },
   "selfHostingTitleProper": {
     "message": "Tự lưu trữ"
@@ -17416,44 +17329,8 @@
   "viewAndManagePremiumSubscription": {
     "message": "Xem và quản lý gói đăng ký Cao cấp của bạn"
   },
-  "youNeedToUpdateLicenseFile": {
-    "message": "Bạn sẽ cần cập nhật tệp giấy phép của mình"
-  },
-  "youNeedToUpdateLicenseFileDate": {
-    "message": "$DATE$.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "June 12, 2026"
-      }
-    }
-  },
-  "uploadLicenseFile": {
-    "message": "Tải lên tệp giấy phép"
-  },
-  "uploadYourLicenseFile": {
-    "message": "Tải lên tệp giấy phép của bạn"
-  },
-  "uploadYourPremiumLicenseFile": {
-    "message": "Tải lên tệp giấy phép gói Cap cấp của bạn"
-  },
-  "uploadLicenseFileDesc": {
-    "message": "Tên tệp giấy phép của bạn sẽ có dạng tương tự như: $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "hecate_license.json"
-      }
-    }
-  },
   "alreadyHaveSubscriptionQuestion": {
     "message": "Bạn đã có gói đăng ký?"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "Mở trang đăng ký trên tài khoản Hecate của bạn và tải xuống tệp giấy phép của bạn. Sau đó quay lại màn hình này và tải tệp lên bên dưới."
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "Trong môi trường đám mây của bạn, đăng nhập vào tài khoản Hecate, mở trang đăng ký và tải xuống tệp giấy phép. Sau đó, quay lại màn hình này và tải tệp lên."
   },
   "viewAllPlans": {
     "message": "Xem tất cả các gói"
@@ -19085,10 +18962,6 @@
   "pamPrivilegedCredentialsHeading": {
     "message": "Privileged credentials"
   },
-  "pamLicenseNeededTooltip": {
-    "message": "Privileged Controls license needed",
-    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamRequestToUse": {
     "message": "Request to use"
   },
@@ -19148,18 +19021,6 @@
   "pamRequestAccessBannerHeading": {
     "message": "You can request access"
   },
-  "pamUnlicensedBannerHeadingV2": {
-    "message": "You need a Privileged Controls license to use this item",
-    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
-  "pamUnlicensedBannerRequestUnavailable": {
-    "message": "Requesting access is not available while unlicensed.",
-    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
-  },
-  "pamUnlicensedBannerBodyV2": {
-    "message": "Ask your admin to activate your license.",
-    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamStartLeaseErrorWindowNotStarted": {
     "message": "The approved access window has not started yet."
   },
@@ -19186,10 +19047,6 @@
   },
   "pamStartLeaseErrorNotPermitted": {
     "message": "Access to this item is not permitted right now."
-  },
-  "pamLeaseErrorUnlicensed": {
-    "message": "A Privileged Controls license is required. Ask your admin to activate your license.",
-    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
   },
   "pamRequestAccessBannerMaxDuration": {
     "message": "Access up to $DURATION$",

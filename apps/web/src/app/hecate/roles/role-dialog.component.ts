@@ -8,13 +8,7 @@ import { DIALOG_DATA, DialogRef, DialogService } from "@bitwarden/components";
 import { SharedModule } from "../../shared";
 
 import { RolePermissionsComponent } from "./role-permissions.component";
-import {
-  customRolesLicensed,
-  grantedPermissions,
-  heldPermissions,
-  RoleResponse,
-  toPermissions,
-} from "./roles";
+import { grantedPermissions, heldPermissions, RoleResponse, toPermissions } from "./roles";
 import { RolesApiService } from "./roles-api.service";
 
 export interface RoleDialogData {
@@ -64,7 +58,8 @@ export class RoleDialogComponent {
     name: [this.data.role?.name ?? "", [Validators.required, Validators.maxLength(100)]],
   });
   protected readonly permissions = signal(this.data.role?.permissions ?? new PermissionsApi());
-  protected readonly changeable = this.findChangeable();
+  /** Only what the user holds themself. */
+  protected readonly changeable = heldPermissions(this.data.organization);
 
   protected readonly submit = async () => {
     this.form.markAllAsTouched();
@@ -76,16 +71,6 @@ export class RoleDialogComponent {
     await this.rolesApi.save(this.data.organization.id, { name, permissions }, this.data.role?.id);
     await this.dialogRef.close(true);
   };
-
-  /** What the user holds themself, and without a license only what the role has already. */
-  private findChangeable() {
-    const held = heldPermissions(this.data.organization);
-    if (customRolesLicensed(this.data.organization)) {
-      return held;
-    }
-    const granted = grantedPermissions(this.permissions());
-    return new Set([...held].filter((permission) => granted.has(permission)));
-  }
 
   /** Resolves with `true` after a change. */
   static open(dialogService: DialogService, data: RoleDialogData) {

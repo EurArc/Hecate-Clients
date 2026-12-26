@@ -5575,14 +5575,8 @@
   "discountExpiredOnPurchase": {
     "message": "Sconto scaduto. Controlla il totale del tuo carrello e riprova."
   },
-  "downloadLicense": {
-    "message": "Scarica licenza"
-  },
   "viewBillingToken": {
     "message": "Visualizza token di fatturazione"
-  },
-  "updateLicense": {
-    "message": "Aggiorna licenza"
   },
   "manageSubscription": {
     "message": "Gestisci abbonamento"
@@ -5703,24 +5697,6 @@
   },
   "purchasePremium": {
     "message": "Acquista Premium"
-  },
-  "licenseFile": {
-    "message": "File di licenza"
-  },
-  "licenseFileDesc": {
-    "message": "Il tuo file di licenza avrà un nome simile a $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "Per passare a Premium devi caricare un file di licenza valido."
-  },
-  "uploadLicenseFileOrg": {
-    "message": "Per creare un'organizzazione sul tuo server devi caricare un file di licenza valido."
   },
   "accountEmailMustBeVerified": {
     "message": "L'email del tuo account deve essere verificata."
@@ -8529,9 +8505,6 @@
   "serviceAccountsCannotCreate": {
     "message": "Non è possibile creare account di servizio nelle organizzazioni disabilitate. Contatta il proprietario della tua organizzazione per assistenza."
   },
-  "licenseIsExpired": {
-    "message": "La licenza è scaduta."
-  },
   "updatedUsers": {
     "message": "Utenti aggiornati"
   },
@@ -9920,21 +9893,6 @@
   },
   "customDesc": {
     "message": "Concedi autorizzazioni personalizzate ai membri"
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "I ruoli personalizzati sono una ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "funzionalità Enterprise",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": ". Contatta l'assistenza clienti per aggiornare il tuo abbonamento",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "Per abilitare i permessi personalizzati, l'organizzazione deve essere su un piano Enterprise 2020."
   },
   "permissions": {
     "message": "Permessi"
@@ -11362,9 +11320,6 @@
   "selfHostingTitle": {
     "message": "Self-hosting"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "Per configurare la tua organizzazione sul tuo server, dovrai caricare il tuo file di licenza. Per supportare i piani Families gratis e le funzionalità avanzate di fatturazione per la tua organizzazione self-hosted, dovrai configurare la sincronizzazione della fatturazione."
-  },
   "billingSyncApiKeyRotated": {
     "message": "Token ruotato"
   },
@@ -11373,9 +11328,6 @@
   },
   "billingSyncKey": {
     "message": "Token di sincronizzazione della fatturazione"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "La sincronizzazione automatica sblocca le sponsorizzazioni delle famiglie e consente di sincronizzare la licenza senza caricare un file. Dopo aver effettuato gli aggiornamenti nel server cloud Hecate, seleziona 'Sincronizza licenza' per applicare le modifiche."
   },
   "active": {
     "message": "Attivo"
@@ -13121,47 +13073,14 @@
   "unlockWithMasterPassword": {
     "message": "Sblocca con password principale"
   },
-  "licenseAndBillingManagement": {
-    "message": "Licenza e gestione della fatturazione"
-  },
   "automaticSync": {
     "message": "Sincronizzazione automatica"
   },
   "manualUpload": {
     "message": "Caricamento manuale"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "Se non vuoi usare la sincronizzazione di fatturazione, carica manualmente la licenza qui. Le sponsorizzazioni delle famiglie non saranno sbloccate automaticamente."
-  },
-  "syncLicense": {
-    "message": "Sincronizza licenza"
-  },
-  "licenseSyncSuccess": {
-    "message": "Licenza sincronizzata"
-  },
-  "licenseUploadSuccess": {
-    "message": "Licenza caricata"
-  },
-  "lastLicenseSync": {
-    "message": "Ultima sincronizzazione licenza"
-  },
   "billingSyncHelp": {
     "message": "Aiuto per la sincronizzazione della fatturazione"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "Guida alle funzionalità a pagamento con licenza"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "Dopo che il tuo abbonamento scade, hai 60 giorni per applicare un file di licenza aggiornato alla tua organizzazione. Il periodo di grazia termina il $GRACE_PERIOD_END_DATE$.",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "Carica licenza"
   },
   "projectPeopleDescription": {
     "message": "Consenti a gruppi o persone di accedere a questo progetto."
@@ -15504,9 +15423,6 @@
     "message": "contatta assistenza Hecate.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "Dopo aver effettuato aggiornamenti nel server cloud Hecate, carica il file di licenza per applicare le modifiche più recenti."
-  },
   "addToFolder": {
     "message": "Aggiungi alla cartella"
   },
@@ -15849,9 +15765,6 @@
   "manageSubscriptionFromThe": {
     "message": "Gestisci l'abbonamento dal",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "Per ospitare Hecate sul tuo server, dovrai caricare il tuo file di licenza. Per supportare i piani Famiglie Libere e le funzionalità avanzate di fatturazione per la tua organizzazione self-hosted, dovrai impostare la sincronizzazione automatica."
   },
   "selfHostingTitleProper": {
     "message": "Self-hosting"
@@ -17416,44 +17329,8 @@
   "viewAndManagePremiumSubscription": {
     "message": "Visualizza e gestisci il tuo abbonamento Premium"
   },
-  "youNeedToUpdateLicenseFile": {
-    "message": "Dovrai aggiornare il tuo file di licenza"
-  },
-  "youNeedToUpdateLicenseFileDate": {
-    "message": "$DATE$.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "June 12, 2026"
-      }
-    }
-  },
-  "uploadLicenseFile": {
-    "message": "Carica il file di licenza"
-  },
-  "uploadYourLicenseFile": {
-    "message": "Carica il file di licenza"
-  },
-  "uploadYourPremiumLicenseFile": {
-    "message": "Carica il tuo file di licenza Premium"
-  },
-  "uploadLicenseFileDesc": {
-    "message": "Il nome del file di licenza sarà simile a $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "hecate_license.json"
-      }
-    }
-  },
   "alreadyHaveSubscriptionQuestion": {
     "message": "Hai già un abbonamento?"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "Open the subscription page on your Hecate account and download your license file. Then return to this screen and upload it below."
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "On your cloud environment, log in to your Hecate account, open the subscription page, and download your license file. Then, return to this screen and upload it."
   },
   "viewAllPlans": {
     "message": "Visualizza tutti i piani"
@@ -19085,10 +18962,6 @@
   "pamPrivilegedCredentialsHeading": {
     "message": "Privileged credentials"
   },
-  "pamLicenseNeededTooltip": {
-    "message": "Privileged Controls license needed",
-    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamRequestToUse": {
     "message": "Request to use"
   },
@@ -19148,18 +19021,6 @@
   "pamRequestAccessBannerHeading": {
     "message": "You can request access"
   },
-  "pamUnlicensedBannerHeadingV2": {
-    "message": "You need a Privileged Controls license to use this item",
-    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
-  "pamUnlicensedBannerRequestUnavailable": {
-    "message": "Requesting access is not available while unlicensed.",
-    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
-  },
-  "pamUnlicensedBannerBodyV2": {
-    "message": "Ask your admin to activate your license.",
-    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamStartLeaseErrorWindowNotStarted": {
     "message": "The approved access window has not started yet."
   },
@@ -19186,10 +19047,6 @@
   },
   "pamStartLeaseErrorNotPermitted": {
     "message": "Access to this item is not permitted right now."
-  },
-  "pamLeaseErrorUnlicensed": {
-    "message": "A Privileged Controls license is required. Ask your admin to activate your license.",
-    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
   },
   "pamRequestAccessBannerMaxDuration": {
     "message": "Access up to $DURATION$",

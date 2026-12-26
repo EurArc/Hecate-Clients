@@ -35,10 +35,6 @@ export function canAccessReportingTab(org: Organization): boolean {
   return org.canAccessReports || org.canAccessEventLogs;
 }
 
-export function canAccessBillingTab(org: Organization): boolean {
-  return org.isOwner;
-}
-
 /**
  * Access Intelligence is only available to:
  * - Organizations whose server UseRiskInsights ability is enabled
@@ -60,7 +56,7 @@ export function canAccessOrgAdmin(org: Organization): boolean {
     canAccessMembersTab(org) ||
     canAccessGroupsTab(org) ||
     canAccessReportingTab(org) ||
-    canAccessBillingTab(org) ||
+    org.isOwner ||
     canAccessSettingsTab(org) ||
     canAccessVaultTab(org)
   );

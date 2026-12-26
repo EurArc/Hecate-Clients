@@ -31,13 +31,11 @@ export abstract class OrganizationApiServiceAbstraction {
   abstract getBilling(id: string): Promise<BillingResponse>;
   abstract getBillingHistory(id: string): Promise<BillingHistoryResponse>;
   abstract getSubscription(id: string): Promise<OrganizationSubscriptionResponse>;
-  abstract getLicense(id: string, installationId: string): Promise<unknown>;
   abstract getAutoEnrollStatus(identifier: string): Promise<OrganizationAutoEnrollStatusResponse>;
   abstract create(request: OrganizationCreateRequest): Promise<OrganizationResponse>;
   abstract createWithoutPayment(
     request: OrganizationNoPaymentMethodCreateRequest,
   ): Promise<OrganizationResponse>;
-  abstract createLicense(data: FormData): Promise<OrganizationResponse>;
   abstract save(id: string, request: OrganizationUpdateRequest): Promise<OrganizationResponse>;
   abstract upgrade(id: string, request: OrganizationUpgradeRequest): Promise<PaymentResponse>;
   abstract updatePasswordManagerSeats(
@@ -53,7 +51,6 @@ export abstract class OrganizationApiServiceAbstraction {
     organizationId: string,
     request: OrganizationVerifyDeleteRecoverRequest,
   ): Promise<any>;
-  abstract updateLicense(id: string, data: FormData): Promise<void>;
   abstract importDirectory(organizationId: string, request: ImportDirectoryRequest): Promise<void>;
   abstract getOrCreateApiKey(
     id: string,
@@ -71,7 +68,6 @@ export abstract class OrganizationApiServiceAbstraction {
   ): Promise<OrganizationKeysResponse>;
   abstract getSso(id: string): Promise<OrganizationSsoResponse>;
   abstract updateSso(id: string, request: OrganizationSsoRequest): Promise<OrganizationSsoResponse>;
-  abstract selfHostedSyncLicense(id: string): Promise<void>;
   abstract updateCollectionManagement(
     id: string,
     request: OrganizationCollectionManagementUpdateRequest,

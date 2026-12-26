@@ -5575,14 +5575,8 @@
   "discountExpiredOnPurchase": {
     "message": "Discount expired. Please review your cart total and try again."
   },
-  "downloadLicense": {
-    "message": "Λήψη άδειας"
-  },
   "viewBillingToken": {
     "message": "Προβολή διακριτικού χρέωσης"
-  },
-  "updateLicense": {
-    "message": "Ενημέρωση άδειας"
   },
   "manageSubscription": {
     "message": "Διαχείριση συνδρομής"
@@ -5703,24 +5697,6 @@
   },
   "purchasePremium": {
     "message": "Αγορά Premium έκδοσης"
-  },
-  "licenseFile": {
-    "message": "Αρχείο άδειας"
-  },
-  "licenseFileDesc": {
-    "message": "Το όνομα αρχείου αδείας θα ονομάζεται κάτι σαν $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "Για να αναβαθμίσετε το λογαριασμό σας στην έκδοση premium, πρέπει να ανεβάσετε ένα έγκυρο αρχείο άδειας χρήσης."
-  },
-  "uploadLicenseFileOrg": {
-    "message": "Για να δημιουργήσετε έναν οργανισμό που φιλοξενείται στο χώρο της εγκατάστασης, πρέπει να ανεβάσετε ένα έγκυρο αρχείο άδειας χρήσης."
   },
   "accountEmailMustBeVerified": {
     "message": "Η διεύθυνση email του λογαριασμού σας πρέπει να επαληθευτεί."
@@ -8529,9 +8505,6 @@
   "serviceAccountsCannotCreate": {
     "message": "Service accounts cannot be created in suspended organizations. Please contact your organization owner for assistance."
   },
-  "licenseIsExpired": {
-    "message": "Η άδεια χρήσης έληξε."
-  },
   "updatedUsers": {
     "message": "Οι χρήστες ενημερώθηκαν"
   },
@@ -9920,21 +9893,6 @@
   },
   "customDesc": {
     "message": "Επιτρέπει πιο κοκκώδη έλεγχο, των δικαιωμάτων χρήστη για προηγμένες ρυθμίσεις."
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "Οι προσαρμοσμένοι ρόλοι είναι μία ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "λειτουργία για επιχειρήσεις",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": ". Επικοινωνήστε με την ομάδα υποστήριξης μας για να αναβαθμίσετε τη συνδρομή σας",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "Για την ενεργοποίηση των προσαρμοσμένων δικαιωμάτων, ο οργανισμός πρέπει να διαθέτει το πρόγραμμα «Enterprise 2020»."
   },
   "permissions": {
     "message": "Άδειες"
@@ -11362,9 +11320,6 @@
   "selfHostingTitle": {
     "message": "Αυτοφιλοξενία"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "To set-up your organization on your own server, you will need to upload your license file. To support Free Families plans and advanced billing capabilities for your self-hosted organization, you will need to set up billing sync."
-  },
   "billingSyncApiKeyRotated": {
     "message": "Το διακριτικό περιστράφηκε"
   },
@@ -11373,9 +11328,6 @@
   },
   "billingSyncKey": {
     "message": "Διακριτικό συγχρονισμού χρέωσης"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "Automatic sync unlocks Families sponsorships and allows you to sync your license without uploading a file. After making updates in the Hecate cloud server, select Sync License to apply changes."
   },
   "active": {
     "message": "Ενεργό"
@@ -13121,47 +13073,14 @@
   "unlockWithMasterPassword": {
     "message": "Ξεκλείδωμα με κύριο κωδικό πρόσβασης"
   },
-  "licenseAndBillingManagement": {
-    "message": "Διαχείριση αδειών και χρεώσεων"
-  },
   "automaticSync": {
     "message": "Αυτόματος συγχρονισμός"
   },
   "manualUpload": {
     "message": "Χειροκίνητη μεταφόρτωση"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "If you do not want to opt into billing sync, manually upload your license here. This will not automatically unlock Families sponsorships."
-  },
-  "syncLicense": {
-    "message": "Συγχρονισμός άδειας"
-  },
-  "licenseSyncSuccess": {
-    "message": "Επιτυχής συγχρονισμός άδειας"
-  },
-  "licenseUploadSuccess": {
-    "message": "Επιτυχής μεταφόρτωση άδειας"
-  },
-  "lastLicenseSync": {
-    "message": "Τελευταίος συγχρονισμός άδειας"
-  },
   "billingSyncHelp": {
     "message": "Βοήθεια συγχρονισμού χρέωσης"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "License paid features help"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "After your subscription expires, you have 60 days to apply an updated license file to your organization. Grace period ends $GRACE_PERIOD_END_DATE$.",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "Μεταφόρτωση άδειας"
   },
   "projectPeopleDescription": {
     "message": "Grant groups or people access to this project."
@@ -15504,9 +15423,6 @@
     "message": "contact Hecate support.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "After making updates in the Hecate cloud server, upload your license file to apply the most recent changes."
-  },
   "addToFolder": {
     "message": "Προσθήκη σε φάκελο"
   },
@@ -15849,9 +15765,6 @@
   "manageSubscriptionFromThe": {
     "message": "Manage subscription from the",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "To host Hecate on your own server, you will need to upload your license file. To support Free Families plans and advanced billing capabilities for your self-hosted organization, you will need to set up automatic sync in your self-hosted organization."
   },
   "selfHostingTitleProper": {
     "message": "Αυτοφιλοξενία"
@@ -17416,44 +17329,8 @@
   "viewAndManagePremiumSubscription": {
     "message": "View and manage your Premium subscription"
   },
-  "youNeedToUpdateLicenseFile": {
-    "message": "You'll need to update your license file"
-  },
-  "youNeedToUpdateLicenseFileDate": {
-    "message": "$DATE$.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "June 12, 2026"
-      }
-    }
-  },
-  "uploadLicenseFile": {
-    "message": "Μεταφόρτωση αρχείου άδειας"
-  },
-  "uploadYourLicenseFile": {
-    "message": "Upload your license file"
-  },
-  "uploadYourPremiumLicenseFile": {
-    "message": "Upload your Premium license file"
-  },
-  "uploadLicenseFileDesc": {
-    "message": "Your license file name will be similar to: $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "hecate_license.json"
-      }
-    }
-  },
   "alreadyHaveSubscriptionQuestion": {
     "message": "Already have a subscription?"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "Open the subscription page on your Hecate account and download your license file. Then return to this screen and upload it below."
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "On your cloud environment, log in to your Hecate account, open the subscription page, and download your license file. Then, return to this screen and upload it."
   },
   "viewAllPlans": {
     "message": "Προβολή όλων των πακέτων"
@@ -19085,10 +18962,6 @@
   "pamPrivilegedCredentialsHeading": {
     "message": "Privileged credentials"
   },
-  "pamLicenseNeededTooltip": {
-    "message": "Privileged Controls license needed",
-    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamRequestToUse": {
     "message": "Request to use"
   },
@@ -19148,18 +19021,6 @@
   "pamRequestAccessBannerHeading": {
     "message": "You can request access"
   },
-  "pamUnlicensedBannerHeadingV2": {
-    "message": "You need a Privileged Controls license to use this item",
-    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
-  "pamUnlicensedBannerRequestUnavailable": {
-    "message": "Requesting access is not available while unlicensed.",
-    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
-  },
-  "pamUnlicensedBannerBodyV2": {
-    "message": "Ask your admin to activate your license.",
-    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamStartLeaseErrorWindowNotStarted": {
     "message": "The approved access window has not started yet."
   },
@@ -19186,10 +19047,6 @@
   },
   "pamStartLeaseErrorNotPermitted": {
     "message": "Access to this item is not permitted right now."
-  },
-  "pamLeaseErrorUnlicensed": {
-    "message": "A Privileged Controls license is required. Ask your admin to activate your license.",
-    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
   },
   "pamRequestAccessBannerMaxDuration": {
     "message": "Access up to $DURATION$",

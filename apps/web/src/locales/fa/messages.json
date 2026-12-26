@@ -5575,14 +5575,8 @@
   "discountExpiredOnPurchase": {
     "message": "تخفیف منقضی شد لطفاً کل سبد خرید خود را بررسی کرده و دوباره امتحان کنید."
   },
-  "downloadLicense": {
-    "message": "دانلود مجوز"
-  },
   "viewBillingToken": {
     "message": "مشاهده توکن صورتحساب"
-  },
-  "updateLicense": {
-    "message": "به‌روزرسانی مجوز"
   },
   "manageSubscription": {
     "message": "مدیریت اشتراک"
@@ -5703,24 +5697,6 @@
   },
   "purchasePremium": {
     "message": "خرید پرمیوم"
-  },
-  "licenseFile": {
-    "message": "پرونده مجوز"
-  },
-  "licenseFileDesc": {
-    "message": "نام پرونده مجوز شما چیزی شبیه $FILE_NAME$ خواهد بود",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "برای ارتقاء حساب خود به عضویت پرمیوم، باید یک پرونده‌ی مجوز معتبر آپلود کنید."
-  },
-  "uploadLicenseFileOrg": {
-    "message": "برای ایجاد یک سازمان میزبانی شده در محل، باید یک پرونده‌ی مجوز معتبر آپلود کنید."
   },
   "accountEmailMustBeVerified": {
     "message": "نشانی ایمیل حساب کاربری شما باید تأیید شود."
@@ -8529,9 +8505,6 @@
   "serviceAccountsCannotCreate": {
     "message": "حساب‌های خدماتی را نمی‌توان در سازمان‌های معلق ایجاد کرد. لطفاً برای کمک با مالک سازمان خود تماس بگیرید."
   },
-  "licenseIsExpired": {
-    "message": "مجوز منقضی شده است."
-  },
   "updatedUsers": {
     "message": "کاربران به‌روز شده"
   },
@@ -9920,21 +9893,6 @@
   },
   "customDesc": {
     "message": "اعطای مجوزهای سفارشی به اعضا"
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "نقش های سفارشی است ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "ویژگی سازمانی",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": ". برای ارتقاء اشتراک خود با تیم پشتیبانی ما تماس بگیرید",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "برای فعال کردن مجوزهای سفارشی، سازمان باید در برنامه پرمیوم ۲۰۲۰ باشد."
   },
   "permissions": {
     "message": "مجوزها"
@@ -11362,9 +11320,6 @@
   "selfHostingTitle": {
     "message": "خود میزبانی"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "برای راه اندازی سازمان خود بر روی سروتان، باید پرونده مجوز خود را آپلود کنید. برای پشتیبانی از طرح‌های خانواده‌های رایگان و قابلیت‌های صورتحساب پیشرفته برای سازمان خود میزبان، باید همگام‌سازی صورتحساب را راه‌اندازی کنید."
-  },
   "billingSyncApiKeyRotated": {
     "message": "توکن چرخانده شد"
   },
@@ -11373,9 +11328,6 @@
   },
   "billingSyncKey": {
     "message": "توکن همگام‌سازی صورتحساب"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "همگام‌سازی خودکار، حمایت‌های خانواده‌ها را فعال می‌کند و به شما امکان می‌دهد بدون بارگذاری پرونده، مجوز خود را همگام‌سازی کنید. پس از انجام تغییرات در سرور ابری Hecate، گزینه «همگام‌سازی مجوز» را انتخاب کنید تا تغییرات اعمال شود."
   },
   "active": {
     "message": "فعال"
@@ -13121,47 +13073,14 @@
   "unlockWithMasterPassword": {
     "message": "باز کردن قفل با کلمه عبور اصلی"
   },
-  "licenseAndBillingManagement": {
-    "message": "مدیریت مجوز و صورتحساب"
-  },
   "automaticSync": {
     "message": "همگام‌سازی خودکار"
   },
   "manualUpload": {
     "message": "آپلود دستی"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "اگر نمی‌خواهید همگام‌سازی صورتحساب را فعال کنید، می‌توانید مجوز خود را به‌صورت دستی در اینجا بارگذاری کنید. این کار به‌صورت خودکار حمایت‌های خانواده را فعال نخواهد کرد."
-  },
-  "syncLicense": {
-    "message": "مجوز همگام‌سازی"
-  },
-  "licenseSyncSuccess": {
-    "message": "مجوز همگام‌سازی با موفقیت انجام شد"
-  },
-  "licenseUploadSuccess": {
-    "message": "مجوز با موفقیت بارگذاری شد"
-  },
-  "lastLicenseSync": {
-    "message": "آخرین همگام‌سازی مجوز"
-  },
   "billingSyncHelp": {
     "message": "راهنمای همگام‌سازی صورتحساب"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "ویژگی‌های پولی مجوز کمک می‌کند"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "پس از انقضای اشتراک شما، 60 روز فرصت دارید تا فایل مجوز به روز شده را در سازمان خود اعمال کنید. پایان دوره مهلت $GRACE_PERIOD_END_DATE$.",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "بارگذاری مجوز"
   },
   "projectPeopleDescription": {
     "message": "به گروه‌ها یا افراد اجازه دسترسی به این پروژه را بدهید."
@@ -15504,9 +15423,6 @@
     "message": "پیام به پشتیبانی Hecate.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "پس از انجام به‌روزرسانی‌ها در سرور ابری Hecate، برای اعمال آخرین تغییرات، فایل لایسنس خود را بارگذاری کنید."
-  },
   "addToFolder": {
     "message": "افزودن به پوشه"
   },
@@ -15849,9 +15765,6 @@
   "manageSubscriptionFromThe": {
     "message": "مدیریت اشتراک از طریق",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "برای میزبانی Hecate روی سرور خود، باید پرونده لایسنس خود را بارگذاری کنید. برای پشتیبانی از طرح‌های رایگان خانواده‌ها و قابلیت‌های پیشرفته صورتحساب برای سازمان خودمیزبان، لازم است همگام‌سازی خودکار را در سازمان خودمیزبان خود راه‌اندازی کنید."
   },
   "selfHostingTitleProper": {
     "message": "خود میزبانی"
@@ -17416,44 +17329,8 @@
   "viewAndManagePremiumSubscription": {
     "message": "اشتراک ویژه خود را مشاهده و مدیریت کنید"
   },
-  "youNeedToUpdateLicenseFile": {
-    "message": "باید پرونده مجوز خود را به‌روزرسانی کنید"
-  },
-  "youNeedToUpdateLicenseFileDate": {
-    "message": "$DATE$.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "June 12, 2026"
-      }
-    }
-  },
-  "uploadLicenseFile": {
-    "message": "بارگذاری پرونده مجوز"
-  },
-  "uploadYourLicenseFile": {
-    "message": "پرونده مجوز خود را آپلود کنید"
-  },
-  "uploadYourPremiumLicenseFile": {
-    "message": "پرونده مجوز پریمیوم خود را آپلود کنید"
-  },
-  "uploadLicenseFileDesc": {
-    "message": "نام پرونده مجوز شما مشابه $FILE_NAME$ خواهد بود",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "hecate_license.json"
-      }
-    }
-  },
   "alreadyHaveSubscriptionQuestion": {
     "message": "قبلاً اشتراک دارید؟"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "Open the subscription page on your Hecate account and download your license file. Then return to this screen and upload it below."
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "On your cloud environment, log in to your Hecate account, open the subscription page, and download your license file. Then, return to this screen and upload it."
   },
   "viewAllPlans": {
     "message": "نمایش همه طرح‌ها"
@@ -19085,10 +18962,6 @@
   "pamPrivilegedCredentialsHeading": {
     "message": "Privileged credentials"
   },
-  "pamLicenseNeededTooltip": {
-    "message": "Privileged Controls license needed",
-    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamRequestToUse": {
     "message": "Request to use"
   },
@@ -19148,18 +19021,6 @@
   "pamRequestAccessBannerHeading": {
     "message": "You can request access"
   },
-  "pamUnlicensedBannerHeadingV2": {
-    "message": "You need a Privileged Controls license to use this item",
-    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
-  "pamUnlicensedBannerRequestUnavailable": {
-    "message": "Requesting access is not available while unlicensed.",
-    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
-  },
-  "pamUnlicensedBannerBodyV2": {
-    "message": "Ask your admin to activate your license.",
-    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamStartLeaseErrorWindowNotStarted": {
     "message": "The approved access window has not started yet."
   },
@@ -19186,10 +19047,6 @@
   },
   "pamStartLeaseErrorNotPermitted": {
     "message": "Access to this item is not permitted right now."
-  },
-  "pamLeaseErrorUnlicensed": {
-    "message": "A Privileged Controls license is required. Ask your admin to activate your license.",
-    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
   },
   "pamRequestAccessBannerMaxDuration": {
     "message": "Access up to $DURATION$",

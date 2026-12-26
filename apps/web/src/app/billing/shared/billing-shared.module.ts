@@ -19,11 +19,7 @@ import { AdjustStorageDialogComponent } from "./adjust-storage-dialog/adjust-sto
 import { BillingHistoryComponent } from "./billing-history.component";
 import { OffboardingSurveyComponent } from "./offboarding-survey.component";
 import { PlanCardComponent } from "./plan-card/plan-card.component";
-import { IndividualSelfHostingLicenseUploaderComponent } from "./self-hosting-license-uploader/individual-self-hosting-license-uploader.component";
-import { OrganizationSelfHostingLicenseUploaderComponent } from "./self-hosting-license-uploader/organization-self-hosting-license-uploader.component";
 import { TrialPaymentDialogComponent } from "./trial-payment-dialog/trial-payment-dialog.component";
-import { UpdateLicenseDialogComponent } from "./update-license-dialog.component";
-import { UpdateLicenseComponent } from "./update-license.component";
 
 @NgModule({
   imports: [
@@ -40,23 +36,15 @@ import { UpdateLicenseComponent } from "./update-license.component";
   ],
   declarations: [
     BillingHistoryComponent,
-    UpdateLicenseComponent,
-    UpdateLicenseDialogComponent,
     OffboardingSurveyComponent,
     AdjustStorageDialogComponent,
-    IndividualSelfHostingLicenseUploaderComponent,
-    OrganizationSelfHostingLicenseUploaderComponent,
     TrialPaymentDialogComponent,
     PlanCardComponent,
   ],
   exports: [
     SharedModule,
     BillingHistoryComponent,
-    UpdateLicenseComponent,
-    UpdateLicenseDialogComponent,
     OffboardingSurveyComponent,
-    IndividualSelfHostingLicenseUploaderComponent,
-    OrganizationSelfHostingLicenseUploaderComponent,
     DiscountBadgeComponent,
   ],
 })

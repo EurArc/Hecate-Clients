@@ -5575,14 +5575,8 @@
   "discountExpiredOnPurchase": {
     "message": "A kedvezmény lejárt. Tekintsük át a kosár végösszegét és próbáljuk újra."
   },
-  "downloadLicense": {
-    "message": "Licensz letöltése"
-  },
   "viewBillingToken": {
     "message": "Számlázási vezérjel megtekintése"
-  },
-  "updateLicense": {
-    "message": "Licensz frissítése"
   },
   "manageSubscription": {
     "message": "Előfizetés kezelése"
@@ -5703,24 +5697,6 @@
   },
   "purchasePremium": {
     "message": "Prémium vásárlása"
-  },
-  "licenseFile": {
-    "message": "Licenszfájl"
-  },
-  "licenseFileDesc": {
-    "message": "A licenszfájl elnevezése ehhez hasonló: $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "bitwarden_premium_license.json"
-      }
-    }
-  },
-  "uploadLicenseFilePremium": {
-    "message": "A fiók prémium tagságira frissítéséhez fel kell tölteni egy érvényes licenszfájlt."
-  },
-  "uploadLicenseFileOrg": {
-    "message": "Saját tárolt szervezet létrehozásához feltölteni kell egy érvényes licenszfájlt."
   },
   "accountEmailMustBeVerified": {
     "message": "Ellenőrizni kell a fiókhoz tartozó email címet."
@@ -8529,9 +8505,6 @@
   "serviceAccountsCannotCreate": {
     "message": "A felfüggesztett szervezetekben nem hozhatók létre szolgáltatásfiókok. Segítségért forduljunk a szervezet tulajdonosához."
   },
-  "licenseIsExpired": {
-    "message": "A licensz lejárt."
-  },
   "updatedUsers": {
     "message": "A felhasználók frissítésre kerültek."
   },
@@ -9920,21 +9893,6 @@
   },
   "customDesc": {
     "message": "A fejlett konfigurációk felhasználói engedélyeinek részletesebb ellenőrzését teszi lehetővé."
-  },
-  "customDescNonEnterpriseStart": {
-    "message": "Az egyedi szerepek egy ",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseLink": {
-    "message": "vállalati funkció",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customDescNonEnterpriseEnd": {
-    "message": ". Vegyük fel a kapcsolatot a támogató csoporttal más előfizetésre áttéréshez.",
-    "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Custom roles is an enterprise feature. Contact our support team to upgrade your subscription'"
-  },
-  "customNonEnterpriseError": {
-    "message": "Az egyedi jogosultságok engedélyezéséhez a szervezetnek Enterprise 2020 csomaggal kell rendelkeznie."
   },
   "permissions": {
     "message": "Jogosultságok"
@@ -11362,9 +11320,6 @@
   "selfHostingTitle": {
     "message": "Saját kiszolgáló"
   },
-  "selfHostingEnterpriseOrganizationSectionCopy": {
-    "message": "A szervezet saját szerveren történő beüzemeléséhez fel kell tölteni a licensz fájlt. A Free Families előfizetések és a fejlett számlázási képességek támogatásához a saját kiszolgálójú szervezet számára be kell állítani a számlázási szinkronizálást."
-  },
   "billingSyncApiKeyRotated": {
     "message": "A vezérjel gördülő váltásra került."
   },
@@ -11373,9 +11328,6 @@
   },
   "billingSyncKey": {
     "message": "Számlázási szinkron vezérjel"
-  },
-  "automaticBillingSyncDesc": {
-    "message": "Az automatikus szinkronizálás feloldja a Családok szponzorálását és lehetővé teszi a licenszek szinkronizálását fájl feltöltése nélkül. Miután frissítettük a Hecate felhőszervert, válasszuk a Szinkronizálási licensz lehetőséget a módosítások alkalmazásához."
   },
   "active": {
     "message": "Bekapcsolva"
@@ -13121,47 +13073,14 @@
   "unlockWithMasterPassword": {
     "message": "Feloldás mesterjelszóval"
   },
-  "licenseAndBillingManagement": {
-    "message": "Licensz és számlázás kezelés"
-  },
   "automaticSync": {
     "message": "Automatikus szinkronizálás"
   },
   "manualUpload": {
     "message": "Manuális feltöltés"
   },
-  "manualBillingTokenUploadDesc": {
-    "message": "Ha nem szeretnénk feliratkozni a számlázási szinkronizálásra, manuálisan töltsük fel a licenszet ide. Ezzel nem oldjuk fel automatikusan a Családok szponzorálását."
-  },
-  "syncLicense": {
-    "message": "Licensz szinkronizálása"
-  },
-  "licenseSyncSuccess": {
-    "message": "A szinkronizálás sikeres volt."
-  },
-  "licenseUploadSuccess": {
-    "message": "A kicensz feltöltés sikeres volt."
-  },
-  "lastLicenseSync": {
-    "message": "Utolsó licensz szinkronizálás"
-  },
   "billingSyncHelp": {
     "message": "Számlázási szinkronizálás súgó"
-  },
-  "licensePaidFeaturesHelp": {
-    "message": "Licensz fizetős funkciók súgó"
-  },
-  "selfHostGracePeriodHelp": {
-    "message": "Az előfizetés lejárta után 60 nap áll rendelkezésére a frissített licenszfájl alkalmazásához a szervezetben. A türelmi időszak lejárata: $GRACE_PERIOD_END_DATE$.",
-    "placeholders": {
-      "GRACE_PERIOD_END_DATE": {
-        "content": "$1",
-        "example": "May 12, 2024"
-      }
-    }
-  },
-  "uploadLicense": {
-    "message": "Licensz letöltése"
   },
   "projectPeopleDescription": {
     "message": "Adjunk hozzáférést csoportoknak vagy személyeknek ehhez a projekthez."
@@ -15504,9 +15423,6 @@
     "message": "vedd fel a kapcsolatot a Hecate ügyfélszolgálattal.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
-  "licenseAndBillingManagementDesc": {
-    "message": "A Hecate felhőkiszolgáló frissítése után töltsük fel a licenszfájlt a legutóbbi módosítások alkalmazásához."
-  },
   "addToFolder": {
     "message": "Mappához adás"
   },
@@ -15849,9 +15765,6 @@
   "manageSubscriptionFromThe": {
     "message": "Előfizetés kezelése:",
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
-  },
-  "toHostBitwardenOnYourOwnServer": {
-    "message": "Ha a Hecate szolgáltatást saját szerveren szeretnénk tárolni, fel kell tölteni a licenszfájlt. A Free Families csomagok és a speciális számlázási lehetőségek támogatásához a saját üzemeltetésű szervezet számára be kell állítani az automatikus szinkronizálást a saját üzemeltetésű szervezetben."
   },
   "selfHostingTitleProper": {
     "message": "Saját üzemeltetés"
@@ -17416,44 +17329,8 @@
   "viewAndManagePremiumSubscription": {
     "message": "Tekintsük meg és kezeljük a Prémium előfizetést."
   },
-  "youNeedToUpdateLicenseFile": {
-    "message": "Frissíteni kell a licensz fájlt."
-  },
-  "youNeedToUpdateLicenseFileDate": {
-    "message": "$DATE$.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "June 12, 2026"
-      }
-    }
-  },
-  "uploadLicenseFile": {
-    "message": "Licensz fájl feltöltése"
-  },
-  "uploadYourLicenseFile": {
-    "message": "Licensz fájl feltöltése"
-  },
-  "uploadYourPremiumLicenseFile": {
-    "message": "Licensz fájl feltöltése"
-  },
-  "uploadLicenseFileDesc": {
-    "message": "A licensz fájl neve hasonló lesz: $FILE_NAME$",
-    "placeholders": {
-      "file_name": {
-        "content": "$1",
-        "example": "hecate_license.json"
-      }
-    }
-  },
   "alreadyHaveSubscriptionQuestion": {
     "message": "Már van előfizetés?"
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "Nyissuk meg az előfizetési oldalt Hecate fiókban és töltsük le a licensz fájlt. Ezután térjünk vissza erre a képernyőre és töltsük fel lentebb."
-  },
-  "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "A felhő környezetben jelentkezzünk be a Hecate fiókba, nyissuk meg az előfizetés oldalt és töltsük le licensz fájlt. Ezután térjünk vissza erre a képernyőre és töltsük fel azt."
   },
   "viewAllPlans": {
     "message": "Összes csomag megtekintése"
@@ -19085,10 +18962,6 @@
   "pamPrivilegedCredentialsHeading": {
     "message": "Privileged credentials"
   },
-  "pamLicenseNeededTooltip": {
-    "message": "Privileged Controls license needed",
-    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamRequestToUse": {
     "message": "Request to use"
   },
@@ -19148,18 +19021,6 @@
   "pamRequestAccessBannerHeading": {
     "message": "Kérhetünk hozzáférést"
   },
-  "pamUnlicensedBannerHeadingV2": {
-    "message": "You need a Privileged Controls license to use this item",
-    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
-  "pamUnlicensedBannerRequestUnavailable": {
-    "message": "A hozzáférés igénylése kicensz nélkül nem érhető el.",
-    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
-  },
-  "pamUnlicensedBannerBodyV2": {
-    "message": "Ask your admin to activate your license.",
-    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
-  },
   "pamStartLeaseErrorWindowNotStarted": {
     "message": "A jóváhagyott hozzáférési ablak még nem indult el."
   },
@@ -19186,10 +19047,6 @@
   },
   "pamStartLeaseErrorNotPermitted": {
     "message": "Ehhez az elemhez a hozzáférés jelenleg nem engedélyezett."
-  },
-  "pamLeaseErrorUnlicensed": {
-    "message": "Privileged Controls licensz szükséges. Kérjük meg az adminisztrátort, hogy aktiválja licenszet.",
-    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
   },
   "pamRequestAccessBannerMaxDuration": {
     "message": "Hozzáférés akár $DURATION$ időtartamban.",

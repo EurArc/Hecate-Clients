@@ -92,13 +92,6 @@ const routes: Routes = [
             (m) => m.organizationReportingRoutes,
           ),
       },
-      {
-        path: "billing",
-        loadChildren: () =>
-          import("../../billing/organizations/organization-billing.module").then(
-            (m) => m.OrganizationBillingModule,
-          ),
-      },
     ],
   },
 ];
