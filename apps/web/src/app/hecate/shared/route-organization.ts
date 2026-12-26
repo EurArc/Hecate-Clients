@@ -1,8 +1,10 @@
 import { inject, Signal } from "@angular/core";
-import { toSignal } from "@angular/core/rxjs-interop";
+import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute } from "@angular/router";
-import { firstValueFrom, map, switchMap } from "rxjs";
+import { combineLatest, firstValueFrom, map, switchMap } from "rxjs";
 
+import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
+import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { OrganizationId } from "@bitwarden/common/types/guid";
@@ -19,6 +21,20 @@ export function injectOrganizationId(): Signal<OrganizationId> {
       ),
     ),
     { requireSync: true },
+  );
+}
+
+/** The organization of the current route. Must be called in an injection context. */
+export function injectOrganization(): Signal<Organization | undefined> {
+  const organizationService = inject(OrganizationService);
+  return toSignal(
+    combineLatest([
+      inject(AccountService).activeAccount$.pipe(
+        getUserId,
+        switchMap((userId) => organizationService.organizations$(userId)),
+      ),
+      toObservable(injectOrganizationId()),
+    ]).pipe(map(([organizations, id]) => organizations.find((o) => o.id === id))),
   );
 }
 

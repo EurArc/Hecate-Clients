@@ -25,6 +25,9 @@
           }
         </bit-callout>
       }
+      @if (!canToggleState()) {
+        <bit-callout type="info">{{ "hecatePolicyNeedsLicense" | i18n }}</bit-callout>
+      }
       @if (warnKey) {
         <bit-callout type="warning">{{ warnKey | i18n }}</bit-callout>
       }

@@ -48,14 +48,17 @@ apps.
 
 **Organizations**
 
-- Shared folders, groups, roles, policies and event logs
+- Shared folders, with an end date if needed, groups, policies and event logs
+- Own roles with a name and the exact permissions they need
 - Owners can forbid members to duplicate or move items out of the organization
-- Single sign-on (OIDC, SAML 2.0), trusted devices, user provisioning (SCIM), claimed domains
-- Secrets Manager for machine accounts and provider portal for several organizations
-- Privileged Controls: approval and timed access for sensitive items, rotation and audit
+- Single sign-on (OIDC, SAML 2.0), LDAP directory, trusted devices, user provisioning (SCIM), claimed
+  domains
+- Encrypted backups and a two-person rule for risky steps
+- Provider portal for several organizations
 - Reports on member access and at-risk applications, event forwarding to a SIEM or webhook
 
-The features for organizations need a Hecate server that supports them.
+The features for organizations need a Hecate server that supports them. Some also need an Enterprise
+license, for example own roles, single sign-on and most policies.
 
 ## Get started
 
@@ -84,13 +87,12 @@ Before you commit, run `npm run lint`, `npm run test:types` and `npm test`.
 
 ## Repository layout
 
-| Path       | Content                                                                                           |
-| ---------- | ------------------------------------------------------------------------------------------------- |
-| `apps/`    | The four apps. Hecate's own web pages are in [`apps/web/src/app/hecate`](apps/web/src/app/hecate) |
-| `libs/`    | Shared code: UI components, vault, sign-in, key management, importers                             |
-| `libs/pam` | Dialogs and services for Privileged Controls                                                      |
-| `e2e/`     | End-to-end tests                                                                                  |
-| `docs/`    | Developer notes                                                                                   |
+| Path    | Content                                                                                           |
+| ------- | ------------------------------------------------------------------------------------------------- |
+| `apps/` | The four apps. Hecate's own web pages are in [`apps/web/src/app/hecate`](apps/web/src/app/hecate) |
+| `libs/` | Shared code: UI components, vault, sign-in, key management, importers                             |
+| `e2e/`  | End-to-end tests                                                                                  |
+| `docs/` | Developer notes                                                                                   |
 
 Design rules, colors and logos come from the
 [EurArc guidelines](https://github.com/EurArc/Guidelines-and-General-Information).

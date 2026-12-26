@@ -31,6 +31,8 @@ export class CollectionView implements View, ITreeNodeObject {
   decryptionFailure: boolean = false;
   /** True when an enabled PAM access rule gates the collection's items. Derived by the server. */
   hasEnabledAccessRule: boolean = false;
+  /** When the person's own right in this collection ends or gets smaller. `null` if it has no end. */
+  expirationDate: string | null = null;
 
   private _name: string;
 
@@ -150,6 +152,7 @@ export class CollectionView implements View, ITreeNodeObject {
     view.type = collection.type;
     view.defaultUserCollectionEmail = collection.defaultUserCollectionEmail;
     view.hasEnabledAccessRule = collection.hasEnabledAccessRule;
+    view.expirationDate = collection.expirationDate;
     return view;
   }
 
@@ -174,6 +177,7 @@ export class CollectionView implements View, ITreeNodeObject {
     view.assigned = collection.assigned;
     view.defaultUserCollectionEmail = collection.defaultUserCollectionEmail;
     view.hasEnabledAccessRule = collection.hasEnabledAccessRule;
+    view.expirationDate = collection.expirationDate;
     return view;
   }
 
@@ -208,6 +212,7 @@ export class CollectionView implements View, ITreeNodeObject {
     view.defaultUserCollectionEmail = sourceCollection.defaultUserCollectionEmail;
     view.type = sdkView.type;
     view.hasEnabledAccessRule = sdkView.hasEnabledAccessRule ?? false;
+    view.expirationDate = sourceCollection.expirationDate;
 
     return view;
   }
@@ -231,6 +236,7 @@ export class CollectionView implements View, ITreeNodeObject {
     view.type = collection.type;
     view.defaultUserCollectionEmail = collection.defaultUserCollectionEmail;
     view.hasEnabledAccessRule = collection.hasEnabledAccessRule;
+    view.expirationDate = collection.expirationDate;
     view.assigned = true;
     view.decryptionFailure = true;
 

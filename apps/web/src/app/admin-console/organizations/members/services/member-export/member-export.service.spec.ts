@@ -36,7 +36,6 @@ describe("MemberExportService", () => {
         role: "Role",
         twoStepLogin: "Two-step Login",
         accountRecovery: "Account Recovery",
-        secretsManager: "Secrets Manager",
         groups: "Groups",
         // Status values
         invited: "Invited",
@@ -84,7 +83,6 @@ describe("MemberExportService", () => {
           type: OrganizationUserType.Admin,
           twoFactorEnabled: true,
           resetPasswordEnrolled: true,
-          accessSecretsManager: true,
           groupNames: ["Group A", "Group B"],
         } as OrganizationUserView,
         {
@@ -94,7 +92,6 @@ describe("MemberExportService", () => {
           type: OrganizationUserType.User,
           twoFactorEnabled: false,
           resetPasswordEnrolled: false,
-          accessSecretsManager: false,
           groupNames: ["Group C"],
         } as OrganizationUserView,
       ];
@@ -132,7 +129,6 @@ describe("MemberExportService", () => {
           type: OrganizationUserType.User,
           twoFactorEnabled: false,
           resetPasswordEnrolled: false,
-          accessSecretsManager: false,
           groupNames: [],
         } as OrganizationUserView,
       ];
@@ -157,7 +153,6 @@ describe("MemberExportService", () => {
           type: OrganizationUserType.User,
           twoFactorEnabled: false,
           resetPasswordEnrolled: false,
-          accessSecretsManager: false,
           groupNames: null,
         } as OrganizationUserView,
       ];
@@ -190,7 +185,6 @@ describe("MemberExportService", () => {
           type: OrganizationUserType.User,
           twoFactorEnabled: false,
           resetPasswordEnrolled: false,
-          accessSecretsManager: false,
           groupNames: [],
         } as OrganizationUserView,
       ];
@@ -199,8 +193,8 @@ describe("MemberExportService", () => {
 
       const csvData = fileDownloadService.download.mock.calls[0][0].blobData as string;
       expect(csvData).toBe(
-        '"Email","Name","Status","Role","Two-step Login","Account Recovery","Secrets Manager","Groups"\r\n' +
-          `"user@example.com",${expectedCell},"Confirmed","User","Disabled","Not Enrolled","Disabled",""`,
+        '"Email","Name","Status","Role","Two-step Login","Account Recovery","Groups"\r\n' +
+          `"user@example.com",${expectedCell},"Confirmed","User","Disabled","Not Enrolled",""`,
       );
     });
 

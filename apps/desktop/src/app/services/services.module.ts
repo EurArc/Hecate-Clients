@@ -72,6 +72,7 @@ import {
   InternalMasterPasswordServiceAbstraction,
   MasterPasswordServiceAbstraction,
 } from "@bitwarden/common/key-management/master-password/abstractions/master-password.service.abstraction";
+import { PinPolicyService } from "@bitwarden/common/key-management/pin/pin-policy.service";
 import { PinServiceAbstraction } from "@bitwarden/common/key-management/pin/pin.service.abstraction";
 import {
   DefaultProcessReloadService,
@@ -247,6 +248,17 @@ import { DesktopSetInitialPasswordService } from "./set-initial-password/desktop
  */
 const safeProviders: SafeProvider[] = [
   safeProvider(InitService),
+  safeProvider({
+    provide: PinPolicyService,
+    useClass: PinPolicyService,
+    deps: [
+      AccountServiceAbstraction,
+      AuthServiceAbstraction,
+      PolicyServiceAbstraction,
+      PinServiceAbstraction,
+      LogService,
+    ],
+  }),
   safeProvider({
     provide: VFO1_WALKTHROUGH_STEPS,
     useValue: [VFO1_VAULT_LIST_STEP, VFO1_SHARED_FOLDERS_STEP, VFO1_FILTERS_STEP],

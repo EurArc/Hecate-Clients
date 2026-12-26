@@ -41,7 +41,6 @@ import { AccountService } from "@bitwarden/common/auth/abstractions/account.serv
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { OrganizationMetadataServiceAbstraction } from "@bitwarden/common/billing/abstractions/organization-metadata.service.abstraction";
 import { OrganizationBillingMetadataResponse } from "@bitwarden/common/billing/models/response/organization-billing-metadata.response";
-import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
@@ -103,11 +102,9 @@ import {
   isDefaultView,
   matchesAccess,
   matchesPolicies,
-  matchesProduct,
   matchesRole,
   matchesStatus,
   MemberFilters,
-  MemberProductFilter,
   REVOCATION_REASON_OPTIONS,
   ROLE_OPTIONS,
   TwoFactorFilter,
@@ -220,7 +217,6 @@ export class MembersV2Component {
   protected readonly noMatchesIcon = SearchFolder;
   protected readonly revocationReasons = REVOCATION_REASON_OPTIONS;
   protected readonly roleOptions = ROLE_OPTIONS;
-  protected readonly productFilter = MemberProductFilter;
   protected readonly accountRecoveryFilter = AccountRecoveryFilter;
   protected readonly twoFactorFilter = TwoFactorFilter;
   protected readonly memberTab = MemberDialogTab;
@@ -284,8 +280,8 @@ export class MembersV2Component {
 
   /**
    * Admins who can manage users always have actions. Custom users with only "Manage account
-   * recovery" have just Recover account, so the column only shows when a member can be recovered,
-   * rather than holding nothing but em dashes. It's based on every member, not the filtered rows,
+   * recovery" or "Assign roles" have just that action, so the column only shows when a member has
+   * one, rather than holding nothing but em dashes. It's based on every member, not the filtered rows,
    * so it doesn't come and go as the admin filters.
    */
   protected readonly showOptionsColumn = computed(() => {
@@ -296,9 +292,10 @@ export class MembersV2Component {
     if (this.showUserManagementControls()) {
       return true;
     }
-    return (
-      organization.canManageUsersPassword &&
-      this.members().some((member) => this.allowResetPassword(member, organization))
+    return this.members().some(
+      (member) =>
+        this.canOnlyAssignRole(member, organization) ||
+        this.allowResetPassword(member, organization),
     );
   });
 
@@ -416,19 +413,6 @@ export class MembersV2Component {
     );
   });
 
-  private readonly privilegedControlsFlag = toSignal(
-    this.configService.getFeatureFlag$(FeatureFlag.Pam),
-    { initialValue: false },
-  );
-
-  protected readonly canUseSecretsManager = computed(
-    () => this.organization()?.useSecretsManager ?? false,
-  );
-
-  protected readonly canUsePrivilegedControls = computed(
-    () => (this.organization()?.usePam ?? false) && this.privilegedControlsFlag(),
-  );
-
   /** The Staged option only shows for organizations with staged members. */
   protected readonly hasStagedMembers = computed(() =>
     this.members().some((member) => member.status === OrganizationUserStatusType.Staged),
@@ -489,7 +473,6 @@ export class MembersV2Component {
     matchesStatus(row, filters.status) &&
     matchesRole(row, filters.role) &&
     matchesAccess(row, filters.access, this.organization()?.useGroups ?? false) &&
-    matchesProduct(row, filters.product) &&
     matchesPolicies(row, filters.policies);
 
   constructor() {
@@ -657,6 +640,19 @@ export class MembersV2Component {
       case MemberDialogResult.Restored:
         await this.load(organization);
         break;
+    }
+  }
+
+  /** Whether changing the role is all that the user may do with this member. */
+  protected canOnlyAssignRole(user: OrganizationUserView, organization: Organization): boolean {
+    return (
+      !organization.canManageUsers && organization.canAssignRoles && !user.isSelf(organization)
+    );
+  }
+
+  async changeRole(user: OrganizationUserView, organization: Organization) {
+    if (await this.memberDialogManager.openRoleDialog(user, organization)) {
+      await this.load(organization);
     }
   }
 

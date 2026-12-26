@@ -79,8 +79,8 @@ export class OrganizationRecordMapper implements SdkRecordMapper<
           manageUsers: value.permissions?.manageUsers ?? false,
           manageResetPassword: value.permissions?.manageResetPassword ?? false,
           manageScim: value.permissions?.manageScim ?? false,
-          manageAccessRules: value.permissions?.manageAccessRules ?? false,
-          manageRotation: value.permissions?.manageRotation ?? false,
+          manageAccessRules: false,
+          manageRotation: false,
         },
         userId: asUuid<SdkUserId>(value.userId),
         organizationUserId:
@@ -183,8 +183,9 @@ export class OrganizationRecordMapper implements SdkRecordMapper<
         manageUsers: membership.permissions.manageUsers,
         manageResetPassword: membership.permissions.manageResetPassword,
         manageScim: membership.permissions.manageScim,
-        manageAccessRules: membership.permissions.manageAccessRules,
-        manageRotation: membership.permissions.manageRotation,
+        // The SDK does not know these. The next sync stores the values again.
+        assignRoles: false,
+        editRoles: false,
       },
       userId: uuidAsString(membership.userId),
       organizationUserId:

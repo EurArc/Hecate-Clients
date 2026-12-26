@@ -105,21 +105,6 @@
       </bit-filter-menu>
     }
 
-    @if (canUseSecretsManager() || canUsePrivilegedControls()) {
-      <bit-filter-menu key="product" [placeholderText]="'products' | i18n" multiple>
-        @if (canUseSecretsManager()) {
-          <bit-filter-option [value]="productFilter.SecretsManager">{{
-            "secretsManager" | i18n
-          }}</bit-filter-option>
-        }
-        @if (canUsePrivilegedControls()) {
-          <bit-filter-option [value]="productFilter.PrivilegedControls">{{
-            "privilegedControls" | i18n
-          }}</bit-filter-option>
-        }
-      </bit-filter-menu>
-    }
-
     <!-- Options in a section combine with OR, and the two sections combine with AND. -->
     <bit-filter-menu key="policies" [placeholderText]="'policies' | i18n" multiple>
       @if (showAccountRecoverySection()) {
@@ -247,7 +232,7 @@
       <span
         class="tw-rounded focus-visible:tw-outline-none focus-visible:tw-ring-2 focus-visible:tw-ring-border-focus"
         tabindex="0"
-        >{{ row.type | userType }}</span
+        >{{ row.roleName ?? (row.type | userType) }}</span
       >
     </bit-cell>
   </bit-column>
@@ -411,20 +396,39 @@
             }
           </bit-menu>
         </div>
-      } @else if (organization && allowResetPassword(row, organization)) {
-        <!-- Without manage users permission, Recover account is the only action, so it's a button. -->
-        <button
-          type="button"
-          bitButton
-          buttonType="secondary"
-          size="small"
-          slot="end"
-          [attr.id]="'members-v2_button_recover-account-' + row.id"
-          [attr.aria-label]="'recoverAccountForMember' | i18n: row.name ?? row.email"
-          (click)="isProcessing() ? null : resetPassword(row, organization)"
-        >
-          {{ "recover" | i18n }}
-        </button>
+      } @else if (
+        organization &&
+        (allowResetPassword(row, organization) || canOnlyAssignRole(row, organization))
+      ) {
+        <!-- Without manage users permission, these are the only actions, so they are buttons. -->
+        <div slot="end" class="tw-flex tw-gap-2">
+          @if (canOnlyAssignRole(row, organization)) {
+            <button
+              type="button"
+              bitButton
+              buttonType="secondary"
+              size="small"
+              [attr.id]="'members-v2_button_change-role-' + row.id"
+              [attr.aria-label]="('hecateChangeRole' | i18n) + ': ' + (row.name ?? row.email)"
+              (click)="isProcessing() ? null : changeRole(row, organization)"
+            >
+              {{ "hecateChangeRole" | i18n }}
+            </button>
+          }
+          @if (allowResetPassword(row, organization)) {
+            <button
+              type="button"
+              bitButton
+              buttonType="secondary"
+              size="small"
+              [attr.id]="'members-v2_button_recover-account-' + row.id"
+              [attr.aria-label]="'recoverAccountForMember' | i18n: row.name ?? row.email"
+              (click)="isProcessing() ? null : resetPassword(row, organization)"
+            >
+              {{ "recover" | i18n }}
+            </button>
+          }
+        </div>
       } @else {
         <div slot="end">
           <span class="tw-text-muted" aria-hidden="true">&mdash;</span>

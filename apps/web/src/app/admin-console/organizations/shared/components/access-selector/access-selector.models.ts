@@ -52,6 +52,16 @@ export type AccessItemView = SelectItemView & {
    * item if it set to readonly.
    */
   readonlyPermission?: CollectionPermission;
+
+  /**
+   * When the right ends by itself, rendered for this item if it is readonly.
+   */
+  readonlyExpirationDate?: string | null;
+
+  /**
+   * The latest end the user can give this item. `null` or missing without such a limit.
+   */
+  latestExpirationDate?: string | null;
 } & (
     | {
         type: typeof AccessItemType.Collection;
@@ -74,6 +84,8 @@ export type AccessItemView = SelectItemView & {
 export type AccessItemValue = {
   id: string;
   permission?: CollectionPermission;
+  /** When the right ends by itself. `null` if it has no end. */
+  expirationDate?: string | null;
   type: AccessItemType;
 };
 
@@ -147,6 +159,7 @@ export const convertToSelectionView = (value: AccessItemValue) => {
     readOnly: readOnly(value.permission),
     hidePasswords: hidePassword(value.permission),
     manage: value.permission === CollectionPermission.Manage,
+    expirationDate: value.expirationDate ?? null,
   });
 };
 

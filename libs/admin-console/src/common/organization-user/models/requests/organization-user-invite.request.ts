@@ -5,24 +5,25 @@ import { SelectionReadOnlyRequest } from "@bitwarden/common/admin-console/models
 export class OrganizationUserInviteRequest {
   emails: string[];
   type: OrganizationUserType;
-  accessSecretsManager: boolean = false;
   collections: SelectionReadOnlyRequest[] = [];
   groups: string[];
   permissions: PermissionsApi;
+  /** The named role. `null`: {@link permissions} count. */
+  roleId: string | null;
 
   constructor(c: {
     emails: string[];
     type: OrganizationUserType;
     groups: string[];
     permissions: PermissionsApi;
+    roleId?: string | null;
     collections: SelectionReadOnlyRequest[];
-    accessSecretsManager: boolean;
   }) {
     this.emails = c.emails;
     this.type = c.type;
     this.groups = c.groups;
     this.permissions = c.permissions;
+    this.roleId = c.roleId ?? null;
     this.collections = c.collections;
-    this.accessSecretsManager = c.accessSecretsManager;
   }
 }

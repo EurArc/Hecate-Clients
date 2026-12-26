@@ -248,14 +248,28 @@ export class PolicyEditDrawerComponent extends PolicyEditDialogComponent impleme
     ),
     { initialValue: "VALID" },
   );
-  private readonly canToggleState = signal(true);
+  /** False without the license for the policy. What is on can still be switched off. */
+  protected readonly canToggleState = signal(true);
+  private readonly turnsOff = toSignal(
+    toObservable(this.policyComponent).pipe(
+      switchMap((component) =>
+        component == null
+          ? of(false)
+          : component.enabled.valueChanges.pipe(map((enabled) => enabled === false)),
+      ),
+    ),
+    { initialValue: false },
+  );
 
   // Disable the Save button if one of the three is true:
   // 1. The policy form has not changed since it was loaded
   // 2. The policy data form is currently invalid
-  // 3. The server says the policy cannot be toggled
+  // 3. The server says the policy cannot be toggled, unless this turns it off
   protected readonly saveDisabled = computed(
-    () => !this.policyChanged() || this.dataStatus() === "INVALID" || !this.canToggleState(),
+    () =>
+      !this.policyChanged() ||
+      this.dataStatus() === "INVALID" ||
+      !(this.canToggleState() || (this.policyEnabled() && this.turnsOff())),
   );
 
   readonly formGroup = this.formBuilder.group({

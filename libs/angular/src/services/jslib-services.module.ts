@@ -365,6 +365,7 @@ import { DefaultCipherRiskService } from "@bitwarden/common/vault/services/defau
 import { CipherFileUploadService } from "@bitwarden/common/vault/services/file-upload/cipher-file-upload.service";
 import { FolderApiService } from "@bitwarden/common/vault/services/folder/folder-api.service";
 import { FolderService } from "@bitwarden/common/vault/services/folder/folder.service";
+import { NoopRevealedCipherService } from "@bitwarden/common/vault/services/noop-revealed-cipher.service";
 import { RestrictedItemTypesService } from "@bitwarden/common/vault/services/restricted-item-types.service";
 import { SearchService } from "@bitwarden/common/vault/services/search.service";
 import { TotpService } from "@bitwarden/common/vault/services/totp.service";
@@ -423,7 +424,6 @@ import {
   OrganizationInviteLinkApiService,
   OrganizationInviteLinkService,
 } from "@bitwarden/organization-invite-link";
-import { AccessPanelComponent, ProtectedItemService } from "@bitwarden/pam";
 import { DefaultTaskSchedulerService, TaskSchedulerService } from "@bitwarden/scheduling";
 import {
   ActiveUserStateProvider,
@@ -461,7 +461,7 @@ import {
 } from "@bitwarden/user-crypto-management";
 // This import has been flagged as unallowed for this class. It may be involved in a circular dependency loop.
 // eslint-disable-next-line no-restricted-imports
-import { CIPHER_VIEW_BANNER, PasswordRepromptService } from "@bitwarden/vault";
+import { PasswordRepromptService } from "@bitwarden/vault";
 import {
   DefaultVaultExportApiService,
   IndividualVaultExportService,
@@ -791,12 +791,8 @@ const safeProviders: SafeProvider[] = [
   }),
   safeProvider({
     provide: RevealedCipherService,
-    useClass: ProtectedItemService,
-    deps: [ApiServiceAbstraction, CipherEncryptionService, AuthServiceAbstraction],
-  }),
-  safeProvider({
-    provide: CIPHER_VIEW_BANNER,
-    useValue: AccessPanelComponent,
+    useClass: NoopRevealedCipherService,
+    deps: [],
   }),
   safeProvider({
     provide: CipherRiskService,

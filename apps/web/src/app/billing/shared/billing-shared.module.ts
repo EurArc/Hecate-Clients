@@ -21,7 +21,6 @@ import { OffboardingSurveyComponent } from "./offboarding-survey.component";
 import { PlanCardComponent } from "./plan-card/plan-card.component";
 import { IndividualSelfHostingLicenseUploaderComponent } from "./self-hosting-license-uploader/individual-self-hosting-license-uploader.component";
 import { OrganizationSelfHostingLicenseUploaderComponent } from "./self-hosting-license-uploader/organization-self-hosting-license-uploader.component";
-import { SecretsManagerSubscribeComponent } from "./sm-subscribe.component";
 import { TrialPaymentDialogComponent } from "./trial-payment-dialog/trial-payment-dialog.component";
 import { UpdateLicenseDialogComponent } from "./update-license-dialog.component";
 import { UpdateLicenseComponent } from "./update-license.component";
@@ -41,7 +40,6 @@ import { UpdateLicenseComponent } from "./update-license.component";
   ],
   declarations: [
     BillingHistoryComponent,
-    SecretsManagerSubscribeComponent,
     UpdateLicenseComponent,
     UpdateLicenseDialogComponent,
     OffboardingSurveyComponent,
@@ -54,7 +52,6 @@ import { UpdateLicenseComponent } from "./update-license.component";
   exports: [
     SharedModule,
     BillingHistoryComponent,
-    SecretsManagerSubscribeComponent,
     UpdateLicenseComponent,
     UpdateLicenseDialogComponent,
     OffboardingSurveyComponent,

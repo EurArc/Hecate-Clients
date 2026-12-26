@@ -1,0 +1,73 @@
+<bit-form-field>
+  <bit-label>
+    {{ "memberRole" | i18n }}
+    <a
+      bitLink
+      target="_blank"
+      rel="noreferrer"
+      appA11yTitle="{{ 'learnMoreAboutMemberRoles' | i18n }}"
+      href="https://eurarc.invalid/hecate/help/user-types-access-control/"
+      slot="end"
+      startIcon="bwi-question-circle"
+    ></a>
+  </bit-label>
+  <bit-select
+    data-testid="role"
+    [ngModel]="selected()"
+    [ngModelOptions]="{ standalone: true }"
+    [disabled]="disabled()"
+    (ngModelChange)="select($event)"
+  >
+    <bit-option
+      [value]="Type.User"
+      [description]="'userDescSharedFolders' | i18n"
+      [label]="'user' | i18n"
+    ></bit-option>
+    @if (showAdmin()) {
+      <bit-option
+        [value]="Type.Admin"
+        [description]="'adminRoleDescSharedFolders' | i18n"
+        [label]="'admin' | i18n"
+      ></bit-option>
+    }
+    @if (showOwner()) {
+      <bit-option
+        [value]="Type.Owner"
+        [description]="'ownerDesc' | i18n"
+        [label]="'owner' | i18n"
+      ></bit-option>
+    }
+    @for (named of namedRoles(); track named.id) {
+      <bit-option
+        [value]="named.id"
+        [description]="'hecateNamedRoleDesc' | i18n"
+        [label]="named.name"
+      ></bit-option>
+    }
+    @if (unknownRoleId(); as id) {
+      <bit-option [value]="id" [label]="'hecateNamedRoleDesc' | i18n"></bit-option>
+    }
+    @if (showCustom()) {
+      <bit-option
+        [value]="Type.Custom"
+        [description]="'customDesc' | i18n"
+        [label]="'custom' | i18n"
+        [disabled]="customDisabled()"
+      ></bit-option>
+    }
+  </bit-select>
+  @if (rolesFailed()) {
+    <bit-hint>{{ "hecateRolesNotLoaded" | i18n }}</bit-hint>
+  } @else if (showCustom() && !licensed()) {
+    <bit-hint>{{ "hecateCustomRolesNeedLicense" | i18n }}</bit-hint>
+  } @else if (!organization().canAssignRoles) {
+    <bit-hint>{{ "hecateRolesOnlyOwners" | i18n }}</bit-hint>
+  }
+</bit-form-field>
+@if (singlePermissions()) {
+  <hecate-role-permissions
+    [permissions]="role().permissions"
+    [changeable]="changeable()"
+    (permissionsChange)="setPermissions($event)"
+  />
+}

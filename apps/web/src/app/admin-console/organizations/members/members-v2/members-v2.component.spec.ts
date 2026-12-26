@@ -18,7 +18,6 @@ import { Policy } from "@bitwarden/common/admin-console/models/domain/policy";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { OrganizationMetadataServiceAbstraction } from "@bitwarden/common/billing/abstractions/organization-metadata.service.abstraction";
 import { OrganizationBillingMetadataResponse } from "@bitwarden/common/billing/models/response/organization-billing-metadata.response";
-import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
@@ -44,12 +43,7 @@ import {
 } from "../services";
 import { MemberActionsService } from "../services/member-actions/member-actions.service";
 
-import {
-  AccountRecoveryFilter,
-  MemberFilters,
-  MemberProductFilter,
-  TwoFactorFilter,
-} from "./members-filter";
+import { AccountRecoveryFilter, MemberFilters, TwoFactorFilter } from "./members-filter";
 import { MemberRowAction, MembersV2Component } from "./members-v2.component";
 
 const ORG_ID = "org-1" as OrganizationId;
@@ -66,8 +60,6 @@ function member(overrides: Partial<OrganizationUserView> = {}): OrganizationUser
     collections: [],
     groupNames: [],
     collectionNames: [],
-    accessSecretsManager: false,
-    accessPam: false,
     ...overrides,
   } as OrganizationUserView;
 }
@@ -94,7 +86,6 @@ describe("MembersV2Component", () => {
     queryParams: Params = {},
     {
       accessNames = new Map<string, string>(),
-      pamFlag = false,
       resetPasswordPolicyEnabled = false,
       storedView = {} as MembersTableViewState,
     } = {},
@@ -107,9 +98,7 @@ describe("MembersV2Component", () => {
     memberService.loadMembers.mockResolvedValue({ users: members, accessNames });
 
     const configService = mock<ConfigService>();
-    configService.getFeatureFlag$.mockImplementation((flag) =>
-      of((flag === FeatureFlag.Pam && pamFlag) as any),
-    );
+    configService.getFeatureFlag$.mockReturnValue(of(false));
 
     i18nService = mock<I18nService>();
     i18nService.t.mockImplementation((key: string, ...args: unknown[]) => [key, ...args].join(" "));
@@ -584,46 +573,6 @@ describe("MembersV2Component", () => {
     });
   });
 
-  describe("products filter", () => {
-    const members = [
-      member({ id: "sm" as Guid, accessSecretsManager: true }),
-      member({ id: "pam" as Guid, accessPam: true }),
-      member({ id: "none" as Guid }),
-    ];
-    const ids = (product: MemberProductFilter[]) =>
-      members.filter((m) => component.filter(m, { product })).map((m) => m.id);
-
-    it("keeps members with any checked product", async () => {
-      await setup({}, members);
-
-      expect(ids([MemberProductFilter.SecretsManager])).toEqual(["sm"]);
-      expect(ids([MemberProductFilter.PrivilegedControls])).toEqual(["pam"]);
-      expect(
-        ids([MemberProductFilter.SecretsManager, MemberProductFilter.PrivilegedControls]),
-      ).toEqual(["sm", "pam"]);
-    });
-
-    it("offers Secrets Manager when the organization has it", async () => {
-      await setup({ useSecretsManager: true }, []);
-
-      expect(component.canUseSecretsManager()).toBe(true);
-      expect(component.canUsePrivilegedControls()).toBe(false);
-    });
-
-    it.each([
-      [true, true, true],
-      [true, false, false],
-      [false, true, false],
-    ])(
-      "offers Privileged controls when usePam is %s and the flag is %s: %s",
-      async (usePam, pamFlag, expected) => {
-        await setup({ usePam }, [], {}, { pamFlag });
-
-        expect(component.canUsePrivilegedControls()).toBe(expected);
-      },
-    );
-  });
-
   describe("policies filter", () => {
     const members = [
       member({ id: "both" as Guid, resetPasswordEnrolled: true, twoFactorEnabled: true }),
@@ -690,19 +639,11 @@ describe("MembersV2Component", () => {
         name: "Alice",
         type: OrganizationUserType.Admin,
         groups: ["g-1"],
-        accessSecretsManager: true,
       }),
       member({
         id: "wrong-role" as Guid,
         name: "Alice",
         type: OrganizationUserType.User,
-        groups: ["g-1"],
-        accessSecretsManager: true,
-      }),
-      member({
-        id: "no-product" as Guid,
-        name: "Alice",
-        type: OrganizationUserType.Admin,
         groups: ["g-1"],
       }),
       member({
@@ -711,7 +652,6 @@ describe("MembersV2Component", () => {
         status: OrganizationUserStatusType.Revoked,
         type: OrganizationUserType.Admin,
         groups: ["g-1"],
-        accessSecretsManager: true,
       }),
       member({
         id: "other-name" as Guid,
@@ -719,7 +659,6 @@ describe("MembersV2Component", () => {
         email: "bob@example.com",
         type: OrganizationUserType.Admin,
         groups: ["g-1"],
-        accessSecretsManager: true,
       }),
     ];
     await setup({ useGroups: true }, members);
@@ -728,7 +667,6 @@ describe("MembersV2Component", () => {
       search: "ali",
       role: [OrganizationUserType.Admin],
       access: ["g-1"],
-      product: [MemberProductFilter.SecretsManager],
     };
 
     expect(members.filter((m) => component.filter(m, filters)).map((m) => m.id)).toEqual(["match"]);

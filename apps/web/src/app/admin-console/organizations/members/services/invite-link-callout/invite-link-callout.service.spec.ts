@@ -44,7 +44,6 @@ describe("InviteLinkCalloutService", () => {
 
   const mockBillingMetadata = {
     organizationOccupiedSeats: 5,
-    isOnSecretsManagerStandalone: false,
   } as OrganizationBillingMetadataResponse;
 
   const createOrganization = (overrides: Partial<Organization> = {}): Organization =>

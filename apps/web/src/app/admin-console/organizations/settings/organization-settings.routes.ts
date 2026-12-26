@@ -12,6 +12,7 @@ import {
   IMPORT_ORGANIZATION_ID_ROUTE_PARAM,
 } from "@bitwarden/importer-ui";
 
+import { canManageLdap } from "../../../hecate/ldap/ldap";
 import { organizationPermissionsGuard } from "../../organizations/guards/org-permissions.guard";
 import { organizationRedirectGuard } from "../../organizations/guards/org-redirect.guard";
 import { PoliciesComponent, PoliciesDeactivateGuard } from "../../organizations/policies";
@@ -62,6 +63,24 @@ export const organizationSettingsRoutes: Routes = [
         canDeactivate: [PoliciesDeactivateGuard],
         data: {
           titleId: "policies",
+        },
+      },
+      {
+        path: "roles",
+        loadComponent: () =>
+          import("../../../hecate/roles/roles.component").then((m) => m.RolesComponent),
+        canActivate: [organizationPermissionsGuard((org) => org.canEditRoles)],
+        data: {
+          titleId: "hecateRoles",
+        },
+      },
+      {
+        path: "ldap",
+        loadComponent: () =>
+          import("../../../hecate/ldap/ldap.component").then((m) => m.LdapComponent),
+        canActivate: [organizationPermissionsGuard(canManageLdap)],
+        data: {
+          titleId: "hecateLdap",
         },
       },
       {
@@ -216,6 +235,9 @@ function getSettingsRoute(organization: Organization) {
   }
   if (organization.canManagePolicies) {
     return "policies";
+  }
+  if (organization.canEditRoles) {
+    return "roles";
   }
   if (organization.canAccessImport) {
     return ["tools", "import"];

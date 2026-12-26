@@ -17,9 +17,9 @@ export class OrganizationUserResponse extends BaseResponse {
   revocationReason: RevocationReasonType;
   status: OrganizationUserStatusType;
   permissions: PermissionsApi;
+  /** The named role, `null` without one. {@link permissions} always holds what counts. */
+  roleId: string | null;
   externalId?: string;
-  accessSecretsManager: boolean;
-  accessPam: boolean;
   resetPasswordEnrolled: boolean;
   hasMasterPassword: boolean;
   collections: SelectionReadOnlyResponse[] = [];
@@ -33,9 +33,8 @@ export class OrganizationUserResponse extends BaseResponse {
     this.revocationReason = this.getResponseProperty("RevocationReason");
     this.status = this.getResponseProperty("Status");
     this.permissions = new PermissionsApi(this.getResponseProperty("Permissions"));
+    this.roleId = this.getResponseProperty("RoleId") ?? null;
     this.externalId = this.getResponseProperty("ExternalId");
-    this.accessSecretsManager = this.getResponseProperty("AccessSecretsManager") ?? false;
-    this.accessPam = this.getResponseProperty("AccessPam") ?? false;
     this.resetPasswordEnrolled = this.getResponseProperty("ResetPasswordEnrolled") ?? false;
     this.hasMasterPassword = this.getResponseProperty("HasMasterPassword") ?? false;
 

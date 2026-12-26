@@ -10,11 +10,8 @@ import { CenterPositionStrategy, DialogService, ToastService } from "@bitwarden/
 import { OrganizationUserStatusType } from "@bitwarden/sdk-internal";
 import { openEntityEventsDialog } from "@bitwarden/web-vault/app/dirt/event-logs/components/entity-events/entity-events.component";
 
+import { MemberRoleDialogComponent } from "../../../../../hecate/roles/member-role-dialog.component";
 import { OrganizationUserView } from "../../../core/views/organization-user.view";
-import {
-  BulkAddToProductDialogComponent,
-  BulkAddToProductParams,
-} from "../../bulk-actions/dialogs/bulk-add-to-product-dialog.component";
 import {
   MemberActionConfirmDialogComponent,
   MemberActionConfirmParams,
@@ -29,8 +26,6 @@ import {
   BulkConfirmFingerprintRow,
 } from "../../components/bulk/bulk-confirm-fingerprint-dialog.component";
 import { BulkDeleteDialogComponent } from "../../components/bulk/bulk-delete-dialog.component";
-import { BulkEnablePrivilegedControlsDialogComponent } from "../../components/bulk/bulk-enable-privileged-controls-dialog.component";
-import { BulkEnableSecretsManagerDialogComponent } from "../../components/bulk/bulk-enable-sm-dialog.component";
 import { BulkProgressDialogComponent } from "../../components/bulk/bulk-progress-dialog.component";
 import { BulkReinviteFailureDialogComponent } from "../../components/bulk/bulk-reinvite-failure-dialog.component";
 import { BulkRemoveDialogComponent } from "../../components/bulk/bulk-remove-dialog.component";
@@ -71,7 +66,6 @@ export class MemberDialogManagerService {
         organizationId: organization.id,
         allOrganizationUsers: allUsers,
         occupiedSeatCount: billingMetadata?.organizationOccupiedSeats ?? 0,
-        isOnSecretsManagerStandalone: billingMetadata?.isOnSecretsManagerStandalone ?? false,
         subscriptionChangesBlocked: billingMetadata?.subscriptionChangesBlocked ?? false,
         showCoachMarks,
       },
@@ -92,13 +86,21 @@ export class MemberDialogManagerService {
         readonly: !organization.canManageUsers,
         member: user,
         organization,
-        isOnSecretsManagerStandalone: billingMetadata?.isOnSecretsManagerStandalone ?? false,
         initialTab: initialTab,
       },
     });
 
     const result = await lastValueFrom(dialog.closed);
     return result ?? MemberDialogResult.Canceled;
+  }
+
+  /** For people who may assign roles but not manage members. Resolves with `true` after a change. */
+  async openRoleDialog(user: OrganizationUserView, organization: Organization): Promise<boolean> {
+    const dialog = MemberRoleDialogComponent.open(this.dialogService, {
+      organization,
+      member: user,
+    });
+    return (await lastValueFrom(dialog.closed)) ?? false;
   }
 
   async openAccountRecoveryDialog(
@@ -142,16 +144,6 @@ export class MemberDialogManagerService {
     const dialogRef = BulkConfirmFingerprintDialogComponent.open(this.dialogService, {
       data: { rows },
     });
-
-    return (await firstValueFrom(dialogRef.closed)) === true;
-  }
-
-  /**
-   * Lists the members about to be added to the product. Resolves `true` when the admin chooses Add
-   * members, and `false` when they cancel or dismiss it.
-   */
-  async openBulkAddToProductDialog(params: BulkAddToProductParams): Promise<boolean> {
-    const dialogRef = BulkAddToProductDialogComponent.open(this.dialogService, { data: params });
 
     return (await firstValueFrom(dialogRef.closed)) === true;
   }
@@ -200,52 +192,6 @@ export class MemberDialogManagerService {
     });
 
     await firstValueFrom(ref.closed);
-  }
-
-  async openBulkEnableSecretsManagerDialog(
-    organization: Organization,
-    users: OrganizationUserView[],
-  ): Promise<void> {
-    const eligibleUsers = users.filter((ou) => !ou.accessSecretsManager);
-
-    if (eligibleUsers.length === 0) {
-      this.toastService.showToast({
-        variant: "error",
-        title: this.i18nService.t("errorOccurred"),
-        message: this.i18nService.t("noSelectedUsersApplicable"),
-      });
-      return;
-    }
-
-    const dialogRef = BulkEnableSecretsManagerDialogComponent.open(this.dialogService, {
-      orgId: organization.id,
-      users: eligibleUsers,
-    });
-
-    await lastValueFrom(dialogRef.closed);
-  }
-
-  async openBulkActivatePrivilegedControlsDialog(
-    organization: Organization,
-    users: OrganizationUserView[],
-  ): Promise<void> {
-    const eligibleUsers = users.filter((ou) => !ou.accessPam);
-
-    if (eligibleUsers.length === 0) {
-      this.toastService.showToast({
-        variant: "error",
-        title: this.i18nService.t("errorOccurred"),
-        message: this.i18nService.t("noSelectedUsersApplicable"),
-      });
-      return;
-    }
-
-    const dialogRef = BulkEnablePrivilegedControlsDialogComponent.open(this.dialogService, {
-      orgId: organization.id,
-      users: eligibleUsers,
-    });
-
-    await lastValueFrom(dialogRef.closed);
   }
 
   openEventsDialog(user: OrganizationUserView, organization: Organization): void {

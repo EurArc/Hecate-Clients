@@ -18,6 +18,8 @@ global.IntersectionObserver = jest.fn().mockImplementation(() => ({
 
 import { CollectionAdminService } from "@bitwarden/admin-console/common";
 import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
+import { OrganizationUserType } from "@bitwarden/common/admin-console/enums";
+import { PermissionsApi } from "@bitwarden/common/admin-console/models/api/permissions.api";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { ProductTierType } from "@bitwarden/common/billing/enums";
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
@@ -27,6 +29,8 @@ import { buildTestOrganization } from "@bitwarden/common/spec";
 import { OrganizationId, UserId } from "@bitwarden/common/types/guid";
 import { DIALOG_DATA, DialogRef, ToastService } from "@bitwarden/components";
 
+import { MemberRole } from "../../../../../hecate/roles/roles";
+import { RolesApiService } from "../../../../../hecate/roles/roles-api.service";
 import { GroupApiService } from "../../../core";
 import { MemberActionsService } from "../../services";
 
@@ -99,7 +103,6 @@ async function createComponent(options: HarnessOptions = {}): Promise<Harness> {
 
   const params: InviteMembersDialogParams = {
     organizationId: ORG_ID,
-    isOnSecretsManagerStandalone: false,
     occupiedSeatCount: options.occupiedSeatCount ?? 0,
     subscriptionChangesBlocked: options.subscriptionChangesBlocked ?? false,
     allOrganizationUsers: [],
@@ -109,6 +112,7 @@ async function createComponent(options: HarnessOptions = {}): Promise<Harness> {
     imports: [InviteMembersDialogComponent],
     providers: [
       { provide: DIALOG_DATA, useValue: params },
+      { provide: RolesApiService, useValue: { list: async () => [] } },
       { provide: DialogRef, useValue: mock<DialogRef>() },
       { provide: I18nService, useValue: i18nService },
       { provide: CollectionAdminService, useValue: collectionAdminService },
@@ -353,6 +357,21 @@ describe("InviteMembersDialogComponent", () => {
       expect(blockedCallout(fixture)).toBeNull();
       expect(formDisabled(component)).toBe(false);
     });
+  });
+
+  it("invites with the chosen role", async () => {
+    const { component, memberActionsService } = await createComponent();
+    const role: MemberRole = {
+      type: OrganizationUserType.Custom,
+      roleId: "support",
+      permissions: Object.assign(new PermissionsApi(), { manageUsers: true }),
+    };
+
+    setEmails(component, "user@bitwarden.com");
+    (component as any).role.set(role);
+    await component.submit();
+
+    expect(memberActionsService.invite).toHaveBeenCalledWith(ORG_ID, expect.objectContaining(role));
   });
 
   describe("success toast", () => {

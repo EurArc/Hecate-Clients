@@ -1,5 +1,5 @@
 import { inject, NgModule } from "@angular/core";
-import { LoadChildrenCallback, Route, RouterModule, Routes } from "@angular/router";
+import { Route, RouterModule, Routes } from "@angular/router";
 import { map } from "rxjs";
 
 import { organizationPolicyGuard } from "@bitwarden/angular/admin-console/guards";
@@ -23,7 +23,6 @@ import {
   RegistrationStartSecondaryComponentData,
   RegistrationLinkExpiredComponent,
 } from "@bitwarden/angular/auth/registration";
-import { canAccessFeature } from "@bitwarden/angular/platform/guard/feature-flag.guard";
 import {
   DevicesIcon,
   RegistrationUserAddIcon,
@@ -92,7 +91,6 @@ import { DataRecoveryComponent } from "./key-management/data-recovery/data-recov
 import { ConfirmKeyConnectorDomainComponent } from "./key-management/key-connector/confirm-key-connector-domain.component";
 import { FrontendLayoutComponent } from "./layouts/frontend-layout.component";
 import { UserLayoutComponent } from "./layouts/user-layout.component";
-import { PAM_ROUTES } from "./pam/pam-routes.token";
 import { AppearanceComponent } from "./settings/appearance.component";
 import { DomainRulesComponent } from "./settings/domain-rules.component";
 import { CredentialGeneratorComponent } from "./tools/credential-generator/credential-generator.component";
@@ -666,15 +664,6 @@ const routes: Routes = [
         loadChildren: () => VaultModule,
       },
       {
-        // A child of the shared user shell, since a second layout instance would re-base the side
-        // nav's relative routerLinks.
-        path: "pam",
-        canMatch: [() => inject(PAM_ROUTES, { optional: true }) != null],
-        canActivate: [canAccessFeature(FeatureFlag.Pam)],
-        // inject() infers `unknown` from a SafeInjectionToken, hence the explicit type argument.
-        loadChildren: () => inject<LoadChildrenCallback>(PAM_ROUTES)(),
-      },
-      {
         path: "sends",
         component: SendComponent,
         data: { titleId: "send" } satisfies RouteDataProperties,
@@ -842,11 +831,6 @@ const routes: Routes = [
   {
     path: "providers",
     loadChildren: () => import("./hecate/providers/provider.routes").then((m) => m.providerRoutes),
-  },
-  {
-    path: "sm",
-    loadChildren: () =>
-      import("./hecate/secrets-manager/secrets-manager.routes").then((m) => m.secretsManagerRoutes),
   },
   {
     path: "organizations",

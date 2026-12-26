@@ -12,12 +12,10 @@ import {
   viewChild,
   ViewContainerRef,
 } from "@angular/core";
-import { toSignal } from "@angular/core/rxjs-interop";
 import { firstValueFrom, map, Observable, of } from "rxjs";
 
 import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
 import { OrganizationMetadataServiceAbstraction } from "@bitwarden/common/billing/abstractions/organization-metadata.service.abstraction";
-import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import {
@@ -42,19 +40,10 @@ import { MemberActionsService } from "../services/member-actions/member-actions.
 import { BulkActionResult, failUnreported } from "../services/member-actions/member-actions.types";
 import { MemberDialogManagerService } from "../services/member-dialog-manager/member-dialog-manager.service";
 
-import { BulkAddProduct } from "./dialogs/bulk-add-to-product-dialog.component";
 import { MemberConfirmAction } from "./dialogs/member-action-confirm-dialog.component";
 
 export type MemberBulkAction =
-  | "invite"
-  | "confirm"
-  | "resendInvite"
-  | "restore"
-  | "revoke"
-  | "addToSecretsManager"
-  | "addToPrivilegedControls"
-  | "remove"
-  | "delete";
+  "invite" | "confirm" | "resendInvite" | "restore" | "revoke" | "remove" | "delete";
 
 /** The wording of one action's outcome, for the toast and the failure dialog. */
 type ResultCopy = {
@@ -177,10 +166,6 @@ export class MembersBulkActionsBarComponent {
 
   protected readonly isProcessing = this.memberActionsService.isProcessing;
 
-  private readonly pamFlagEnabled = toSignal(this.configService.getFeatureFlag$(FeatureFlag.Pam), {
-    initialValue: false,
-  });
-
   constructor() {
     // Rendered into the layout's footer region rather than inline: inside the table, the bar's
     // `position: fixed` resolves against the `cdk-virtual-scrollable` <main> (its `contain: strict`
@@ -245,23 +230,6 @@ export class MembersBulkActionsBarComponent {
         failureTitle: (failed) =>
           this.resolvePlural("memberNotRevokedTitle", "membersNotRevokedTitle", failed),
       },
-    },
-    {
-      kind: "direct",
-      action: "addToSecretsManager",
-      labelKey: "addToSecretsManager",
-      icon: "bwi-cog",
-      canPerformAction: (member, org) => member.canAddToSecretsManager(org),
-      run: () => this.addToProduct("secretsManager"),
-    },
-    {
-      kind: "direct",
-      action: "addToPrivilegedControls",
-      labelKey: "addToPrivilegedControls",
-      icon: "bwi-key",
-      canPerformAction: (member, org) => member.canAddToPrivilegedControls(org),
-      isEnabled: () => this.pamFlagEnabled(),
-      run: () => this.addToProduct("privilegedControls"),
     },
     {
       kind: "destructive",
@@ -432,31 +400,6 @@ export class MembersBulkActionsBarComponent {
         members.map((member) => member.id),
       ),
       this.restoreCopy,
-    );
-  }
-
-  /**
-   * Lists the members for the admin to approve, then gives them access to the product. Cancelling
-   * sends nothing and keeps the selection.
-   */
-  private async addToProduct(product: BulkAddProduct): Promise<void> {
-    const organization = this.organization();
-    const members = this.limitToMaxChecked(this.selectedInTableOrder());
-    const approved = await this.memberDialogManager.openBulkAddToProductDialog({
-      product,
-      members,
-    });
-    if (!approved) {
-      return;
-    }
-
-    const ids = members.map((member) => member.id);
-    await this.runAction(
-      members,
-      product === "secretsManager"
-        ? this.memberActionsService.bulkEnableSecretsManager(organization, ids)
-        : this.memberActionsService.bulkEnablePam(organization, ids),
-      this.addToProductCopy(this.i18nService.t(product)),
     );
   }
 

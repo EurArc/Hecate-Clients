@@ -23,13 +23,9 @@
           <i class="bwi bwi-check tw-text-muted bwi-li" aria-hidden="true"></i>
           {{ "accountRecovery" | i18n }}
         </li>
-        <li *ngIf="!organization?.canAccessSecretsManager">
+        <li>
           <i class="bwi bwi-check tw-text-muted bwi-li" aria-hidden="true"></i>
           {{ "customRoles" | i18n }}
-        </li>
-        <li *ngIf="organization?.canAccessSecretsManager">
-          <i class="bwi bwi-check tw-text-muted bwi-li" aria-hidden="true"></i>
-          {{ "unlimitedSecretsAndProjects" | i18n }}
         </li>
       </ul>
 
@@ -45,10 +41,6 @@
         <li>
           <i class="bwi bwi-check tw-text-muted bwi-li" aria-hidden="true"></i>
           {{ "directoryIntegration" | i18n }}
-        </li>
-        <li *ngIf="organization?.canAccessSecretsManager">
-          <i class="bwi bwi-check tw-text-muted bwi-li" aria-hidden="true"></i>
-          {{ "unlimitedSecretsAndProjects" | i18n }}
         </li>
       </ul>
 

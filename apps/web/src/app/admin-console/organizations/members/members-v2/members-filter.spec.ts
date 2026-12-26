@@ -8,11 +8,9 @@ import {
   isDefaultView,
   matchesAccess,
   matchesPolicies,
-  matchesProduct,
   matchesRole,
   matchesStatus,
   MemberFilters,
-  MemberProductFilter,
   PolicyOption,
   REVOCATION_REASON_OPTIONS,
   StatusOption,
@@ -128,30 +126,6 @@ describe("matchesAccess", () => {
   it("matches on collection IDs when the organization doesn't use groups", () => {
     expect(matchesAccess(user, ["c-1"], false)).toBe(true);
     expect(matchesAccess(user, ["g-1"], false)).toBe(false);
-  });
-});
-
-describe("matchesProduct", () => {
-  const sm = { accessSecretsManager: true, accessPam: false } as OrganizationUserView;
-  const pam = { accessSecretsManager: false, accessPam: true } as OrganizationUserView;
-  const none = { accessSecretsManager: false, accessPam: false } as OrganizationUserView;
-  const both = [MemberProductFilter.SecretsManager, MemberProductFilter.PrivilegedControls];
-
-  it("matches everyone with nothing checked", () => {
-    expect(matchesProduct(none)).toBe(true);
-    expect(matchesProduct(none, [])).toBe(true);
-  });
-
-  it("matches the checked product's access flag", () => {
-    expect(matchesProduct(sm, [MemberProductFilter.SecretsManager])).toBe(true);
-    expect(matchesProduct(pam, [MemberProductFilter.SecretsManager])).toBe(false);
-    expect(matchesProduct(pam, [MemberProductFilter.PrivilegedControls])).toBe(true);
-  });
-
-  it("matches members with either product when both are checked", () => {
-    expect(matchesProduct(sm, both)).toBe(true);
-    expect(matchesProduct(pam, both)).toBe(true);
-    expect(matchesProduct(none, both)).toBe(false);
   });
 });
 

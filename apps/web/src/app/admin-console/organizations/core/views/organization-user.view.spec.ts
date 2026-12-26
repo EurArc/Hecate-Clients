@@ -312,90 +312,6 @@ describe("OrganizationUserView", () => {
       ).toBe(false);
     });
   });
-
-  describe("canAddToSecretsManager", () => {
-    it("is true when the organization uses Secrets Manager and the member lacks access", () => {
-      const member = createMember(OrganizationUserStatusType.Confirmed);
-
-      expect(member.canAddToSecretsManager(createOrganization({ useSecretsManager: true }))).toBe(
-        true,
-      );
-    });
-
-    it("is false when the organization doesn't use Secrets Manager", () => {
-      const member = createMember(OrganizationUserStatusType.Confirmed);
-
-      expect(member.canAddToSecretsManager(createOrganization({ useSecretsManager: false }))).toBe(
-        false,
-      );
-    });
-
-    it("is false when the member already has access", () => {
-      const member = createMember(OrganizationUserStatusType.Confirmed);
-      member.accessSecretsManager = true;
-
-      expect(member.canAddToSecretsManager(createOrganization({ useSecretsManager: true }))).toBe(
-        false,
-      );
-    });
-
-    it("is false for a revoked member", () => {
-      const member = createMember(OrganizationUserStatusType.Revoked);
-
-      expect(member.canAddToSecretsManager(createOrganization({ useSecretsManager: true }))).toBe(
-        false,
-      );
-    });
-
-    it("is false when the signed-in user can't manage users", () => {
-      const member = createMember(OrganizationUserStatusType.Confirmed);
-      const organization = createOrganization({
-        type: OrganizationUserType.Custom,
-        permissions: new PermissionsApi(),
-        useSecretsManager: true,
-      });
-
-      expect(member.canAddToSecretsManager(organization)).toBe(false);
-    });
-  });
-
-  describe("canAddToPrivilegedControls", () => {
-    it("is true when the organization uses Privileged Controls and the member lacks access", () => {
-      const member = createMember(OrganizationUserStatusType.Confirmed);
-
-      expect(member.canAddToPrivilegedControls(createOrganization({ usePam: true }))).toBe(true);
-    });
-
-    it("is false when the organization doesn't use Privileged Controls", () => {
-      const member = createMember(OrganizationUserStatusType.Confirmed);
-
-      expect(member.canAddToPrivilegedControls(createOrganization({ usePam: false }))).toBe(false);
-    });
-
-    it("is false when the member already has access", () => {
-      const member = createMember(OrganizationUserStatusType.Confirmed);
-      member.accessPam = true;
-
-      expect(member.canAddToPrivilegedControls(createOrganization({ usePam: true }))).toBe(false);
-    });
-
-    it("is false for a revoked member", () => {
-      const member = createMember(OrganizationUserStatusType.Revoked);
-
-      expect(member.canAddToPrivilegedControls(createOrganization({ usePam: true }))).toBe(false);
-    });
-
-    it("is false when the signed-in user can't manage users", () => {
-      const member = createMember(OrganizationUserStatusType.Confirmed);
-      const organization = createOrganization({
-        type: OrganizationUserType.Custom,
-        permissions: new PermissionsApi(),
-        usePam: true,
-      });
-
-      expect(member.canAddToPrivilegedControls(organization)).toBe(false);
-    });
-  });
 });
 
 function memberInit() {
@@ -422,8 +338,6 @@ function createOrganization(overrides: Partial<Organization> = {}): Organization
     type: OrganizationUserType.Owner,
     isProviderUser: false,
     permissions: Object.assign(new PermissionsApi(), { manageUsers: true }),
-    useSecretsManager: false,
-    usePam: false,
     ...overrides,
   });
 }

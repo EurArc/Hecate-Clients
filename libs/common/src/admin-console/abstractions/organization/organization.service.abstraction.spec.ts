@@ -107,28 +107,20 @@ describe("canAccessOrgAdmin", () => {
     canAccessExport: false,
     canManageDeviceApprovals: false,
     canViewAllCollections: false,
-    canManageAccessRules: false,
-    canManageRotation: false,
+    canAssignRoles: false,
+    canEditRoles: false,
   } as Organization;
 
   it("returns false when the member holds nothing the Admin Console exposes", () => {
     expect(canAccessOrgAdmin(none)).toBe(false);
   });
 
-  it("returns true when the member can only author access rules", () => {
-    const org = { ...none, canManageAccessRules: true } as Organization;
-
-    expect(canAccessOrgAdmin(org)).toBe(true);
+  it.each(["canAssignRoles", "canEditRoles"])("returns true for a member with only %s", (right) => {
+    expect(canAccessOrgAdmin({ ...none, [right]: true } as Organization)).toBe(true);
   });
 
-  it("returns true when the member can only administer the rotation fleet", () => {
-    const org = { ...none, canManageRotation: true } as Organization;
-
-    expect(canAccessOrgAdmin(org)).toBe(true);
-  });
-
-  it("returns false for a disabled organization, even holding the access-rule permission", () => {
-    const org = { ...none, enabled: false, canManageAccessRules: true } as Organization;
+  it("returns false for a disabled organization, even with the right to edit roles", () => {
+    const org = { ...none, enabled: false, canEditRoles: true } as Organization;
 
     expect(canAccessOrgAdmin(org)).toBe(false);
   });

@@ -6,10 +6,8 @@ import { OrganizationPaymentDetailsComponent } from "@bitwarden/web-vault/app/bi
 
 import { organizationPermissionsGuard } from "../../admin-console/organizations/guards/org-permissions.guard";
 import { organizationIsUnmanaged } from "../../billing/guards/organization-is-unmanaged.guard";
-import { WebPlatformUtilsService } from "../../core/web-platform-utils.service";
 
 import { OrgBillingHistoryViewComponent } from "./organization-billing-history-view.component";
-import { OrganizationSubscriptionCloudComponent } from "./organization-subscription-cloud.component";
 import { OrganizationSubscriptionSelfhostComponent } from "./organization-subscription-selfhost.component";
 
 const routes: Routes = [
@@ -18,21 +16,11 @@ const routes: Routes = [
     canActivate: [organizationPermissionsGuard(canAccessBillingTab)],
     children: [
       { path: "", pathMatch: "full", redirectTo: "subscription" },
-      ...(WebPlatformUtilsService.isSelfHost()
-        ? [
-            {
-              path: "subscription",
-              component: OrganizationSubscriptionSelfhostComponent,
-              data: { titleId: "subscription" },
-            },
-          ]
-        : [
-            {
-              path: "subscription",
-              component: OrganizationSubscriptionCloudComponent,
-              data: { titleId: "subscription" },
-            },
-          ]),
+      {
+        path: "subscription",
+        component: OrganizationSubscriptionSelfhostComponent,
+        data: { titleId: "subscription" },
+      },
       {
         path: "payment-details",
         component: OrganizationPaymentDetailsComponent,

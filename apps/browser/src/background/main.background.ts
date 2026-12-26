@@ -121,6 +121,7 @@ import { MasterPasswordUnlockService } from "@bitwarden/common/key-management/ma
 import { InternalMasterPasswordServiceAbstraction } from "@bitwarden/common/key-management/master-password/abstractions/master-password.service.abstraction";
 import { DefaultMasterPasswordUnlockService } from "@bitwarden/common/key-management/master-password/services/default-master-password-unlock.service";
 import { MasterPasswordService } from "@bitwarden/common/key-management/master-password/services/master-password.service";
+import { PinPolicyService } from "@bitwarden/common/key-management/pin/pin-policy.service";
 import { PinServiceAbstraction } from "@bitwarden/common/key-management/pin/pin.service.abstraction";
 import { PinService } from "@bitwarden/common/key-management/pin/pin.service.implementation";
 import { ProcessReloadServiceAbstraction } from "@bitwarden/common/key-management/process-reload";
@@ -1977,6 +1978,13 @@ export default class MainBackground {
     this.popupRouterCacheBackgroundService.init();
 
     await this.vaultTimeoutService.init(true);
+    new PinPolicyService(
+      this.accountService,
+      this.authService,
+      this.policyService,
+      this.pinService,
+      this.logService,
+    ).init();
     this.fido2Background.init();
     // Wire the autofill lifecycle before runtime init triggers script
     // injection, so the onConnect listener is registered before any frame

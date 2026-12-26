@@ -5,6 +5,7 @@ interface SelectionResponseLike {
   readOnly: boolean;
   hidePasswords: boolean;
   manage: boolean;
+  expirationDate?: string | null;
 }
 
 export class CollectionAccessSelectionView extends View {
@@ -12,6 +13,8 @@ export class CollectionAccessSelectionView extends View {
   readonly readOnly: boolean;
   readonly hidePasswords: boolean;
   readonly manage: boolean;
+  /** When the right ends by itself. `null` if it has no end. */
+  readonly expirationDate: string | null;
 
   constructor(response: SelectionResponseLike) {
     super();
@@ -19,5 +22,6 @@ export class CollectionAccessSelectionView extends View {
     this.readOnly = response.readOnly;
     this.hidePasswords = response.hidePasswords;
     this.manage = response.manage;
+    this.expirationDate = response.expirationDate ?? null;
   }
 }

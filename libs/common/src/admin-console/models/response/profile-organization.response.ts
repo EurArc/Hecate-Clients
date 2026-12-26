@@ -3,6 +3,7 @@ import { ProductTierType } from "../../../billing/enums";
 import { BaseResponse } from "../../../models/response/base.response";
 import { ProviderType } from "../../../provider/enums";
 import { OrganizationUserStatusType, OrganizationUserType } from "../../enums";
+import { EnterpriseFeatures } from "../api/enterprise-features";
 import { PermissionsApi } from "../api/permissions.api";
 
 export class ProfileOrganizationResponse extends BaseResponse {
@@ -70,6 +71,9 @@ export class ProfileOrganizationResponse extends BaseResponse {
   usePhishingBlocker: boolean;
   useMyItems: boolean;
   useInviteLinks: boolean;
+  enterpriseFeatures?: EnterpriseFeatures;
+  roleId: string | null;
+  roleName: string | null;
 
   constructor(response: any) {
     super(response);
@@ -150,5 +154,8 @@ export class ProfileOrganizationResponse extends BaseResponse {
     this.usePhishingBlocker = this.getResponseProperty("UsePhishingBlocker") ?? false;
     this.useMyItems = this.getResponseProperty("UseMyItems") ?? false;
     this.useInviteLinks = this.getResponseProperty("UseInviteLinks") ?? false;
+    this.enterpriseFeatures = this.getResponseProperty("EnterpriseFeatures") ?? undefined;
+    this.roleId = this.getResponseProperty("RoleId") ?? null;
+    this.roleName = this.getResponseProperty("RoleName") ?? null;
   }
 }

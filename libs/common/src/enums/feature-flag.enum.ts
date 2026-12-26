@@ -51,7 +51,6 @@ export enum FeatureFlag {
   DebugDisableSelfHostPremiumCheck = "debug-disable-self-host-premium-check",
   PM29593_PremiumToOrganizationUpgrade = "pm-29593-premium-to-organization-upgrade",
   PM38333_AnnualBillingSavings = "pm-38333-annual-billing-savings",
-  PamBillingSupport = "pm-39883-pam-billing-support",
   PM42214_FeatureBasedUpgradePaths = "pm-42214-feature-based-upgrade-paths",
 
   /* Key Management */
@@ -101,15 +100,6 @@ export enum FeatureFlag {
   PM30935_FlightRecorderTsLogging = "pm-30935-flight-recorder-ts-logging",
   PM47525_DesktopJsonFileStorage = "pm-47525-desktop-json-file-storage",
 
-  /* Secrets Manager */
-  SecretVersioning = "sm-1587-secrets-versioning",
-  SmCli = "sm-2107-cli",
-  SmTableV2 = "sm-2034-table-v-2",
-
-  /* PAM */
-  Pam = "pm-37044-pam-v-0",
-  PamAccessConnector = "pm-42354-rotation-daemon",
-
   /* VFO */
   VFO1Foundation = "vfo1-foundation",
   PM47260_DesktopSettingsPages = "pm-47260-desktop-settings-pages",
@@ -146,7 +136,8 @@ export const DefaultFeatureFlagValue = {
   [FeatureFlag.EnableBasicAuthResponse]: FALSE,
 
   /* Desktop Native */
-  [FeatureFlag.WindowsDesktopAutotype]: FALSE,
+  // The successor below is unfinished: its policy and its settings have no effect yet.
+  [FeatureFlag.WindowsDesktopAutotype]: TRUE,
   [FeatureFlag.WindowsDesktopAutotypeGA]: FALSE,
   [FeatureFlag.SSHecdsa]: FALSE,
   [FeatureFlag.PostQuantumSshKeys]: FALSE,
@@ -216,16 +207,6 @@ export const DefaultFeatureFlagValue = {
   [FeatureFlag.ManagedDeviceFramework]: FALSE,
   [FeatureFlag.PM30935_FlightRecorderTsLogging]: FALSE,
   [FeatureFlag.PM47525_DesktopJsonFileStorage]: FALSE,
-
-  /* Secrets Manager */
-  [FeatureFlag.SecretVersioning]: FALSE,
-  [FeatureFlag.SmCli]: FALSE,
-  [FeatureFlag.SmTableV2]: FALSE,
-
-  /* PAM */
-  [FeatureFlag.Pam]: TRUE,
-  [FeatureFlag.PamBillingSupport]: FALSE,
-  [FeatureFlag.PamAccessConnector]: TRUE,
 
   /* VFO */
   [FeatureFlag.VFO1Foundation]: FALSE,

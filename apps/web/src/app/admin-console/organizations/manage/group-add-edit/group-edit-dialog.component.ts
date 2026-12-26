@@ -46,6 +46,7 @@ function mapToAccessSelections(
       id: gc.id,
       type: AccessItemType.Collection,
       permission: convertToPermission(gc),
+      expirationDate: gc.expirationDate,
     }));
 }
 
@@ -140,13 +141,18 @@ export class GroupEditDialogComponent {
     this.groupForm.markAllAsTouched();
 
     if (this.groupForm.invalid) {
-      if (this.tabIndex() !== GroupAddEditTabType.Info) {
+      if (this.groupForm.controls.name.invalid && this.tabIndex() !== GroupAddEditTabType.Info) {
         this.toastService.showToast({
           variant: "error",
           message: this.i18nService.t(
             "fieldOnTabRequiresAttention",
             this.i18nService.t("groupInfo"),
           ),
+        });
+      } else if (this.groupForm.controls.collections.invalid) {
+        this.toastService.showToast({
+          variant: "error",
+          message: this.i18nService.t("hecateAccessEndInvalid"),
         });
       }
       return;

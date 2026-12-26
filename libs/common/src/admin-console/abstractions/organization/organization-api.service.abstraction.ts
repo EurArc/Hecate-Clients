@@ -4,9 +4,7 @@ import { SecretVerificationRequest } from "../../../auth/models/request/secret-v
 import { ApiKeyResponse } from "../../../auth/models/response/api-key.response";
 import { OrganizationSsoResponse } from "../../../auth/models/response/organization-sso.response";
 import { OrganizationNoPaymentMethodCreateRequest } from "../../../billing/models/request/organization-no-payment-method-create-request";
-import { OrganizationSmSubscriptionUpdateRequest } from "../../../billing/models/request/organization-sm-subscription-update.request";
 import { OrganizationSubscriptionUpdateRequest } from "../../../billing/models/request/organization-subscription-update.request";
-import { SecretsManagerSubscribeRequest } from "../../../billing/models/request/sm-subscribe.request";
 import { BillingHistoryResponse } from "../../../billing/models/response/billing-history.response";
 import { BillingResponse } from "../../../billing/models/response/billing.response";
 import { OrganizationSubscriptionResponse } from "../../../billing/models/response/organization-subscription.response";
@@ -46,10 +44,6 @@ export abstract class OrganizationApiServiceAbstraction {
     id: string,
     request: OrganizationSubscriptionUpdateRequest,
   ): Promise<ProfileOrganizationResponse>;
-  abstract updateSecretsManagerSubscription(
-    id: string,
-    request: OrganizationSmSubscriptionUpdateRequest,
-  ): Promise<ProfileOrganizationResponse>;
   abstract updateSeats(id: string, request: SeatRequest): Promise<PaymentResponse>;
   abstract updateStorage(id: string, request: StorageRequest): Promise<PaymentResponse>;
   abstract reinstate(id: string): Promise<void>;
@@ -78,10 +72,6 @@ export abstract class OrganizationApiServiceAbstraction {
   abstract getSso(id: string): Promise<OrganizationSsoResponse>;
   abstract updateSso(id: string, request: OrganizationSsoRequest): Promise<OrganizationSsoResponse>;
   abstract selfHostedSyncLicense(id: string): Promise<void>;
-  abstract subscribeToSecretsManager(
-    id: string,
-    request: SecretsManagerSubscribeRequest,
-  ): Promise<ProfileOrganizationResponse>;
   abstract updateCollectionManagement(
     id: string,
     request: OrganizationCollectionManagementUpdateRequest,

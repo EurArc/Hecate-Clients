@@ -110,12 +110,8 @@ export class DefaultCollectionAdminService implements CollectionAdminService {
   ): Promise<void> {
     const request = new BulkCollectionAccessRequest();
     request.collectionIds = collectionIds;
-    request.users = users.map(
-      (u) => new SelectionReadOnlyRequest(u.id, u.readOnly, u.hidePasswords, u.manage),
-    );
-    request.groups = groups.map(
-      (g) => new SelectionReadOnlyRequest(g.id, g.readOnly, g.hidePasswords, g.manage),
-    );
+    request.users = users.map(toSelectionRequest);
+    request.groups = groups.map(toSelectionRequest);
 
     await this.apiService.send(
       "POST",
@@ -178,15 +174,9 @@ export class DefaultCollectionAdminService implements CollectionAdminService {
       ),
     );
 
-    const groups = model.groups.map(
-      (group) =>
-        new SelectionReadOnlyRequest(group.id, group.readOnly, group.hidePasswords, group.manage),
-    );
+    const groups = model.groups.map(toSelectionRequest);
 
-    const users = model.users.map(
-      (user) =>
-        new SelectionReadOnlyRequest(user.id, user.readOnly, user.hidePasswords, user.manage),
-    );
+    const users = model.users.map(toSelectionRequest);
 
     if (editMode) {
       const org = await firstValueFrom(
@@ -214,6 +204,17 @@ export class DefaultCollectionAdminService implements CollectionAdminService {
       groups,
     });
   }
+}
+
+/** Always says when the right ends, so that the server removes an end that was taken away. */
+function toSelectionRequest(selection: CollectionAccessSelectionView): SelectionReadOnlyRequest {
+  return new SelectionReadOnlyRequest(
+    selection.id,
+    selection.readOnly,
+    selection.hidePasswords,
+    selection.manage,
+    selection.expirationDate ?? null,
+  );
 }
 
 function isCollectionAccessDetailsResponse(

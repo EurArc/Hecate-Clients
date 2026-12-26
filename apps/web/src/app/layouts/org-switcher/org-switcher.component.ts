@@ -63,8 +63,8 @@ export class OrgSwitcherComponent {
   /**
    * Filter function for displayed organizations in the `org-switcher`
    * @example
-   * const smFilter = (org: Organization) => org.canAccessSecretsManager
-   * // <org-switcher [filter]="smFilter">
+   * const groupsFilter = (org: Organization) => org.canManageGroups
+   * // <org-switcher [filter]="groupsFilter">
    */
   readonly filter = input<(org: Organization) => boolean>(() => true);
 

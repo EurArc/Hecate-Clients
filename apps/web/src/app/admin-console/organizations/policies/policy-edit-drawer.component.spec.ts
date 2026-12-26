@@ -195,4 +195,17 @@ describe("PolicyEditDrawerComponent", () => {
 
     expect(saveDisabled()).toBe(true);
   });
+
+  it("only allows switching an active policy off when it cannot be toggled", async () => {
+    const { saveDisabled, policyComponent } = await setup(
+      new ResetPasswordPolicy(),
+      new PolicyResponse({ Enabled: true, CanToggleState: false }),
+    );
+
+    policyComponent().data.controls.autoEnrollEnabled.setValue(true);
+    expect(saveDisabled()).toBe(true);
+
+    policyComponent().enabled.setValue(false);
+    expect(saveDisabled()).toBe(false);
+  });
 });

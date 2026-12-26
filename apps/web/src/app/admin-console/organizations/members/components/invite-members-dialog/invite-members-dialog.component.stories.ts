@@ -39,7 +39,6 @@ function mockOrganization(overrides: Partial<Organization> = {}): Organization {
     name: "Acme Corp",
     useInviteLinks: true,
     useGroups: true,
-    useSecretsManager: false,
     useCustomPermissions: false,
     seats: 10,
     allowAdminAccessToAllCollectionItems: true,
@@ -177,8 +176,6 @@ type StoryArgs = {
   useInviteLinks: boolean;
   /** Whether the org has groups enabled. */
   useGroups: boolean;
-  /** Whether the org has Secrets Manager enabled (shows the SM checkbox). */
-  useSecretsManager: boolean;
   /** Whether the org allows custom permissions (enables the Custom role option). */
   useCustomPermissions: boolean;
   /** Total seat count for the organization. */
@@ -193,7 +190,6 @@ export default {
   args: {
     useInviteLinks: true,
     useGroups: true,
-    useSecretsManager: false,
     useCustomPermissions: false,
     seats: 10,
     occupiedSeatCount: 3,
@@ -206,10 +202,6 @@ export default {
     useGroups: {
       control: "boolean",
       description: "Enables group assignment in More Settings.",
-    },
-    useSecretsManager: {
-      control: "boolean",
-      description: "Shows the Secrets Manager checkbox.",
     },
     useCustomPermissions: {
       control: "boolean",
@@ -263,7 +255,6 @@ const makeRender =
           provide: DIALOG_DATA,
           useValue: {
             organizationId: "org-1",
-            isOnSecretsManagerStandalone: false,
             occupiedSeatCount: args.occupiedSeatCount,
             subscriptionChangesBlocked: false,
             allOrganizationUsers: [] as OrganizationUserView[],
@@ -277,7 +268,6 @@ const makeRender =
                 mockOrganization({
                   useInviteLinks: args.useInviteLinks,
                   useGroups: args.useGroups,
-                  useSecretsManager: args.useSecretsManager,
                   useCustomPermissions: args.useCustomPermissions,
                   seats: args.seats,
                 }),
@@ -329,18 +319,8 @@ export const EmailOnlyNoTabs: Story = {
 };
 
 /**
- * Organization with Secrets Manager enabled — shows the SM access checkbox.
- */
-export const WithSecretsManager: Story = {
-  args: {
-    useSecretsManager: true,
-  },
-  render: makeRender(),
-};
-
-/**
  * Organization with custom permissions enabled — the Custom role option shows the
- * nested-checkbox permission labels.
+ * checkboxes of the permissions.
  */
 export const WithCustomPermissions: Story = {
   args: {

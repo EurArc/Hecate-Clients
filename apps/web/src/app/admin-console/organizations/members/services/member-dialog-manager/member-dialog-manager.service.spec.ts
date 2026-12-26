@@ -14,14 +14,11 @@ import { DialogService, ToastService } from "@bitwarden/components";
 
 import { EntityEventsComponent } from "../../../../../dirt/event-logs";
 import { OrganizationUserView } from "../../../core/views/organization-user.view";
-import { BulkAddToProductDialogComponent } from "../../bulk-actions/dialogs/bulk-add-to-product-dialog.component";
 import { MemberActionConfirmDialogComponent } from "../../bulk-actions/dialogs/member-action-confirm-dialog.component";
 import { AccountRecoveryDialogComponent } from "../../components/account-recovery/account-recovery-dialog.component";
 import { BulkConfirmDialogComponent } from "../../components/bulk/bulk-confirm-dialog.component";
 import { BulkConfirmFingerprintDialogComponent } from "../../components/bulk/bulk-confirm-fingerprint-dialog.component";
 import { BulkDeleteDialogComponent } from "../../components/bulk/bulk-delete-dialog.component";
-import { BulkEnablePrivilegedControlsDialogComponent } from "../../components/bulk/bulk-enable-privileged-controls-dialog.component";
-import { BulkEnableSecretsManagerDialogComponent } from "../../components/bulk/bulk-enable-sm-dialog.component";
 import { BulkRemoveDialogComponent } from "../../components/bulk/bulk-remove-dialog.component";
 import { BulkRestoreRevokeComponent } from "../../components/bulk/bulk-restore-revoke.component";
 import { BulkStatusComponent } from "../../components/bulk/bulk-status.component";
@@ -82,14 +79,12 @@ describe("MemberDialogManagerService", () => {
       usesKeyConnector: false,
       status: OrganizationUserStatusType.Confirmed,
       hasMasterPassword: true,
-      accessSecretsManager: false,
       claimedByOrganization: false,
       twoFactorEnabled: false,
     } as OrganizationUserView;
 
     mockBillingMetadata = {
       organizationOccupiedSeats: 10,
-      isOnSecretsManagerStandalone: false,
     } as OrganizationBillingMetadataResponse;
 
     userNamePipe.transform.mockReturnValue("Test User");
@@ -118,7 +113,6 @@ describe("MemberDialogManagerService", () => {
             organizationId: mockOrganization.id,
             allOrganizationUsers: allUsers,
             occupiedSeatCount: 10,
-            isOnSecretsManagerStandalone: false,
             subscriptionChangesBlocked: false,
             showCoachMarks: false,
           },
@@ -147,7 +141,6 @@ describe("MemberDialogManagerService", () => {
         expect.objectContaining({
           data: expect.objectContaining({
             occupiedSeatCount: 0,
-            isOnSecretsManagerStandalone: false,
             subscriptionChangesBlocked: false,
           }),
         }),
@@ -190,7 +183,6 @@ describe("MemberDialogManagerService", () => {
             readonly: false,
             member: mockUser,
             organization: mockOrganization,
-            isOnSecretsManagerStandalone: false,
             initialTab: MemberDialogTab.Details,
           },
         }),
@@ -314,30 +306,6 @@ describe("MemberDialogManagerService", () => {
       dialogService.open.mockReturnValue({ closed: of(closedWith) } as any);
 
       await expect(service.openBulkConfirmFingerprintDialog(rows())).resolves.toBe(false);
-    });
-  });
-
-  describe("openBulkAddToProductDialog", () => {
-    it("opens the dialog with the product and members and resolves true on Add members", async () => {
-      dialogService.open.mockReturnValue({ closed: of(true) } as any);
-
-      const approved = await service.openBulkAddToProductDialog({
-        product: "secretsManager",
-        members: [mockUser],
-      });
-
-      expect(dialogService.open).toHaveBeenCalledWith(BulkAddToProductDialogComponent, {
-        data: { product: "secretsManager", members: [mockUser] },
-      });
-      expect(approved).toBe(true);
-    });
-
-    it.each([false, undefined])("resolves false when closed with %s", async (closedWith) => {
-      dialogService.open.mockReturnValue({ closed: of(closedWith) } as any);
-
-      await expect(
-        service.openBulkAddToProductDialog({ product: "privilegedControls", members: [mockUser] }),
-      ).resolves.toBe(false);
     });
   });
 
@@ -556,92 +524,6 @@ describe("MemberDialogManagerService", () => {
       dialogService.open.mockReturnValue({ closed: of(undefined) } as any);
 
       expect(await service.openMemberActionConfirm(params("remove"))).toBe(false);
-    });
-  });
-
-  describe("openBulkEnableSecretsManagerDialog", () => {
-    it("should open dialog with eligible users only", async () => {
-      const mockDialogRef = { closed: of(undefined) };
-      dialogService.open.mockReturnValue(mockDialogRef as any);
-
-      const user1 = { ...mockUser, accessSecretsManager: false } as OrganizationUserView;
-      const user2 = {
-        ...mockUser,
-        id: "user-2",
-        accessSecretsManager: true,
-      } as OrganizationUserView;
-      const users = [user1, user2];
-
-      await service.openBulkEnableSecretsManagerDialog(mockOrganization, users);
-
-      expect(dialogService.open).toHaveBeenCalledWith(
-        BulkEnableSecretsManagerDialogComponent,
-        expect.objectContaining({
-          data: expect.objectContaining({
-            orgId: mockOrganization.id,
-            users: [user1],
-          }),
-        }),
-      );
-    });
-
-    it("should show error toast when no eligible users", async () => {
-      i18nService.t.mockImplementation((key) => key);
-
-      const user1 = { ...mockUser, accessSecretsManager: true } as OrganizationUserView;
-      const users = [user1];
-
-      await service.openBulkEnableSecretsManagerDialog(mockOrganization, users);
-
-      expect(toastService.showToast).toHaveBeenCalledWith({
-        variant: "error",
-        title: "errorOccurred",
-        message: "noSelectedUsersApplicable",
-      });
-      expect(dialogService.open).not.toHaveBeenCalled();
-    });
-  });
-
-  describe("openBulkActivatePrivilegedControlsDialog", () => {
-    it("should open dialog with eligible users only", async () => {
-      const mockDialogRef = { closed: of(undefined) };
-      dialogService.open.mockReturnValue(mockDialogRef as any);
-
-      const user1 = { ...mockUser, accessPam: false } as OrganizationUserView;
-      const user2 = {
-        ...mockUser,
-        id: "user-2",
-        accessPam: true,
-      } as OrganizationUserView;
-      const users = [user1, user2];
-
-      await service.openBulkActivatePrivilegedControlsDialog(mockOrganization, users);
-
-      expect(dialogService.open).toHaveBeenCalledWith(
-        BulkEnablePrivilegedControlsDialogComponent,
-        expect.objectContaining({
-          data: expect.objectContaining({
-            orgId: mockOrganization.id,
-            users: [user1],
-          }),
-        }),
-      );
-    });
-
-    it("should show error toast when no eligible users", async () => {
-      i18nService.t.mockImplementation((key) => key);
-
-      const user1 = { ...mockUser, accessPam: true } as OrganizationUserView;
-      const users = [user1];
-
-      await service.openBulkActivatePrivilegedControlsDialog(mockOrganization, users);
-
-      expect(toastService.showToast).toHaveBeenCalledWith({
-        variant: "error",
-        title: "errorOccurred",
-        message: "noSelectedUsersApplicable",
-      });
-      expect(dialogService.open).not.toHaveBeenCalled();
     });
   });
 

@@ -142,30 +142,6 @@ describe("EventsComponent Send access linking", () => {
   });
 
   describe("getUserName (PAM Member column)", () => {
-    it("names Privileged Controls for an auto-approved request filed under the requester", () => {
-      const user = component.getUserName(
-        {
-          type: EventType.Pam_AccessRequest_Approved,
-          actingUserId: null,
-          systemUser: EventSystemUser.Pam,
-        },
-        "member-user-id",
-      );
-      expect(user.name).toBe("privilegedControls");
-    });
-
-    it("names Privileged Controls for the lease-expiry sweep", () => {
-      const user = component.getUserName(
-        {
-          type: EventType.Pam_AccessLease_Expired,
-          actingUserId: null,
-          systemUser: EventSystemUser.Pam,
-        },
-        "member-user-id",
-      );
-      expect(user.name).toBe("privilegedControls");
-    });
-
     it("names the approver when a human decided the request", () => {
       const user = component.getUserName(
         {

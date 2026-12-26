@@ -3,7 +3,7 @@
 import { Directive, OnDestroy, signal } from "@angular/core";
 import { FormControl, FormGroup } from "@angular/forms";
 import { ActivatedRoute } from "@angular/router";
-import { combineLatest, filter, map, Observable, Subject, switchMap, takeUntil } from "rxjs";
+import { combineLatest, filter, map, Observable, Subject, switchMap } from "rxjs";
 
 import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
 import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
@@ -26,7 +26,6 @@ export abstract class BaseEventsComponent implements OnDestroy {
   readonly events = signal<EventView[]>([]);
   dirtyDates = true;
   continuationToken: string;
-  canUseSM = false;
 
   abstract readonly exportFileName: string;
 
@@ -35,7 +34,6 @@ export abstract class BaseEventsComponent implements OnDestroy {
     end: new FormControl(null),
   });
 
-  protected canUseSM$: Observable<boolean>;
   protected activeOrganization$: Observable<Organization | undefined>;
   protected organizations$: Observable<Organization[]>;
   private destroySubject$ = new Subject<void>();
@@ -70,14 +68,6 @@ export abstract class BaseEventsComponent implements OnDestroy {
     this.activeOrganization$ = combineLatest([this.activeRoute.paramMap, this.organizations$]).pipe(
       map(([params, orgs]) => orgs.find((org) => org.id === params.get("organizationId"))),
     );
-
-    this.canUseSM$ = this.activeOrganization$.pipe(
-      map((org) => org?.canAccessSecretsManager ?? false),
-    );
-
-    this.canUseSM$.pipe(takeUntil(this.destroy$)).subscribe((value) => {
-      this.canUseSM = value;
-    });
   }
 
   ngOnDestroy(): void {
@@ -212,7 +202,6 @@ export abstract class BaseEventsComponent implements OnDestroy {
       response.data.map(async (r) => {
         const userId = r.actingUserId == null ? r.userId : r.actingUserId;
         const options = new EventOptions();
-        options.disableLink = !this.canUseSM;
         options.linkableMemberIds = linkableMemberIds;
         options.getOrganizationName = (ev) => this.getOrganizationName(ev);
 
@@ -234,7 +223,6 @@ export abstract class BaseEventsComponent implements OnDestroy {
           type: r.type,
           installationId: r.installationId,
           systemUser: r.systemUser,
-          serviceAccountId: r.serviceAccountId,
         });
       }),
     );

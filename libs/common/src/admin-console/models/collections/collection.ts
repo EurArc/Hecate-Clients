@@ -30,6 +30,8 @@ export class Collection extends Domain {
   defaultUserCollectionEmail: string | undefined;
   /** True when an enabled PAM access rule gates the collection's items. Derived by the server. */
   hasEnabledAccessRule: boolean = false;
+  /** When the person's own right in this collection ends or gets smaller. `null` if it has no end. */
+  expirationDate: string | null = null;
 
   constructor(c: { id: CollectionId; name: EncString; organizationId: OrganizationId }) {
     super();
@@ -55,6 +57,7 @@ export class Collection extends Domain {
     collection.type = obj.type;
     collection.defaultUserCollectionEmail = obj.defaultUserCollectionEmail;
     collection.hasEnabledAccessRule = obj.hasEnabledAccessRule;
+    collection.expirationDate = obj.expirationDate ?? null;
 
     return collection;
   }
@@ -76,6 +79,7 @@ export class Collection extends Domain {
     collection.manage = view.manage;
     collection.type = view.type;
     collection.hasEnabledAccessRule = view.hasEnabledAccessRule;
+    collection.expirationDate = view.expirationDate;
 
     return collection;
   }

@@ -31,10 +31,8 @@ export const EVENT_GROUPS: { id: string; label: string; from: number; to: number
   { id: "members", label: "members", from: 1500, to: 1599 },
   { id: "organization", label: "organization", from: 1600, to: 1999 },
   { id: "domains", label: "claimedDomains", from: 2000, to: 2099 },
-  { id: "secrets", label: "secretsManager", from: 2100, to: 2399 },
   { id: "phishing", label: "hecateEventsPhishing", from: 2400, to: 2499 },
   { id: "sends", label: "send", from: 2500, to: 2599 },
-  { id: "controls", label: "hecatePrivilegedControls", from: 2600, to: 2699 },
   { id: "safety", label: "hecateEventsSafety", from: 9000, to: 9099 },
 ];
 

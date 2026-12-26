@@ -234,7 +234,6 @@ export class ChangePlanDialogComponent implements OnInit, OnDestroy {
   selectedInterval: number = 1;
   planIntervals = PlanInterval;
   passwordManagerPlans: PlanResponse[];
-  secretsManagerPlans: PlanResponse[];
   organization: Organization;
   sub: OrganizationSubscriptionResponse;
   dialogHeaderName: string;
@@ -397,7 +396,6 @@ export class ChangePlanDialogComponent implements OnInit, OnDestroy {
     if (!this.selfHosted) {
       this.plans = await this.apiService.getPlans();
       this.passwordManagerPlans = this.plans.data.filter((plan) => !!plan.PasswordManager);
-      this.secretsManagerPlans = this.plans.data.filter((plan) => !!plan.SecretsManager);
 
       if (
         this.productTier === ProductTierType.Enterprise ||
@@ -488,20 +486,6 @@ export class ChangePlanDialogComponent implements OnInit, OnDestroy {
 
   getPlanByType(productTier: ProductTierType) {
     return this.selectableProducts.find((product) => product.productTier === productTier);
-  }
-
-  isSecretsManagerTrial(): boolean {
-    // A schedule-derived discount (e.g. a deferred price-migration coupon) is not an SM trial,
-    // even when it applies to a subscription product.
-    if (this.sub?.customerDiscount?.isFromSchedule) {
-      return false;
-    }
-
-    return (
-      this.sub?.subscription?.items?.some((item) =>
-        this.sub?.customerDiscount?.appliesTo?.includes(item.productId),
-      ) ?? false
-    );
   }
 
   async planTypeChanged() {
@@ -703,26 +687,12 @@ export class ChangePlanDialogComponent implements OnInit, OnDestroy {
 
     if (
       this.currentPlan.productTier === ProductTierType.Free &&
-      this.selectedInterval === PlanInterval.Monthly &&
-      !this.organization.useSecretsManager
+      this.selectedInterval === PlanInterval.Monthly
     ) {
       const familyPlan = this.passwordManagerPlans.find(
         (plan) => plan.productTier == ProductTierType.Families,
       );
       result.push(familyPlan);
-    }
-
-    if (
-      this.organization.useSecretsManager &&
-      this.currentPlan.productTier === ProductTierType.Free
-    ) {
-      const familyPlanIndex = result.findIndex(
-        (plan) => plan.productTier === ProductTierType.Families,
-      );
-
-      if (familyPlanIndex !== -1) {
-        result.splice(familyPlanIndex, 1);
-      }
     }
 
     if (this.currentPlan.productTier !== ProductTierType.Free) {
@@ -747,20 +717,6 @@ export class ChangePlanDialogComponent implements OnInit, OnDestroy {
 
   get teamsStarterPlanIsAvailable() {
     return this.selectablePlans.some((plan) => plan.type === PlanType.TeamsStarter);
-  }
-
-  get additionalServiceAccount() {
-    if (!this.currentPlan || !this.currentPlan.SecretsManager) {
-      return 0;
-    }
-
-    const baseServiceAccount = this.currentPlan.SecretsManager?.baseServiceAccount || 0;
-    const usedServiceAccounts =
-      (this.sub?.smServiceAccounts || 0) - (this.sub?.smServiceAccountsGrace || 0);
-
-    const additionalServiceAccounts = baseServiceAccount - usedServiceAccounts;
-
-    return additionalServiceAccounts <= 0 ? Math.abs(additionalServiceAccounts) : 0;
   }
 
   changedProduct() {
@@ -879,9 +835,6 @@ export class ChangePlanDialogComponent implements OnInit, OnDestroy {
         this.billingFormGroup.controls.billingAddress.value.postalCode;
     }
 
-    // Secrets Manager
-    this.buildSecretsManagerRequest(request);
-
     if (this.upgradeRequiresPaymentMethod || this.showPayment || !this.paymentMethod) {
       const paymentMethod = await this.enterPaymentMethodComponent.tokenize();
       const billingAddress = getBillingAddressFromForm(
@@ -927,23 +880,6 @@ export class ChangePlanDialogComponent implements OnInit, OnDestroy {
     }
 
     return text;
-  }
-
-  private buildSecretsManagerRequest(request: OrganizationUpgradeRequest): void {
-    request.useSecretsManager = this.organization.useSecretsManager;
-    if (!this.organization.useSecretsManager) {
-      return;
-    }
-
-    if (
-      this.selectedPlan.SecretsManager.hasAdditionalSeatsOption &&
-      this.currentPlan.productTier === ProductTierType.Free
-    ) {
-      request.additionalSmSeats = this.organization.seats;
-    } else {
-      request.additionalSmSeats = this.sub?.smSeats;
-      request.additionalServiceAccounts = this.additionalServiceAccount;
-    }
   }
 
   private upgradeFlowPrefillForm() {

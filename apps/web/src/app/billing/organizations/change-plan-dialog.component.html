@@ -143,10 +143,7 @@
                   >{{
                     "costPerMember"
                       | i18n
-                        : (((this.sub.useSecretsManager
-                            ? selectableProduct.SecretsManager.seatPrice
-                            : 0) +
-                            selectableProduct.PasswordManager.seatPrice) /
+                        : (selectableProduct.PasswordManager.seatPrice /
                             (selectableProduct.isAnnual ? 12 : 1)
                             | currency: "$")
                   }}
@@ -165,12 +162,6 @@
               else nonEnterprisePlans
             "
           >
-            <p
-              class="tw-text-xs tw-px-2 tw-font-medium tw-mb-1"
-              *ngIf="organization.useSecretsManager"
-            >
-              {{ "bitwardenPasswordManager" | i18n }}
-            </p>
             <p class="tw-text-xs tw-px-2 tw-mb-1">{{ "enterprisePlanUpgradeMessage" | i18n }}</p>
 
             <ul class="bwi-ul tw-text-xs">
@@ -191,31 +182,6 @@
                 {{ "customRoles" | i18n }}
               </li>
             </ul>
-
-            <p
-              class="tw-text-xs tw-px-2 tw-font-medium tw-mb-1"
-              *ngIf="organization.useSecretsManager"
-            >
-              {{ "bitwardenSecretsManager" | i18n }}
-            </p>
-            <ul class="bwi-ul tw-text-xs" *ngIf="organization.useSecretsManager">
-              <li>
-                <i class="bwi bwi-check tw-text-success bwi-li" aria-hidden="true"></i>
-                {{ "unlimitedSecretsStorage" | i18n }}
-              </li>
-              <li>
-                <i class="bwi bwi-check tw-text-success bwi-li" aria-hidden="true"></i>
-                {{ "unlimitedUsers" | i18n }}
-              </li>
-              <li>
-                <i class="bwi bwi-check tw-text-success bwi-li" aria-hidden="true"></i>
-                {{ "unlimitedProjects" | i18n }}
-              </li>
-              <li>
-                <i class="bwi bwi-check tw-text-success bwi-li" aria-hidden="true"></i>
-                {{ "UpTo50MachineAccounts" | i18n }}
-              </li>
-            </ul>
           </ng-container>
           <ng-template #nonEnterprisePlans>
             <ng-container
@@ -231,12 +197,6 @@
               </ul>
             </ng-container>
             <ng-template #fullFeatureList>
-              <p
-                class="tw-text-xs tw-px-2 tw-font-medium tw-mb-1"
-                *ngIf="organization.useSecretsManager"
-              >
-                {{ "bitwardenPasswordManager" | i18n }}
-              </p>
               <p
                 *ngIf="selectableProduct.productTier === productTypes.Teams"
                 class="tw-text-xs tw-px-2 tw-mb-1"
@@ -283,54 +243,11 @@
                   {{ "directoryIntegration" | i18n }}
                 </li>
               </ul>
-              <p
-                class="tw-text-xs tw-px-2 tw-font-medium tw-mb-1"
-                *ngIf="
-                  organization.useSecretsManager &&
-                  selectableProduct.productTier !== productTypes.Families
-                "
-              >
-                {{ "bitwardenSecretsManager" | i18n }}
-              </p>
-              <ul
-                class="bwi-ul tw-text-xs"
-                *ngIf="
-                  organization.useSecretsManager &&
-                  selectableProduct.productTier == productTypes.Teams
-                "
-              >
-                <li>
-                  <i class="bwi bwi-check tw-text-success bwi-li" aria-hidden="true"></i>
-                  {{ "unlimitedSecretsStorage" | i18n }}
-                </li>
-                <li>
-                  <i class="bwi bwi-check tw-text-success bwi-li" aria-hidden="true"></i>
-                  {{ "unlimitedProjects" | i18n }}
-                </li>
-                <li>
-                  <i class="bwi bwi-check tw-text-success bwi-li" aria-hidden="true"></i>
-                  {{ "UpTo20MachineAccounts" | i18n }}
-                </li>
-              </ul>
             </ng-template>
           </ng-template>
         </bit-card>
       </div>
       <br />
-      <bit-callout
-        *ngIf="organization.useSecretsManager && !isSecretsManagerTrial()"
-        type="info"
-        title="SECRETS MANAGER SUBSCRIPTION"
-      >
-        {{ "secretsManagerSubscriptionInfo" | i18n }}
-      </bit-callout>
-      <bit-callout
-        *ngIf="organization.useSecretsManager && isSecretsManagerTrial()"
-        type="info"
-        title="PASSWORD MANAGER SUBSCRIPTION"
-      >
-        {{ "secretsManagerComplimentaryPasswordManager" | i18n }}
-      </bit-callout>
       <br />
     </ng-container>
     <!-- Payment info -->

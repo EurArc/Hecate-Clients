@@ -130,26 +130,6 @@
                 }
 
                 <bit-menu #headerMenu>
-                  @if (canUseSecretsManager()) {
-                    <button
-                      type="button"
-                      bitMenuItem
-                      (click)="isProcessing ? null : bulkEnableSM(organization)"
-                    >
-                      {{ "activateSecretsManager" | i18n }}
-                    </button>
-                    <bit-menu-divider></bit-menu-divider>
-                  }
-                  @if (canUsePrivilegedControls()) {
-                    <button
-                      type="button"
-                      bitMenuItem
-                      (click)="isProcessing ? null : bulkActivatePrivilegedControls(organization)"
-                    >
-                      {{ "activatePrivilegedControls" | i18n }}
-                    </button>
-                    <bit-menu-divider />
-                  }
                   @if (bulkActions) {
                     @if (bulkActions.showBulkSendInvite) {
                       <button
@@ -384,11 +364,11 @@
                   (click)="edit(u, organization, memberTab.Details)"
                   class="tw-cursor-pointer tw-text-sm tw-text-muted"
                 >
-                  {{ u.type | userType }}
+                  {{ u.roleName ?? (u.type | userType) }}
                 </td>
               } @else {
                 <td bitCell class="tw-text-sm tw-text-muted">
-                  {{ u.type | userType }}
+                  {{ u.roleName ?? (u.type | userType) }}
                 </td>
               }
 
@@ -494,6 +474,17 @@
                         {{ "eventLogs" | i18n }}
                       </button>
                     }
+                  }
+
+                  @if (canOnlyAssignRole(u, organization)) {
+                    <button
+                      type="button"
+                      bitMenuItem
+                      (click)="isProcessing ? null : changeRole(u, organization)"
+                    >
+                      <bit-icon name="bwi-user" slot="start" />
+                      {{ "hecateChangeRole" | i18n }}
+                    </button>
                   }
 
                   <!-- Account recovery is available to all users with appropriate permissions -->

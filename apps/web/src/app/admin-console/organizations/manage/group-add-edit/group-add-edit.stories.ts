@@ -76,7 +76,7 @@ const mockCollections: CollectionAdminView[] = [
       organizationId: ORG_ID,
       name: "Engineering",
     }),
-    { groups: [], users: [], manage: true },
+    { groups: [], users: [], manage: true, expirationDate: null },
   ),
   Object.assign(
     new CollectionAdminView({
@@ -84,7 +84,7 @@ const mockCollections: CollectionAdminView[] = [
       organizationId: ORG_ID,
       name: "Design",
     }),
-    { groups: [], users: [], manage: true },
+    { groups: [], users: [], manage: true, expirationDate: null },
   ),
 ];
 
@@ -113,7 +113,9 @@ const mockGroupDetails = new GroupDetailsView({
   id: GROUP_ID,
   organizationId: ORG_ID,
   name: "Engineering Team",
-  collections: [{ id: "col-1", readOnly: false, hidePasswords: false, manage: true }],
+  collections: [
+    { id: "col-1", readOnly: false, hidePasswords: false, manage: true, expirationDate: null },
+  ],
 });
 
 const mockGroupDetailsWithExternalId = new GroupDetailsView({
@@ -121,7 +123,9 @@ const mockGroupDetailsWithExternalId = new GroupDetailsView({
   organizationId: ORG_ID,
   name: "Engineering Team",
   externalId: "1308a41a-5c5b-46d3-9573-abad9b0608dc",
-  collections: [{ id: "col-1", readOnly: false, hidePasswords: false, manage: true }],
+  collections: [
+    { id: "col-1", readOnly: false, hidePasswords: false, manage: true, expirationDate: null },
+  ],
 });
 
 const mockDialogRef = { close: () => {} };

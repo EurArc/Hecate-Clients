@@ -14,6 +14,7 @@ export function canAccessSettingsTab(org: Organization): boolean {
   return (
     org.isOwner ||
     org.canManagePolicies ||
+    org.canEditRoles ||
     org.canManageSso ||
     org.canManageScim ||
     org.canAccessImport ||
@@ -23,21 +24,11 @@ export function canAccessSettingsTab(org: Organization): boolean {
 }
 
 export function canAccessMembersTab(org: Organization): boolean {
-  return org.canManageUsers || org.canManageUsersPassword;
+  return org.canManageUsers || org.canManageUsersPassword || org.canAssignRoles;
 }
 
 export function canAccessGroupsTab(org: Organization): boolean {
   return org.canManageGroups;
-}
-
-/** The PAM access-rules tab, which a Custom member can reach on `ManageAccessRules` alone. */
-export function canAccessAccessRulesTab(org: Organization): boolean {
-  return org.canManageAccessRules;
-}
-
-/** The PAM rotation tab, which a Custom member can reach on `ManageRotation` alone. */
-export function canAccessRotationTab(org: Organization): boolean {
-  return org.canManageRotation;
 }
 
 export function canAccessReportingTab(org: Organization): boolean {
@@ -71,9 +62,7 @@ export function canAccessOrgAdmin(org: Organization): boolean {
     canAccessReportingTab(org) ||
     canAccessBillingTab(org) ||
     canAccessSettingsTab(org) ||
-    canAccessVaultTab(org) ||
-    canAccessAccessRulesTab(org) ||
-    canAccessRotationTab(org)
+    canAccessVaultTab(org)
   );
 }
 

@@ -101,7 +101,7 @@ describe("UserLayoutComponent", () => {
 
   const canArchive$ = new BehaviorSubject<boolean>(true);
   const archivedCiphers$ = new BehaviorSubject<unknown[]>([]);
-  const organizations$ = new BehaviorSubject<{ usePam: boolean }[]>([]);
+  const organizations$ = new BehaviorSubject<unknown[]>([]);
 
   const configService = mock<ConfigService>();
   const vaultNavService = mock<VaultNavService>();
@@ -262,33 +262,6 @@ describe("UserLayoutComponent", () => {
     expect(text).toEqual(
       expect.arrayContaining(["manage", "myFolders", "archiveNoun", "trash", "settings"]),
     );
-  });
-
-  it("renders Access requests first in Manage, directly above My folders", () => {
-    organizations$.next([{ usePam: true }]);
-    fixture.detectChanges();
-
-    const text = navText();
-    const manage = text.indexOf("manage");
-
-    expect(text.slice(manage, manage + 3)).toEqual([
-      "manage",
-      "pamAccessRequestsTitle",
-      "myFolders",
-    ]);
-  });
-
-  it("renders Access requests below Tools", () => {
-    organizations$.next([{ usePam: true }]);
-    fixture.detectChanges();
-
-    const text = navText();
-
-    expect(text.indexOf("pamAccessRequestsTitle")).toBeGreaterThan(text.indexOf("tools"));
-  });
-
-  it("omits Access requests entirely without a PAM organization", () => {
-    expect(navText()).not.toContain("pamAccessRequestsTitle");
   });
 
   it("renders Export as the last Settings child", () => {

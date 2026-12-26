@@ -22,6 +22,9 @@ import { injectOrganizationId } from "../shared/route-organization";
 import { EventIntegrationResponse, IntegrationKind, readDestination } from "./event-integration";
 import { EventIntegrationDialogComponent } from "./event-integration-dialog.component";
 
+/** The name of the feature in {@link Organization.enterpriseFeatures}. */
+const EVENT_FORWARDING = "eventForwarding";
+
 @Component({
   selector: "hecate-event-integrations",
   templateUrl: "event-integrations.component.html",
@@ -77,7 +80,9 @@ export class EventIntegrationsComponent implements OnInit {
         getById(this.organizationId()),
       ),
     );
-    this.canManageEvents.set(organization?.isAdmin ?? false);
+    this.canManageEvents.set(
+      (organization?.isAdmin && organization.hasEnterpriseFeature(EVENT_FORWARDING)) ?? false,
+    );
     this.canManageScim.set(organization?.canManageScim ?? false);
     this.canManageSso.set(organization?.canManageSso ?? false);
     await this.load();

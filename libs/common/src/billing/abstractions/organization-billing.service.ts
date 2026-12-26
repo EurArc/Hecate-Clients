@@ -13,12 +13,6 @@ export type OrganizationInformation = {
 export type PlanInformation = {
   type: PlanType;
   passwordManagerSeats?: number;
-  subscribeToSecretsManager?: boolean;
-  isFromSecretsManagerTrial?: boolean;
-  secretsManagerSeats?: number;
-  secretsManagerServiceAccounts?: number;
-  subscribeToPrivilegedControls?: boolean;
-  pamSeats?: number;
   storage?: number;
 };
 

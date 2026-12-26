@@ -281,6 +281,8 @@ export class GroupAddEditService {
             listName: c.name,
             readonly: !c.canEditGroupAccess(organization),
             readonlyPermission: accessSelection ? convertToPermission(accessSelection) : undefined,
+            readonlyExpirationDate: accessSelection?.expirationDate,
+            latestExpirationDate: c.latestExpirationFor(organization),
           };
         })
         // Remove any collection views that are not already assigned and that we don't have permissions to assign access to

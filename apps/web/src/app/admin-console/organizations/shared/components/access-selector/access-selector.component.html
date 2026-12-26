@@ -64,6 +64,7 @@
               {{ "permission" | i18n }}
             </div>
           </th>
+          <th bitCell id="expirationColHeading">{{ "hecateAccessEnd" | i18n }}</th>
         }
         @if (showMemberRoles()) {
           <th bitCell id="roleColHeading">{{ "role" | i18n }}</th>
@@ -136,6 +137,41 @@
                     {{ readonlyPermissionLabel(item.readonlyPermission) }}
                   </div>
                 }
+              }
+            </td>
+            <td bitCell>
+              @if (canEditItemPermission(item)) {
+                <input
+                  type="datetime-local"
+                  class="tw-w-full tw-rounded-lg tw-border tw-border-solid tw-border-secondary-500 tw-bg-background tw-px-2 tw-py-1 tw-text-main focus-visible:tw-outline-none focus-visible:tw-ring-2 focus-visible:tw-ring-primary-600"
+                  [class.!tw-border-danger-600]="expirationInvalid(i)"
+                  [id]="'expiration' + i"
+                  [value]="localExpiration(i)"
+                  [max]="localLimit(item)"
+                  [attr.aria-label]="item.labelName + ' ' + ('hecateAccessEnd' | i18n)"
+                  [attr.aria-invalid]="expirationInvalid(i)"
+                  [attr.aria-describedby]="expirationInvalid(i) ? 'expirationError' + i : null"
+                  (change)="setExpiration(i, $any($event.target).value)"
+                />
+                @if (expirationInvalid(i)) {
+                  <div [id]="'expirationError' + i" class="tw-mt-1 tw-text-xs tw-text-danger">
+                    @if (item.latestExpirationDate) {
+                      {{
+                        "hecateAccessEndLimit" | i18n: (item.latestExpirationDate | date: "short")
+                      }}
+                    } @else {
+                      {{ "hecateAccessEndPast" | i18n }}
+                    }
+                  </div>
+                }
+              } @else if (item.readonly || disabled()) {
+                <span class="tw-text-muted">
+                  {{
+                    item.readonlyExpirationDate
+                      ? (item.readonlyExpirationDate | date: "short")
+                      : ("hecateAccessNoEnd" | i18n)
+                  }}
+                </span>
               }
             </td>
           }

@@ -56,7 +56,6 @@ const EVENT_SYSTEM_USER_TO_TRANSLATION: Record<EventSystemUser, string> = {
   [EventSystemUser.DomainVerification]: "domainVerification",
   [EventSystemUser.PublicApi]: "publicApi",
   [EventSystemUser.BitwardenPortal]: "system",
-  [EventSystemUser.Pam]: "privilegedControls",
   [EventSystemUser.ScheduledJob]: "system",
 };
 
@@ -214,11 +213,6 @@ export class EventsComponent extends BaseEventsComponent implements OnInit, OnDe
       };
     }
 
-    // PAM sets UserId to the requester, so the lookup below would name them as the decider.
-    if (r.systemUser === EventSystemUser.Pam) {
-      return this.getSystemUserName(r.systemUser);
-    }
-
     if (userId != null) {
       if (this.orgUsersUserIdMap.has(userId)) {
         return this.orgUsersUserIdMap.get(userId);
@@ -233,12 +227,6 @@ export class EventsComponent extends BaseEventsComponent implements OnInit, OnDe
 
     if (r.systemUser != null) {
       return this.getSystemUserName(r.systemUser);
-    }
-
-    if (r.serviceAccountId) {
-      return {
-        name: this.i18nService.t("machineAccount") + " " + this.getShortId(r.serviceAccountId),
-      };
     }
 
     return null;

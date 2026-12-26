@@ -51,15 +51,17 @@ const mockGroups: GroupDetailsView[] = [
     id: "group-1",
     organizationId: ORG_ID,
     name: "Engineering Team",
-    collections: [{ id: "col-1", readOnly: false, hidePasswords: false, manage: true }],
+    collections: [
+      { id: "col-1", readOnly: false, hidePasswords: false, manage: true, expirationDate: null },
+    ],
   }),
   new GroupDetailsView({
     id: "group-2",
     organizationId: ORG_ID,
     name: "Design Team",
     collections: [
-      { id: "col-1", readOnly: true, hidePasswords: false, manage: false },
-      { id: "col-2", readOnly: false, hidePasswords: false, manage: true },
+      { id: "col-1", readOnly: true, hidePasswords: false, manage: false, expirationDate: null },
+      { id: "col-2", readOnly: false, hidePasswords: false, manage: true, expirationDate: null },
     ],
   }),
 ];

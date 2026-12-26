@@ -35,9 +35,6 @@ export type OrganizationUserArgs = {
   organizationUserStatusType: OrganizationUserStatusType;
   /** The permissions of a Custom member. */
   permissions?: OrganizationUserPermissions;
-  accessSecretsManager?: boolean;
-  /** The member's PAM license. Unset follows the organization's `usePam`. */
-  accessPam?: boolean;
   /** `SingleUserScene`'s `decryptedKeyB64`, to enroll the member in account recovery. */
   userKeyB64?: string;
 };

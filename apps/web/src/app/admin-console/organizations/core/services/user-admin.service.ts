@@ -59,7 +59,6 @@ export class UserAdminService {
       type: user.type,
       collections: user.collections,
       groups: user.groups,
-      accessSecretsManager: user.accessSecretsManager,
     });
 
     await this.organizationUserApiService.postOrganizationUserInvite(user.organizationId, request);

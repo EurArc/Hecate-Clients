@@ -13,8 +13,10 @@ export class PermissionsApi extends BaseResponse {
   manageUsers = false;
   manageResetPassword = false;
   manageScim = false;
-  manageAccessRules = false;
-  manageRotation = false;
+  /** Give members administrative roles. Owners always may. */
+  assignRoles = false;
+  /** Create, change and delete named roles. Owners always may. */
+  editRoles = false;
 
   constructor(data: any = null) {
     super(data);
@@ -35,7 +37,8 @@ export class PermissionsApi extends BaseResponse {
     this.manageUsers = this.getResponseProperty("ManageUsers");
     this.manageResetPassword = this.getResponseProperty("ManageResetPassword");
     this.manageScim = this.getResponseProperty("ManageScim");
-    this.manageAccessRules = this.getResponseProperty("ManageAccessRules");
-    this.manageRotation = this.getResponseProperty("ManageRotation");
+    // Missing on servers that do not know them
+    this.assignRoles = this.getResponseProperty("AssignRoles") ?? false;
+    this.editRoles = this.getResponseProperty("EditRoles") ?? false;
   }
 }

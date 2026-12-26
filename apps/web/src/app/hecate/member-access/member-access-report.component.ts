@@ -96,6 +96,7 @@ export class MemberAccessReportComponent implements OnInit {
         [t("hecateGroup")]: access.groupName ?? t("memberAccessReportNoGroup"),
         [t("collection")]: access.collectionName ?? t("memberAccessReportNoCollection"),
         [t("permission")]: access.collectionId ? t(permissionKey(access)) : "",
+        [t("hecateAccessEnd")]: access.expirationDate ?? "",
         [t("items")]: access.cipherIds.length,
       })),
     );

@@ -18,7 +18,6 @@ export type PlanType = (typeof PlanType)[keyof typeof PlanType];
  * util/Seeder/Options. Unset leaves the plan's value.
  */
 export type OrganizationOverrides = {
-  usePam?: boolean;
   useEvents?: boolean;
   useGroups?: boolean;
   useCustomPermissions?: boolean;

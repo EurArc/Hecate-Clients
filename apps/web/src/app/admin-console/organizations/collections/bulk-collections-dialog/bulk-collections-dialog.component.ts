@@ -12,6 +12,7 @@ import {
   CollectionAdminView,
   CollectionView,
 } from "@bitwarden/common/admin-console/models/collections";
+import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
@@ -101,23 +102,21 @@ export class BulkCollectionsDialogComponent {
     map(() => false),
     startWith(true),
   );
-  protected readonly accessItems$ = this.formData$.pipe(
-    map((formData) => {
-      if (formData == null) {
-        return [];
-      }
-      const [, groups, users] = formData;
-      return [...groups.map(mapGroupToAccessItemView), ...users.data.map(mapUserToAccessItemView)];
+  protected readonly accessItems$ = combineLatest([this.formData$, this.organization$]).pipe(
+    map(([[collections, groups, users], organization]) => {
+      const latestExpirationDate =
+        organization == null ? null : earliestLimit(this.selected(collections), organization);
+      return [
+        ...groups.map(mapGroupToAccessItemView),
+        ...users.data.map(mapUserToAccessItemView),
+      ].map((item) => ({ ...item, latestExpirationDate }));
     }),
   );
 
   constructor() {
     this.formData$
       .pipe(
-        map(([collections]) => {
-          const selectedIds = new Set(this.params.collections.map((c) => c.id));
-          return collections.filter((c) => selectedIds.has(c.id));
-        }),
+        map(([collections]) => this.selected(collections)),
         takeUntilDestroyed(),
       )
       .subscribe((selectedCollections) => {
@@ -125,7 +124,15 @@ export class BulkCollectionsDialogComponent {
       });
   }
 
+  private selected(collections: CollectionAdminView[]): CollectionAdminView[] {
+    const selectedIds = new Set(this.params.collections.map((c) => c.id));
+    return collections.filter((c) => selectedIds.has(c.id));
+  }
+
   readonly submit = async () => {
+    if (this.formGroup.invalid) {
+      return;
+    }
     const organization = await firstValueFrom(this.organization$);
     if (organization == null) {
       return;
@@ -180,17 +187,30 @@ function sharedAccess(collections: CollectionAdminView[]): AccessItemValue[] {
   return rest.every((access) => accessEquals(first, access)) ? first : [];
 }
 
+/** The end that is possible in all of these collections. */
+function earliestLimit(
+  collections: CollectionAdminView[],
+  organization: Organization,
+): string | null {
+  const limits = collections
+    .map((c) => c.latestExpirationFor(organization))
+    .filter((limit) => limit != null);
+  return limits.sort((a, b) => Date.parse(a) - Date.parse(b))[0] ?? null;
+}
+
 function mapToAccessSelections(collection: CollectionAdminView): AccessItemValue[] {
   return [
     ...collection.groups.map<AccessItemValue>((selection) => ({
       id: selection.id,
       type: AccessItemType.Group,
       permission: convertToPermission(selection),
+      expirationDate: selection.expirationDate,
     })),
     ...collection.users.map<AccessItemValue>((selection) => ({
       id: selection.id,
       type: AccessItemType.Member,
       permission: convertToPermission(selection),
+      expirationDate: selection.expirationDate,
     })),
   ];
 }
@@ -200,7 +220,8 @@ function accessEquals(a: AccessItemValue[], b: AccessItemValue[]): boolean {
     return false;
   }
 
-  const key = (value: AccessItemValue) => `${value.type}:${value.id}:${value.permission}`;
+  const key = (value: AccessItemValue) =>
+    `${value.type}:${value.id}:${value.permission}:${value.expirationDate ?? ""}`;
   const bKeys = new Set(b.map(key));
   return a.every((value) => bKeys.has(key(value)));
 }

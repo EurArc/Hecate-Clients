@@ -67,17 +67,6 @@ Central to our master password management flows is the base [InputPasswordCompon
     </tr>
     <tr>
       <td>
-        <strong>Trial Initiation</strong> <small>(🌐 web only)</small>
-      </td>
-      <td><code>/trial-initiation</code> or<br> <code>/secrets-manager-trial-initiation</code></td>
-      <td>
-        <code>CompleteTrialInitiationComponent</code>
-        <br>
-        <small>- embeds <code>InputPasswordComponent</code></small>
-      </td>
-    </tr>
-    <tr>
-      <td>
         <br>
         <strong>Upon Authentication</strong> (an existing authed user)
         <br><br>

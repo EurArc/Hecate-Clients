@@ -66,6 +66,7 @@ describe("Collection", () => {
       type: CollectionTypes.DefaultUserCollection,
       defaultUserCollectionEmail: "defaultCollectionEmail",
       hasEnabledAccessRule: false,
+      expirationDate: null,
     });
   });
 
@@ -99,6 +100,7 @@ describe("Collection", () => {
       defaultUserCollectionEmail: "defaultCollectionEmail",
       decryptionFailure: false,
       hasEnabledAccessRule: false,
+      expirationDate: null,
     });
   });
 

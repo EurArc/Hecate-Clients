@@ -204,24 +204,10 @@ export class OrganizationBillingService implements OrganizationBillingServiceAbs
     request.planType = information.type;
 
     if (this.prohibitsAdditionalSeats(request.planType)) {
-      request.useSecretsManager = information.subscribeToSecretsManager;
-      request.isFromSecretsManagerTrial = information.isFromSecretsManagerTrial;
       return;
     }
 
     request.additionalSeats = information.passwordManagerSeats;
-
-    if (information.subscribeToSecretsManager) {
-      request.useSecretsManager = true;
-      request.isFromSecretsManagerTrial = information.isFromSecretsManagerTrial;
-      request.additionalSmSeats = information.secretsManagerSeats;
-      request.additionalServiceAccounts = information.secretsManagerServiceAccounts;
-    }
-
-    if (information.subscribeToPrivilegedControls) {
-      request.usePrivilegedControls = true;
-      request.pamSeats = information.pamSeats;
-    }
 
     if (information.storage) {
       request.additionalStorageGb = information.storage;

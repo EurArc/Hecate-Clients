@@ -214,13 +214,16 @@ export class CollectionDialogComponent implements OnInit {
     this.groups$,
     this.users$,
     this.collection$,
+    this.organization$,
   ]).pipe(
-    map(([groups, users, collection]) =>
-      ([] as AccessItemView[]).concat(
-        groups.map((group) => mapGroupToAccessItemView(group, collection)),
-        users.data.map((user) => mapUserToAccessItemView(user, collection)),
-      ),
-    ),
+    map(([groups, users, collection, organization]) => {
+      const latestEnd =
+        collection && organization ? collection.latestExpirationFor(organization) : null;
+      return ([] as AccessItemView[]).concat(
+        groups.map((group) => mapGroupToAccessItemView(group, collection, latestEnd)),
+        users.data.map((user) => mapUserToAccessItemView(user, collection, latestEnd)),
+      );
+    }),
     shareReplay({ refCount: true, bufferSize: 1 }),
   );
 
@@ -462,7 +465,7 @@ export class CollectionDialogComponent implements OnInit {
     }
 
     if (this.formGroup.invalid) {
-      const accessTabError = this.formGroup.controls.access.hasError("managePermissionRequired");
+      const accessTabError = this.formGroup.controls.access.invalid;
 
       if (this.tabIndex() === CollectionDialogTabType.Access && !accessTabError) {
         this.toastService.showToast({
@@ -622,21 +625,25 @@ function mapToAccessSelections(
       id: selection.id,
       type: AccessItemType.Group,
       permission: convertToPermission(selection),
+      expirationDate: selection.expirationDate,
     })),
     collectionDetails.users.map<AccessItemValue>((selection) => ({
       id: selection.id,
       type: AccessItemType.Member,
       permission: convertToPermission(selection),
+      expirationDate: selection.expirationDate,
     })),
   );
 }
 
 /**
- * Validator to ensure that at least one access item has Manage permission
+ * Validator to ensure that at least one access item has Manage permission, and has it for good
  */
 function validateCanManagePermission(control: AbstractControl) {
   const access = control.value as AccessItemValue[];
-  const hasManagePermission = access.some((a) => a.permission === CollectionPermission.Manage);
+  const hasManagePermission = access.some(
+    (a) => a.permission === CollectionPermission.Manage && a.expirationDate == null,
+  );
 
   return hasManagePermission ? null : { managePermissionRequired: true };
 }
@@ -650,6 +657,7 @@ function validateCanManagePermission(control: AbstractControl) {
 function mapGroupToAccessItemView(
   group: GroupView,
   collection: CollectionAdminView | undefined,
+  latestExpirationDate: string | null,
 ): AccessItemView {
   return {
     id: group.id,
@@ -661,6 +669,8 @@ function mapGroupToAccessItemView(
       collection != null
         ? convertToPermission(collection.groups.find((g) => g.id === group.id))
         : undefined,
+    readonlyExpirationDate: collection?.groups.find((g) => g.id === group.id)?.expirationDate,
+    latestExpirationDate,
   };
 }
 
@@ -673,6 +683,7 @@ function mapGroupToAccessItemView(
 function mapUserToAccessItemView(
   user: OrganizationUserUserMiniResponse,
   collection: CollectionAdminView | undefined,
+  latestExpirationDate: string | null,
 ): AccessItemView {
   return {
     id: user.id,
@@ -687,6 +698,8 @@ function mapUserToAccessItemView(
       collection != null
         ? convertToPermission(collection.users.find((u) => u.id === user.id))
         : undefined,
+    readonlyExpirationDate: collection?.users.find((u) => u.id === user.id)?.expirationDate,
+    latestExpirationDate,
   };
 }
 

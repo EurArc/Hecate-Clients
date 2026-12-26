@@ -65,7 +65,6 @@ module.exports = {
     "<rootDir>/libs/user-crypto-management/jest.config.js",
     "<rootDir>/libs/scheduling/jest.config.js",
     "<rootDir>/libs/organization-invite-link/jest.config.js",
-    "<rootDir>/libs/pam/jest.config.js",
     "<rootDir>/libs/storybook/jest.config.js",
     "<rootDir>/libs/legacy-crypto/jest.config.js",
     "<rootDir>/libs/managed-settings/jest.config.js",

@@ -7,13 +7,6 @@ import { OrganizationUserView } from "../../core/views/organization-user.view";
 /** A Status filter value: a member status, or a revocation reason nested under Revoked. */
 export type StatusOption = OrganizationUserStatusType | `revoked-${RevocationReasonType}`;
 
-/** A Products filter value. Const object + type, as enums fail `@bitwarden/platform/no-enums`. */
-export const MemberProductFilter = Object.freeze({
-  SecretsManager: "sm",
-  PrivilegedControls: "pam",
-} as const);
-export type MemberProductFilter = (typeof MemberProductFilter)[keyof typeof MemberProductFilter];
-
 /** An Account recovery option in the Policies filter. */
 export const AccountRecoveryFilter = Object.freeze({
   Enrolled: "enrolled",
@@ -38,7 +31,6 @@ export type MemberFilters = {
   role?: OrganizationUserType[];
   /** Group IDs, or collection IDs when the organization doesn't use groups. */
   access?: string[];
-  product?: MemberProductFilter[];
   policies?: PolicyOption[];
 };
 
@@ -129,18 +121,6 @@ export function matchesAccess(
   }
   const memberIds = useGroups ? member.groups : member.collections.map((c) => c.id);
   return memberIds.some((id) => ids.includes(id));
-}
-
-/** Whether a member has access to any of the checked products. */
-export function matchesProduct(
-  member: OrganizationUserView,
-  product?: MemberProductFilter[],
-): boolean {
-  return (
-    !product?.length ||
-    (product.includes(MemberProductFilter.SecretsManager) && member.accessSecretsManager) ||
-    (product.includes(MemberProductFilter.PrivilegedControls) && member.accessPam)
-  );
 }
 
 /**

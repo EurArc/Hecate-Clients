@@ -47,7 +47,6 @@ export class MemberExportService {
         this.i18nService.t("role"),
         this.i18nService.t("twoStepLogin"),
         this.i18nService.t("accountRecovery"),
-        this.i18nService.t("secretsManager"),
         this.i18nService.t("groups"),
       ];
 

@@ -62,6 +62,7 @@ import {
 } from "@bitwarden/sdk-internal";
 import { ProviderUser } from "@bitwarden/web-vault/app/admin-console/common/people-table-data-source";
 
+import { holdsAll } from "../../../../../hecate/roles/roles";
 import { OrganizationUserView } from "../../../core/views/organization-user.view";
 import { UserConfirmComponent } from "../../../manage/user-confirm.component";
 import { MemberDialogManagerService } from "../member-dialog-manager/member-dialog-manager.service";
@@ -221,52 +222,6 @@ export class MemberActionsService {
         userIds.map((id) => asUuid<OrganizationUserId>(id)),
       ),
     ).pipe(
-      map((rows) => partitionResults(rows.map(toBulkResult))),
-      tap((result) => {
-        if (result.successful.length > 0) {
-          this.organizationMetadataService.refreshMetadataCache();
-        }
-      }),
-      catchError((error: unknown) => of(this.failAll(userIds, error))),
-      this.trackProcessing(),
-    );
-  }
-
-  /**
-   * Gives the members access to Secrets Manager in one request. The server reports each member's
-   * outcome, so a member who already has access fails on its own row. A request rejected as a
-   * whole, such as one that runs out of Secrets Manager seats, fails every member.
-   */
-  bulkEnableSecretsManager(
-    organization: Organization,
-    userIds: string[],
-  ): Observable<BulkActionResult> {
-    return this.bulkEnableProduct(userIds, (client) =>
-      client.bulk_enable_secrets_manager(
-        asUuid<SdkOrganizationId>(organization.id),
-        userIds.map((id) => asUuid<OrganizationUserId>(id)),
-      ),
-    );
-  }
-
-  /** Gives the members access to Privileged Controls, as {@link bulkEnableSecretsManager} does. */
-  bulkEnablePam(organization: Organization, userIds: string[]): Observable<BulkActionResult> {
-    return this.bulkEnableProduct(userIds, (client) =>
-      client.bulk_enable_pam(
-        asUuid<SdkOrganizationId>(organization.id),
-        userIds.map((id) => asUuid<OrganizationUserId>(id)),
-      ),
-    );
-  }
-
-  /** Refreshes the metadata after any success, since adding members to a product can use seats. */
-  private bulkEnableProduct(
-    userIds: string[],
-    operation: (
-      client: OrganizationUsersManagementClient,
-    ) => Promise<SdkOrganizationUserBulkResponse[]>,
-  ): Observable<BulkActionResult> {
-    return this.withMembersManagementClient$(operation).pipe(
       map((rows) => partitionResults(rows.map(toBulkResult))),
       tap((result) => {
         if (result.successful.length > 0) {
@@ -666,6 +621,9 @@ export class MemberActionsService {
           orgUser.type !== OrganizationUserType.Admin;
         break;
     }
+    // Recovering an account would give the user everything that member may do.
+    callingUserHasPermission &&=
+      orgUser.type !== OrganizationUserType.Custom || holdsAll(organization, orgUser.permissions);
 
     const statusAllowed =
       orgUser.status === OrganizationUserStatusType.Confirmed ||

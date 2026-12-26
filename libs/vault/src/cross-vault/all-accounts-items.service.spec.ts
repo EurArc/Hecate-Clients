@@ -142,7 +142,7 @@ describe("AllAccountsItemsService", () => {
   });
 
   it("names the folder an item is in", async () => {
-    vaults[work].next([item("b", { folderId: "f" as CipherListView["folderId"] })]);
+    vaults[work].next([item("b", { folderId: "f" as unknown as CipherListView["folderId"] })]);
     vaults[home].next([]);
     folderService.folderViews$.mockImplementation((id) =>
       of(id === work ? [Object.assign(new FolderView(), { id: "f", name: "Servers" })] : []),

@@ -22738,9 +22738,6 @@
   "hecateEventsPhishing": {
     "message": "Schutz vor Phishing"
   },
-  "hecatePrivilegedControls": {
-    "message": "Zugriff auf Zeit"
-  },
   "hecateTokenType": {
     "message": "Art des Tokens"
   },
@@ -22777,342 +22774,17 @@
       }
     }
   },
-  "hecateAccessSaved": {
-    "message": "Zugriff gespeichert"
-  },
-  "hecateMayEdit": {
-    "message": "Darf bearbeiten"
-  },
-  "hecateRemoveName": {
-    "message": "$NAME$ entfernen",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "name"
-      }
-    }
-  },
-  "hecateNobodyHasAccess": {
-    "message": "Bisher hat niemand Zugriff bekommen."
-  },
-  "hecateNoProject": {
-    "message": "Kein Projekt"
-  },
-  "hecateProjectHint": {
-    "message": "Alle mit Zugriff auf das Projekt sehen das Geheimnis."
-  },
-  "hecateRestoreVersion": {
-    "message": "Diese Version wiederherstellen"
-  },
-  "hecateRestoreVersionDesc": {
-    "message": "Der jetzige Wert bleibt als Version erhalten."
-  },
-  "hecateDays": {
-    "message": "$COUNT$ Tage",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "count"
-      }
-    }
-  },
-  "hecateExpired": {
-    "message": "Abgelaufen"
-  },
-  "hecateImportExport": {
-    "message": "Import und Export"
-  },
   "hecateSaved": {
     "message": "Gespeichert"
-  },
-  "hecateDeleted": {
-    "message": "Gelöscht"
-  },
-  "hecateDeleteProjectDesc": {
-    "message": "$NAME$ wird endgültig gelöscht. Die Geheimnisse darin bleiben ohne Projekt erhalten.",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "name"
-      }
-    }
-  },
-  "hecateDeleteSecretDesc": {
-    "message": "$NAME$ kommt in den Papierkorb. Gerätekonten können es nicht mehr lesen.",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "name"
-      }
-    }
-  },
-  "hecateDeleteForeverDesc": {
-    "message": "$NAME$ lässt sich danach nicht wiederherstellen.",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "name"
-      }
-    }
-  },
-  "hecateAccessPeople": {
-    "message": "Zugriff für Personen"
-  },
-  "hecateAccessMachines": {
-    "message": "Zugriff für Gerätekonten"
-  },
-  "hecateShowAllSecrets": {
-    "message": "Alle Geheimnisse anzeigen"
-  },
-  "hecateExportSecrets": {
-    "message": "Geheimnisse exportieren"
-  },
-  "hecateImportSecretsDesc": {
-    "message": "Importiere eine JSON-Datei, die aus dem Secrets Manager von Hecate oder Bitwarden exportiert wurde."
-  },
-  "hecateInvalidImport": {
-    "message": "Diese Datei ist kein Export aus dem Secrets Manager."
-  },
-  "hecateImportCount": {
-    "message": "Projekte: $PROJECTS$, Geheimnisse: $SECRETS$",
-    "placeholders": {
-      "projects": {
-        "content": "$1",
-        "example": "projects"
-      },
-      "secrets": {
-        "content": "$2",
-        "example": "secrets"
-      }
-    }
-  },
-  "hecateMinutes": {
-    "message": "$COUNT$ Minuten",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "count"
-      }
-    }
-  },
-  "hecateHours": {
-    "message": "$COUNT$ Stunden",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "count"
-      }
-    }
-  },
-  "hecateAccessDuration": {
-    "message": "Dauer"
-  },
-  "hecateAccessStart": {
-    "message": "Beginn (freiwillig)"
-  },
-  "hecateAccessStartHint": {
-    "message": "Leer lassen, um nach der Freigabe sofort zu beginnen."
-  },
-  "hecateReason": {
-    "message": "Begründung"
-  },
-  "hecateReasonOptional": {
-    "message": "Begründung (freiwillig)"
-  },
-  "hecateRequestAccess": {
-    "message": "Zugriff anfragen"
-  },
-  "hecateSendRequest": {
-    "message": "Anfrage senden"
-  },
-  "hecateStartAccess": {
-    "message": "Zugriff starten"
-  },
-  "hecateEndAccess": {
-    "message": "Zugriff beenden"
-  },
-  "hecateExtendAccess": {
-    "message": "Zugriff verlängern"
   },
   "hecateWithdrawRequest": {
     "message": "Anfrage zurückziehen"
   },
-  "hecateProtectedItem": {
-    "message": "Geschützter Eintrag"
-  },
-  "hecateAccessLoadFailed": {
-    "message": "Der Server hat nicht geantwortet. Geschützte Einträge öffnen sich nur mit Verbindung."
-  },
-  "hecateTryAgain": {
-    "message": "Erneut versuchen"
-  },
-  "hecateLockedNeedsApproval": {
-    "message": "Der Inhalt ist verborgen. Du kannst Zugriff auf Zeit anfragen. Jemand muss ihn freigeben."
-  },
-  "hecateLockedNoApproval": {
-    "message": "Der Inhalt ist verborgen. Du kannst den Eintrag auf Zeit öffnen. Das wird protokolliert."
-  },
   "hecateWaiting": {
     "message": "Wartet auf Freigabe"
   },
-  "hecateWaitingDesc": {
-    "message": "Du bekommst eine E-Mail, sobald entschieden wurde."
-  },
-  "hecateReady": {
-    "message": "Zugriff freigegeben"
-  },
-  "hecateReadyFrom": {
-    "message": "Du kannst ab $DATE$ starten.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "date"
-      }
-    }
-  },
-  "hecateRunning": {
-    "message": "Zugriff läuft"
-  },
-  "hecateRunningUntil": {
-    "message": "Der Inhalt ist bis $DATE$ sichtbar.",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "date"
-      }
-    }
-  },
-  "hecateUnavailable": {
-    "message": "Zugriff ist gerade nicht möglich"
-  },
-  "hecateUnavailableDesc": {
-    "message": "Jemand anderes nutzt den Eintrag gerade, oder dein Netz ist nicht zugelassen."
-  },
-  "hecateRuleFoldersHint": {
-    "message": "Die Regel schützt jeden Eintrag in diesen Ordnern. Ordner mit eigener Regel stehen nicht zur Auswahl."
-  },
-  "hecateDurationAboveMaximum": {
-    "message": "Die Standarddauer darf nicht länger sein als die höchste Dauer."
-  },
-  "hecateRuleApprovalHint": {
-    "message": "Es entscheiden Mitglieder, die einen der Ordner verwalten dürfen. Ohne Freigabe öffnet sich der Zugriff sofort und wird protokolliert."
-  },
-  "hecateRuleExtensionHint": {
-    "message": "Einmal je Zugriff, bis zur höchsten Dauer."
-  },
-  "hecateRuleNetworksHint": {
-    "message": "Ein Netz pro Zeile, zum Beispiel 10.0.0.0/8. Leer lassen, um Zugriff von überall zu erlauben."
-  },
-  "hecateRuleNetworksInvalid": {
-    "message": "Mindestens eine Zeile ist kein gültiges Netz."
-  },
-  "hecateRuleEnabled": {
-    "message": "Regel ist aktiv"
-  },
-  "hecateRulesIntro": {
-    "message": "Zugriffsregeln verbergen den Inhalt von Einträgen in sensiblen geteilten Ordnern. Mitglieder öffnen sie nur auf Zeit. Besitzer und Admins sind nicht ausgenommen."
-  },
-  "hecateDeleteRule": {
-    "message": "Regel löschen"
-  },
-  "hecateDeleteRuleDesc": {
-    "message": "Wenn $NAME$ gelöscht ist, sehen alle mit Zugriff auf die Ordner die Einträge ohne Anfrage.",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "name"
-      }
-    }
-  },
-  "hecateUnknownItem": {
-    "message": "Eintrag für dich nicht mehr sichtbar"
-  },
-  "hecateFrom": {
-    "message": "ab $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "date"
-      }
-    }
-  },
-  "hecateNoRequests": {
-    "message": "Hier ist noch nichts."
-  },
   "hecateLoadFailed": {
     "message": "Die Daten konnten nicht geladen werden. Lade die Seite neu, um es noch einmal zu versuchen."
-  },
-  "hecateAuditIntro": {
-    "message": "Anfragen, Entscheidungen, Zugriffe und Kennwortwechsel der letzten 30 Tage."
-  },
-  "hecateActionChangePassword": {
-    "message": "Kennwort wechseln"
-  },
-  "hecateActionDisableAccount": {
-    "message": "Konto deaktivieren"
-  },
-  "hecateActionDeleteAccount": {
-    "message": "Konto löschen"
-  },
-  "hecateTargetConnectorsHint": {
-    "message": "Der Zugriffsverbinder läuft in deinem Netz. Seine Zugangsdaten für dieses System gehen nie an den Server."
-  },
-  "hecateTargetAction": {
-    "message": "Was beim Wechsel passiert"
-  },
-  "hecateScheduleInterval": {
-    "message": "Alle paar Stunden"
-  },
-  "hecateScheduleCron": {
-    "message": "Cron-Ausdruck"
-  },
-  "hecateScheduleHours": {
-    "message": "Abstand in Stunden"
-  },
-  "hecateScheduleCronHint": {
-    "message": "Sechs Felder wie bei Quartz, zum Beispiel 0 0 3 * * ? für täglich 3:00 Uhr."
-  },
-  "hecateScheduleInvalid": {
-    "message": "Gib eine ganze Zahl Stunden oder einen Cron-Ausdruck mit sechs Feldern ein."
-  },
-  "hecateEndSessionsHint": {
-    "message": "Meldet alle ab, die noch das alte Kennwort nutzen."
-  },
-  "hecateStateOk": {
-    "message": "In Ordnung"
-  },
-  "hecateNeverConnected": {
-    "message": "Nie verbunden"
-  },
-  "hecateRemoveCredentialDesc": {
-    "message": "Das Kennwort von $NAME$ wird nicht mehr automatisch gewechselt. Der Eintrag bleibt im Tresor.",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "name"
-      }
-    }
-  },
-  "hecateDeleteTargetDesc": {
-    "message": "$NAME$ wird gelöscht. Das geht nur, wenn keine verwalteten Zugangsdaten es nutzen.",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "name"
-      }
-    }
-  },
-  "hecateDeleteConnectorDesc": {
-    "message": "Das Token von $NAME$ gilt sofort nicht mehr. Kennwörter werden nicht mehr darüber gewechselt.",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "name"
-      }
-    }
-  },
-  "hecateRotationIntro": {
-    "message": "Ein Zugriffsverbinder in deinem Netz wechselt Kennwörter auf deinen Systemen und speichert die neuen verschlüsselt im Tresor."
   },
   "hecateNewOrganizationTeaser": {
     "message": "Kennwörter mit Familie oder Team teilen"
@@ -23222,12 +22894,6 @@
   },
   "leakCheckUnavailable": {
     "message": "Die Prüfung auf bekannte Datendiebstähle ist gerade nicht erreichbar. Das Passwort wurde nicht geprüft."
-  },
-  "hecateDay": {
-    "message": "1 Tag"
-  },
-  "hecateHour": {
-    "message": "1 Stunde"
   },
   "hecateBackup": {
     "message": "Backup"
@@ -23600,5 +23266,237 @@
   },
   "hecateLimitItemTransferHint": {
     "message": "Besitzer und Administratoren sind ausgenommen. Die Hecate-Apps setzen das durch. Wer ein Passwort sehen kann, kann es trotzdem von Hand abschreiben."
+  },
+  "hecateAccessEnd": {
+    "message": "Zugriff bis"
+  },
+  "hecateAccessNoEnd": {
+    "message": "Kein Ende"
+  },
+  "hecateAccessEndPast": {
+    "message": "Wähle einen Zeitpunkt in der Zukunft."
+  },
+  "hecateAccessEndLimit": {
+    "message": "Wähle einen Zeitpunkt in der Zukunft, spätestens $DATE$. Dann endet dein eigener Zugriff.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/31/2026, 6:00 PM"
+      }
+    }
+  },
+  "hecateAccessEndInvalid": {
+    "message": "Prüfe die Zeitpunkte unter „Zugriff bis“."
+  },
+  "hecateEventAccessLimitedMember": {
+    "message": "Mitglied $WHO$ Zugriff auf den geteilten Ordner $FOLDER$ bis zu einem Zeitpunkt gegeben.",
+    "placeholders": {
+      "folder": {
+        "content": "$1",
+        "example": "4f3a2b1c"
+      },
+      "who": {
+        "content": "$2",
+        "example": "9d8e7f6a"
+      }
+    }
+  },
+  "hecateEventAccessLimitedGroup": {
+    "message": "Gruppe $WHO$ Zugriff auf den geteilten Ordner $FOLDER$ bis zu einem Zeitpunkt gegeben.",
+    "placeholders": {
+      "folder": {
+        "content": "$1",
+        "example": "4f3a2b1c"
+      },
+      "who": {
+        "content": "$2",
+        "example": "9d8e7f6a"
+      }
+    }
+  },
+  "hecateEventAccessEndedMember": {
+    "message": "Zugriff von Mitglied $WHO$ auf den geteilten Ordner $FOLDER$ ist abgelaufen.",
+    "placeholders": {
+      "folder": {
+        "content": "$1",
+        "example": "4f3a2b1c"
+      },
+      "who": {
+        "content": "$2",
+        "example": "9d8e7f6a"
+      }
+    }
+  },
+  "hecateEventAccessEndedGroup": {
+    "message": "Zugriff von Gruppe $WHO$ auf den geteilten Ordner $FOLDER$ ist abgelaufen.",
+    "placeholders": {
+      "folder": {
+        "content": "$1",
+        "example": "4f3a2b1c"
+      },
+      "who": {
+        "content": "$2",
+        "example": "9d8e7f6a"
+      }
+    }
+  },
+  "hecateEventTransferForbidden": {
+    "message": "Mitgliedern verboten, Einträge in andere Tresore zu duplizieren oder zu verschieben."
+  },
+  "hecateEventTransferAllowed": {
+    "message": "Mitgliedern erlaubt, Einträge in andere Tresore zu duplizieren und zu verschieben."
+  },
+  "hecateEventRoleCreated": {
+    "message": "Rolle erstellt."
+  },
+  "hecateEventRoleUpdated": {
+    "message": "Rolle geändert."
+  },
+  "hecateEventRoleDeleted": {
+    "message": "Rolle gelöscht."
+  },
+  "hecateRoles": {
+    "message": "Rollen"
+  },
+  "hecateRolesDesc": {
+    "message": "Eine Rolle fasst Berechtigungen unter einem Namen zusammen. Änderst du eine Rolle, gilt das für alle Mitglieder, die sie haben. Du kannst nur Rollen ändern, deren Berechtigungen du selbst hast."
+  },
+  "hecateNoRoles": {
+    "message": "Es gibt noch keine eigenen Rollen."
+  },
+  "hecateNewRole": {
+    "message": "Neue Rolle"
+  },
+  "hecateEditRole": {
+    "message": "Rolle bearbeiten"
+  },
+  "hecateDeleteRole": {
+    "message": "Rolle $NAME$ löschen",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Support"
+      }
+    }
+  },
+  "hecateDeleteRoleConfirm": {
+    "message": "Die Rolle wird endgültig gelöscht."
+  },
+  "hecateRoleInUse": {
+    "message": "Mitglieder haben diese Rolle noch. Gib ihnen eine andere, bevor du sie löschst."
+  },
+  "hecateRoleNameHint": {
+    "message": "Bis zu 100 Zeichen. Der Name wird nicht verschlüsselt."
+  },
+  "hecateRoleSaved": {
+    "message": "Rolle gespeichert"
+  },
+  "hecateRoleDeleted": {
+    "message": "Rolle gelöscht"
+  },
+  "hecateRoleChanged": {
+    "message": "Rolle des Mitglieds geändert"
+  },
+  "hecateChangeRole": {
+    "message": "Rolle ändern"
+  },
+  "hecateAssignRoles": {
+    "message": "Rollen verteilen"
+  },
+  "hecateEditRoles": {
+    "message": "Rollen bearbeiten"
+  },
+  "hecateManageScim": {
+    "message": "SCIM verwalten"
+  },
+  "hecateNamedRoleDesc": {
+    "message": "Eigene Rolle dieser Organisation"
+  },
+  "hecateRolesNotLoaded": {
+    "message": "Die eigenen Rollen konnten nicht geladen werden."
+  },
+  "hecateCustomRolesNeedLicense": {
+    "message": "Eigene Rollen brauchen eine Enterprise-Lizenz."
+  },
+  "hecateRolesOnlyOwners": {
+    "message": "Administrative Rollen vergeben nur Besitzer und Mitglieder, die Rollen verteilen dürfen."
+  },
+  "hecateLdap": {
+    "message": "LDAP-Verzeichnis"
+  },
+  "hecateLdapDesc": {
+    "message": "Mitglieder melden sich mit Name und Passwort aus eurem Verzeichnis an. Der Server reicht das Passwort nur an das Verzeichnis weiter und speichert es nie."
+  },
+  "hecateLdapOrSso": {
+    "message": "Eine Organisation nutzt entweder ein Verzeichnis oder Single Sign-on. Speicherst du das eine, ersetzt es das andere. Das Verzeichnis fügt keine Mitglieder hinzu und entfernt keine."
+  },
+  "hecateLdapEnable": {
+    "message": "Anmeldung mit dem Verzeichnis erlauben"
+  },
+  "hecateLdapReplaceSso": {
+    "message": "Single Sign-on ersetzen?"
+  },
+  "hecateLdapReplaceSsoDesc": {
+    "message": "Diese Organisation nutzt Single Sign-on. Dessen Einstellungen werden gelöscht, wenn du das Verzeichnis speicherst."
+  },
+  "hecateLdapSaved": {
+    "message": "Verzeichnis gespeichert"
+  },
+  "hecateLdapDirectory": {
+    "message": "Verzeichnis"
+  },
+  "hecateLdapUrl": {
+    "message": "Adresse"
+  },
+  "hecateLdapUrlHint": {
+    "message": "Bei ldap:// wird die Verbindung mit StartTLS verschlüsselt. Ohne Verschlüsselung gibt es keine Verbindung."
+  },
+  "hecateLdapInvalidUrl": {
+    "message": "Gib eine Adresse ein, die mit ldaps:// oder ldap:// beginnt."
+  },
+  "hecateLdapCertificate": {
+    "message": "Zertifikat der eigenen Zertifizierungsstelle"
+  },
+  "hecateLdapCertificateHint": {
+    "message": "Im PEM-Format. Nur nötig, wenn der Server die Stelle nicht kennt."
+  },
+  "hecateLdapBindDn": {
+    "message": "Konto, das nach Personen sucht"
+  },
+  "hecateLdapBindDnHint": {
+    "message": "Ohne dieses Konto muss das Verzeichnis die Suche für alle erlauben."
+  },
+  "hecateLdapBindPassword": {
+    "message": "Passwort dieses Kontos"
+  },
+  "hecateLdapBindPasswordHint": {
+    "message": "Änderst du die Adresse oder das Zertifikat, gib das Passwort neu ein."
+  },
+  "hecateLdapBaseDn": {
+    "message": "Wo nach Personen gesucht wird (Base DN)"
+  },
+  "hecateLdapFilter": {
+    "message": "Filter"
+  },
+  "hecateLdapFilterHint": {
+    "message": "{name} steht für die Eingabe der Person. Ohne Filter werden die üblichen Felder für Namen und E-Mail-Adressen durchsucht. Hier lässt sich auch eine Gruppe verlangen."
+  },
+  "hecateLdapInvalidFilter": {
+    "message": "Der Filter muss {name} enthalten."
+  },
+  "hecateLdapIdAttribute": {
+    "message": "Attribut für die feste Kennung"
+  },
+  "hecateLdapIdAttributeHint": {
+    "message": "Ein Wert, der sich für eine Person nie ändert. Active Directory braucht objectGUID."
+  },
+  "hecateLdapMailAttribute": {
+    "message": "Attribut für die E-Mail-Adresse"
+  },
+  "hecateLdapNameAttribute": {
+    "message": "Attribut für den Namen"
+  },
+  "hecatePolicyNeedsLicense": {
+    "message": "Ohne Enterprise-Lizenz lässt sich diese Richtlinie nur ausschalten."
   }
 }

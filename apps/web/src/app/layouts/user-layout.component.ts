@@ -28,8 +28,6 @@ import { PremiumSubscriptionRoutingService } from "@bitwarden/web-vault/app/bill
 import { BulkDeleteDialogWebAdapter } from "@bitwarden/web-vault/app/vault/individual-vault/bulk-action-dialogs/bulk-delete-dialog-web.adapter";
 import { CollectionWebDialogAdapter } from "@bitwarden/web-vault/app/vault/individual-vault/shared-folders/collection-web-dialog.adapter";
 
-import { PamUserNavSlotComponent } from "../pam/user-nav-slot/pam-user-nav-slot.component";
-
 import { WebLayoutModule } from "./web-layout.module";
 
 // FIXME(https://bitwarden.atlassian.net/browse/CL-764): Migrate to OnPush once routed pages no longer rely on Default CD
@@ -45,7 +43,6 @@ import { WebLayoutModule } from "./web-layout.module";
     SvgModule,
     VaultManageNavComponent,
     VaultNavSectionComponent,
-    PamUserNavSlotComponent,
     PopoverModule,
     CoachmarkComponent,
   ],

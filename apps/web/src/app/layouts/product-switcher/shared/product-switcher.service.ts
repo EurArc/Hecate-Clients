@@ -145,7 +145,7 @@ export class ProductSwitcherService {
 
       let organizationIdViaPath: string | null = null;
 
-      if (["/sm/", "/organizations/"].some((path) => this.router.url.includes(path))) {
+      if (this.router.url.includes("/organizations/")) {
         // Grab the organization ID from the URL
         organizationIdViaPath = this.router.url.split("/")[2] ?? null;
       }
@@ -154,12 +154,6 @@ export class ProductSwitcherService {
       if (organizationIdViaPath && !routeOrg) {
         routeOrg = orgs.find((o) => o.id === organizationIdViaPath);
       }
-
-      // If the active route org doesn't have access to SM, find the first org that does.
-      const smOrg =
-        routeOrg?.canAccessSecretsManager && routeOrg?.enabled == true
-          ? routeOrg
-          : orgs.find((o) => o.canAccessSecretsManager && o.enabled == true);
 
       // If the active route org doesn't have access to AC, find the first org that does.
       const acOrg =
@@ -178,15 +172,8 @@ export class ProductSwitcherService {
           icon: "bwi-lock",
           appRoute: "/vault",
           isActive:
-            !this.router.url.includes("/sm/") &&
             !this.router.url.includes("/organizations/") &&
             !this.router.url.includes("/providers/"),
-        },
-        sm: {
-          name: "Secrets Manager",
-          icon: "bwi-cli",
-          appRoute: ["/sm", smOrg?.id],
-          isActive: this.router.url.includes("/sm/"),
         },
         ac: {
           name: "Admin Console",
@@ -216,10 +203,6 @@ export class ProductSwitcherService {
 
       const bento: ProductSwitcherItem[] = [products.pm];
       const other: ProductSwitcherItem[] = [];
-
-      if (smOrg) {
-        bento.push(products.sm);
-      }
 
       if (acOrg) {
         bento.push(products.ac);

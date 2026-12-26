@@ -1,4 +1,4 @@
-import { NgClass } from "@angular/common";
+import { DatePipe, NgClass } from "@angular/common";
 import {
   ChangeDetectionStrategy,
   Component,
@@ -16,8 +16,11 @@ import {
   FormControl,
   FormGroup,
   FormsModule,
+  NG_VALIDATORS,
   NG_VALUE_ACCESSOR,
   ReactiveFormsModule,
+  ValidationErrors,
+  Validator,
 } from "@angular/forms";
 
 import { ControlsOf } from "@bitwarden/angular/types/controls-of";
@@ -76,10 +79,16 @@ export enum PermissionMode {
       useExisting: forwardRef(() => AccessSelectorComponent),
       multi: true,
     },
+    {
+      provide: NG_VALIDATORS,
+      useExisting: forwardRef(() => AccessSelectorComponent),
+      multi: true,
+    },
   ],
   imports: [
     A11yTitleDirective,
     BadgeComponent,
+    DatePipe,
     FormFieldModule,
     FormsModule,
     I18nPipe,
@@ -91,7 +100,7 @@ export enum PermissionMode {
     UserTypePipe,
   ],
 })
-export class AccessSelectorComponent implements ControlValueAccessor {
+export class AccessSelectorComponent implements ControlValueAccessor, Validator {
   private readonly formBuilder = inject(FormBuilder);
   private readonly i18nService = inject(I18nService);
 
@@ -120,6 +129,7 @@ export class AccessSelectorComponent implements ControlValueAccessor {
       // Disable permission control if not in Edit mode
       if (this.permissionMode() != PermissionMode.Edit) {
         controlRow.controls.permission?.disable();
+        controlRow.controls.expirationDate?.disable();
       }
     }
   };
@@ -148,6 +158,8 @@ export class AccessSelectorComponent implements ControlValueAccessor {
         id: new FormControl(item.id, { nonNullable: true }),
         type: new FormControl(item.type, { nonNullable: true }),
         permission: permissionControl,
+        // Who manages the folder only for a while can't share it for longer
+        expirationDate: new FormControl(item.latestExpirationDate ?? null),
       });
 
       this.updateRowControlDisableState(fg, item);
@@ -244,6 +256,9 @@ export class AccessSelectorComponent implements ControlValueAccessor {
     CollectionPermission.View,
   );
 
+  /** The ends that were stored when the value was set, by item. These may stay as they are. */
+  private readonly storedExpirationDates = signal(new Map<string, string | null>());
+
   /** Holds the last value passed to writeValue so it can be re-applied when items load */
   private readonly pendingValue = signal<AccessItemValue[] | null>(null);
 
@@ -326,6 +341,10 @@ export class AccessSelectorComponent implements ControlValueAccessor {
       throw new Error("The access selector component only supports Array form values!");
     }
 
+    this.storedExpirationDates.set(
+      new Map((selectedItems ?? []).map((value) => [value.id, value.expirationDate ?? null])),
+    );
+
     // Store the value so the items effect can apply it once items are loaded
     this.pendingValue.set(selectedItems ?? null);
 
@@ -350,6 +369,50 @@ export class AccessSelectorComponent implements ControlValueAccessor {
 
     this.selectedItems.set([...this.selectionList.selectedItems]);
     this.pauseChangeNotification.set(false);
+  }
+
+  /** Required for NG_VALIDATORS */
+  validate(): ValidationErrors | null {
+    const invalid = this.selectionList.selectedItems.some((_, i) => this.expirationInvalid(i));
+    return invalid ? { expirationInvalid: true } : null;
+  }
+
+  /** Whether the end in this row has passed or is later than the user may set it. */
+  protected expirationInvalid(index: number): boolean {
+    const item = this.selectionList.selectedItems[index];
+    const control = this.expirationControl(index);
+    if (item == null || control == null || control.disabled) {
+      return false;
+    }
+    const end = control.value;
+    if (end != null && !(Date.parse(end) > Date.now())) {
+      return true;
+    }
+    const latest = item.latestExpirationDate;
+    const stored = this.storedExpirationDates();
+    const unchanged = stored.has(item.id) && stored.get(item.id) === end;
+    return latest != null && !unchanged && (end == null || Date.parse(end) > Date.parse(latest));
+  }
+
+  /** The end of this row in the form that a `datetime-local` field needs. */
+  protected localExpiration(index: number): string {
+    return toLocalDateTime(this.expirationControl(index)?.value);
+  }
+
+  protected localLimit(item: AccessItemView): string {
+    return toLocalDateTime(item.latestExpirationDate);
+  }
+
+  protected setExpiration(index: number, local: string) {
+    const date = new Date(local);
+    this.expirationControl(index)?.setValue(isNaN(date.getTime()) ? null : date.toISOString());
+    this.handleBlur();
+  }
+
+  private expirationControl(index: number) {
+    const row = this.selectionList.formArray.at(index) as
+      FormGroup<ControlsOf<AccessItemValue>> | undefined;
+    return row?.controls.expirationDate;
   }
 
   protected handleBlur() {
@@ -425,4 +488,13 @@ export class AccessSelectorComponent implements ControlValueAccessor {
       Number(b.readonly) - Number(a.readonly)
     );
   }
+}
+
+/** A stored date in local time, as `datetime-local` fields need it. */
+function toLocalDateTime(value: string | null | undefined): string {
+  const date = new Date(value ?? NaN);
+  if (isNaN(date.getTime())) {
+    return "";
+  }
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
 }

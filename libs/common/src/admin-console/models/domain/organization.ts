@@ -5,6 +5,7 @@ import { ProductTierType } from "../../../billing/enums";
 import { ProviderType } from "../../../provider/enums";
 import { OrganizationId } from "../../../types/guid";
 import { OrganizationUserStatusType, OrganizationUserType } from "../../enums";
+import { EnterpriseFeatures } from "../api/enterprise-features";
 import { PermissionsApi } from "../api/permissions.api";
 import { OrganizationData } from "../data/organization.data";
 
@@ -112,6 +113,11 @@ export class Organization {
   usePhishingBlocker: boolean;
   useMyItems: boolean;
   useInviteLinks: boolean;
+  /** The state of every feature that needs an Enterprise license. Missing on other servers. */
+  enterpriseFeatures?: EnterpriseFeatures;
+  /** The named role of the user, `null` without one. {@link permissions} always holds what counts. */
+  roleId?: string | null;
+  roleName?: string | null;
 
   constructor(obj: OrganizationData) {
     this.id = obj.id as OrganizationId;
@@ -180,6 +186,9 @@ export class Organization {
     this.usePhishingBlocker = obj.usePhishingBlocker;
     this.useMyItems = obj.useMyItems;
     this.useInviteLinks = obj.useInviteLinks;
+    this.enterpriseFeatures = obj.enterpriseFeatures;
+    this.roleId = obj.roleId;
+    this.roleName = obj.roleName;
   }
 
   get canAccess() {
@@ -338,28 +347,26 @@ export class Organization {
     return (this.isAdmin || this.permissions.managePolicies) && this.usePolicies;
   }
 
-  /**
-   * Whether the member may author access rules. Mirrors the server's
-   * `ManageAccessRulesRequirement`, which admits no provider, though {@link isAdmin} counts one as
-   * an Owner.
-   */
-  get canManageAccessRules() {
-    return (
-      (this.isAdmin || this.permissions.manageAccessRules) && this.usePam && !this.isProviderUser
-    );
-  }
-
-  /**
-   * Whether the member may administer access connectors, their target systems and rotation
-   * configs. Mirrors the server's `ManageAccessConnectorRequirement`, which also admits no
-   * provider.
-   */
-  get canManageRotation() {
-    return (this.isAdmin || this.permissions.manageRotation) && this.usePam && !this.isProviderUser;
-  }
-
   get canManageUsers() {
     return this.isAdmin || this.permissions.manageUsers;
+  }
+
+  /** Whether the user may give members administrative roles. Admins may not, only owners. */
+  get canAssignRoles(): boolean {
+    return this.isOwner || this.permissions.assignRoles;
+  }
+
+  /** Whether the user may create, change and delete named roles. */
+  get canEditRoles(): boolean {
+    return this.isOwner || this.permissions.editRoles;
+  }
+
+  /**
+   * Whether the organization can set up and change a licensed feature. `false` for a frozen
+   * feature, which runs on as it was set up.
+   */
+  hasEnterpriseFeature(feature: string): boolean {
+    return this.enterpriseFeatures?.[feature] === "on";
   }
 
   get canManageUsersPassword() {
@@ -420,17 +427,6 @@ export class Organization {
 
   get hasReseller() {
     return this.hasProvider && this.providerType === ProviderType.Reseller;
-  }
-  /**
-   * Whether this member may use PAM. Mirrors the server's `CurrentContextOrganization.AccessPam`.
-   * An admin without a seat can manage PAM but not use it.
-   */
-  get canAccessPrivilegedAccess() {
-    return this.usePam && this.accessPam;
-  }
-
-  get canAccessSecretsManager() {
-    return this.useSecretsManager && this.accessSecretsManager;
   }
 
   get isFreeOrg() {

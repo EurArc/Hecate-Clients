@@ -158,25 +158,6 @@ export enum EventType {
   OrganizationDomain_Verified = 2002,
   OrganizationDomain_NotVerified = 2003,
 
-  Secret_Retrieved = 2100,
-  Secret_Created = 2101,
-  Secret_Edited = 2102,
-  Secret_Deleted = 2103,
-  Secret_Permanently_Deleted = 2104,
-  Secret_Restored = 2105,
-
-  Project_Retrieved = 2200,
-  Project_Created = 2201,
-  Project_Edited = 2202,
-  Project_Deleted = 2203,
-
-  ServiceAccount_UserAdded = 2300,
-  ServiceAccount_UserRemoved = 2301,
-  ServiceAccount_GroupAdded = 2302,
-  ServiceAccount_GroupRemoved = 2303,
-  ServiceAccount_Created = 2304,
-  ServiceAccount_Deleted = 2305,
-
   PhishingBlocker_SiteAccessed = 2400,
   PhishingBlocker_SiteExited = 2401,
   PhishingBlocker_Bypassed = 2402,
@@ -200,25 +181,6 @@ export enum EventType {
   Send_Deleted_Item = 2516,
   Send_Accessed_Item = 2517,
 
-  // PAM events reported organization-wide, a subset of PAM's own audit trail. Keep in sync with
-  // the server's EventType.
-  Pam_AccessRequest_Submitted = 2600,
-  Pam_AccessRequest_Approved = 2601,
-  Pam_AccessRequest_Denied = 2602,
-  Pam_AccessLease_Activated = 2603,
-  Pam_AccessLease_Revoked = 2604,
-  Pam_AccessRequest_Cancelled = 2605,
-  Pam_AccessLease_Extended = 2606,
-  Pam_AccessLease_Expired = 2607,
-  Pam_AccessLease_ActivationRejected = 2608,
-  // Rule events carry no subject id: a rule spans collections and the event has no column for it.
-  Pam_AccessRule_Created = 2609,
-  Pam_AccessRule_Updated = 2610,
-  Pam_AccessRule_Deleted = 2611,
-  Pam_Rotation_Succeeded = 2612,
-  Pam_Rotation_Failed = 2613,
-  Pam_AccessRequest_SubmissionRejected = 2614,
-
   Provider_Updated = 2700,
   Provider_BillingEmailUpdated = 2701,
   Provider_PaymentMethodUpdated = 2702,
@@ -236,4 +198,11 @@ export enum EventType {
   Hecate_Backup_Changed = 9010,
   Hecate_Backup_KeyCreated = 9011,
   Hecate_Backup_Restored = 9012,
+  Hecate_ItemTransfer_Forbidden = 9020,
+  Hecate_ItemTransfer_Allowed = 9021,
+  Hecate_Access_Limited = 9030,
+  Hecate_Access_Ended = 9031,
+  Hecate_Role_Created = 9040,
+  Hecate_Role_Updated = 9041,
+  Hecate_Role_Deleted = 9042,
 }

@@ -14,7 +14,6 @@ describe("getSystemUserName", () => {
     [EventSystemUser.PublicApi, "t(publicApi)"],
     [EventSystemUser.BitwardenPortal, "t(system)"],
     [EventSystemUser.ScheduledJob, "t(system)"],
-    [EventSystemUser.Pam, "t(privilegedControls)"],
   ])("translates system user %s", (systemUser, expected) => {
     expect(getSystemUserName(systemUser, i18n)).toEqual({ name: expected });
   });

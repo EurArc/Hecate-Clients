@@ -94,8 +94,6 @@ function mockOrganization(overrides: Partial<Organization> = {}): Organization {
     name: "Acme Corp",
     useGroups: true,
     useEvents: true,
-    useSecretsManager: true,
-    usePam: true,
     useResetPassword: true,
     canManageUsers: true,
     ...overrides,
@@ -129,8 +127,6 @@ function mockUser({
     collections: collections.map((id) => ({ id })),
     groupNames: names(groups, GROUP_NAMES),
     collectionNames: names(collections, COLLECTION_NAMES),
-    accessSecretsManager: false,
-    accessPam: false,
     resetPasswordEnrolled: false,
     twoFactorEnabled: false,
     claimedByOrganization: false,
@@ -156,8 +152,6 @@ const mockMembers: OrganizationUserView[] = [
     type: OrganizationUserType.Owner,
     groups: ["g-engineering", "g-leadership", "g-security"],
     collections: ["c-engineering", "c-finance"],
-    accessSecretsManager: true,
-    accessPam: true,
     twoFactorEnabled: true,
     resetPasswordEnrolled: true,
   }),
@@ -167,7 +161,6 @@ const mockMembers: OrganizationUserView[] = [
     email: "bob@example.com",
     status: OrganizationUserStatusType.Invited,
     groups: ["g-engineering-emea"],
-    accessSecretsManager: true,
   }),
   mockUser({
     id: "user-3" as Guid,
@@ -184,7 +177,6 @@ const mockMembers: OrganizationUserView[] = [
     status: OrganizationUserStatusType.Accepted,
     type: OrganizationUserType.Admin,
     groups: ["g-it", "g-operations"],
-    accessPam: true,
     twoFactorEnabled: true,
   }),
   mockUser({
@@ -202,7 +194,6 @@ const mockMembers: OrganizationUserView[] = [
       type: i % 4 === 0 ? OrganizationUserType.Custom : OrganizationUserType.User,
       groups: i % 3 === 0 ? ["g-support"] : ["g-engineering", "g-support"],
       collections: i % 2 === 0 ? ["c-marketing"] : ["c-finance"],
-      accessSecretsManager: i % 5 === 0,
       twoFactorEnabled: i % 2 === 0,
       resetPasswordEnrolled: i % 3 !== 1,
     }),
@@ -369,15 +360,10 @@ const mockAvatarService = {
   avatarColor$: of("#FF0000"),
 };
 
-/**
- * The Pam flag is on, so Privileged controls shows in the Products filter, and MembersTableV2 is on,
- * so the dialogs opened from this page toast the Members v2 copy.
- */
+/** MembersTableV2 is on, so the dialogs opened from this page toast the Members v2 copy. */
 const mockConfigService = {
-  getFeatureFlag$: (flag: FeatureFlag) =>
-    of(flag === FeatureFlag.Pam || flag === FeatureFlag.MembersTableV2),
-  getFeatureFlag: (flag: FeatureFlag) =>
-    Promise.resolve(flag === FeatureFlag.Pam || flag === FeatureFlag.MembersTableV2),
+  getFeatureFlag$: (flag: FeatureFlag) => of(flag === FeatureFlag.MembersTableV2),
+  getFeatureFlag: (flag: FeatureFlag) => Promise.resolve(flag === FeatureFlag.MembersTableV2),
 };
 
 const mockPolicyApiService = {
@@ -563,14 +549,6 @@ export const Default: Story = {
  */
 export const Collections: Story = {
   render: makeRender(mockMembers, mockOrganization({ useGroups: false })),
-};
-
-/**
- * An organization with neither Secrets Manager nor Privileged controls has no Products filter.
- */
-export const WithoutProducts: Story = {
-  name: "Without products",
-  render: makeRender(mockMembers, mockOrganization({ useSecretsManager: false, usePam: false })),
 };
 
 /**

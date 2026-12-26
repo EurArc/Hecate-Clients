@@ -18,15 +18,14 @@ export class OrganizationUserAdminView {
   /** Only set when the member is linked to an SSO identity. */
   ssoExternalId?: string;
   permissions: PermissionsApi;
+  /** The named role, `null` without one. */
+  roleId: string | null;
   resetPasswordEnrolled: boolean;
   hasMasterPassword: boolean;
   claimedByOrganization: boolean;
 
   collections: CollectionAccessSelectionView[] = [];
   groups: string[] = [];
-
-  accessSecretsManager: boolean;
-  accessPam: boolean;
 
   constructor(c: {
     id: Guid;
@@ -39,8 +38,7 @@ export class OrganizationUserAdminView {
     externalId?: string;
     ssoExternalId?: string;
     permissions: PermissionsApi;
-    accessSecretsManager: boolean;
-    accessPam: boolean;
+    roleId?: string | null;
     resetPasswordEnrolled: boolean;
     hasMasterPassword: boolean;
     claimedByOrganization: boolean;
@@ -55,8 +53,7 @@ export class OrganizationUserAdminView {
     this.externalId = c.externalId;
     this.ssoExternalId = c.ssoExternalId;
     this.permissions = c.permissions;
-    this.accessSecretsManager = c.accessSecretsManager;
-    this.accessPam = c.accessPam;
+    this.roleId = c.roleId ?? null;
     this.resetPasswordEnrolled = c.resetPasswordEnrolled;
     this.hasMasterPassword = c.hasMasterPassword;
     this.claimedByOrganization = c.claimedByOrganization;
@@ -70,20 +67,14 @@ export class OrganizationUserAdminView {
       id: response.id as Guid,
       userId: response.userId as UserId,
       organizationId: organizationId,
-      collections: response.collections.map((c) => ({
-        id: c.id,
-        hidePasswords: c.hidePasswords,
-        readOnly: c.readOnly,
-        manage: c.manage,
-      })),
+      collections: response.collections.map((c) => new CollectionAccessSelectionView(c)),
       groups: response.groups ?? [],
       type: response.type,
       status: response.status,
       externalId: response.externalId,
       ssoExternalId: response.ssoExternalId,
       permissions: response.permissions,
-      accessSecretsManager: response.accessSecretsManager ?? false,
-      accessPam: response.accessPam ?? false,
+      roleId: response.roleId,
       resetPasswordEnrolled: response.resetPasswordEnrolled ?? false,
       hasMasterPassword: response.hasMasterPassword ?? false,
       claimedByOrganization: response.claimedByOrganization ?? false,

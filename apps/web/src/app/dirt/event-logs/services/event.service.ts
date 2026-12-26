@@ -1053,133 +1053,6 @@ export class EventService {
           this.escapeHtml(ev.domainName),
         );
         break;
-      // Secrets Manager
-      case EventType.Secret_Retrieved:
-        msg = this.i18nService.t("accessedSecretWithId", this.formatSecretId(ev, options));
-        humanReadableMsg = this.i18nService.t("accessedSecretWithId", this.getShortId(ev.secretId));
-        break;
-      case EventType.Secret_Created:
-        msg = this.i18nService.t("createdSecretWithId", this.formatSecretId(ev, options));
-        humanReadableMsg = this.i18nService.t("createdSecretWithId", this.getShortId(ev.secretId));
-        break;
-      case EventType.Secret_Deleted:
-        msg = this.i18nService.t("deletedSecretWithId", this.formatSecretId(ev, options));
-        humanReadableMsg = this.i18nService.t("deletedSecretWithId", this.getShortId(ev.secretId));
-        break;
-      case EventType.Secret_Permanently_Deleted:
-        msg = this.i18nService.t(
-          "permanentlyDeletedSecretWithId",
-          this.formatSecretId(ev, options),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "permanentlyDeletedSecretWithId",
-          this.getShortId(ev.secretId),
-        );
-        break;
-      case EventType.Secret_Restored:
-        msg = this.i18nService.t("restoredSecretWithId", this.formatSecretId(ev, options));
-        humanReadableMsg = this.i18nService.t("restoredSecretWithId", this.getShortId(ev.secretId));
-        break;
-      case EventType.Secret_Edited:
-        msg = this.i18nService.t("editedSecretWithId", this.formatSecretId(ev, options));
-        humanReadableMsg = this.i18nService.t("editedSecretWithId", this.getShortId(ev.secretId));
-        break;
-      case EventType.Project_Retrieved:
-        msg = this.i18nService.t(
-          "accessedProjectWithIdentifier",
-          this.formatProjectId(ev, options),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "accessedProjectWithIdentifier",
-          this.getShortId(ev.projectId),
-        );
-        break;
-      case EventType.Project_Created:
-        msg = this.i18nService.t("createdProjectWithId", this.formatProjectId(ev, options));
-        humanReadableMsg = this.i18nService.t(
-          "createdProjectWithId",
-          this.getShortId(ev.projectId),
-        );
-        break;
-      case EventType.Project_Deleted:
-        msg = this.i18nService.t("deletedProjectWithId", this.formatProjectId(ev, options));
-        humanReadableMsg = this.i18nService.t(
-          "deletedProjectWithId",
-          this.getShortId(ev.projectId),
-        );
-        break;
-      case EventType.Project_Edited:
-        msg = this.i18nService.t("editedProjectWithId", this.formatProjectId(ev, options));
-        humanReadableMsg = this.i18nService.t("editedProjectWithId", this.getShortId(ev.projectId));
-        break;
-      case EventType.ServiceAccount_UserAdded:
-        msg = this.i18nService.t(
-          "addedUserToServiceAccountWithId",
-          this.formatUserId(ev, options),
-          this.formatServiceAccountId(ev, options),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "addedUserToServiceAccountWithId",
-          this.formatUserId(ev, options),
-          this.formatServiceAccountId(ev, options),
-        );
-        break;
-      case EventType.ServiceAccount_UserRemoved:
-        msg = this.i18nService.t(
-          "removedUserToServiceAccountWithId",
-          this.formatUserId(ev, options),
-          this.formatServiceAccountId(ev, options),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "removedUserToServiceAccountWithId",
-          this.formatUserId(ev, options),
-          this.formatServiceAccountId(ev, options),
-        );
-        break;
-      case EventType.ServiceAccount_GroupRemoved:
-        msg = this.i18nService.t(
-          "removedGroupFromServiceAccountWithId",
-          this.formatGroupId(ev),
-          this.formatServiceAccountId(ev, options),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "removedGroupFromServiceAccountWithId",
-          this.formatGroupId(ev),
-          this.formatServiceAccountId(ev, options),
-        );
-        break;
-      case EventType.ServiceAccount_GroupAdded:
-        msg = this.i18nService.t(
-          "addedGroupToServiceAccountId",
-          this.formatGroupId(ev),
-          this.formatServiceAccountId(ev, options),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "addedGroupToServiceAccountId",
-          this.formatGroupId(ev),
-          this.formatServiceAccountId(ev, options),
-        );
-        break;
-      case EventType.ServiceAccount_Created:
-        msg = this.i18nService.t(
-          "serviceAccountCreatedWithId",
-          this.formatServiceAccountId(ev, options),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "serviceAccountCreatedWithId",
-          this.formatServiceAccountId(ev, options),
-        );
-        break;
-      case EventType.ServiceAccount_Deleted:
-        msg = this.i18nService.t(
-          "serviceAccountDeletedWithId",
-          this.formatServiceAccountId(ev, options),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "serviceAccountDeletedWithId",
-          this.formatServiceAccountId(ev, options),
-        );
-        break;
       case EventType.PhishingBlocker_SiteAccessed:
         msg = this.i18nService.t("phishingBlockerSiteAccessed");
         humanReadableMsg = this.i18nService.t("phishingBlockerSiteAccessed");
@@ -1343,155 +1216,6 @@ export class EventService {
           this.getShortId(ev.userId),
         );
         break;
-      // PAM access-audit events reported organization-wide. The trailing request or lease id
-      // correlates the row with PAM's own audit view.
-      case EventType.Pam_AccessRequest_Submitted:
-        msg = this.i18nService.t(
-          "pamEventRequestedAccess",
-          this.formatCipherId(ev, options),
-          this.formatAccessRequestId(ev),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "pamEventRequestedAccess",
-          this.getShortId(ev.cipherId),
-          this.getShortId(ev.accessRequestId),
-        );
-        break;
-      case EventType.Pam_AccessRequest_Approved:
-        msg = this.i18nService.t(
-          "pamEventApprovedAccessRequest",
-          this.formatCipherId(ev, options),
-          this.formatAccessRequestId(ev),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "pamEventApprovedAccessRequest",
-          this.getShortId(ev.cipherId),
-          this.getShortId(ev.accessRequestId),
-        );
-        break;
-      case EventType.Pam_AccessRequest_Denied:
-        msg = this.i18nService.t(
-          "pamEventDeniedAccessRequest",
-          this.formatCipherId(ev, options),
-          this.formatAccessRequestId(ev),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "pamEventDeniedAccessRequest",
-          this.getShortId(ev.cipherId),
-          this.getShortId(ev.accessRequestId),
-        );
-        break;
-      case EventType.Pam_AccessLease_Activated:
-        msg = this.i18nService.t(
-          "pamEventActivatedAccess",
-          this.formatCipherId(ev, options),
-          this.formatAccessLeaseId(ev),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "pamEventActivatedAccess",
-          this.getShortId(ev.cipherId),
-          this.getShortId(ev.accessLeaseId),
-        );
-        break;
-      case EventType.Pam_AccessLease_Revoked:
-        msg = this.i18nService.t(
-          "pamEventRevokedAccess",
-          this.formatCipherId(ev, options),
-          this.formatAccessLeaseId(ev),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "pamEventRevokedAccess",
-          this.getShortId(ev.cipherId),
-          this.getShortId(ev.accessLeaseId),
-        );
-        break;
-      case EventType.Pam_AccessRequest_Cancelled:
-        msg = this.i18nService.t(
-          "pamEventCancelledAccessRequest",
-          this.formatCipherId(ev, options),
-          this.formatAccessRequestId(ev),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "pamEventCancelledAccessRequest",
-          this.getShortId(ev.cipherId),
-          this.getShortId(ev.accessRequestId),
-        );
-        break;
-      case EventType.Pam_AccessLease_Extended:
-        msg = this.i18nService.t(
-          "pamEventExtendedAccess",
-          this.formatCipherId(ev, options),
-          this.formatAccessLeaseId(ev),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "pamEventExtendedAccess",
-          this.getShortId(ev.cipherId),
-          this.getShortId(ev.accessLeaseId),
-        );
-        break;
-      case EventType.Pam_AccessLease_Expired:
-        msg = this.i18nService.t(
-          "pamEventExpiredAccess",
-          this.formatCipherId(ev, options),
-          this.formatAccessLeaseId(ev),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "pamEventExpiredAccess",
-          this.getShortId(ev.cipherId),
-          this.getShortId(ev.accessLeaseId),
-        );
-        break;
-      // A refused activation mints no lease, so the request is the only subject it can name.
-      case EventType.Pam_AccessLease_ActivationRejected:
-        msg = this.i18nService.t(
-          "pamEventRejectedAccessLeaseActivation",
-          this.formatCipherId(ev, options),
-          this.formatAccessRequestId(ev),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "pamEventRejectedAccessLeaseActivation",
-          this.getShortId(ev.cipherId),
-          this.getShortId(ev.accessRequestId),
-        );
-        break;
-      // A refused submit creates no request, so the item is the only subject it can name.
-      case EventType.Pam_AccessRequest_SubmissionRejected:
-        msg = this.i18nService.t(
-          "pamEventRejectedAccessRequestSubmission",
-          this.formatCipherId(ev, options),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "pamEventRejectedAccessRequestSubmission",
-          this.getShortId(ev.cipherId),
-        );
-        break;
-      // Rule events name no subject: a rule spans collections and has no id column on the event.
-      case EventType.Pam_AccessRule_Created:
-        msg = humanReadableMsg = this.i18nService.t("pamEventCreatedAccessRule");
-        break;
-      case EventType.Pam_AccessRule_Updated:
-        msg = humanReadableMsg = this.i18nService.t("pamEventUpdatedAccessRule");
-        break;
-      case EventType.Pam_AccessRule_Deleted:
-        msg = humanReadableMsg = this.i18nService.t("pamEventDeletedAccessRule");
-        break;
-      case EventType.Pam_Rotation_Succeeded:
-        msg = this.i18nService.t("pamEventRotatedCredential", this.formatCipherId(ev, options));
-        humanReadableMsg = this.i18nService.t(
-          "pamEventRotatedCredential",
-          this.getShortId(ev.cipherId),
-        );
-        break;
-      case EventType.Pam_Rotation_Failed:
-        msg = this.i18nService.t(
-          "pamEventFailedCredentialRotation",
-          this.formatCipherId(ev, options),
-        );
-        humanReadableMsg = this.i18nService.t(
-          "pamEventFailedCredentialRotation",
-          this.getShortId(ev.cipherId),
-        );
-        break;
       case EventType.Hecate_Approval_Requested:
         msg = humanReadableMsg = this.i18nService.t("hecateEventApprovalRequested");
         break;
@@ -1516,6 +1240,29 @@ export class EventService {
       case EventType.Hecate_Backup_Restored:
         msg = humanReadableMsg = this.i18nService.t("hecateEventBackupRestored");
         break;
+      case EventType.Hecate_ItemTransfer_Forbidden:
+        msg = humanReadableMsg = this.i18nService.t("hecateEventTransferForbidden");
+        break;
+      case EventType.Hecate_ItemTransfer_Allowed:
+        msg = humanReadableMsg = this.i18nService.t("hecateEventTransferAllowed");
+        break;
+      case EventType.Hecate_Access_Limited:
+        msg = this.timedAccessMessage("hecateEventAccessLimited", ev, true);
+        humanReadableMsg = this.timedAccessMessage("hecateEventAccessLimited", ev, false);
+        break;
+      case EventType.Hecate_Access_Ended:
+        msg = this.timedAccessMessage("hecateEventAccessEnded", ev, true);
+        humanReadableMsg = this.timedAccessMessage("hecateEventAccessEnded", ev, false);
+        break;
+      case EventType.Hecate_Role_Created:
+        msg = humanReadableMsg = this.i18nService.t("hecateEventRoleCreated");
+        break;
+      case EventType.Hecate_Role_Updated:
+        msg = humanReadableMsg = this.i18nService.t("hecateEventRoleUpdated");
+        break;
+      case EventType.Hecate_Role_Deleted:
+        msg = humanReadableMsg = this.i18nService.t("hecateEventRoleDeleted");
+        break;
 
       default:
         break;
@@ -1526,11 +1273,18 @@ export class EventService {
     };
   }
 
-  private getAppInfo(ev: EventResponse): [BitwardenIcon, string] {
-    if (ev.serviceAccountId) {
-      return ["bwi-globe", this.i18nService.t("sdk")];
+  /** Access to a shared folder that has an end, for a member or for a group. */
+  private timedAccessMessage(key: string, ev: EventResponse, asLinks: boolean) {
+    const folder = asLinks ? this.formatCollectionId(ev) : this.getShortId(ev.collectionId);
+    if (ev.groupId != null) {
+      const group = asLinks ? this.formatGroupId(ev) : this.getShortId(ev.groupId);
+      return this.i18nService.t(key + "Group", folder, group);
     }
+    const member = asLinks ? this.formatOrgUserId(ev) : this.getShortId(ev.organizationUserId);
+    return this.i18nService.t(key + "Member", folder, member);
+  }
 
+  private getAppInfo(ev: EventResponse): [BitwardenIcon, string] {
     switch (ev.deviceType) {
       case DeviceType.Android:
         return ["bwi-mobile", this.i18nService.t("mobile") + " - Android"];
@@ -1676,73 +1430,6 @@ export class EventService {
     return a.outerHTML;
   }
 
-  formatSecretId(ev: EventResponse, options: EventOptions): string {
-    const shortId = this.getShortId(ev.secretId);
-    if (options.disableLink) {
-      return shortId;
-    }
-    const a = this.makeAnchor(shortId);
-    a.setAttribute(
-      "href",
-      "#/sm/" +
-        ev.organizationId +
-        "/secrets?search=" +
-        shortId +
-        "&viewEvents=" +
-        ev.secretId +
-        "&type=all",
-    );
-    return a.outerHTML;
-  }
-
-  formatServiceAccountId(ev: EventResponse, options: EventOptions): string {
-    const shortId = this.getShortId(ev.grantedServiceAccountId);
-    if (options.disableLink) {
-      return shortId;
-    }
-    const a = this.makeAnchor(shortId);
-    a.setAttribute(
-      "href",
-      "#/sm/" +
-        ev.organizationId +
-        "/machine-accounts?search=" +
-        shortId +
-        "&viewEvents=" +
-        ev.grantedServiceAccountId +
-        "&type=all",
-    );
-    return a.outerHTML;
-  }
-
-  formatUserId(ev: EventResponse, options: EventOptions): string {
-    const shortId = this.getShortId(ev.userId);
-    if (options.disableLink) {
-      return shortId;
-    }
-    const a = this.makeAnchor(shortId);
-    a.setAttribute("href", "#/organizations/" + ev.organizationId + "/members?search=" + shortId);
-    return a.outerHTML;
-  }
-
-  formatProjectId(ev: EventResponse, options: EventOptions): string {
-    const shortId = this.getShortId(ev.projectId);
-    if (options.disableLink) {
-      return shortId;
-    }
-    const a = this.makeAnchor(shortId);
-    a.setAttribute(
-      "href",
-      "#/sm/" +
-        ev.organizationId +
-        "/projects?search=" +
-        shortId +
-        "&viewEvents=" +
-        ev.projectId +
-        "&type=all",
-    );
-    return a.outerHTML;
-  }
-
   private makeAnchor(shortId: string) {
     const a = document.createElement("a");
     a.title = this.i18nService.t("view");
@@ -1780,16 +1467,6 @@ export class EventService {
     a.title = this.i18nService.t("viewMemberEvents", shortId);
     a.setAttribute("href", MEMBER_EVENTS_HREF_PREFIX + ev.userId);
     return a.outerHTML;
-  }
-
-  // PAM subject ids are plain code, not links, since the request-detail page needs a different
-  // permission than AccessEventLogs.
-  private formatAccessRequestId(ev: EventResponse) {
-    return "<code>" + this.escapeHtml(this.getShortId(ev.accessRequestId)) + "</code>";
-  }
-
-  private formatAccessLeaseId(ev: EventResponse) {
-    return "<code>" + this.escapeHtml(this.getShortId(ev.accessLeaseId)) + "</code>";
   }
 
   private getShortId(id: string) {
@@ -1841,7 +1518,6 @@ export class EventInfo {
 
 export class EventOptions {
   cipherInfo = true;
-  disableLink = false;
   // Set when rendering inside a Send-scoped dialog, where repeating the Send id on every row is redundant.
   hideSendId = false;
   // User ids whose member events can be opened. When provided, the Send creator id renders

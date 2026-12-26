@@ -5,9 +5,7 @@ import { SecretVerificationRequest } from "../../../auth/models/request/secret-v
 import { ApiKeyResponse } from "../../../auth/models/response/api-key.response";
 import { OrganizationSsoResponse } from "../../../auth/models/response/organization-sso.response";
 import { OrganizationNoPaymentMethodCreateRequest } from "../../../billing/models/request/organization-no-payment-method-create-request";
-import { OrganizationSmSubscriptionUpdateRequest } from "../../../billing/models/request/organization-sm-subscription-update.request";
 import { OrganizationSubscriptionUpdateRequest } from "../../../billing/models/request/organization-subscription-update.request";
-import { SecretsManagerSubscribeRequest } from "../../../billing/models/request/sm-subscribe.request";
 import { BillingHistoryResponse } from "../../../billing/models/response/billing-history.response";
 import { BillingResponse } from "../../../billing/models/response/billing.response";
 import { OrganizationSubscriptionResponse } from "../../../billing/models/response/organization-subscription.response";
@@ -154,20 +152,6 @@ export class OrganizationApiService implements OrganizationApiServiceAbstraction
     const r = await this.apiService.send(
       "POST",
       "/organizations/" + id + "/subscription",
-      request,
-      true,
-      true,
-    );
-    return new ProfileOrganizationResponse(r);
-  }
-
-  async updateSecretsManagerSubscription(
-    id: string,
-    request: OrganizationSmSubscriptionUpdateRequest,
-  ): Promise<ProfileOrganizationResponse> {
-    const r = await this.apiService.send(
-      "POST",
-      "/organizations/" + id + "/sm-subscription",
       request,
       true,
       true,
@@ -323,20 +307,6 @@ export class OrganizationApiService implements OrganizationApiServiceAbstraction
       true,
       false,
     );
-  }
-
-  async subscribeToSecretsManager(
-    id: string,
-    request: SecretsManagerSubscribeRequest,
-  ): Promise<ProfileOrganizationResponse> {
-    const r = await this.apiService.send(
-      "POST",
-      "/organizations/" + id + "/subscribe-secrets-manager",
-      request,
-      true,
-      true,
-    );
-    return new ProfileOrganizationResponse(r);
   }
 
   async updateCollectionManagement(

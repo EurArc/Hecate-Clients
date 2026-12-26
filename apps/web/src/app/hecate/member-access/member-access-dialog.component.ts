@@ -17,6 +17,7 @@ import { MemberAccess, permissionKey } from "./member-access";
               <th bitCell>{{ "collection" | i18n }}</th>
               <th bitCell>{{ "hecateGroup" | i18n }}</th>
               <th bitCell>{{ "permission" | i18n }}</th>
+              <th bitCell>{{ "hecateAccessEnd" | i18n }}</th>
               <th bitCell>{{ "items" | i18n }}</th>
             </tr>
           </ng-container>
@@ -32,6 +33,7 @@ import { MemberAccess, permissionKey } from "./member-access";
                     {{ permissionKey(access) | i18n }}
                   }
                 </td>
+                <td bitCell>{{ access.expirationDate | date: "short" }}</td>
                 <td bitCell>{{ access.cipherIds.length }}</td>
               </tr>
             }

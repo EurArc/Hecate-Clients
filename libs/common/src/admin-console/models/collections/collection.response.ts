@@ -29,6 +29,8 @@ export class CollectionDetailsResponse extends CollectionResponse {
   hidePasswords: boolean;
   /** True when an enabled PAM access rule gates the collection's items. Derived by the server. */
   hasEnabledAccessRule: boolean;
+  /** When the person's own right in this collection ends or gets smaller. `null` if it has no end. */
+  expirationDate: string | null;
 
   /**
    * Flag indicating the user has been explicitly assigned to this Collection
@@ -41,6 +43,7 @@ export class CollectionDetailsResponse extends CollectionResponse {
     this.manage = this.getResponseProperty("Manage") || false;
     this.hidePasswords = this.getResponseProperty("HidePasswords") || false;
     this.hasEnabledAccessRule = this.getResponseProperty("HasEnabledAccessRule") || false;
+    this.expirationDate = this.getResponseProperty("ExpirationDate") ?? null;
 
     // Temporary until the API is updated to return this property in AC-2084
     // For now, we can assume that if the object is 'collectionDetails' then the user is assigned

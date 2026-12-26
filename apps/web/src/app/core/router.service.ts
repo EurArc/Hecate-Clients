@@ -75,10 +75,6 @@ export class RouterService {
 
         let title = i18nService.t("bitWebVault");
 
-        if (this.currentUrl.includes("/sm/")) {
-          title = i18nService.t("bitSecretsManager");
-        }
-
         let child = this.activatedRoute.firstChild;
         while (child.firstChild) {
           child = child.firstChild;

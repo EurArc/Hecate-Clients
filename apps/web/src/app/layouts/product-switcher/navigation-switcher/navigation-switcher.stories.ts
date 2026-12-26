@@ -326,36 +326,6 @@ export const OnlyPM: Story = {
   },
 };
 
-export const SMAvailable: Story = {
-  ...Template,
-  args: {
-    mockOrgs: [
-      {
-        id: "org-a",
-        canManageUsers: false,
-        canAccessSecretsManager: true,
-        enabled: true,
-      },
-    ] as Organization[],
-    mockProviders: [],
-  },
-};
-
-export const SMAndACAvailable: Story = {
-  ...Template,
-  args: {
-    mockOrgs: [
-      {
-        id: "org-a",
-        canManageUsers: true,
-        canAccessSecretsManager: true,
-        enabled: true,
-      },
-    ] as Organization[],
-    mockProviders: [],
-  },
-};
-
 export const WithAllOptions: Story = {
   ...Template,
   args: {
@@ -363,7 +333,6 @@ export const WithAllOptions: Story = {
       {
         id: "org-a",
         canManageUsers: true,
-        canAccessSecretsManager: true,
         enabled: true,
       },
     ] as Organization[],
@@ -434,7 +403,6 @@ export const RealisticSideNav: Story = {
       {
         id: "org-a",
         canManageUsers: true,
-        canAccessSecretsManager: true,
         enabled: true,
       },
     ] as Organization[],
@@ -503,7 +471,6 @@ export const RealisticSideNavCollapsedAccount: Story = {
       {
         id: "org-a",
         canManageUsers: true,
-        canAccessSecretsManager: true,
         enabled: true,
       },
     ] as Organization[],

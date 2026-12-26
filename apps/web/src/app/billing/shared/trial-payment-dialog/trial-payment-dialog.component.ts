@@ -194,11 +194,7 @@ export class TrialPaymentDialogComponent implements OnInit, OnDestroy {
     }
     this.organization = organization;
 
-    const planCards = await this.planCardService.getCadenceCards(
-      this.currentPlan,
-      this.sub,
-      this.isSecretsManagerTrial(),
-    );
+    const planCards = await this.planCardService.getCadenceCards(this.currentPlan, this.sub);
 
     this.planCards.set(planCards);
 
@@ -323,14 +319,6 @@ export class TrialPaymentDialogComponent implements OnInit, OnDestroy {
       default:
         return undefined;
     }
-  }
-
-  isSecretsManagerTrial(): boolean {
-    return (
-      this.sub?.subscription?.items?.some((item) =>
-        this.sub?.customerDiscount?.appliesTo?.includes(item.productId),
-      ) ?? false
-    );
   }
 
   async onSubscribe(): Promise<void> {

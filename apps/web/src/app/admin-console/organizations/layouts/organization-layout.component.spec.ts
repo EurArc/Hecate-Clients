@@ -307,7 +307,11 @@ describe("OrganizationLayoutComponent", () => {
       });
 
       it("returns false when no member management permissions", () => {
-        const org = makeOrg({ canManageUsers: false, canManageUsersPassword: false });
+        const org = makeOrg({
+          canManageUsers: false,
+          canManageUsersPassword: false,
+          canAssignRoles: false,
+        });
         expect(component.canShowMembersTab(org)).toBe(false);
       });
     });

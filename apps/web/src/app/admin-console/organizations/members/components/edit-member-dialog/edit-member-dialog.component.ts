@@ -35,7 +35,6 @@ import { LogService } from "@bitwarden/common/platform/abstractions/log.service"
 import { ValidationService } from "@bitwarden/common/platform/abstractions/validation.service";
 import { OrganizationId } from "@bitwarden/common/types/guid";
 import {
-  A11yTitleDirective,
   AsyncActionsModule,
   BadgeModule,
   ButtonModule,
@@ -60,6 +59,8 @@ import { OrganizationUserType, OrganizationUserStatusType } from "@bitwarden/sdk
 import { I18nPipe } from "@bitwarden/ui-common";
 import { BillingConstraintService } from "@bitwarden/web-vault/app/billing/members/billing-constraint/billing-constraint.service";
 
+import { MemberRoleComponent } from "../../../../../hecate/roles/member-role.component";
+import { MemberRole } from "../../../../../hecate/roles/roles";
 import {
   GroupApiService,
   GroupDetailsView,
@@ -87,7 +88,6 @@ import {
   MemberDialogResult,
   MemberDialogTab,
 } from "../member-dialog/member-dialog.types";
-import { NestedCheckboxComponent } from "../member-dialog/nested-checkbox.component";
 
 @Component({
   standalone: true,
@@ -95,7 +95,6 @@ import { NestedCheckboxComponent } from "../member-dialog/nested-checkbox.compon
   templateUrl: "edit-member-dialog.component.html",
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    A11yTitleDirective,
     AsyncActionsModule,
     AsyncPipe,
     BadgeModule,
@@ -115,7 +114,7 @@ import { NestedCheckboxComponent } from "../member-dialog/nested-checkbox.compon
     SelectModule,
     TabsModule,
     AccessSelectorModule,
-    NestedCheckboxComponent,
+    MemberRoleComponent,
   ],
 })
 export class EditMemberDialogComponent {
@@ -151,14 +150,6 @@ export class EditMemberDialogComponent {
   readonly showNoMasterPasswordWarning = signal(false);
   protected readonly tabIndex = signal<number>(this.params.initialTab);
 
-  protected readonly privilegedControlsEnabled = toSignal(
-    from(this.configService.getFeatureFlag(FeatureFlag.Pam)),
-  );
-
-  protected readonly rotationEnabled = toSignal(
-    from(this.configService.getFeatureFlag(FeatureFlag.PamAccessConnector)),
-  );
-
   protected readonly readonly = this.params.readonly;
 
   protected readonly emailEditable = computed(
@@ -173,15 +164,12 @@ export class EditMemberDialogComponent {
   protected readonly groupAccessItems = signal<AccessItemView[]>([]);
 
   protected readonly formGroup = this.formBuilder.group({
-    type: this.formBuilder.nonNullable.control(OrganizationUserType.User),
     name: this.formBuilder.control({ value: "", disabled: false }),
     email: this.formBuilder.control({ value: "", disabled: true }),
     // set to readonly in the template
     externalId: this.formBuilder.control({ value: "", disabled: false }),
     // set to readonly in the template
     ssoExternalId: this.formBuilder.control({ value: "", disabled: false }),
-    accessSecretsManager: false,
-    accessPam: false,
     access: [[] as AccessItemValue[]],
     groups: [[] as AccessItemValue[]],
   });
@@ -202,28 +190,22 @@ export class EditMemberDialogComponent {
     },
   };
 
-  protected readonly permissionsGroup = this.formBuilder.group({
-    manageAllCollectionsGroup: this.formBuilder.group<Record<string, boolean>>({
-      manageAllCollections: false,
-      createNewCollections: false,
-      editAnyCollection: false,
-      deleteAnyCollection: false,
-    }),
-    accessEventLogs: false,
-    accessImportExport: false,
-    accessReports: false,
-    manageGroups: false,
-    manageSso: false,
-    managePolicies: false,
-    manageUsers: false,
-    manageResetPassword: false,
-    manageAccessRules: false,
-    manageRotation: false,
+  protected readonly role = signal<MemberRole>({
+    type: OrganizationUserType.User,
+    roleId: null,
+    permissions: new PermissionsApi(),
   });
+  /** The stored role of the member. */
+  protected readonly currentRole = signal<MemberRole | undefined>(undefined);
 
-  private readonly formTypeValue = toSignal(this.formGroup.controls.type.valueChanges, {
-    initialValue: this.formGroup.controls.type.value,
-  });
+  /** People with single permissions or a named role can't change their own role. */
+  protected readonly roleLocked = computed(
+    () =>
+      this.readonly ||
+      (this.params.organization.type === OrganizationUserType.Custom &&
+        !this.params.organization.isOwner &&
+        this.member.userId === this.params.organization.userId),
+  );
 
   protected readonly externalId = toSignal(
     this.formGroup.controls.externalId.valueChanges.pipe(map((v) => v || undefined)),
@@ -233,10 +215,6 @@ export class EditMemberDialogComponent {
   protected readonly ssoExternalId = toSignal(
     this.formGroup.controls.ssoExternalId.valueChanges.pipe(map((v) => v || undefined)),
     { initialValue: this.formGroup.controls.ssoExternalId.value || undefined },
-  );
-
-  protected readonly customUserTypeSelected = computed(
-    () => this.formTypeValue() === OrganizationUserType.Custom,
   );
 
   protected readonly organization$: Observable<Organization> = of(this.params.organization);
@@ -383,30 +361,13 @@ export class EditMemberDialogComponent {
         userDetails.status,
       ) && userDetails.hasMasterPassword === false,
     );
-    const allCollectionsPermissions = {
-      createNewCollections: userDetails.permissions.createNewCollections,
-      editAnyCollection: userDetails.permissions.editAnyCollection,
-      deleteAnyCollection: userDetails.permissions.deleteAnyCollection,
-      manageAllCollections:
-        userDetails.permissions.createNewCollections &&
-        userDetails.permissions.editAnyCollection &&
-        userDetails.permissions.deleteAnyCollection,
+    const role = {
+      type: userDetails.type,
+      roleId: userDetails.roleId,
+      permissions: userDetails.permissions,
     };
-    if (userDetails.type === OrganizationUserType.Custom) {
-      this.permissionsGroup.patchValue({
-        accessEventLogs: userDetails.permissions.accessEventLogs,
-        accessImportExport: userDetails.permissions.accessImportExport,
-        accessReports: userDetails.permissions.accessReports,
-        manageGroups: userDetails.permissions.manageGroups,
-        manageSso: userDetails.permissions.manageSso,
-        managePolicies: userDetails.permissions.managePolicies,
-        manageUsers: userDetails.permissions.manageUsers,
-        manageResetPassword: userDetails.permissions.manageResetPassword,
-        manageAccessRules: userDetails.permissions.manageAccessRules,
-        manageRotation: userDetails.permissions.manageRotation,
-        manageAllCollectionsGroup: allCollectionsPermissions,
-      });
-    }
+    this.currentRole.set(role);
+    this.role.set(role);
 
     const collectionsFromGroups = groups
       .filter((group) => userDetails.groups.includes(group.id))
@@ -432,14 +393,11 @@ export class EditMemberDialogComponent {
     const groupAccessSelections = mapToGroupAccessSelections(userDetails.groups);
 
     this.formGroup.patchValue({
-      type: userDetails.type,
       name: this.member.name ?? "",
       email: this.member.email,
       externalId: userDetails.externalId,
       ssoExternalId: userDetails.ssoExternalId,
       access: accessSelections,
-      accessSecretsManager: userDetails.accessSecretsManager,
-      accessPam: userDetails.accessPam,
       groups: groupAccessSelections,
     });
 
@@ -457,7 +415,6 @@ export class EditMemberDialogComponent {
 
     if (this.readonly) {
       this.formGroup.disable();
-      this.permissionsGroup.disable();
     }
   }
 
@@ -500,39 +457,9 @@ export class EditMemberDialogComponent {
     );
   }
 
-  private setRequestPermissions(p: PermissionsApi, clearPermissions: boolean): PermissionsApi {
-    if (clearPermissions) {
-      return new PermissionsApi();
-    }
-    const partialPermissions: Partial<PermissionsApi> = {
-      accessEventLogs: this.permissionsGroup.value.accessEventLogs ?? undefined,
-      accessImportExport: this.permissionsGroup.value.accessImportExport ?? undefined,
-      accessReports: this.permissionsGroup.value.accessReports ?? undefined,
-      manageGroups: this.permissionsGroup.value.manageGroups ?? undefined,
-      manageSso: this.permissionsGroup.value.manageSso ?? undefined,
-      managePolicies: this.permissionsGroup.value.managePolicies ?? undefined,
-      manageUsers: this.permissionsGroup.value.manageUsers ?? undefined,
-      manageResetPassword: this.permissionsGroup.value.manageResetPassword ?? undefined,
-      manageAccessRules: this.permissionsGroup.value.manageAccessRules ?? undefined,
-      manageRotation: this.permissionsGroup.value.manageRotation ?? undefined,
-      createNewCollections:
-        this.permissionsGroup.value.manageAllCollectionsGroup?.createNewCollections ?? undefined,
-      editAnyCollection:
-        this.permissionsGroup.value.manageAllCollectionsGroup?.editAnyCollection ?? undefined,
-      deleteAnyCollection:
-        this.permissionsGroup.value.manageAllCollectionsGroup?.deleteAnyCollection ?? undefined,
-    };
-
-    return Object.assign(p, partialPermissions);
-  }
-
   private async handleEditUser(organization: Organization) {
     const userId = this.member.id;
-    const type = this.formGroup.getRawValue().type;
-    const permissions = this.setRequestPermissions(
-      new PermissionsApi(),
-      type !== OrganizationUserType.Custom,
-    );
+    const { type, roleId, permissions } = this.role();
 
     const collections = this.formGroup.value.access
       ?.filter((v) => v.type === AccessItemType.Collection)
@@ -541,9 +468,6 @@ export class EditMemberDialogComponent {
     const groups = (await firstValueFrom(this.restrictEditingSelf$))
       ? undefined
       : this.formGroup.value.groups?.map((m) => m.id);
-
-    const accessSecretsManager = this.formGroup.value.accessSecretsManager ?? undefined;
-    const accessPam = this.formGroup.value.accessPam ?? undefined;
 
     const email = this.emailEditable()
       ? (this.formGroup.getRawValue().email ?? undefined)
@@ -554,10 +478,9 @@ export class EditMemberDialogComponent {
     const request = new OrganizationUserUpdateRequest({
       type,
       permissions,
+      roleId,
       groups,
       collections,
-      accessSecretsManager,
-      accessPam,
       email,
       name,
     });
@@ -598,24 +521,24 @@ export class EditMemberDialogComponent {
     this.formGroup.markAllAsTouched();
 
     if (this.formGroup.invalid) {
-      if (this.tabIndex() !== MemberDialogTab.Details) {
+      const invalidTab = this.formGroup.controls.access.invalid
+        ? MemberDialogTab.Collections
+        : MemberDialogTab.Details;
+      if (this.tabIndex() !== invalidTab) {
         this.toastService.showToast({
           variant: "error",
-          message: this.i18nService.t("fieldOnTabRequiresAttention", this.i18nService.t("details")),
+          message: this.i18nService.t(
+            "fieldOnTabRequiresAttention",
+            this.i18nService.t(
+              this.formGroup.controls.access.invalid ? "sharedFolders" : "details",
+            ),
+          ),
         });
       }
       return;
     }
 
     const organization = await firstValueFrom(this.organization$);
-
-    if (!organization.useCustomPermissions && this.customUserTypeSelected()) {
-      this.toastService.showToast({
-        variant: "error",
-        message: this.i18nService.t("customNonEnterpriseError"),
-      });
-      return;
-    }
 
     await this.handleEditUser(organization);
   };
@@ -820,6 +743,8 @@ function mapCollectionToAccessItemView(
     listName: collection.name,
     readonly: group !== undefined || !collection.canEditUserAccess(organization),
     readonlyPermission: accessSelection ? convertToPermission(accessSelection) : undefined,
+    readonlyExpirationDate: accessSelection?.expirationDate,
+    latestExpirationDate: collection.latestExpirationFor(organization),
     viaGroupName: group?.name,
   };
 }
@@ -850,6 +775,7 @@ function collectionAccessFor(
         readOnly: access.readOnly,
         hidePasswords: access.hidePasswords,
         manage: access.manage,
+        expirationDate: access.expirationDate,
       }),
     );
   }
@@ -872,8 +798,7 @@ function mapMemberToAdminView(
     status: member.status,
     // The members list doesn't carry the SSO external ID, so neither external ID is set.
     permissions: member.permissions,
-    accessSecretsManager: member.accessSecretsManager,
-    accessPam: member.accessPam,
+    roleId: member.roleId,
     resetPasswordEnrolled: member.resetPasswordEnrolled,
     hasMasterPassword: member.hasMasterPassword,
     claimedByOrganization: member.claimedByOrganization,
@@ -899,6 +824,7 @@ function mapToAccessSelections(
       id: selection.id,
       type: AccessItemType.Collection,
       permission: convertToPermission(selection),
+      expirationDate: selection.expirationDate,
     }));
 }
 

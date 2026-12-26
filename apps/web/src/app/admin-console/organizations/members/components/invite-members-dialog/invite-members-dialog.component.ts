@@ -1,13 +1,6 @@
 import { AsyncPipe, NgTemplateOutlet } from "@angular/common";
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  signal,
-  viewChild,
-} from "@angular/core";
-import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
+import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from "@angular/core";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { combineLatest, firstValueFrom, map, Observable, of, shareReplay, switchMap } from "rxjs";
 
@@ -28,7 +21,6 @@ import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.servic
 import { getById } from "@bitwarden/common/platform/misc";
 import { OrganizationId } from "@bitwarden/common/types/guid";
 import {
-  A11yTitleDirective,
   AsyncActionsModule,
   ButtonModule,
   CheckboxModule,
@@ -50,6 +42,8 @@ import {
 import { I18nPipe } from "@bitwarden/ui-common";
 import { SubscriptionChangesBlockedCalloutComponent } from "@bitwarden/web-vault/app/billing/shared/subscription-changes-blocked-callout/subscription-changes-blocked-callout.component";
 
+import { MemberRoleComponent } from "../../../../../hecate/roles/member-role.component";
+import { MemberRole } from "../../../../../hecate/roles/roles";
 import { GroupApiService, GroupDetailsView } from "../../../core";
 import { OrganizationUserView } from "../../../core/views/organization-user.view";
 import {
@@ -62,7 +56,6 @@ import {
 } from "../../../shared/components/access-selector";
 import { MemberActionsService } from "../../services";
 import { MemberDialogResult } from "../member-dialog/member-dialog.types";
-import { NestedCheckboxComponent } from "../member-dialog/nested-checkbox.component";
 import { commaSeparatedEmails } from "../member-dialog/validators/comma-separated-emails.validator";
 import {
   getEmailBatchLimit,
@@ -81,7 +74,6 @@ import { ByLinkTabComponent } from "./by-link-tab.component";
 
 export interface InviteMembersDialogParams {
   organizationId: string;
-  isOnSecretsManagerStandalone: boolean;
   occupiedSeatCount: number;
   subscriptionChangesBlocked: boolean;
   allOrganizationUsers: OrganizationUserView[];
@@ -96,7 +88,6 @@ export interface InviteMembersDialogParams {
   templateUrl: "invite-members-dialog.component.html",
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    A11yTitleDirective,
     AccessSelectorModule,
     AsyncActionsModule,
     AsyncPipe,
@@ -112,7 +103,7 @@ export interface InviteMembersDialogParams {
     FormFieldModule,
     I18nPipe,
     LinkModule,
-    NestedCheckboxComponent,
+    MemberRoleComponent,
     NgTemplateOutlet,
     RadioButtonModule,
     ReactiveFormsModule,
@@ -137,24 +128,12 @@ export class InviteMembersDialogComponent {
 
   private readonly byLinkTab = viewChild(ByLinkTabComponent);
 
-  protected readonly organizationUserType = OrganizationUserType;
   protected readonly PermissionMode = PermissionMode;
-  protected readonly isOnSecretsManagerStandalone = this.params.isOnSecretsManagerStandalone;
   // TODO(guided-tour removal): change back to `signal(0)`, dropping the `showCoachMarks`
   // ternary. See the header comment in by-link-tab-tour.component.ts for the full removal
   // checklist.
   protected readonly selectedTabIndex = signal(this.params.showCoachMarks ? 1 : 0);
   protected readonly moreSettingsOpen = signal(false);
-
-  protected readonly privilegedControlsEnabled = toSignal(
-    this.configService.getFeatureFlag$(FeatureFlag.Pam),
-    { initialValue: false },
-  );
-
-  protected readonly rotationEnabled = toSignal(
-    this.configService.getFeatureFlag$(FeatureFlag.PamAccessConnector),
-    { initialValue: false },
-  );
 
   protected byLinkTabDirty(): boolean {
     return this.byLinkTab()?.form.dirty ?? false;
@@ -180,29 +159,14 @@ export class InviteMembersDialogComponent {
 
   protected readonly formGroup = this.formBuilder.group({
     emails: [""],
-    type: OrganizationUserType.User,
-    accessSecretsManager: this.params.isOnSecretsManagerStandalone,
     access: [[] as AccessItemValue[]],
     groups: [[] as AccessItemValue[]],
   });
 
-  protected readonly permissionsGroup = this.formBuilder.group({
-    manageAllCollectionsGroup: this.formBuilder.group<Record<string, boolean>>({
-      manageAllCollections: false,
-      createNewCollections: false,
-      editAnyCollection: false,
-      deleteAnyCollection: false,
-    }),
-    accessEventLogs: false,
-    accessImportExport: false,
-    accessReports: false,
-    manageGroups: false,
-    manageSso: false,
-    managePolicies: false,
-    manageUsers: false,
-    manageResetPassword: false,
-    manageAccessRules: false,
-    manageRotation: false,
+  protected readonly role = signal<MemberRole>({
+    type: OrganizationUserType.User,
+    roleId: null,
+    permissions: new PermissionsApi(),
   });
 
   protected readonly organization$: Observable<Organization> =
@@ -300,13 +264,6 @@ export class InviteMembersDialogComponent {
     ),
   );
 
-  private readonly formTypeValue = toSignal(this.formGroup.controls.type.valueChanges, {
-    initialValue: this.formGroup.value.type ?? OrganizationUserType.User,
-  });
-  protected readonly customUserTypeSelected = computed(
-    () => this.formTypeValue() === OrganizationUserType.Custom,
-  );
-
   constructor() {
     this.organization$.pipe(takeUntilDestroyed()).subscribe((organization) => {
       this.setFormValidators(organization);
@@ -315,7 +272,6 @@ export class InviteMembersDialogComponent {
     this.noSeatsLeftWhileBlocked$.pipe(takeUntilDestroyed()).subscribe((noSeatsLeft) => {
       if (noSeatsLeft) {
         this.formGroup.disable();
-        this.permissionsGroup.disable();
       }
     });
   }
@@ -358,25 +314,10 @@ export class InviteMembersDialogComponent {
     emailsControl?.updateValueAndValidity();
   }
 
-  private setRequestPermissions(clearPermissions: boolean): PermissionsApi {
-    if (clearPermissions) {
-      return new PermissionsApi();
-    }
-    const { manageAllCollectionsGroup, ...permissionFields } = this.permissionsGroup.value;
-    return Object.assign(new PermissionsApi(), {
-      ...permissionFields,
-      createNewCollections: manageAllCollectionsGroup?.createNewCollections,
-      editAnyCollection: manageAllCollectionsGroup?.editAnyCollection,
-      deleteAnyCollection: manageAllCollectionsGroup?.deleteAnyCollection,
-    });
-  }
-
   private async handleInviteUsers(organizationId: OrganizationId) {
     const emails = [...new Set(parseCommaSeparatedEmails(this.formGroup.value.emails))];
-    const type = this.formGroup.value.type ?? OrganizationUserType.User;
+    const { type, roleId, permissions } = this.role();
     const groups = (this.formGroup.value.groups ?? []).map((m) => m.id);
-    const accessSecretsManager = this.formGroup.value.accessSecretsManager ?? false;
-    const permissions = this.setRequestPermissions(type !== OrganizationUserType.Custom);
     const collections = (this.formGroup.value.access ?? [])
       .filter((v) => v.type === AccessItemType.Collection)
       .map(convertToSelectionView);
@@ -385,8 +326,8 @@ export class InviteMembersDialogComponent {
       emails,
       type,
       groups,
-      accessSecretsManager,
       permissions,
+      roleId,
       collections,
     });
 
@@ -423,18 +364,13 @@ export class InviteMembersDialogComponent {
     this.formGroup.markAllAsTouched();
 
     if (this.formGroup.invalid) {
+      if (this.formGroup.controls.access.invalid) {
+        this.moreSettingsOpen.set(true);
+      }
       return;
     }
 
     const organization = await firstValueFrom(this.organization$);
-
-    if (!organization.useCustomPermissions && this.customUserTypeSelected()) {
-      this.toastService.showToast({
-        variant: "error",
-        message: this.i18nService.t("customNonEnterpriseError"),
-      });
-      return;
-    }
 
     await this.handleInviteUsers(organization.id);
   };
@@ -467,6 +403,7 @@ function mapCollectionToAccessItemView(
     labelName: collection.name,
     listName: collection.name,
     readonly: !collection.canEditUserAccess(organization),
+    latestExpirationDate: collection.latestExpirationFor(organization),
   };
 }
 

@@ -330,13 +330,27 @@ export class EditCommand {
         req.groups == null
           ? null
           : req.groups.map(
-              (g) => new SelectionReadOnlyRequest(g.id, g.readOnly, g.hidePasswords, g.manage),
+              (g) =>
+                new SelectionReadOnlyRequest(
+                  g.id,
+                  g.readOnly,
+                  g.hidePasswords,
+                  g.manage,
+                  g.expirationDate,
+                ),
             );
       const users =
         req.users == null
           ? null
           : req.users.map(
-              (u) => new SelectionReadOnlyRequest(u.id, u.readOnly, u.hidePasswords, u.manage),
+              (u) =>
+                new SelectionReadOnlyRequest(
+                  u.id,
+                  u.readOnly,
+                  u.hidePasswords,
+                  u.manage,
+                  u.expirationDate,
+                ),
             );
       const request = new UpdateCollectionRequest({
         name: await this.encryptService.encryptString(req.name, orgKey),
@@ -348,10 +362,10 @@ export class EditCommand {
       const response = await this.apiService.putCollection(req.organizationId, id, request);
       const view = CollectionExport.toView(req, response.id);
       const serverGroups = response.groups.map(
-        (g) => new SelectionReadOnly(g.id, g.readOnly, g.hidePasswords, g.manage),
+        (g) => new SelectionReadOnly(g.id, g.readOnly, g.hidePasswords, g.manage, g.expirationDate),
       );
       const serverUsers = response.users.map(
-        (u) => new SelectionReadOnly(u.id, u.readOnly, u.hidePasswords, u.manage),
+        (u) => new SelectionReadOnly(u.id, u.readOnly, u.hidePasswords, u.manage, u.expirationDate),
       );
       const res = new OrganizationCollectionResponse(view, serverGroups, serverUsers);
       return Response.success(res);

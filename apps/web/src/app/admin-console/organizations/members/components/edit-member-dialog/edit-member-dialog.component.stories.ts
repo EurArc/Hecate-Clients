@@ -46,7 +46,6 @@ function mockOrganization(overrides: Partial<Organization> = {}): Organization {
     id: ORG_ID,
     name: "Acme Corp",
     useGroups: false,
-    useSecretsManager: false,
     useCustomPermissions: false,
     canEditAnyCollection: true,
     allowAdminAccessToAllCollectionItems: true,
@@ -70,8 +69,6 @@ function mockUserDetails(
     externalId: "",
     ssoExternalId: "",
     permissions: new PermissionsApi(),
-    accessSecretsManager: false,
-    accessPam: false,
     resetPasswordEnrolled: false,
     hasMasterPassword: true,
     claimedByOrganization: false,
@@ -109,7 +106,6 @@ function defaultParams(
     readonly: false,
     member: listMember(memberOverrides),
     createdDate: new Date("2026-01-16T10:02:00Z"),
-    isOnSecretsManagerStandalone: false,
     initialTab: MemberDialogTab.Details,
     ...overrides,
   };
@@ -291,13 +287,6 @@ export const WithGroups: Story = {
 };
 
 /**
- * Organization with Secrets Manager.
- */
-export const WithSecretsManager: Story = {
-  render: makeRender(defaultParams(), mockOrganization({ useSecretsManager: true })),
-};
-
-/**
  * Enterprise org with custom permissions enabled.
  */
 export const WithCustomPermissions: Story = {
@@ -446,7 +435,6 @@ function mockMember(): OrganizationUserView {
   });
   member.groups = ["grp-1"];
   member.hasMasterPassword = true;
-  member.accessSecretsManager = true;
   return member;
 }
 
@@ -482,7 +470,6 @@ function makeReadOnlyRender(initialTab: MemberDialogTab): Story["render"] {
     defaultParams({ readonly: true, member: mockMember(), initialTab }),
     mockOrganization({
       useGroups: true,
-      useSecretsManager: true,
       useCustomPermissions: true,
       productTierType: ProductTierType.Enterprise,
       permissions: Object.assign(new PermissionsApi(), { manageResetPassword: true }),

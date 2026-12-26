@@ -9,6 +9,7 @@ import { TokenService } from "@bitwarden/common/auth/abstractions/token.service"
 import { TwoFactorService } from "@bitwarden/common/auth/two-factor";
 import { EventUploadService as EventUploadServiceAbstraction } from "@bitwarden/common/dirt/event-logs";
 import { EventUploadService } from "@bitwarden/common/dirt/event-logs/services/event-upload.service";
+import { PinPolicyService } from "@bitwarden/common/key-management/pin/pin-policy.service";
 import { SharedUnlockPeerService } from "@bitwarden/common/key-management/shared-unlock";
 import { DefaultVaultTimeoutService } from "@bitwarden/common/key-management/vault-timeout";
 import { I18nService as I18nServiceAbstraction } from "@bitwarden/common/platform/abstractions/i18n.service";
@@ -42,6 +43,7 @@ import { UpdateRestartService } from "./update-restart.service";
 export class InitService {
   private readonly flightRecorderForwarding = inject(FlightRecorderForwardingService);
   private readonly nativeFilePickerService = inject(NativeFilePickerService);
+  private readonly pinPolicyService = inject(PinPolicyService);
 
   constructor(
     @Inject(WINDOW) private win: Window,
@@ -111,6 +113,7 @@ export class InitService {
 
       await this.serverCommunicationConfigService.init();
       await this.vaultTimeoutService.init(true);
+      this.pinPolicyService.init();
       await (this.i18nService as I18nRendererService).init();
       (this.eventUploadService as EventUploadService).init(true);
       this.twoFactorService.init();

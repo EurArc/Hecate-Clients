@@ -56,6 +56,19 @@ export class CollectionAdminView extends CollectionView {
   }
 
   /**
+   * The latest end the user can give a right in this collection. A member who manages it only for a
+   * while can't share it for longer. `null` without such a limit.
+   */
+  latestExpirationFor(org: Organization): string | null {
+    const managesAnyway =
+      org.canEditAnyCollection ||
+      (this.unmanaged && org.canEditUnmanagedCollections) ||
+      (org.allowAdminAccessToAllCollectionItems &&
+        (org.permissions.manageUsers || org.permissions.manageGroups));
+    return managesAnyway ? null : this.expirationDate;
+  }
+
+  /**
    * Whether the user can modify user access to this collection
    */
   canEditUserAccess(org: Organization): boolean {
@@ -140,6 +153,7 @@ export class CollectionAdminView extends CollectionView {
     view.externalId = collection.externalId;
     view.defaultUserCollectionEmail = collection.defaultUserCollectionEmail;
     view.hasEnabledAccessRule = collection.hasEnabledAccessRule;
+    view.expirationDate = collection.expirationDate;
 
     view.groups = collection.groups
       ? collection.groups.map((g) => new CollectionAccessSelectionView(g))

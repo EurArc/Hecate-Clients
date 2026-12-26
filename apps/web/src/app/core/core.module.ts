@@ -200,14 +200,10 @@ import { I18nService } from "../core/i18n.service";
 import { WebFileDownloadService } from "../core/web-file-download.service";
 import { EventService } from "../dirt/event-logs";
 import { hecatePolicyEditRegister } from "../hecate/policies";
-import { HecateNavBadgeService } from "../hecate/privileged-controls/nav-badge.service";
 import { WebLockComponentService } from "../key-management/lock/services/web-lock-component.service";
 import { WebProcessReloadService } from "../key-management/services/web-process-reload.service";
 import { WebSessionTimeoutTypeService } from "../key-management/session-timeout/services/web-session-timeout-type.service";
 import { WebBiometricsService } from "../key-management/web-biometric.service";
-import { PamNavBadgeService } from "../pam/pam-nav-badge.service";
-import { PAM_ORG_ADMIN_ROUTE } from "../pam/pam-org-admin-route.token";
-import { PAM_ROUTES } from "../pam/pam-routes.token";
 import { WebIpcService } from "../platform/ipc/web-ipc.service";
 import { WebEnvironmentService } from "../platform/web-environment.service";
 import { WebMigrationRunner } from "../platform/web-migration-runner";
@@ -650,19 +646,6 @@ const safeProviders: SafeProvider[] = [
     provide: SHARE_ITEM_ENTRY_POINT,
     useValue: ShareButtonComponent,
   }),
-  safeProvider({
-    provide: PAM_ROUTES,
-    useValue: () =>
-      import("../hecate/privileged-controls/access-requests.component").then((m) => [
-        {
-          path: "",
-          component: m.AccessRequestsComponent,
-          data: { titleId: "pamAccessRequestsTitle" },
-        },
-      ]),
-  }),
-  safeProvider({ provide: PAM_ORG_ADMIN_ROUTE, useValue: "pam" }),
-  safeProvider({ provide: PamNavBadgeService, useClass: HecateNavBadgeService, deps: [] }),
   safeProvider({
     provide: CIPHER_SHARE_ACCESS,
     useExisting: CipherShareAccessService,

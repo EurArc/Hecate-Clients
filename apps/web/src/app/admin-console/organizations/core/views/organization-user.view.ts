@@ -13,6 +13,9 @@ export class OrganizationUserView {
   revocationReason: RevocationReasonType;
   readonly status: OrganizationUserStatusType;
   permissions: PermissionsApi;
+  /** The named role, `null` without one. */
+  roleId: string | null = null;
+  roleName: string | undefined;
   resetPasswordEnrolled: boolean = false;
   name: string | undefined;
   email: string;
@@ -20,14 +23,6 @@ export class OrganizationUserView {
   twoFactorEnabled: boolean = false;
   usesKeyConnector: boolean = false;
   hasMasterPassword: boolean = false;
-  /**
-   * True if this organizaztion user has been granted access to Secrets Manager, false otherwise.
-   */
-  accessSecretsManager: boolean = false;
-  /**
-   * True if this organization user has been granted access to Privileged Controls, false otherwise.
-   */
-  accessPam: boolean = false;
   claimedByOrganization: boolean = false;
 
   collections: CollectionAccessSelectionView[] = [];
@@ -126,24 +121,6 @@ export class OrganizationUserView {
     );
   }
 
-  canAddToSecretsManager(organization: Organization): boolean {
-    return (
-      organization.canManageUsers &&
-      organization.useSecretsManager &&
-      !this.accessSecretsManager &&
-      this.status !== OrganizationUserStatusType.Revoked
-    );
-  }
-
-  canAddToPrivilegedControls(organization: Organization): boolean {
-    return (
-      organization.canManageUsers &&
-      organization.usePam &&
-      !this.accessPam &&
-      this.status !== OrganizationUserStatusType.Revoked
-    );
-  }
-
   static fromResponse(response: OrganizationUserUserDetailsResponse): OrganizationUserView {
     const view = new OrganizationUserView({
       id: response.id as Guid,
@@ -158,12 +135,11 @@ export class OrganizationUserView {
       claimedByOrganization: response.claimedByOrganization,
     });
 
+    view.roleId = response.roleId ?? null;
     view.resetPasswordEnrolled = response.resetPasswordEnrolled;
     view.twoFactorEnabled = response.twoFactorEnabled;
     view.usesKeyConnector = response.usesKeyConnector;
     view.hasMasterPassword = response.hasMasterPassword;
-    view.accessSecretsManager = response.accessSecretsManager;
-    view.accessPam = response.accessPam;
 
     if (response.collections != undefined) {
       view.collections = response.collections.map((c) => new CollectionAccessSelectionView(c));

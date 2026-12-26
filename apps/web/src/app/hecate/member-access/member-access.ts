@@ -16,6 +16,8 @@ export class MemberAccessResponse extends BaseResponse {
   readOnly: boolean;
   hidePasswords: boolean;
   manage: boolean;
+  /** When this way ends by itself. */
+  expirationDate: string | null;
   cipherIds: string[];
 
   constructor(response: any) {
@@ -33,6 +35,7 @@ export class MemberAccessResponse extends BaseResponse {
     this.readOnly = this.getResponseProperty("ReadOnly") ?? false;
     this.hidePasswords = this.getResponseProperty("HidePasswords") ?? false;
     this.manage = this.getResponseProperty("Manage") ?? false;
+    this.expirationDate = this.getResponseProperty("ExpirationDate") ?? null;
     this.cipherIds = this.getResponseProperty("CipherIds") ?? [];
   }
 }

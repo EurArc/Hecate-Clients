@@ -6,11 +6,11 @@ import { EncryptedString } from "@bitwarden/legacy-crypto";
 
 export class OrganizationUserUpdateRequest {
   type: OrganizationUserType;
-  accessSecretsManager: boolean;
-  accessPam: boolean;
   collections: SelectionReadOnlyRequest[];
   groups: string[] | undefined;
   permissions: PermissionsApi;
+  /** The named role. `null`: {@link permissions} count. */
+  roleId: string | null;
   defaultUserCollectionName: EncryptedString | undefined;
   email: string | undefined;
   name: string | undefined;
@@ -18,8 +18,7 @@ export class OrganizationUserUpdateRequest {
   constructor(c: {
     type: OrganizationUserType;
     permissions: PermissionsApi;
-    accessSecretsManager?: boolean;
-    accessPam?: boolean;
+    roleId?: string | null;
     collections?: SelectionReadOnlyRequest[];
     groups?: string[];
     defaultUserCollectionName?: EncryptedString;
@@ -27,11 +26,10 @@ export class OrganizationUserUpdateRequest {
     name?: string;
   }) {
     this.type = c.type;
-    this.accessSecretsManager = c.accessSecretsManager ?? false;
-    this.accessPam = c.accessPam ?? false;
     this.collections = c.collections ?? [];
     this.groups = c.groups;
     this.permissions = c.permissions;
+    this.roleId = c.roleId ?? null;
     this.defaultUserCollectionName = c.defaultUserCollectionName;
     this.email = c.email;
     this.name = c.name;

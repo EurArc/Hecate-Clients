@@ -14,7 +14,7 @@ import {
 } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { EventResponse, EventSystemUser, EventView } from "@bitwarden/common/dirt/event-logs";
+import { EventResponse, EventView } from "@bitwarden/common/dirt/event-logs";
 import { EventLogApiService } from "@bitwarden/common/dirt/event-logs/services/event-log-api.service";
 import { ListResponse } from "@bitwarden/common/models/response/list.response";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
@@ -269,33 +269,6 @@ export class EntityEventsComponent implements OnInit, OnDestroy {
           token,
         );
         break;
-      case "secret":
-        response = await this.apiService.getEventsSecret(
-          orgId,
-          this.entityId,
-          dates[0],
-          dates[1],
-          token,
-        );
-        break;
-      case "service-account":
-        response = await this.apiService.getEventsServiceAccount(
-          orgId,
-          this.entityId,
-          dates[0],
-          dates[1],
-          token,
-        );
-        break;
-      case "project":
-        response = await this.apiService.getEventsProject(
-          orgId,
-          this.entityId,
-          dates[0],
-          dates[1],
-          token,
-        );
-        break;
       case "cipher":
       default:
         response = await this.apiService.getEventsCipher(this.entityId, dates[0], dates[1], token);
@@ -331,7 +304,6 @@ export class EntityEventsComponent implements OnInit, OnDestroy {
           type: r.type,
           installationId: r.installationId,
           systemUser: r.systemUser,
-          serviceAccountId: r.serviceAccountId,
         });
       }),
     );
@@ -350,10 +322,6 @@ export class EntityEventsComponent implements OnInit, OnDestroy {
     const sendAccessMember = resolveSendAccessMember(r, this.orgUsersUserIdMap, this.i18nService);
     if (sendAccessMember != null) {
       return sendAccessMember;
-    }
-
-    if (r.systemUser === EventSystemUser.Pam) {
-      return { name: this.i18nService.t("privilegedControls"), email: "" };
     }
 
     if (userId != null && this.orgUsersUserIdMap.has(userId)) {

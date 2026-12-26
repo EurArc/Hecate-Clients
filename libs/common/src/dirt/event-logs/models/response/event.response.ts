@@ -22,13 +22,7 @@ export class EventResponse extends BaseResponse {
   installationId: string;
   systemUser: EventSystemUser;
   domainName: string;
-  secretId: string;
-  projectId: string;
-  serviceAccountId: string;
-  grantedServiceAccountId: string;
   sendId: string;
-  accessRequestId: string;
-  accessLeaseId: string;
 
   constructor(response: any) {
     super(response);
@@ -40,7 +34,8 @@ export class EventResponse extends BaseResponse {
     this.collectionId = this.getResponseProperty("CollectionId");
     this.groupId = this.getResponseProperty("GroupId");
     this.policyId = this.getResponseProperty("PolicyId");
-    this.organizationUserId = this.getResponseProperty("OrganizationUserId");
+    this.organizationUserId =
+      this.getResponseProperty("OrganizationUserId") ?? this.getResponseProperty("MemberId");
     this.providerUserId = this.getResponseProperty("ProviderUserId");
     this.providerOrganizationId = this.getResponseProperty("ProviderOrganizationId");
     this.actingUserId = this.getResponseProperty("ActingUserId");
@@ -50,12 +45,6 @@ export class EventResponse extends BaseResponse {
     this.installationId = this.getResponseProperty("InstallationId");
     this.systemUser = this.getResponseProperty("SystemUser");
     this.domainName = this.getResponseProperty("DomainName");
-    this.secretId = this.getResponseProperty("SecretId");
-    this.projectId = this.getResponseProperty("ProjectId");
-    this.serviceAccountId = this.getResponseProperty("ServiceAccountId");
-    this.grantedServiceAccountId = this.getResponseProperty("GrantedServiceAccountId");
     this.sendId = this.getResponseProperty("SendId");
-    this.accessRequestId = this.getResponseProperty("AccessRequestId");
-    this.accessLeaseId = this.getResponseProperty("AccessLeaseId");
   }
 }

@@ -19,7 +19,6 @@ export const MemberDialogResult = Object.freeze({
 export type MemberDialogResult = (typeof MemberDialogResult)[keyof typeof MemberDialogResult];
 
 interface CommonMemberDialogParams {
-  isOnSecretsManagerStandalone: boolean;
   organization: Organization;
 }
 

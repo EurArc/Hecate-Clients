@@ -58,6 +58,92 @@ describe("AccessSelectorComponent", () => {
     expect(component).toBeTruthy();
   });
 
+  describe("end of the access", () => {
+    const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString();
+    const group = (latestExpirationDate: string | null = null) => ({
+      id: "123",
+      type: AccessItemType.Group,
+      labelName: "Group 1",
+      listName: "Group 1",
+      latestExpirationDate,
+    });
+
+    function setup(latest: string | null, expirationDate?: string | null) {
+      fixture.componentRef.setInput("permissionMode", PermissionMode.Edit);
+      fixture.componentRef.setInput("items", [group(latest)]);
+      if (expirationDate !== undefined) {
+        component.writeValue([
+          {
+            id: "123",
+            type: AccessItemType.Group,
+            permission: CollectionPermission.View,
+            expirationDate,
+          },
+        ]);
+      }
+      fixture.detectChanges();
+    }
+
+    function enter(value: string) {
+      const input: HTMLInputElement = fixture.nativeElement.querySelector("#expiration0");
+      input.value = value;
+      input.dispatchEvent(new Event("change"));
+      fixture.detectChanges();
+    }
+
+    it("reports the entered local time as a date with a time zone", () => {
+      setup(null, null);
+      const change = jest.fn();
+      component.registerOnChange(change);
+
+      enter("2099-05-06T18:30");
+
+      expect(change.mock.lastCall[0][0].expirationDate).toBe(
+        new Date(2099, 4, 6, 18, 30).toISOString(),
+      );
+      expect(component.validate()).toBeNull();
+    });
+
+    it("has no end after the field was cleared", () => {
+      setup(null, inDays(3));
+      const change = jest.fn();
+      component.registerOnChange(change);
+
+      enter("");
+
+      expect(change.mock.lastCall[0][0].expirationDate).toBeNull();
+    });
+
+    it("refuses an end in the past", () => {
+      setup(null, null);
+
+      enter("2001-01-01T00:00");
+
+      expect(component.validate()).toEqual({ expirationInvalid: true });
+      expect(fixture.nativeElement.querySelector("#expirationError0")).not.toBeNull();
+    });
+
+    it("starts with the own end of the user and allows nothing later", () => {
+      const latest = inDays(2);
+      setup(latest);
+
+      component.selectItems([{ id: "123" } as any]);
+      fixture.detectChanges();
+      expect(component.validate()).toBeNull();
+
+      enter("2099-05-06T18:30");
+      expect(component.validate()).toEqual({ expirationInvalid: true });
+      enter("");
+      expect(component.validate()).toEqual({ expirationInvalid: true });
+    });
+
+    it("keeps a stored access that lasts longer than the user's own", () => {
+      setup(inDays(2), null);
+
+      expect(component.validate()).toBeNull();
+    });
+  });
+
   describe("item selection", () => {
     beforeEach(() => {
       fixture.componentRef.setInput("items", [

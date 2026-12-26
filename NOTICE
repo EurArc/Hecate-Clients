@@ -7,7 +7,7 @@ Copyright (C) 2015-2026 Bitwarden Inc.
 
 Changed by EurArc since December 2026: name, logo, design and texts, identifiers, server
 selection, removal of services and advertising that belong to Bitwarden Inc., own pages for
-organizations (apps/web/src/app/hecate and libs/pam) and features for several accounts. The git
+organizations (apps/web/src/app/hecate) and features for several accounts. The git
 history lists every change.
 
 This program is free software: you can redistribute it and/or modify it under the terms of the

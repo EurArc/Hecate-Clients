@@ -1,4 +1,4 @@
-import { inject, NgModule } from "@angular/core";
+import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 
 import { authGuard } from "@bitwarden/angular/auth/guards";
@@ -6,19 +6,16 @@ import { featureFlaggedRoute } from "@bitwarden/angular/platform/utils/feature-f
 import {
   canAccessAccessIntelligence,
   canAccessOrgAdmin,
-  canAccessAccessRulesTab,
   canAccessGroupsTab,
   canAccessMembersTab,
   canAccessVaultTab,
   canAccessReportingTab,
-  canAccessRotationTab,
   canAccessSettingsTab,
 } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
 import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
 
 import { deepLinkGuard } from "../../auth/guards/deep-link/deep-link.guard";
-import { PAM_ORG_ADMIN_ROUTE } from "../../pam/pam-org-admin-route.token";
 
 import { VaultModule } from "./collections/vault.module";
 import { organizationPermissionsGuard } from "./guards/org-permissions.guard";
@@ -73,43 +70,6 @@ const routes: Routes = [
         },
       },
       {
-        path: "pam/access-rules",
-        loadComponent: () =>
-          import("../../hecate/privileged-controls/access-rules.component").then(
-            (m) => m.AccessRulesComponent,
-          ),
-        canActivate: [organizationPermissionsGuard((org) => org.canManageAccessRules)],
-        data: { titleId: "pamAccessRules" },
-      },
-      {
-        path: "pam/audit",
-        loadComponent: () =>
-          import("../../hecate/privileged-controls/audit.component").then(
-            (m) => m.PrivilegedAuditComponent,
-          ),
-        canActivate: [organizationPermissionsGuard((org) => org.usePam && org.canAccessEventLogs)],
-        data: { titleId: "pamAuditLog" },
-      },
-      {
-        path: "pam/rotation",
-        loadComponent: () =>
-          import("../../hecate/privileged-controls/rotation.component").then(
-            (m) => m.RotationComponent,
-          ),
-        canActivate: [organizationPermissionsGuard((org) => org.canManageRotation)],
-        data: { titleId: "pamRotation" },
-      },
-      {
-        path: "pam",
-        pathMatch: "full",
-        canActivate: [
-          organizationRedirectGuard((org) =>
-            org.canManageAccessRules ? "pam/access-rules" : "pam/rotation",
-          ),
-        ],
-        children: [],
-      },
-      {
         path: "members",
         loadChildren: () => import("./members").then((m) => m.membersRoutes),
       },
@@ -144,8 +104,7 @@ const routes: Routes = [
 ];
 
 /**
- * The Admin Console section to land a member on, checked most central first. Must be called in an
- * injection context.
+ * The Admin Console section to land a member on, checked most central first.
  */
 export function getOrganizationRoute(organization: Organization): string | undefined {
   if (canAccessVaultTab(organization)) {
@@ -162,15 +121,6 @@ export function getOrganizationRoute(organization: Organization): string | undef
   }
   if (canAccessSettingsTab(organization)) {
     return "settings";
-  }
-  // Unprovided in OSS-only builds, which mount no PAM pages. Annotated because `inject` infers
-  // `unknown` from a SafeInjectionToken.
-  const pamRoute: string | null = inject(PAM_ORG_ADMIN_ROUTE, { optional: true });
-  if (
-    pamRoute != null &&
-    (canAccessAccessRulesTab(organization) || canAccessRotationTab(organization))
-  ) {
-    return pamRoute;
   }
   return undefined;
 }

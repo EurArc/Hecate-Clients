@@ -43,9 +43,9 @@ import { TaxIdWarningComponent } from "@bitwarden/web-vault/app/billing/warnings
 import { TaxIdWarningType } from "@bitwarden/web-vault/app/billing/warnings/types";
 
 import { FreeFamiliesPolicyService } from "../../../billing/services/free-families-policy.service";
+import { canManageLdap } from "../../../hecate/ldap/ldap";
 import { OrgSwitcherComponent } from "../../../layouts/org-switcher/org-switcher.component";
 import { WebLayoutModule } from "../../../layouts/web-layout.module";
-import { PamOrgNavSlotComponent } from "../../../pam/org-nav-slot/pam-org-nav-slot.component";
 import { NeedsConfirmationCountService } from "../members/services/needs-confirmation-count/needs-confirmation-count.service";
 
 /** The Members nav item's count of members waiting for confirmation, with its labels. */
@@ -65,7 +65,6 @@ type NeedsConfirmation = { count: number; tooltip: string; ariaLabel: string };
     OrgSwitcherComponent,
     BannerModule,
     TaxIdWarningComponent,
-    PamOrgNavSlotComponent,
     BerryComponent,
     TooltipDirective,
   ],
@@ -181,6 +180,8 @@ export class OrganizationLayoutComponent {
   canShowVaultTab(organization: Organization): boolean {
     return canAccessVaultTab(organization);
   }
+
+  protected readonly canManageLdap = canManageLdap;
 
   canShowSettingsTab(organization: Organization): boolean {
     return canAccessSettingsTab(organization);

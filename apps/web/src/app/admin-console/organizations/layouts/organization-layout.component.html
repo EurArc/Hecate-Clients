@@ -18,7 +18,6 @@
         route="access-intelligence"
       ></bit-nav-item>
     }
-    <app-pam-org-nav-slot [organization]="organization" />
 
     @if (canShowVaultTab(organization)) {
       <bit-nav-item icon="bwi-shared-folder" [text]="'sharedFolders' | i18n" route="vault">
@@ -117,6 +116,11 @@
         *ngIf="organization.canManagePolicies"
       ></bit-nav-item>
       <bit-nav-item
+        [text]="'hecateRoles' | i18n"
+        route="settings/roles"
+        *ngIf="organization.canEditRoles"
+      ></bit-nav-item>
+      <bit-nav-item
         [text]="'twoStepLogin' | i18n"
         route="settings/two-factor"
         *ngIf="organization.use2fa && organization.isOwner"
@@ -140,6 +144,11 @@
         [text]="'singleSignOn' | i18n"
         route="settings/sso"
         *ngIf="organization.canManageSso"
+      ></bit-nav-item>
+      <bit-nav-item
+        [text]="'hecateLdap' | i18n"
+        route="settings/ldap"
+        *ngIf="canManageLdap(organization)"
       ></bit-nav-item>
       <bit-nav-item
         [text]="'deviceApprovals' | i18n"

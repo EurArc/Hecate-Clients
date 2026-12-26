@@ -168,7 +168,7 @@ export class VaultFilterComponent {
         [
           {
             id: "AllCollections",
-            name: "Shared folders",
+            name: this.i18nService.t("sharedFolders"),
             type: "all",
             icon: "bwi-shared-folder",
           },

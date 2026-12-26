@@ -89,7 +89,6 @@ describe("MembersComponent", () => {
     name: "Test Organization",
     enabled: true,
     canManageUsers: true,
-    useSecretsManager: true,
     useResetPassword: true,
     isProviderUser: false,
   } as Organization;
@@ -102,7 +101,6 @@ describe("MembersComponent", () => {
     email: "test@example.com",
     name: "Test User",
     resetPasswordEnrolled: false,
-    accessSecretsManager: false,
     claimedByOrganization: false,
     twoFactorEnabled: false,
     usesKeyConnector: false,
@@ -982,24 +980,6 @@ describe("MembersComponent", () => {
       await component.bulkConfirm(mockOrg);
 
       expect(mockMemberDialogManager.openBulkConfirmDialog).toHaveBeenCalledWith(mockOrg, users);
-      expect(mockMemberService.loadUsers).toHaveBeenCalledWith(mockOrg);
-    });
-  });
-
-  describe("bulkEnableSM", () => {
-    it("should open bulk enable SM dialog and reload", async () => {
-      const users = [mockUser];
-      jest.spyOn(component["dataSource"](), "getCheckedUsersWithLimit").mockReturnValue(users);
-      jest.spyOn(component["dataSource"](), "uncheckAllUsers");
-      mockMemberService.loadUsers.mockResolvedValue([mockUser]);
-
-      await component.bulkEnableSM(mockOrg);
-
-      expect(mockMemberDialogManager.openBulkEnableSecretsManagerDialog).toHaveBeenCalledWith(
-        mockOrg,
-        users,
-      );
-      expect(component["dataSource"]().uncheckAllUsers).toHaveBeenCalled();
       expect(mockMemberService.loadUsers).toHaveBeenCalledWith(mockOrg);
     });
   });

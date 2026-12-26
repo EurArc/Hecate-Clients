@@ -1,0 +1,132 @@
+<app-header [title]="'hecateLdap' | i18n"></app-header>
+
+<bit-container>
+  @if (loading()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else if (failed()) {
+    <bit-callout type="danger">{{ "hecateLoadFailed" | i18n }}</bit-callout>
+  } @else {
+    <form [formGroup]="form" [bitSubmit]="submit" class="tw-max-w-3xl">
+      <p bitTypography="body1">{{ "hecateLdapDesc" | i18n }}</p>
+      <bit-callout type="info">{{ "hecateLdapOrSso" | i18n }}</bit-callout>
+
+      <bit-form-control>
+        <input type="checkbox" bitCheckbox formControlName="enabled" />
+        <bit-label>{{ "hecateLdapEnable" | i18n }}</bit-label>
+      </bit-form-control>
+
+      <bit-form-field>
+        <bit-label>{{ "ssoIdentifier" | i18n }}</bit-label>
+        <input bitInput formControlName="identifier" autocomplete="off" />
+        <bit-hint>{{ "ssoIdentifierHint" | i18n }}</bit-hint>
+      </bit-form-field>
+
+      <bit-radio-group formControlName="memberDecryptionType">
+        <bit-label>{{ "memberDecryptionOption" | i18n }}</bit-label>
+        <bit-radio-button [value]="Decryption.MasterPassword">
+          <bit-label>{{ "masterPassword" | i18n }}</bit-label>
+          <bit-hint>{{ "memberDecryptionPassDesc" | i18n }}</bit-hint>
+        </bit-radio-button>
+        <bit-radio-button [value]="Decryption.TrustedDeviceEncryption">
+          <bit-label>{{ "trustedDevices" | i18n }}</bit-label>
+          <bit-hint>{{ "hecateTrustedDevicesHint" | i18n }}</bit-hint>
+        </bit-radio-button>
+        <bit-radio-button [value]="Decryption.KeyConnector">
+          <bit-label>{{ "keyConnector" | i18n }}</bit-label>
+          <bit-hint>{{ "hecateKeyConnectorHint" | i18n }}</bit-hint>
+        </bit-radio-button>
+      </bit-radio-group>
+
+      @if (form.value.memberDecryptionType === Decryption.KeyConnector) {
+        <bit-callout type="warning">{{ "keyConnectorWarning" | i18n }}</bit-callout>
+        <bit-form-field>
+          <bit-label>{{ "keyConnectorUrl" | i18n }}</bit-label>
+          <input bitInput formControlName="keyConnectorUrl" autocomplete="off" />
+        </bit-form-field>
+      }
+
+      <div formGroupName="data">
+        <h2 bitTypography="h4" class="tw-mt-6">{{ "hecateLdapDirectory" | i18n }}</h2>
+        <bit-form-field>
+          <bit-label>{{ "hecateLdapUrl" | i18n }}</bit-label>
+          <input
+            bitInput
+            formControlName="url"
+            autocomplete="off"
+            placeholder="ldaps://directory.example.com"
+          />
+          <bit-hint>{{ "hecateLdapUrlHint" | i18n }}</bit-hint>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "hecateLdapCertificate" | i18n }}</bit-label>
+          <textarea
+            bitInput
+            rows="4"
+            formControlName="certificate"
+            placeholder="-----BEGIN CERTIFICATE-----"
+          ></textarea>
+          <bit-hint>{{ "hecateLdapCertificateHint" | i18n }}</bit-hint>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "hecateLdapBindDn" | i18n }}</bit-label>
+          <input
+            bitInput
+            formControlName="bindDn"
+            autocomplete="off"
+            placeholder="cn=hecate,ou=services,dc=example,dc=com"
+          />
+          <bit-hint>{{ "hecateLdapBindDnHint" | i18n }}</bit-hint>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "hecateLdapBindPassword" | i18n }}</bit-label>
+          <input bitInput type="password" formControlName="bindPassword" autocomplete="off" />
+          <button type="button" bitSuffix bitIconButton bitPasswordInputToggle></button>
+          <bit-hint>{{ "hecateLdapBindPasswordHint" | i18n }}</bit-hint>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "hecateLdapBaseDn" | i18n }}</bit-label>
+          <input
+            bitInput
+            formControlName="baseDn"
+            autocomplete="off"
+            placeholder="ou=people,dc=example,dc=com"
+          />
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "hecateLdapFilter" | i18n }}</bit-label>
+          <input bitInput formControlName="filter" autocomplete="off" />
+          <bit-hint>{{ "hecateLdapFilterHint" | i18n }}</bit-hint>
+        </bit-form-field>
+
+        <h2 bitTypography="h4" class="tw-mt-6">{{ "hecateAdvanced" | i18n }}</h2>
+        <bit-form-field>
+          <bit-label>{{ "hecateLdapIdAttribute" | i18n }}</bit-label>
+          <input
+            bitInput
+            formControlName="idAttribute"
+            autocomplete="off"
+            placeholder="entryUUID"
+          />
+          <bit-hint>{{ "hecateLdapIdAttributeHint" | i18n }}</bit-hint>
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "hecateLdapMailAttribute" | i18n }}</bit-label>
+          <input bitInput formControlName="mailAttribute" autocomplete="off" placeholder="mail" />
+        </bit-form-field>
+        <bit-form-field>
+          <bit-label>{{ "hecateLdapNameAttribute" | i18n }}</bit-label>
+          <input
+            bitInput
+            formControlName="nameAttribute"
+            autocomplete="off"
+            placeholder="displayName"
+          />
+        </bit-form-field>
+      </div>
+
+      <button type="submit" bitButton bitFormButton buttonType="primary">
+        {{ "save" | i18n }}
+      </button>
+    </form>
+  }
+</bit-container>

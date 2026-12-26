@@ -1,0 +1,69 @@
+<app-header>
+  @if (licensed()) {
+    <button type="button" bitButton buttonType="primary" [bitAction]="add">
+      {{ "hecateNewRole" | i18n }}
+    </button>
+  }
+</app-header>
+
+<bit-container>
+  <p bitTypography="body1" class="tw-max-w-3xl">{{ "hecateRolesDesc" | i18n }}</p>
+  @if (!licensed()) {
+    <bit-callout type="info">{{ "hecateCustomRolesNeedLicense" | i18n }}</bit-callout>
+  }
+
+  @if (roles.error()) {
+    <bit-callout type="danger">{{ "hecateLoadFailed" | i18n }}</bit-callout>
+  } @else if (!roles.hasValue()) {
+    <bit-icon name="bwi-spinner" class="bwi-spin tw-text-muted" [title]="'loading' | i18n" />
+  } @else {
+    <bit-table>
+      <ng-container header>
+        <tr>
+          <th bitCell>{{ "name" | i18n }}</th>
+          <th bitCell>{{ "permissions" | i18n }}</th>
+          <th bitCell>{{ "members" | i18n }}</th>
+          <th bitCell class="tw-w-24">
+            <span class="tw-sr-only">{{ "options" | i18n }}</span>
+          </th>
+        </tr>
+      </ng-container>
+      <ng-template body>
+        @for (role of roles.value(); track role.id) {
+          <tr bitRow>
+            <td bitCell class="tw-break-words">
+              @if (role.canEdit) {
+                <button type="button" bitLink (click)="openDialog(role)">{{ role.name }}</button>
+              } @else {
+                {{ role.name }}
+              }
+            </td>
+            <td bitCell>{{ countPermissions(role) }}</td>
+            <td bitCell>{{ role.memberCount }}</td>
+            <td bitCell>
+              @if (role.canEdit) {
+                <!-- The server refuses to delete a role that members still have. -->
+                <button
+                  type="button"
+                  bitIconButton="bwi-trash"
+                  buttonType="danger"
+                  [disabled]="role.memberCount > 0"
+                  [label]="
+                    role.memberCount > 0
+                      ? ('hecateRoleInUse' | i18n)
+                      : ('hecateDeleteRole' | i18n: role.name)
+                  "
+                  [bitAction]="delete.bind(null, role)"
+                ></button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr bitRow>
+            <td bitCell colspan="4" class="tw-text-muted">{{ "hecateNoRoles" | i18n }}</td>
+          </tr>
+        }
+      </ng-template>
+    </bit-table>
+  }
+</bit-container>

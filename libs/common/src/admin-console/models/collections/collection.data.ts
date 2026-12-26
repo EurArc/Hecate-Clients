@@ -16,6 +16,8 @@ export class CollectionData {
   type: CollectionType = CollectionTypes.SharedCollection;
   /** True when an enabled PAM access rule gates the collection's items. Derived by the server. */
   hasEnabledAccessRule: boolean = false;
+  /** When the person's own right in this collection ends or gets smaller. `null` if it has no end. */
+  expirationDate: string | null = null;
 
   constructor(response: CollectionDetailsResponse) {
     this.id = response.id;
@@ -28,6 +30,7 @@ export class CollectionData {
     this.type = response.type;
     this.defaultUserCollectionEmail = response.defaultUserCollectionEmail;
     this.hasEnabledAccessRule = response.hasEnabledAccessRule;
+    this.expirationDate = response.expirationDate ?? null;
   }
 
   static fromJSON(obj: Jsonify<CollectionData | null>): CollectionData | null {

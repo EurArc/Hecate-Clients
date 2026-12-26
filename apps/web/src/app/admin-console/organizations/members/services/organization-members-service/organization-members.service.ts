@@ -13,6 +13,7 @@ import { AccountService } from "@bitwarden/common/auth/abstractions/account.serv
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { KeyService } from "@bitwarden/key-management";
 
+import { RolesApiService } from "../../../../../hecate/roles/roles-api.service";
 import { GroupApiService } from "../../../core";
 import { OrganizationUserView } from "../../../core/views/organization-user.view";
 
@@ -24,6 +25,7 @@ export class OrganizationMembersService {
   private keyService = inject(KeyService);
   private accountService = inject(AccountService);
   private collectionService = inject(CollectionService);
+  private rolesApi = inject(RolesApiService);
 
   async loadUsers(organization: Organization): Promise<OrganizationUserView[]> {
     return (await this.loadMembers(organization)).users;
@@ -50,16 +52,19 @@ export class OrganizationMembersService {
       collectionsPromise = this.getCollectionNameMap(organization);
     }
 
-    const [usersResponse, groupNamesMap, collectionNamesMap] = await Promise.all([
+    const [usersResponse, groupNamesMap, collectionNamesMap, roles] = await Promise.all([
       userPromise,
       groupsPromise,
       collectionsPromise,
+      this.rolesApi.list(organization),
     ]);
+    const roleNames = new Map(roles.map((role) => [role.id, role.name]));
 
     const users =
       usersResponse.data?.map<OrganizationUserView>((r) => {
         const userView = OrganizationUserView.fromResponse(r);
 
+        userView.roleName = userView.roleId == null ? undefined : roleNames.get(userView.roleId);
         userView.groupNames = userView.groups
           .map((g: string) => groupNamesMap?.get(g))
           .filter((name): name is string => name != null)

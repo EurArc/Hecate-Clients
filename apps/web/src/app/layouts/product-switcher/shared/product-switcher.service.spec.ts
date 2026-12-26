@@ -110,36 +110,6 @@ describe("ProductSwitcherService", () => {
       });
     });
 
-    describe("Secret Manager", () => {
-      it("is not advertised when there are no organizations with SM", async () => {
-        initiateService();
-
-        const products = await firstValueFrom(service.products$);
-
-        expect(
-          [...products.bento, ...products.other].find((p) => p.name === "Secrets Manager"),
-        ).toBeUndefined();
-      });
-
-      it("is included in bento when there is an organization with SM", async () => {
-        organizationService.organizations$.mockReturnValue(
-          of([
-            {
-              id: "1234",
-              canAccessSecretsManager: true,
-              enabled: true,
-            },
-          ] as Organization[]),
-        );
-
-        initiateService();
-
-        const products = await firstValueFrom(service.products$);
-
-        expect(products.bento.find((p) => p.name === "Secrets Manager")).toBeDefined();
-      });
-    });
-
     describe("Admin Console", () => {
       it("offers to create an organization when the user can manage none", async () => {
         initiateService();
@@ -200,21 +170,6 @@ describe("ProductSwitcherService", () => {
       expect(isActive).toBe(true);
     });
 
-    it("marks Secret Manager as active", async () => {
-      router.url = "/sm/";
-      organizationService.organizations$.mockReturnValue(
-        of([{ id: "1234", canAccessSecretsManager: true, enabled: true }] as Organization[]),
-      );
-
-      initiateService();
-
-      const products = await firstValueFrom(service.products$);
-
-      const { isActive } = products.bento.find((p) => p.name === "Secrets Manager")!;
-
-      expect(isActive).toBe(true);
-    });
-
     it("marks Admin Console as active", async () => {
       organizationService.organizations$.mockReturnValue(
         of([{ id: "1234", isOwner: true }] as Organization[]),
@@ -245,36 +200,7 @@ describe("ProductSwitcherService", () => {
     });
   });
 
-  describe("current org path", () => {
-    it("updates secrets manager path when the org id is found in the path", async () => {
-      router.url = "/sm/4243";
-
-      organizationService.organizations$.mockReturnValue(
-        of([
-          {
-            id: "23443234",
-            canAccessSecretsManager: true,
-            enabled: true,
-            name: "Org 2",
-          },
-          {
-            id: "4243",
-            canAccessSecretsManager: true,
-            enabled: true,
-            name: "Org 32",
-          },
-        ] as Organization[]),
-      );
-
-      initiateService();
-
-      const products = await firstValueFrom(service.products$);
-
-      const { appRoute } = products.bento.find((p) => p.name === "Secrets Manager")!;
-
-      expect(appRoute).toEqual(["/sm", "4243"]);
-    });
-  });
+  describe("current org path", () => {});
 
   it("updates admin console path when the org id is found in the path", async () => {
     router.url = "/organizations/111-22-33";

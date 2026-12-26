@@ -312,27 +312,6 @@ export abstract class ApiService {
     token: string,
   ): Promise<ListResponse<EventResponse>>;
 
-  abstract getEventsSecret(
-    orgId: string,
-    id: string,
-    start: string,
-    end: string,
-    token: string,
-  ): Promise<ListResponse<EventResponse>>;
-  abstract getEventsServiceAccount(
-    orgId: string,
-    id: string,
-    start: string,
-    end: string,
-    token: string,
-  ): Promise<ListResponse<EventResponse>>;
-  abstract getEventsProject(
-    orgId: string,
-    id: string,
-    start: string,
-    end: string,
-    token: string,
-  ): Promise<ListResponse<EventResponse>>;
   abstract getEventsOrganization(
     id: string,
     start: string,
