@@ -15,7 +15,9 @@
     } @else {
       @let prereqKey = prerequisiteKey;
       @let warnKey = warningKey;
-      @if (prereqKey) {
+      @if (toggleBlockedReason(); as reason) {
+        <bit-callout type="info">{{ reason }}</bit-callout>
+      } @else if (prereqKey) {
         <bit-callout type="info" [title]="'prerequisite' | i18n">
           {{ prereqKey | i18n }}
           @if (policy.prerequisiteLinkHref && policy.prerequisiteLinkTextKey) {
@@ -24,8 +26,6 @@
             </a>
           }
         </bit-callout>
-      } @else if (!canToggleState()) {
-        <bit-callout type="info">{{ "hecatePolicyBlocked" | i18n }}</bit-callout>
       }
       @if (warnKey) {
         <bit-callout type="warning">{{ warnKey | i18n }}</bit-callout>

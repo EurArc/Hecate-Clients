@@ -128,6 +128,7 @@ export class MultiStepPolicyEditDialogComponent
   override async ngAfterViewInit() {
     const policyResponse = await this.load();
     this.policyEnabled.set(this.policy.enabled(policyResponse));
+    this.setToggleBlockedReason(policyResponse);
     this.loading.set(false);
 
     const policyFormRef = this.policyFormViewRef();

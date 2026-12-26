@@ -185,15 +185,31 @@ describe("PolicyEditDrawerComponent", () => {
     expect(saveDisabled()).toBe(true);
   });
 
-  it("keeps Save disabled when the server says the policy cannot be toggled", async () => {
+  it("locks only the switch when the server says the policy cannot be toggled", async () => {
     const { fixture, saveDisabled, policyComponent } = await setup(
+      new ResetPasswordPolicy(),
+      new PolicyResponse({
+        Enabled: true,
+        CanToggleState: false,
+        ToggleStateReason: "Turn off single sign-on first.",
+      }),
+    );
+
+    expect(fixture.nativeElement.textContent).toContain("Turn off single sign-on first.");
+    expect(policyComponent().enabled.disabled).toBe(true);
+    expect(policyComponent().enabled.value).toBe(true);
+
+    policyComponent().data.controls.autoEnrollEnabled.setValue(true);
+    expect(saveDisabled()).toBe(false);
+    expect((await policyComponent().buildRequest()).policy.enabled).toBe(true);
+  });
+
+  it("explains a locked switch when the server gives no reason", async () => {
+    const { fixture } = await setup(
       new ResetPasswordPolicy(),
       new PolicyResponse({ Enabled: false, CanToggleState: false }),
     );
 
-    policyComponent().enabled.setValue(true);
-
-    expect(saveDisabled()).toBe(true);
     expect(fixture.nativeElement.textContent).toContain("hecatePolicyBlocked");
   });
 });

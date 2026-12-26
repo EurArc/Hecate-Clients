@@ -23,6 +23,9 @@
   </ng-container>
 
   <ng-container bitDialogContent>
+    @if (toggleBlockedReason(); as reason) {
+      <bit-callout type="info">{{ reason }}</bit-callout>
+    }
     @if (showDescription()) {
       <p bitTypography="body1">{{ descriptionKey() | i18n }}</p>
     }

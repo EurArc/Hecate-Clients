@@ -9,6 +9,8 @@ export class PolicyResponse extends BaseResponse {
   data: any;
   enabled: boolean;
   canToggleState: boolean;
+  /** Why the policy cannot be switched on or off, in the language of the request. */
+  toggleStateReason?: string;
   revisionDate: string;
 
   constructor(response: any) {
@@ -19,6 +21,7 @@ export class PolicyResponse extends BaseResponse {
     this.data = this.getResponseProperty("Data");
     this.enabled = this.getResponseProperty("Enabled");
     this.canToggleState = this.getResponseProperty("CanToggleState") ?? true;
+    this.toggleStateReason = this.getResponseProperty("ToggleStateReason") ?? undefined;
     this.revisionDate = this.getResponseProperty("RevisionDate");
   }
 }

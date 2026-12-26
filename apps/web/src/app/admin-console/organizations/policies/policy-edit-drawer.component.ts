@@ -31,6 +31,7 @@ import { Constructor } from "type-fest";
 import { PolicyApiServiceAbstraction } from "@bitwarden/common/admin-console/abstractions/policy/policy-api.service.abstraction";
 import { PolicyType } from "@bitwarden/common/admin-console/enums";
 import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
+import { PolicyStatusResponse } from "@bitwarden/common/admin-console/models/response/policy-status.response";
 import { PolicyResponse } from "@bitwarden/common/admin-console/models/response/policy.response";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { AuthService } from "@bitwarden/common/auth/abstractions/auth.service";
@@ -97,6 +98,8 @@ export abstract class PolicyEditDialogComponent implements AfterViewInit {
   protected readonly loading = signal(true);
   protected readonly policyComponent = signal<BasePolicyEditComponent | undefined>(undefined);
   protected readonly policyEnabled = signal(false);
+  /** Why the policy cannot be switched on or off. Undefined when it can be. */
+  protected readonly toggleBlockedReason = signal<string | undefined>(undefined);
   /**
    * Emits the policy component once its form has been populated with the loaded policy.
    * Subclasses must run change detection (so the policy component's ngOnInit and effects populate
@@ -147,6 +150,17 @@ export abstract class PolicyEditDialogComponent implements AfterViewInit {
       variant: "success",
       message: this.i18nService.t("editedPolicyId", policyName),
     });
+  }
+
+  protected setToggleBlockedReason(response: PolicyStatusResponse): void {
+    // Saving automatic confirmation switches on the policy it depends on, so nothing blocks it.
+    const blocked =
+      !response.canToggleState && this.policy.type !== PolicyType.AutomaticUserConfirmation;
+    this.toggleBlockedReason.set(
+      blocked
+        ? (response.toggleStateReason ?? this.i18nService.t("hecatePolicyBlocked"))
+        : undefined,
+    );
   }
 
   protected isFormDirty(): boolean {
@@ -248,14 +262,12 @@ export class PolicyEditDrawerComponent extends PolicyEditDialogComponent impleme
     ),
     { initialValue: "VALID" },
   );
-  protected readonly canToggleState = signal(true);
 
-  // Disable the Save button if one of the three is true:
+  // Disable the Save button if one of the two is true:
   // 1. The policy form has not changed since it was loaded
   // 2. The policy data form is currently invalid
-  // 3. The server says the policy cannot be toggled
   protected readonly saveDisabled = computed(
-    () => !this.policyChanged() || this.dataStatus() === "INVALID" || !this.canToggleState(),
+    () => !this.policyChanged() || this.dataStatus() === "INVALID",
   );
 
   readonly formGroup = this.formBuilder.group({
@@ -323,7 +335,7 @@ export class PolicyEditDrawerComponent extends PolicyEditDialogComponent impleme
     const component = componentRef.instance;
     this.policyComponent.set(component);
     this.policyEnabled.set(this.data.policy.enabled(policyResponse));
-    this.canToggleState.set(policyResponse.canToggleState);
+    this.setToggleBlockedReason(policyResponse);
 
     // Run the policy component's ngOnInit and effects so the form is populated before recording
     // its initial state.

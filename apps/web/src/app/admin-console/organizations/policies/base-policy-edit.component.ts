@@ -218,6 +218,11 @@ export abstract class BasePolicyEditComponent implements OnInit {
     if (this.policyResponse()?.data != null) {
       this.loadData();
     }
+
+    // Only the switch is locked. The server still accepts other settings of the policy.
+    if (this.policyResponse()?.canToggleState === false) {
+      this.enabled.disable({ emitEvent: false });
+    }
   }
 
   async buildRequest(orgKey?: OrgKey): Promise<SavePolicyRequest> {
